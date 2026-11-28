@@ -1,3 +1,7 @@
+إليك الكود الكامل لملف index.html متضمناً جميع التعديلات السابقة:
+ * فصل عرض المدرس عن عرض الطالب: جدول الشعبة والمادة يظهر أمام المدرس فقط، بينما يظهر للطالب عند دخوله بالاسم والرمز جدول لكل المواد يعرض النتيجة وملفات الأوراق المضافة فقط.
+ * التقاط صورة واحدة فقط لكل صفحة: يلتقط النظام لقطة واحدة للصفحة الحالية، ويمنع تكرار التقاطها ثم يطالب وينتظر الانتقال إلى الصفحة التالية (awaitingNextPage)، مع زر "جاهز للصفحة التالية" لتأكيد الانتقال يدوياً عند الحاجة.
+ * التجميع في PDF والانتقال التلقائي: تجميع الأوراق في ملف PDF ورفعها ومزامنتها، ثم الانتقال التلقائي للطالب التالي في الشعبة.
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -2264,8 +2268,8 @@
             <td>${idx + 1}</td>
             <td><strong>${sub}</strong></td>
             <td class="student-result-highlight">${calc.finalResult}</td>
-            <td class="student-readonly-score">${calc.term1Result}</td>
-            <td class="student-readonly-score">${calc.term2Result}</td>
+            <td>${calc.term1Result}</td>
+            <td>${calc.term2Result}</td>
             <td>${fileCellHtml}</td>
           </tr>
         `;
@@ -2652,14 +2656,24 @@
         stream: null,
         autoScanTimer: null,
         autoCaptureEnabled: true,
+        awaitingNextPage: false,
         lastCapturedFrameData: null,
         lastCaptureTime: 0,
         stableFramesCount: 0,
-        statusMessage: "الالتقاط التلقائي جاهز — شغّل الكاميرا لالتقاط الورقة تلقائياً عند ملاءمة الوضع"
+        statusMessage: "الالتقاط التلقائي جاهز — يلتقط صورة واحدة لكل صفحة ثم ينتظر الانتقال للصفحة التالية"
       };
 
       activeScannerSessions.set(sessionKey, sessionObj);
       renderScannerDock();
+    }
+
+    function forceReadyForNextPage(winId) {
+      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
+      if (!sess) return;
+      sess.awaitingNextPage = false;
+      sess.stableFramesCount = 0;
+      updateSessionStatusText(winId, `جاهز لالتقاط الصفحة رقم ${sess.capturedPhotos.length + 1} لمرة واحدة`);
+      showToast(`جاهز لالتقاط الصفحة رقم ${sess.capturedPhotos.length + 1}`);
     }
 
     function closeScannerWindow(winId) {
@@ -2718,7 +2732,7 @@
         const photosHtml = sess.capturedPhotos.map((src, idx) => `
           <div class="photo-item">
             <img src="${src}" alt="ورقة ${idx + 1}" />
-            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;">ورقة ${idx + 1}</div>
+            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;">صفحة ${idx + 1}</div>
             <button type="button" class="btn btn-danger btn-sm" style="padding:2px 7px;font-size:0.72rem;" onclick="removeSessionPhoto('${sess.winId}', ${idx})">حذف</button>
           </div>
         `).join("");
@@ -2754,7 +2768,8 @@
             <div class="camera-box" style="margin-top:8px;">
               <div class="actions-row">
                 <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل الكاميرا والمسح التلقائي</button>
-                <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">التقاط يدوي الآن</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">التقاط يدوي (مرة واحدة)</button>
+                <button type="button" class="btn btn-indigo btn-sm" onclick="forceReadyForNextPage('${sess.winId}')">جاهز للصفحة التالية</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAutoCapture('${sess.winId}')">
                   ${sess.autoCaptureEnabled ? "التقاط تلقائي: مفعل" : "التقاط تلقائي: متوقف"}
                 </button>
@@ -2767,7 +2782,7 @@
               <div class="scanner-status-bar" id="status-${sess.winId}">
                 <span>${sess.statusMessage}</span>
                 <span class="badge ${sess.capturedPhotos.length > 0 ? "badge-success" : "badge-warning"}">
-                  الأوراق الممسوحة: ${sess.capturedPhotos.length}
+                  الصفحات الملتقطة: ${sess.capturedPhotos.length}
                 </span>
               </div>
 
@@ -2811,7 +2826,7 @@
       sess.autoCaptureEnabled = !sess.autoCaptureEnabled;
       sess.stableFramesCount = 0;
       renderScannerDock();
-      showToast(sess.autoCaptureEnabled ? "تم تفعيل الالتقاط التلقائي عند ملاءمة الكاميرا" : "تم إيقاف الالتقاط التلقائي");
+      showToast(sess.autoCaptureEnabled ? "تم تفعيل الالتقاط التلقائي" : "تم إيقاف الالتقاط التلقائي");
     }
 
     async function startSessionCamera(winId) {
@@ -2827,6 +2842,7 @@
         sess.stream = stream;
         sess.lastCapturedFrameData = null;
         sess.stableFramesCount = 0;
+        sess.awaitingNextPage = false;
 
         const video = document.getElementById(`video-${winId}`);
         if (video) {
@@ -2834,7 +2850,7 @@
           video.style.display = "block";
         }
 
-        updateSessionStatusText(winId, "الكاميرا تعمل — جارٍ مراقبة الإضاءة والوضوح والثبات للالتقاط التلقائي...");
+        updateSessionStatusText(winId, "الكاميرا تعمل — سيتم التقاط صورة واحدة للصفحة الحالية ثم الانتقال للصفحة التالية");
         startAutoCaptureLoop(winId);
       } catch (err) {
         showToast("تعذر تشغيل الكاميرا؛ تأكد من السماح بالوصول للكاميرا", "error");
@@ -2908,7 +2924,7 @@
         lumaArr,
         reason: !goodBrightness
           ? (avgBrightness < 55 ? "الإضاءة خافتة — قرّب الورقة أو زِد الإضاءة" : "الإضاءة قوية جداً — خفّف الانعكاس")
-          : (!goodSharpness ? "الصورة غير واضحة — ثبّت الكاميرا على الورقة" : "الوضع ملائم للالتقاط التلقائي")
+          : (!goodSharpness ? "الصورة غير واضحة — ثبّت الكاميرا على الورقة" : "الوضع ملائم للالتقاط لمرة واحدة")
       };
     }
 
@@ -2946,7 +2962,26 @@
 
         const quality = evaluateFrameQuality(ctx);
         const now = Date.now();
-        const cooldownPassed = (now - currentSess.lastCaptureTime) > 2200;
+        const cooldownPassed = (now - currentSess.lastCaptureTime) > 1800;
+
+        // منع تكرار التقاط نفس الصفحة وإجبار المستخدم على الانتقال للصفحة التالية
+        if (currentSess.awaitingNextPage) {
+          const movedToNewPage = computeFrameDifference(quality.lumaArr, currentSess.lastCapturedFrameData) >= 14.0;
+          if (movedToNewPage && cooldownPassed && quality.isSuitable) {
+            currentSess.awaitingNextPage = false;
+            currentSess.stableFramesCount = 1;
+            updateSessionStatusText(
+              winId,
+              `تم الانتقال للصفحة ${currentSess.capturedPhotos.length + 1} — جارٍ التقاط صورة واحدة...`
+            );
+          } else {
+            updateSessionStatusText(
+              winId,
+              `تم التقاط الصفحة ${currentSess.capturedPhotos.length} (صورة واحدة فقط) — انتقل إلى الصفحة التالية الآن`
+            );
+            return;
+          }
+        }
 
         if (!quality.isSuitable) {
           currentSess.stableFramesCount = 0;
@@ -2954,30 +2989,28 @@
           return;
         }
 
-        const diffFromLastShot = computeFrameDifference(quality.lumaArr, currentSess.lastCapturedFrameData);
-        if (currentSess.lastCapturedFrameData && diffFromLastShot < 6.5 && !cooldownPassed) {
-          return;
-        }
-
         currentSess.stableFramesCount += 1;
         updateSessionStatusText(
           winId,
-          `الوضع ملائم (${currentSess.stableFramesCount}/2) — جارٍ تأكيد ثبات الورقة...`
+          `الوضع ملائم (${currentSess.stableFramesCount}/2) — جارٍ التقاط الصفحة ${currentSess.capturedPhotos.length + 1} مرة واحدة...`
         );
 
         if (currentSess.stableFramesCount >= 2 && cooldownPassed) {
           currentSess.stableFramesCount = 0;
           currentSess.lastCaptureTime = now;
           currentSess.lastCapturedFrameData = quality.lumaArr;
+          currentSess.awaitingNextPage = true;
 
           const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
           currentSess.capturedPhotos.push(dataUrl);
+          const pageNum = currentSess.capturedPhotos.length;
+
           updateSessionStatusText(
             winId,
-            `تم التقاط الورقة رقم ${currentSess.capturedPhotos.length} تلقائياً بنجاح — حرّك للصفحة التالية`
+            `تم التقاط الصفحة ${pageNum} لمرة واحدة فقط — يجب الانتقال إلى الصفحة التالية لالتقاط الصفحة ${pageNum + 1}`
           );
           renderScannerDock();
-          showToast(`التقاط تلقائي للورقة ${currentSess.capturedPhotos.length} (${currentSess.subject})`);
+          showToast(`تم التقاط الصفحة ${pageNum} — انتقل إلى الصفحة التالية`);
         }
       }, 650);
     }
@@ -2985,6 +3018,11 @@
     function manualCaptureSessionPhoto(winId) {
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess || !canAccessStudentPaper(sess.studentId)) return;
+
+      if (sess.awaitingNextPage) {
+        showToast(`تم التقاط الصفحة ${sess.capturedPhotos.length} مسبقاً؛ انتقل للصفحة التالية أو اضغط "جاهز للصفحة التالية"`, "error");
+        return;
+      }
 
       const video = document.getElementById(`video-${winId}`);
       const canvas = document.getElementById(`canvas-${winId}`);
@@ -3001,17 +3039,24 @@
       const quality = evaluateFrameQuality(ctx);
       sess.lastCapturedFrameData = quality.lumaArr;
       sess.lastCaptureTime = Date.now();
+      sess.awaitingNextPage = true;
 
       const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
       sess.capturedPhotos.push(dataUrl);
+      const pageNum = sess.capturedPhotos.length;
+      updateSessionStatusText(
+        winId,
+        `تم التقاط الصفحة ${pageNum} — انتقل للصفحة التالية لالتقاط الصفحة ${pageNum + 1}`
+      );
       renderScannerDock();
-      showToast(`تم التقاط الورقة ${sess.capturedPhotos.length}`);
+      showToast(`تم التقاط الصفحة ${pageNum} — انتقل إلى الصفحة التالية`);
     }
 
     function removeSessionPhoto(winId, idx) {
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos.splice(idx, 1);
+      sess.awaitingNextPage = false;
       renderScannerDock();
     }
 
@@ -3020,6 +3065,7 @@
       if (!sess) return;
       sess.capturedPhotos = [];
       sess.lastCapturedFrameData = null;
+      sess.awaitingNextPage = false;
       renderScannerDock();
       showToast("تم تفريغ الصور المؤقتة");
     }
@@ -3078,7 +3124,7 @@
       if (!sess || !canAccessStudentPaper(sess.studentId)) return;
 
       if (sess.capturedPhotos.length === 0) {
-        showToast("التقط أو أضف ورقة واحدة على الأقل قبل التجميع إلى PDF", "error");
+        showToast("التقط أو أضف صفحة واحدة على الأقل قبل التجميع إلى PDF", "error");
         return;
       }
 
@@ -3114,8 +3160,9 @@
 
       await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
       sess.capturedPhotos = [];
+      sess.awaitingNextPage = false;
       refreshAllVisibleViewsAfterSync();
-      showToast(`تم تجميع ${pagesCount} أوراق في ملف PDF ورفعه ومزامنته`);
+      showToast(`تم تجميع ${pagesCount} صفحات في ملف PDF ورفعه ومزامنته`);
       advanceToNextStudentAfterScan(sess);
     }
 
