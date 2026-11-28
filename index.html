@@ -69,6 +69,10 @@
       overflow-x: hidden;
     }
 
+    button, .btn, input, select, textarea {
+      touch-action: manipulation;
+    }
+
     .container {
       width: 100%;
       max-width: 1520px;
@@ -520,7 +524,10 @@
       transition: all 0.18s ease;
       text-decoration: none;
       white-space: nowrap;
+      user-select: none;
     }
+
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary { background: linear-gradient(135deg, #2563eb, #154cc4); color: #fff; }
     .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8, #0e3794); }
@@ -990,7 +997,7 @@
           <div class="actions-row no-print">
             <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentTableToWord()">تصدير Word (.doc)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="exportStudentTableToPDF()">تصدير PDF</button>
-            <button type="button" class="btn btn-indigo btn-sm" onclick="window.print()">طباعة</button>
+            <button type="button" class="btn btn-indigo btn-sm" onclick="triggerPrintPage()">طباعة</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="logoutStudentSession()">خروج</button>
           </div>
         </div>
@@ -1055,7 +1062,7 @@
             <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ الدرجات</button>
             <button type="button" class="btn btn-accent" onclick="exportSectionSheetToWord()">تصدير Word (.doc)</button>
             <button type="button" class="btn btn-outline" onclick="exportSectionSheetToPDF()">تصدير PDF</button>
-            <button type="button" class="btn btn-indigo" onclick="window.print()">طباعة</button>
+            <button type="button" class="btn btn-indigo" onclick="triggerPrintPage()">طباعة</button>
           </div>
 
           <div class="table-wrap" id="teacher-grades-table-container"></div>
@@ -1187,6 +1194,21 @@
     </div>
   </div>
 
+  <!-- ==================== CONFIRM ACTION MODAL ==================== -->
+  <div id="confirm-action-modal" class="modal-backdrop no-print" onclick="if(event.target===this)resolveConfirmModal(false)">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>تأكيد الإجراء</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resolveConfirmModal(false)">إغلاق</button>
+      </div>
+      <p id="confirm-action-message" style="margin: 0 0 16px; font-weight: 800; color: var(--navy);"></p>
+      <div class="actions-row" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" onclick="resolveConfirmModal(false)">إلغاء</button>
+        <button type="button" class="btn btn-danger" onclick="resolveConfirmModal(true)">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCHOOL_NAME = "ثانوية المتفوقين الثانية — الأنبار";
     const SUPABASE_URL = "https://jpbbeoxyfyhuweueajuu.supabase.co";
@@ -1196,9 +1218,14 @@
     const DEFAULT_TEACHER_PASSWORD = "A";
     const DEFAULT_ADMIN_PASSWORD = "W";
 
-    const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
+    const supabaseClient = (() => {
+      try {
+        if (window.supabase && typeof window.supabase.createClient === "function") {
+          return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+      } catch (_) {}
+      return null;
+    })();
 
     const GRADES = [
 ‎      "الأول",
@@ -1255,8 +1282,38 @@
     let pollSyncTimer = null;
     let currentActiveView = "student";
     let viewHistoryStack = ["student"];
+    let confirmModalResolver = null;
 
     const activeScannerSessions = new Map();
+
+    function triggerPrintPage() {
+      try {
+        window.print();
+      } catch (_) {
+        showToast("تعذر فتح نافذة الطباعة في هذا المتصفح", "error");
+      }
+    }
+
+    function askConfirmationModal(message) {
+      return new Promise((resolve) => {
+        confirmModalResolver = resolve;
+        const msgEl = document.getElementById("confirm-action-message");
+        const modalEl = document.getElementById("confirm-action-modal");
+        if (msgEl) msgEl.textContent = message;
+        if (modalEl) modalEl.classList.add("open");
+        else resolve(true);
+      });
+    }
+
+    function resolveConfirmModal(accepted) {
+      const modalEl = document.getElementById("confirm-action-modal");
+      if (modalEl) modalEl.classList.remove("open");
+      if (typeof confirmModalResolver === "function") {
+        const fn = confirmModalResolver;
+        confirmModalResolver = null;
+        fn(Boolean(accepted));
+      }
+    }
 
     function setStudentAuthMode(mode) {
       studentAuthMode = mode === "register" ? "register" : "login";
@@ -1290,16 +1347,18 @@
     }
 
     function initDefaultCredentialsOnce() {
-      localStorage.removeItem("hs_system_teacher_pass_v2");
-      localStorage.removeItem("hs_system_admin_pass_v1");
-      localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN);
+      try {
+        localStorage.removeItem("hs_system_teacher_pass_v2");
+        localStorage.removeItem("hs_system_admin_pass_v1");
+        localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN);
 
-      if (!localStorage.getItem(STORAGE_KEY_TEACHER_PASS)) {
-        localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
-      }
-      if (!localStorage.getItem(STORAGE_KEY_ADMIN_PASS)) {
-        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
-      }
+        if (!localStorage.getItem(STORAGE_KEY_TEACHER_PASS)) {
+          localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
+        }
+        if (!localStorage.getItem(STORAGE_KEY_ADMIN_PASS)) {
+          localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
+        }
+      } catch (_) {}
     }
 
     function canModifyScoreAsTeacher(actionLabel = "إضافة أو تعديل الدرجة") {
@@ -1352,7 +1411,7 @@
       document.documentElement.style.setProperty("--ui-scale", String(clamped));
       const lbl = document.getElementById("zoom-percent-label");
       if (lbl) lbl.textContent = `${Math.round(clamped * 100)}%`;
-      localStorage.setItem(STORAGE_KEY_ZOOM, String(clamped));
+      try { localStorage.setItem(STORAGE_KEY_ZOOM, String(clamped)); } catch (_) {}
     }
 
     function adjustScreenZoom(delta) { applyScreenZoom(currentZoom + delta); }
@@ -1363,7 +1422,8 @@
     }
 
     function initScreenZoom() {
-      const savedZoom = parseFloat(localStorage.getItem(STORAGE_KEY_ZOOM) || "");
+      let savedZoom = NaN;
+      try { savedZoom = parseFloat(localStorage.getItem(STORAGE_KEY_ZOOM) || ""); } catch (_) {}
       if (!Number.isNaN(savedZoom) && savedZoom >= 0.85 && savedZoom <= 1.35) applyScreenZoom(savedZoom);
       else applyScreenZoom(1.0);
     }
@@ -1402,11 +1462,11 @@
     }
 
     function getTeacherPassword() {
-      return localStorage.getItem(STORAGE_KEY_TEACHER_PASS) ?? DEFAULT_TEACHER_PASSWORD;
+      try { return localStorage.getItem(STORAGE_KEY_TEACHER_PASS) ?? DEFAULT_TEACHER_PASSWORD; } catch (_) { return DEFAULT_TEACHER_PASSWORD; }
     }
 
     function getAdminPassword() {
-      return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) ?? DEFAULT_ADMIN_PASSWORD;
+      try { return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) ?? DEFAULT_ADMIN_PASSWORD; } catch (_) { return DEFAULT_ADMIN_PASSWORD; }
     }
 
     function unlockTeacherPanel(e) {
@@ -1475,21 +1535,24 @@
         showToast("أدخل الرمزين", "error");
         return;
       }
-      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, tPass);
-      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, aPass);
+      try {
+        localStorage.setItem(STORAGE_KEY_TEACHER_PASS, tPass);
+        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, aPass);
+      } catch (_) {}
       showToast("تم حفظ الرمزين");
     }
 
     function adminResetPasswordsToDefault() {
       if (!assertAdminCanUpdatePasswords()) return;
-      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
-      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
+      try {
+        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
+        localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
+      } catch (_) {}
       document.getElementById("admin-new-admin-pass").value = DEFAULT_ADMIN_PASSWORD;
       document.getElementById("admin-new-teacher-pass").value = DEFAULT_TEACHER_PASSWORD;
       showToast("تمت إعادة التعيين إلى W و A");
     }
 
-    /* ==================== MONTHS AVERAGE (TOP TWO OR TWO MONTHS DIRECTLY) UNTIL END OF YEAR ==================== */
     function getNumericScore(subObj, key) {
       const val = subObj?.[key]?.score;
       if (val === undefined || val === null || String(val).trim() === "") return null;
@@ -1558,6 +1621,7 @@
 
     function showToast(msg, type = "success") {
       const el = document.getElementById("global-toast");
+      if (!el) return;
       el.className = `alert alert-${type === "error" ? "danger" : type}`;
       el.textContent = msg;
       el.classList.remove("hidden");
@@ -1567,11 +1631,11 @@
 
     function persistStudents() {
       students = sortStudentsAlphabetically(students);
-      localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+      try { localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students)); } catch (_) {}
     }
 
     function persistGrades() {
-      localStorage.setItem(STORAGE_KEY_GRADES, JSON.stringify(gradesData));
+      try { localStorage.setItem(STORAGE_KEY_GRADES, JSON.stringify(gradesData)); } catch (_) {}
     }
 
     function parseExamTitle(examTitle) {
@@ -1680,26 +1744,30 @@
     }
 
     function startRealtimeSyncListeners() {
-      if (supabaseClient) {
-        if (realtimeChannel && typeof supabaseClient.removeChannel === "function") {
-          supabaseClient.removeChannel(realtimeChannel);
+      try {
+        if (supabaseClient) {
+          if (realtimeChannel && typeof supabaseClient.removeChannel === "function") {
+            supabaseClient.removeChannel(realtimeChannel);
+          }
+          if (typeof supabaseClient.channel === "function") {
+            realtimeChannel = supabaseClient
+              .channel("desktop_web_grades_sync")
+              .on("postgres_changes", { event: "*", schema: "public", table: "students" }, () => syncFromSupabase(true))
+              .on("postgres_changes", { event: "*", schema: "public", table: "grades" }, () => syncFromSupabase(true))
+              .subscribe();
+          }
         }
-        if (typeof supabaseClient.channel === "function") {
-          realtimeChannel = supabaseClient
-            .channel("desktop_web_grades_sync")
-            .on("postgres_changes", { event: "*", schema: "public", table: "students" }, () => syncFromSupabase(true))
-            .on("postgres_changes", { event: "*", schema: "public", table: "grades" }, () => syncFromSupabase(true))
-            .subscribe();
-        }
-      }
+      } catch (_) {}
 
       window.addEventListener("storage", (event) => {
         if (event.key === STORAGE_KEY_STUDENTS || event.key === STORAGE_KEY_GRADES) {
-          const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
-          const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
-          if (rawStu) students = sortStudentsAlphabetically(JSON.parse(rawStu));
-          if (rawGrd) gradesData = JSON.parse(rawGrd);
-          refreshAllVisibleViewsAfterSync();
+          try {
+            const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
+            const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
+            if (rawStu) students = sortStudentsAlphabetically(JSON.parse(rawStu));
+            if (rawGrd) gradesData = JSON.parse(rawGrd);
+            refreshAllVisibleViewsAfterSync();
+          } catch (_) {}
         }
       });
 
@@ -1825,11 +1893,16 @@
       initDefaultCredentialsOnce();
       initScreenZoom();
       setStudentAuthMode("login");
-      const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
-      const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
+
+      let rawStu = null;
+      let rawGrd = null;
+      try {
+        rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
+        rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
+      } catch (_) {}
 
       if (rawStu) {
-        students = sortStudentsAlphabetically(JSON.parse(rawStu));
+        try { students = sortStudentsAlphabetically(JSON.parse(rawStu)); } catch (_) { students = []; }
       } else {
         students = sortStudentsAlphabetically([
           { id: "stu-1", name: "مصطفى أحمد محمود", code: "101", grade: "الأول", section: "أ" },
@@ -1843,7 +1916,7 @@
       }
 
       if (rawGrd) {
-        gradesData = JSON.parse(rawGrd);
+        try { gradesData = JSON.parse(rawGrd) || {}; } catch (_) { gradesData = {}; }
       } else {
         gradesData = {};
         persistGrades();
@@ -1880,7 +1953,7 @@
       });
 
       const subSel = document.getElementById("tch-subject");
-      subSel.innerHTML = SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
+      if (subSel) subSel.innerHTML = SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
     }
 
     function switchView(viewName, recordHistory = true) {
@@ -2003,7 +2076,7 @@
       renderScannerDock();
 
       lockedStudentSession = null;
-      localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN);
+      try { localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN); } catch (_) {}
       document.getElementById("stu-name").value = "";
       document.getElementById("stu-code").value = "";
       document.getElementById("student-result-card").classList.add("hidden");
@@ -2017,10 +2090,6 @@
       return (((gradesData[studentId] || {})[subject] || {})[periodKey]) || {};
     }
 
-    /**
-‎     * جدول الطالب:
-‎     * ت ،الاسم ،ش١ ،ش٢ ،ش٣ ،الفصل الاول ,نصف السنه ، ش١ ، ش٢ ، ش٣ ، الفصل الثاني ، السعي السنوي ، نهاية الشنه ، الدرجة النهائية ، اضافه ملف
-     */
     function renderStudentResultTable(student) {
       if (!lockedStudentSession || String(lockedStudentSession.id) !== String(student.id)) {
         document.getElementById("student-result-card").classList.add("hidden");
@@ -2150,10 +2219,6 @@
       renderStudentsManagementTable();
     }
 
-    /**
-‎     * جدول المدرس:
-‎     * ت ،الاسم ،ش١ ،ش٢ ،ش٣ ،الفصل الاول ,نصف السنه ، ش١ ، ش٢ ، ش٣ ، الفصل الثاني ، السعي السنوي ، نهاية الشنه ، الدرجة النهائية ، اضافه ملف
-     */
     function renderTeacherGradeSheet() {
       if (!isTeacherUnlocked || !teacherSessionToken) return;
       renderGradesSectionsDirectory();
@@ -2352,11 +2417,13 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
+      showToast("تم حفظ التعديلات");
     }
 
     async function deleteSingleStudent(studentId) {
       if (!canModifyScoreAsTeacher("حذف طالب")) return;
-      if (!confirm("تأكيد حذف الطالب؟")) return;
+      const ok = await askConfirmationModal("تأكيد حذف الطالب؟");
+      if (!ok) return;
       students = students.filter(s => s.id !== studentId);
       delete gradesData[studentId];
       persistStudents();
@@ -2365,13 +2432,15 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
+      showToast("تم حذف الطالب");
     }
 
     async function deleteCurrentSectionStudents() {
       if (!canModifyScoreAsTeacher("حذف طلاب الشعبة")) return;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
-      if (!confirm("تأكيد حذف طلاب الشعبة؟")) return;
+      const ok = await askConfirmationModal("تأكيد حذف طلاب الشعبة؟");
+      if (!ok) return;
 
       const remaining = [];
       const removedIds = [];
@@ -2390,11 +2459,13 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
+      showToast("تم حذف طلاب الشعبة");
     }
 
     async function deleteAllStudents() {
       if (!canModifyScoreAsTeacher("حذف جميع الطلاب")) return;
-      if (!confirm("تأكيد حذف جميع الطلاب؟")) return;
+      const ok = await askConfirmationModal("تأكيد حذف جميع الطلاب؟");
+      if (!ok) return;
       students = [];
       gradesData = {};
       persistStudents();
@@ -2403,6 +2474,7 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
+      showToast("تم حذف جميع الطلاب");
     }
 
     function renderStudentsManagementTable() {
@@ -2614,6 +2686,11 @@
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess || !canAccessStudentPaper(sess.studentId)) return;
 
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        updateSessionStatusText(winId, "يمكنك اختيار صور من الجهاز مباشرة");
+        return;
+      }
+
       try {
         stopSessionCamera(winId, false);
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -2637,7 +2714,7 @@
       if (!sess) return;
 
       if (sess.stream) {
-        sess.stream.getTracks().forEach(t => t.stop());
+        try { sess.stream.getTracks().forEach(t => t.stop()); } catch (_) {}
         sess.stream = null;
       }
 
@@ -2655,7 +2732,7 @@
 
       const video = document.getElementById(`video-${winId}`);
       const canvas = document.getElementById(`canvas-${winId}`);
-      if (!video || !video.srcObject) {
+      if (!video || !video.srcObject || !canvas) {
         showToast("شغّل الكاميرا أو اختر صورة", "error");
         return;
       }
@@ -2755,6 +2832,11 @@
         return;
       }
 
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("مكتبة PDF غير متاحة حالياً", "error");
+        return;
+      }
+
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
@@ -2795,6 +2877,7 @@
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => resolve({ width: img.width || 1000, height: img.height || 1400 });
+        img.onerror = () => resolve({ width: 1000, height: 1400 });
         img.src = dataUrl;
       });
     }
@@ -2808,6 +2891,10 @@
         return;
       }
       const win = window.open("", "_blank");
+      if (!win) {
+        showToast("يرجى السماح بفتح النوافذ المنبثقة لمعاينة الملف", "error");
+        return;
+      }
       win.document.write(`
         <html dir="rtl">
           <head><title>${subject}</title></head>
@@ -2816,6 +2903,7 @@
           </body>
         </html>
       `);
+      win.document.close();
     }
 
     function printSingleStudentPdf(studentId, encodedSubject) {
@@ -2824,6 +2912,7 @@
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
       if (!targetSrc) return;
       const win = window.open("", "_blank");
+      if (!win) return;
       win.document.write(`
         <html dir="rtl" lang="ar">
           <head><meta charset="utf-8" /><title>${subject}</title></head>
@@ -2902,6 +2991,7 @@
       const clone = tableEl.cloneNode(true);
       clone.querySelectorAll(".no-print").forEach(el => el.remove());
       const printWin = window.open("", "_blank");
+      if (!printWin) return;
       printWin.document.write(`
         <html dir="rtl" lang="ar">
         <head><meta charset="utf-8" /><style>body{font-family:"Cairo",Arial,sans-serif;direction:rtl;text-align:right;}table{width:100%;border-collapse:collapse;border:2px solid #000;}th,td{border:1px solid #333;padding:6px 8px;}</style></head>
@@ -2929,6 +3019,7 @@
       const tableEl = document.getElementById("teacher-official-table");
       if (!tableEl) return;
       const printWin = window.open("", "_blank");
+      if (!printWin) return;
       printWin.document.write(`
         <html dir="rtl" lang="ar">
         <head><meta charset="utf-8" /><style>body{font-family:"Cairo",Arial,sans-serif;direction:rtl;text-align:right;}table{width:100%;border-collapse:collapse;border:2px solid #000;}th,td{border:1px solid #333;padding:6px 8px;}</style></head>
@@ -2983,7 +3074,9 @@
       event.target.value = "";
     }
 
-    loadInitialData();
+    window.addEventListener("DOMContentLoaded", () => {
+      loadInitialData();
+    });
   </script>
 </body>
 </html>
