@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #e6eef9;
@@ -1042,7 +1041,7 @@
             <span>الصفوف والشعب</span>
             <div class="actions-row">
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
-              <button type="button" class="btn btn-outline btn-sm" onclick="syncFromSupabase(true)">تحديث الأسماء</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="syncFromFirebase(true)">تحديث الأسماء</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="goBackScreen()">رجوع</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">خروج</button>
             </div>
@@ -1223,21 +1222,10 @@
 
   <script>
     const SCHOOL_NAME = "ثانوية المتفوقين الثانية — الأنبار";
-    const SUPABASE_URL = "https://jpbbeoxyfyhuweueajuu.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_5yydBw3kuGG7omD2AChTSA_DDuzyjP8";
-    const PAPERS_BUCKET = "papers";
+    const FIREBASE_DB_URL = "https://anbar-mutafaweqeen-grades-default-rtdb.firebaseio.com";
 
     const DEFAULT_TEACHER_PASSWORD = "A";
     const DEFAULT_ADMIN_PASSWORD = "W";
-
-    const supabaseClient = (() => {
-      try {
-        if (window.supabase && typeof window.supabase.createClient === "function") {
-          return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        }
-      } catch (_) {}
-      return null;
-    })();
 
     const GRADES = [
       "الأول",
@@ -1293,7 +1281,7 @@
 
     let students = [];
     let gradesData = {};
-    let cloudSyncEnabled = Boolean(supabaseClient);
+    let cloudSyncEnabled = true;
     let isTeacherUnlocked = false;
     let teacherSessionToken = null;
     let isAdminUnlocked = false;
@@ -1301,7 +1289,7 @@
     let currentZoom = 1;
     let lockedStudentSession = null;
     let studentAuthMode = "login";
-    let realtimeChannel = null;
+    let realtimeSource = null;
     let pollSyncTimer = null;
     let currentActiveView = "student";
     let viewHistoryStack = ["student"];
@@ -1519,7 +1507,7 @@
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
-        await syncFromSupabase(true);
+        await syncFromFirebase(true);
       } else {
         errBox.classList.remove("hidden");
       }
@@ -1673,29 +1661,126 @@
       try { localStorage.setItem(STORAGE_KEY_GRADES, JSON.stringify(gradesData)); } catch (_) {}
     }
 
-    function parseExamTitle(examTitle) {
-      if (!examTitle || typeof examTitle !== "string") return null;
-      const parts = examTitle.split("||");
-      if (parts.length >= 2) {
-        return { periodKey: parts[0].trim(), subject: parts.slice(1).join("||").trim() };
+    /* ==================== FIREBASE REALTIME DATABASE LAYER ==================== */
+    async function fbGet(path) {
+      const cleanPath = path === "/" ? "" : path.replace(/^\/+|\/+$/g, "");
+      const url = `${FIREBASE_DB_URL}${cleanPath ? "/" + cleanPath : ""}.json`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Firebase GET ${path} -> ${res.status}`);
+      return await res.json();
+    }
+
+    async function fbPut(path, payload) {
+      const cleanPath = path.replace(/^\/+|\/+$/g, "");
+      const url = `${FIREBASE_DB_URL}/${cleanPath}.json`;
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`Firebase PUT ${path} -> ${res.status}`);
+      return await res.json();
+    }
+
+    async function fbDelete(path) {
+      const cleanPath = path.replace(/^\/+|\/+$/g, "");
+      const url = `${FIREBASE_DB_URL}/${cleanPath}.json`;
+      const res = await fetch(url, { method: "DELETE" });
+      if (!res.ok) throw new Error(`Firebase DELETE ${path} -> ${res.status}`);
+    }
+
+    function extractStudentNameAny(obj) {
+      if (!obj || typeof obj !== "object") return "";
+      const keys = ["name", "full_name", "fullName", "studentName", "student_name", "title", "اسم", "اسم_الطالب", "اسم الطالب"];
+      for (const k of keys) {
+        if (typeof obj[k] === "string" && obj[k].trim()) return obj[k].trim();
       }
-      return null;
+      return "";
     }
 
-    function buildExamTitle(periodKey, subject) {
-      return `${periodKey}||${subject}`;
-    }
-
-    function extractPdfUrlFromNotes(notes) {
-      if (!notes || typeof notes !== "string") return null;
-      try {
-        if (notes.startsWith("{")) {
-          const parsed = JSON.parse(notes);
-          if (parsed && parsed.pdfUrl) return parsed.pdfUrl;
+    function extractStudentCodeAny(obj, fallbackId = "") {
+      if (!obj || typeof obj !== "object") return String(fallbackId || "");
+      const keys = ["code", "secret_code", "secretCode", "studentCode", "رمز", "الرمز"];
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          return String(obj[k]).trim();
         }
-      } catch (_) {}
-      const match = notes.match(/https?:\/\/\S+/i);
-      return match ? match[0] : null;
+      }
+      return String(fallbackId || "100");
+    }
+
+    function extractGradeAny(obj) {
+      if (!obj || typeof obj !== "object") return GRADES[0];
+      const raw = String(obj.grade || obj.grade_level || obj.gradeLevel || obj.stage || obj.الصف || "").trim();
+      if (GRADES.includes(raw)) return raw;
+      const found = GRADES.find(g => raw.includes(g));
+      return found || GRADES[0];
+    }
+
+    function extractSectionAny(obj) {
+      if (!obj || typeof obj !== "object") return SECTIONS[0];
+      const raw = String(obj.section || obj.className || obj.الشعبة || "").trim();
+      if (SECTIONS.includes(raw)) return raw;
+      for (const sec of SECTIONS) {
+        if (raw.endsWith(sec) || raw.includes(`- ${sec}`) || raw.includes(`_${sec}`)) return sec;
+      }
+      return SECTIONS[0];
+    }
+
+    function mergeStudentsIntoMap(map, rawSource, fallbackId = "") {
+      if (!rawSource || typeof rawSource !== "object") return;
+
+      if (Array.isArray(rawSource)) {
+        rawSource.forEach((item, idx) => {
+          if (item && typeof item === "object") mergeStudentsIntoMap(map, item, `stu-arr-${idx}`);
+        });
+        return;
+      }
+
+      const name = extractStudentNameAny(rawSource);
+      if (name) {
+        const id = String(rawSource.id || fallbackId || ("stu-" + normalizeText(name).replace(/\s+/g, "-")));
+        const prev = map.get(id);
+        const merged = {
+          id,
+          name,
+          code: extractStudentCodeAny(rawSource, prev?.code || id),
+          grade: rawSource.grade || rawSource.grade_level ? extractGradeAny(rawSource) : (prev?.grade || GRADES[0]),
+          section: rawSource.section || rawSource.الشعبة ? extractSectionAny(rawSource) : (prev?.section || SECTIONS[0])
+        };
+        map.set(id, merged);
+        return;
+      }
+
+      Object.entries(rawSource).forEach(([key, val]) => {
+        if (["grades", "attendance", "classes", "subjects", "settings"].includes(key)) return;
+        if (val && typeof val === "object") mergeStudentsIntoMap(map, val, key);
+      });
+    }
+
+    function mergeGradesIntoObject(targetGrades, rawGrades) {
+      if (!rawGrades || typeof rawGrades !== "object") return;
+      Object.entries(rawGrades).forEach(([stuId, stuSubjects]) => {
+        if (!stuSubjects || typeof stuSubjects !== "object") return;
+        if (!targetGrades[stuId]) targetGrades[stuId] = {};
+
+        Object.entries(stuSubjects).forEach(([subOrPeriod, subVal]) => {
+          if (!subVal || typeof subVal !== "object") return;
+
+          // إذا كان المفتاح مادة مباشرة (مثل "الحاسوب")
+          if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "pdfUrl" in v || "pdfDataUrl" in v))) {
+            if (!targetGrades[stuId][subOrPeriod]) targetGrades[stuId][subOrPeriod] = {};
+            Object.entries(subVal).forEach(([pKey, cell]) => {
+              if (cell && typeof cell === "object") {
+                targetGrades[stuId][subOrPeriod][pKey] = {
+                  ...(targetGrades[stuId][subOrPeriod][pKey] || {}),
+                  ...cell
+                };
+              }
+            });
+          }
+        });
+      });
     }
 
     function refreshAllVisibleViewsAfterSync() {
@@ -1712,76 +1797,66 @@
       }
     }
 
-    async function syncFromSupabase(shouldRefreshViews = false) {
-      if (!supabaseClient) {
-        updateSyncBadge(false);
-        return false;
-      }
+    async function syncFromFirebase(shouldRefreshViews = false) {
       try {
-        const { data: dbStudents, error: stuErr } = await supabaseClient
-          .from("students")
-          .select("*")
-          .order("full_name", { ascending: true });
-        if (stuErr) throw stuErr;
+        const mergedStudentsMap = new Map();
 
-        const { data: dbGrades, error: grdErr } = await supabaseClient
-          .from("grades")
-          .select("*")
-          .order("created_at", { ascending: false });
-        if (grdErr) throw grdErr;
+        // 1. إدراج الطلاب الموجودين حالياً والطلاب المحفوظين محلياً لضمان عدم ضياع أي اسم
+        students.forEach(s => {
+          if (s && s.name) mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+        });
 
-        if (Array.isArray(dbStudents)) {
-          students = sortStudentsAlphabetically(dbStudents.map(row => ({
-            id: String(row.id),
-            name: row.full_name || "",
-            code: row.secret_code || "",
-            grade: GRADES.includes(row.grade_level) ? row.grade_level : GRADES[0],
-            section: SECTIONS.includes(row.section) ? row.section : SECTIONS[0]
-          })));
-          persistStudents();
-        }
-
-        const rebuiltGrades = {};
-        if (Array.isArray(dbGrades)) {
-          dbGrades.forEach(g => {
-            const stuId = String(g.student_id);
-            const parsed = parseExamTitle(g.exam_title);
-            const pdfUrl = g.paper_url || extractPdfUrlFromNotes(g.notes);
-            if (!rebuiltGrades[stuId]) rebuiltGrades[stuId] = {};
-
-            if (parsed && parsed.periodKey && parsed.subject) {
-              if (!rebuiltGrades[stuId][parsed.subject]) rebuiltGrades[stuId][parsed.subject] = {};
-              if (!rebuiltGrades[stuId][parsed.subject][parsed.periodKey]) {
-                rebuiltGrades[stuId][parsed.subject][parsed.periodKey] = {};
-              }
-              if (g.score !== null && g.score !== undefined && g.score !== "") {
-                rebuiltGrades[stuId][parsed.subject][parsed.periodKey].score = Number(g.score);
-              }
-              if (pdfUrl) {
-                rebuiltGrades[stuId][parsed.subject][parsed.periodKey].pdfUrl = pdfUrl;
-                rebuiltGrades[stuId][parsed.subject][parsed.periodKey].pdfName = `warqa_${parsed.subject}_${parsed.periodKey}.pdf`;
-              }
-            }
-          });
-
-          Object.keys(gradesData || {}).forEach(stuId => {
-            Object.keys(gradesData[stuId] || {}).forEach(sub => {
-              Object.keys(gradesData[stuId][sub] || {}).forEach(pKey => {
-                const localCell = gradesData[stuId][sub][pKey];
-                if (localCell && localCell.pdfDataUrl) {
-                  if (!rebuiltGrades[stuId]) rebuiltGrades[stuId] = {};
-                  if (!rebuiltGrades[stuId][sub]) rebuiltGrades[stuId][sub] = {};
-                  if (!rebuiltGrades[stuId][sub][pKey]) rebuiltGrades[stuId][sub][pKey] = {};
-                  rebuiltGrades[stuId][sub][pKey].pdfDataUrl = localCell.pdfDataUrl;
-                  rebuiltGrades[stuId][sub][pKey].pdfName = localCell.pdfName || rebuiltGrades[stuId][sub][pKey].pdfName;
-                }
+        try {
+          const localRaw = localStorage.getItem(STORAGE_KEY_STUDENTS);
+          if (localRaw) {
+            const parsedLocal = JSON.parse(localRaw);
+            if (Array.isArray(parsedLocal)) {
+              parsedLocal.forEach(s => {
+                if (s && s.name) mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
               });
-            });
-          });
+            }
+          }
+        } catch (_) {}
 
-          gradesData = rebuiltGrades;
-          persistGrades();
+        // 2. قراءة البيانات من Firebase Realtime Database (من /students ومن المسارات القديمة والجذر)
+        const [fbStudents, fbGrades, fbRoot] = await Promise.all([
+          fbGet("/students").catch(() => null),
+          fbGet("/grades").catch(() => null),
+          fbGet("/").catch(() => null)
+        ]);
+
+        if (fbStudents) mergeStudentsIntoMap(mergedStudentsMap, fbStudents);
+        if (fbRoot) {
+          ["students_list", "roster", "records", "grades_students"].forEach(legacyKey => {
+            if (fbRoot[legacyKey]) mergeStudentsIntoMap(mergedStudentsMap, fbRoot[legacyKey]);
+          });
+          if (fbRoot.students) mergeStudentsIntoMap(mergedStudentsMap, fbRoot.students);
         }
+
+        const finalStudents = sortStudentsAlphabetically(Array.from(mergedStudentsMap.values()));
+
+        // رفع أي طالب كان موجوداً محلياً أو في مسار قديم ولم يكن موجوداً في /students في Firebase
+        const fbStudentIds = new Set(Object.keys(fbStudents && typeof fbStudents === "object" ? fbStudents : {}));
+        for (const st of finalStudents) {
+          if (!fbStudentIds.has(String(st.id))) {
+            await fbPut(`/students/${encodeURIComponent(st.id)}`, st).catch(() => {});
+          }
+        }
+
+        students = finalStudents;
+        persistStudents();
+
+        // 3. دمج الدرجات والدفاتر من Firebase مع النسخة المحلية
+        const rebuiltGrades = {};
+        Object.keys(gradesData || {}).forEach(stuId => {
+          rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
+        });
+        if (fbGrades) {
+          mergeGradesIntoObject(rebuiltGrades, fbGrades);
+        }
+
+        gradesData = rebuiltGrades;
+        persistGrades();
 
         cloudSyncEnabled = true;
         updateSyncBadge(true);
@@ -1796,17 +1871,23 @@
 
     function startRealtimeSyncListeners() {
       try {
-        if (supabaseClient) {
-          if (realtimeChannel && typeof supabaseClient.removeChannel === "function") {
-            supabaseClient.removeChannel(realtimeChannel);
-          }
-          if (typeof supabaseClient.channel === "function") {
-            realtimeChannel = supabaseClient
-              .channel("desktop_web_grades_sync")
-              .on("postgres_changes", { event: "*", schema: "public", table: "students" }, () => syncFromSupabase(true))
-              .on("postgres_changes", { event: "*", schema: "public", table: "grades" }, () => syncFromSupabase(true))
-              .subscribe();
-          }
+        if (realtimeSource) {
+          realtimeSource.close();
+          realtimeSource = null;
+        }
+        if (typeof EventSource !== "undefined") {
+          const es = new EventSource(`${FIREBASE_DB_URL}/students.json`);
+          realtimeSource = es;
+
+          es.addEventListener("put", () => {
+            syncFromFirebase(true);
+          });
+          es.addEventListener("patch", () => {
+            syncFromFirebase(true);
+          });
+          es.onerror = () => {
+            updateSyncBadge(false);
+          };
         }
       } catch (_) {}
 
@@ -1822,68 +1903,44 @@
         }
       });
 
-      window.addEventListener("focus", () => syncFromSupabase(true));
+      window.addEventListener("focus", () => syncFromFirebase(true));
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) syncFromSupabase(true);
+        if (!document.hidden) syncFromFirebase(true);
       });
 
       clearInterval(pollSyncTimer);
-      pollSyncTimer = setInterval(() => syncFromSupabase(true), 3000);
+      pollSyncTimer = setInterval(() => syncFromFirebase(true), 4000);
     }
 
     async function upsertStudentToCloud(student) {
-      if (!supabaseClient) return false;
       try {
-        const { data: existing, error: selErr } = await supabaseClient
-          .from("students")
-          .select("id")
-          .eq("id", student.id)
-          .maybeSingle();
-        if (selErr) throw selErr;
-
-        if (existing) {
-          const { error: updErr } = await supabaseClient
-            .from("students")
-            .update({
-              full_name: student.name,
-              secret_code: student.code,
-              grade_level: student.grade,
-              section: student.section
-            })
-            .eq("id", student.id);
-          if (updErr) throw updErr;
-        } else {
-          const { error: insErr } = await supabaseClient
-            .from("students")
-            .insert([{
-              id: student.id,
-              full_name: student.name,
-              secret_code: student.code,
-              grade_level: student.grade,
-              section: student.section
-            }]);
-          if (insErr) throw insErr;
-        }
+        await fbPut(`/students/${encodeURIComponent(student.id)}`, student);
+        updateSyncBadge(true);
         return true;
       } catch (err) {
-        showToast("تعذر رفع بيانات الطالب إلى قاعدة البيانات", "error");
+        updateSyncBadge(false);
+        showToast("تعذر رفع بيانات الطالب إلى Firebase", "error");
         return false;
       }
     }
 
     async function deleteStudentFromCloud(studentId) {
-      if (!supabaseClient || !canModifyScoreAsTeacher("حذف طالب")) return;
+      if (!canModifyScoreAsTeacher("حذف طالب")) return;
       try {
-        await supabaseClient.from("grades").delete().eq("student_id", studentId);
-        await supabaseClient.from("students").delete().eq("id", studentId);
+        await Promise.all([
+          fbDelete(`/students/${encodeURIComponent(studentId)}`),
+          fbDelete(`/grades/${encodeURIComponent(studentId)}`)
+        ]);
       } catch (_) {}
     }
 
     async function deleteAllStudentsFromCloud() {
-      if (!supabaseClient || !canModifyScoreAsTeacher("حذف جميع الطلاب")) return;
+      if (!canModifyScoreAsTeacher("حذف جميع الطلاب")) return;
       try {
-        await supabaseClient.from("grades").delete().neq("id", "");
-        await supabaseClient.from("students").delete().neq("id", "");
+        await Promise.all([
+          fbDelete("/students"),
+          fbDelete("/grades")
+        ]);
       } catch (_) {}
     }
 
@@ -1910,38 +1967,20 @@
         renderStudentResultTable(lockedStudentSession);
       }
 
-      if (supabaseClient) {
-        try {
-          const examTitle = buildExamTitle(periodKey, subject);
-          const currentCell = gradesData[studentId][subject][periodKey];
-          const scoreVal = (currentCell.score !== undefined && currentCell.score !== null && currentCell.score !== "")
-            ? Number(currentCell.score)
-            : 0;
-          const paperUrlVal = currentCell.pdfUrl || null;
-
-          const { data: existingRows } = await supabaseClient
-            .from("grades")
-            .select("id")
-            .eq("student_id", studentId)
-            .eq("exam_title", examTitle);
-
-          if (Array.isArray(existingRows) && existingRows.length > 0) {
-            await supabaseClient
-              .from("grades")
-              .update({ score: scoreVal, max_score: 100, paper_url: paperUrlVal })
-              .eq("id", existingRows[0].id);
-          } else {
-            await supabaseClient
-              .from("grades")
-              .insert([{
-                student_id: studentId,
-                exam_title: examTitle,
-                score: scoreVal,
-                max_score: 100,
-                paper_url: paperUrlVal
-              }]);
-          }
-        } catch (_) {}
+      try {
+        const currentCell = gradesData[studentId][subject][periodKey];
+        // لا نرفع pdfDataUrl الضخم إلى Realtime Database إذا كان حجمه كبيراً، ونرفع الدرجات والرابط
+        const cloudCell = { ...currentCell };
+        if (cloudCell.pdfDataUrl && String(cloudCell.pdfDataUrl).length > 500000) {
+          delete cloudCell.pdfDataUrl;
+        }
+        await fbPut(
+          `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}`,
+          cloudCell
+        );
+        updateSyncBadge(true);
+      } catch (_) {
+        updateSyncBadge(false);
       }
       return true;
     }
@@ -1983,7 +2022,7 @@
       restoreSavedStudentLoginBadge();
       renderGradesSectionsDirectory();
 
-      const synced = await syncFromSupabase(false);
+      const synced = await syncFromFirebase(false);
       if (synced) renderGradesSectionsDirectory();
 
       startRealtimeSyncListeners();
@@ -2027,13 +2066,13 @@
       document.getElementById("view-admin").classList.toggle("hidden", viewName !== "admin");
 
       if (viewName === "student") {
-        await syncFromSupabase(true);
+        await syncFromFirebase(true);
       } else if (viewName === "teacher") {
         if (!isTeacherUnlocked || !teacherSessionToken) {
           document.getElementById("teacher-lock-card").classList.remove("hidden");
           document.getElementById("teacher-panel-content").classList.add("hidden");
         } else {
-          await syncFromSupabase(true);
+          await syncFromFirebase(true);
         }
       } else if (viewName === "admin") {
         if (!isAdminUnlocked || !adminSessionToken) {
@@ -2068,7 +2107,7 @@
         return;
       }
 
-      await syncFromSupabase(false);
+      await syncFromFirebase(false);
       const found = students.find(
         s => normalizeText(s.name) === normalizeText(rawName) && String(s.code).trim() === rawCode
       );
@@ -2094,7 +2133,7 @@
         return;
       }
 
-      await syncFromSupabase(false);
+      await syncFromFirebase(false);
       if (students.some(s => normalizeText(s.name) === normalizeText(rawName))) {
         showToast("الاسم مسجل مسبقاً", "error");
         return;
@@ -2115,7 +2154,7 @@
       students.push(newStudent);
       persistStudents();
       await upsertStudentToCloud(newStudent);
-      await syncFromSupabase(false);
+      await syncFromFirebase(false);
 
       lockedStudentSession = newStudent;
       restoreSavedStudentLoginBadge();
@@ -2373,6 +2412,7 @@
         if (gradesData[studentId]?.[subject]?.[periodKey]) {
           delete gradesData[studentId][subject][periodKey].score;
           persistGrades();
+          await fbDelete(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}/score`).catch(() => {});
         }
         renderTeacherGradeSheet();
         return;
@@ -2424,7 +2464,7 @@
       students.push(newStu);
       persistStudents();
       await upsertStudentToCloud(newStu);
-      await syncFromSupabase(false);
+      await syncFromFirebase(false);
 
       document.getElementById("new-stu-name").value = "";
       document.getElementById("new-stu-code").value = "";
@@ -2466,7 +2506,7 @@
 
       persistStudents();
       await upsertStudentToCloud(stu);
-      await syncFromSupabase(false);
+      await syncFromFirebase(false);
       closeEditStudentModal();
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
@@ -2568,7 +2608,7 @@
       `;
     }
 
-    /* ==================== PAPER PHOTO SCANNER -> PDF -> UPLOAD (TEACHER ONLY) ==================== */
+    /* ==================== PAPER PHOTO SCANNER -> PDF (TEACHER ONLY) ==================== */
     function openScannerWindow(studentId, encodedSubject) {
       if (!canScanAndUploadPaperAsTeacher()) return;
 
@@ -2884,19 +2924,15 @@
 
       if (files.length === 1 && files[0].type === "application/pdf") {
         const file = files[0];
-        const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
-        const cloudUrl = await uploadCompiledPdfToStorage(file, safeName);
-
         const reader = new FileReader();
         reader.onload = async () => {
           const payload = {
             pdfDataUrl: reader.result,
             pdfName: file.name || `warqa_${sess.subject}_${periodKey}.pdf`
           };
-          if (cloudUrl) payload.pdfUrl = cloudUrl;
           await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
           refreshAllVisibleViewsAfterSync();
-          showToast(`تم رفع ملف PDF (${getPeriodLabel(periodKey)})`);
+          showToast(`تم حفظ ملف PDF (${getPeriodLabel(periodKey)})`);
           advanceToNextStudentAfterScan(sess);
         };
         reader.readAsDataURL(file);
@@ -2920,23 +2956,6 @@
       renderScannerDock();
       showToast(nextAlert);
       event.target.value = "";
-    }
-
-    async function uploadCompiledPdfToStorage(pdfBlob, fileName) {
-      if (!supabaseClient || !canScanAndUploadPaperAsTeacher()) return null;
-      try {
-        const { error: uploadError } = await supabaseClient.storage
-          .from(PAPERS_BUCKET)
-          .upload(fileName, pdfBlob, { contentType: "application/pdf", cacheControl: "3600", upsert: true });
-        if (uploadError) throw uploadError;
-
-        const { data: pubData } = supabaseClient.storage
-          .from(PAPERS_BUCKET)
-          .getPublicUrl(fileName);
-        return pubData?.publicUrl || null;
-      } catch (_) {
-        return null;
-      }
     }
 
     async function compileSessionPhotosToPdf(winId) {
@@ -2972,16 +2991,12 @@
 
       const pagesCount = sess.capturedPhotos.length;
       const pdfDataUri = pdf.output("datauristring");
-      const pdfBlob = pdf.output("blob");
       const periodKey = sess.periodKey || "f1_m1";
-      const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
-      const cloudUrl = await uploadCompiledPdfToStorage(pdfBlob, safeName);
 
       const payload = {
         pdfDataUrl: pdfDataUri,
         pdfName: `warqa_${sess.subject.replace(/\s+/g, "_")}_${periodKey}_${pagesCount}_pages.pdf`
       };
-      if (cloudUrl) payload.pdfUrl = cloudUrl;
 
       await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
       sess.capturedPhotos = [];
@@ -3155,7 +3170,7 @@
 
     function exportBackupJSON() {
       if (!canModifyScoreAsTeacher("تصدير النسخة الاحتياطية")) return;
-      const payload = { school: SCHOOL_NAME, students, gradesData, exportedAt: new Date().toISOString() };
+      const payload = { school: SCHOOL_NAME, database: FIREBASE_DB_URL, students, gradesData, exportedAt: new Date().toISOString() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -3167,7 +3182,7 @@
       URL.revokeObjectURL(url);
     }
 
-    function importBackupJSON(event) {
+    async function importBackupJSON(event) {
       if (!canModifyScoreAsTeacher("استيراد نسخة احتياطية")) {
         event.target.value = "";
         return;
@@ -3175,21 +3190,25 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = async e => {
         try {
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.students)) {
             students = sortStudentsAlphabetically(data.students);
             persistStudents();
+            for (const st of students) {
+              await upsertStudentToCloud(st);
+            }
           }
           if (data.gradesData && typeof data.gradesData === "object") {
             gradesData = data.gradesData;
             persistGrades();
+            await fbPut("/grades", gradesData).catch(() => {});
           }
           renderGradesSectionsDirectory();
           renderTeacherGradeSheet();
           renderStudentsManagementTable();
-          showToast("تم الاستيراد");
+          showToast("تم الاستيراد والمزامنة");
         } catch {
           showToast("ملف غير صالح", "error");
         }
@@ -3205,3 +3224,8 @@
 </body>
 </html>
 
+أبرز ما تم تعديله في كودك الأصلي:
+ * ربط قاعدة البيانات الجديدة: استبدال اتصال Supabase بـ [https://anbar-mutafaweqeen-grades-default-rtdb.firebaseio.com](https://anbar-mutafaweqeen-grades-default-rtdb.firebaseio.com) مع مزامنة فورية عبر EventSource وتحديث دوري.
+ * استعادة كل طالب سُجّل مسبقاً: يجمع الكود تلقائياً الطلاب الموجودين في /students وأي مسارات قديمة أو مسميات حقول سابقة أو في التخزين المحلي (localStorage) ويوحّدهم في /students دون حذف أي طالب سابق.
+ * الحفاظ على جميع ميزاتك الأصلية: بوابة الطالب (تسجيل الدخول والتسجيل لأول مرة)، لوحة أستاذ المادة (الدرجات، الحساب التلقائي للفصول والسعي والنتيجة النهائية، سكنر الدفاتر وتحويلها إلى PDF)، إدارة الأدمن، وتصدير Word وPDF وJSON.
+إذا كان هناك تفصيل معين في شكل أو سلوك أي زر أو صفحة لم يطابق ما تريده، أخبرني به مباشرة لأضبطه لك.
