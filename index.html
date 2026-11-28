@@ -70,7 +70,7 @@
 
     .container {
       width: 100%;
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       padding: 0 12px 76px;
     }
@@ -583,16 +583,17 @@
       direction: rtl;
       text-align: right;
       background: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     table.word-table th,
     table.word-table td {
       border: 1px solid #cbd5e1;
-      padding: 7px 8px;
+      padding: 6px 7px;
       text-align: center;
       vertical-align: middle;
       direction: rtl;
+      white-space: nowrap;
     }
 
     table.word-table th:nth-child(2),
@@ -603,13 +604,12 @@
       color: #ffffff;
       font-weight: 800;
       border-color: #1e40af;
-      white-space: nowrap;
     }
 
     table.word-table thead tr.group-header-row th {
       background: linear-gradient(135deg, #10326b 0%, #0d9488 100%);
       color: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     table.word-table tbody tr:nth-child(even) td { background: #f8fbff; }
@@ -627,7 +627,7 @@
       color: #15803d;
       font-weight: 900;
       text-align: center !important;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     .auto-calc-cell {
@@ -638,13 +638,13 @@
     }
 
     .grade-input {
-      width: 64px;
-      padding: 5px 6px;
+      width: 58px;
+      padding: 4px 5px;
       text-align: center;
       direction: ltr;
       font-weight: 800;
       background: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .grade-group-grid {
@@ -1224,31 +1224,17 @@
 
     const MONTH_KEYS_BY_STAGE = {
       f1: ["f1_m1", "f1_m2", "f1_m3"],
-      mid: ["mid_m1", "mid_m2", "mid_m3"],
       f2: ["f2_m1", "f2_m2", "f2_m3"]
     };
 
-    const MONTH_LABELS = {
-      f1_m1: "شهر 1 (ف1)",
-      f1_m2: "شهر 2 (ف1)",
-      f1_m3: "شهر 3 (ف1)",
-      mid_m1: "شهر 1 (نصف)",
-      mid_m2: "شهر 2 (نصف)",
-      mid_m3: "شهر 3 (نصف)",
-      f2_m1: "شهر 1 (ف2)",
-      f2_m2: "شهر 2 (ف2)",
-      f2_m3: "شهر 3 (ف2)"
-    };
-
     const ALL_SCORE_KEYS = [
-      "f1_m1", "f1_m2", "f1_m3", "f1_exam",
-      "mid_m1", "mid_m2", "mid_m3", "mid_exam",
-      "f2_m1", "f2_m2", "f2_m3", "f2_exam",
-      "final_exam"
+      "f1_m1", "f1_m2", "f1_m3", "f1_mid",
+      "f2_m1", "f2_m2", "f2_m3", "f2_term",
+      "annual_effort", "final_exam"
     ];
 
     const STORAGE_KEY_STUDENTS = "hs_system_students_v2";
-    const STORAGE_KEY_GRADES = "hs_system_grades_v3";
+    const STORAGE_KEY_GRADES = "hs_system_grades_v4";
     const STORAGE_KEY_SAVED_LOGIN = "hs_system_saved_student_login_v2";
     const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v3";
     const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
@@ -1522,74 +1508,39 @@
       const subObj = (gradesData[studentId] || {})[subject] || {};
 
       const f1MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScore(subObj, k)));
-      const f1Exam = getNumericScore(subObj, "f1_exam");
-
-      const midMonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.mid.map(k => getNumericScore(subObj, k)));
-      const midExam = getNumericScore(subObj, "mid_exam");
+      const f1MidExam = getNumericScore(subObj, "f1_mid");
 
       const f2MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScore(subObj, k)));
-      const f2Exam = getNumericScore(subObj, "f2_exam");
+      const f2TermExam = getNumericScore(subObj, "f2_term");
+
+      const f1Combined = (f1MonthsAvg !== null && f1MidExam !== null)
+        ? Number(((f1MonthsAvg + f1MidExam) / 2).toFixed(1))
+        : (f1MonthsAvg !== null ? f1MonthsAvg : f1MidExam);
+
+      const f2Combined = (f2MonthsAvg !== null && f2TermExam !== null)
+        ? Number(((f2MonthsAvg + f2TermExam) / 2).toFixed(1))
+        : (f2MonthsAvg !== null ? f2MonthsAvg : f2TermExam);
+
+      const manualEffort = getNumericScore(subObj, "annual_effort");
+      const effortCandidates = [f1Combined, f2Combined].filter(v => v !== null);
+      const autoEffort = effortCandidates.length > 0 ? computeTopTwoMonthsAverage(effortCandidates) : null;
+      const annualEffort = manualEffort !== null ? manualEffort : autoEffort;
 
       const finalExam = getNumericScore(subObj, "final_exam");
-
-      const f1Stage = (f1Exam !== null && f1MonthsAvg !== null)
-        ? Number(((f1Exam + f1MonthsAvg) / 2).toFixed(1))
-        : (f1Exam !== null ? f1Exam : f1MonthsAvg);
-
-      const midStage = (midExam !== null && midMonthsAvg !== null)
-        ? Number(((midExam + midMonthsAvg) / 2).toFixed(1))
-        : (midExam !== null ? midExam : midMonthsAvg);
-
-      const f2Stage = (f2Exam !== null && f2MonthsAvg !== null)
-        ? Number(((f2Exam + f2MonthsAvg) / 2).toFixed(1))
-        : (f2Exam !== null ? f2Exam : f2MonthsAvg);
-
-      const yearValues = [f1Stage, midStage, f2Stage, finalExam].filter(v => v !== null);
-      const finalGrade = yearValues.length > 0 ? computeTopTwoMonthsAverage(yearValues) : null;
+      const yearCandidates = [annualEffort, finalExam].filter(v => v !== null);
+      const finalGrade = yearCandidates.length > 0
+        ? (yearCandidates.length >= 2
+            ? Number(((yearCandidates[0] + yearCandidates[1]) / 2).toFixed(1))
+            : Number(yearCandidates[0].toFixed(1)))
+        : null;
 
       return {
-        f1MonthsAvg: f1MonthsAvg !== null ? f1MonthsAvg : "—",
-        midMonthsAvg: midMonthsAvg !== null ? midMonthsAvg : "—",
-        f2MonthsAvg: f2MonthsAvg !== null ? f2MonthsAvg : "—",
-        f1Stage: f1Stage !== null ? f1Stage : "—",
-        midStage: midStage !== null ? midStage : "—",
-        f2Stage: f2Stage !== null ? f2Stage : "—",
-        finalExamDisplay: finalExam !== null ? finalExam : "—",
-        finalGrade: finalGrade !== null ? finalGrade : "—"
+        f1MidDisplay: f1Combined !== null ? f1Combined : "",
+        f2TermDisplay: f2Combined !== null ? f2Combined : "",
+        annualEffortDisplay: annualEffort !== null ? annualEffort : "",
+        finalExamDisplay: finalExam !== null ? finalExam : "",
+        finalGrade: finalGrade !== null ? finalGrade : ""
       };
-    }
-
-    function getAddedMonthKeysForStudentAllSubjects(studentId) {
-      const allMonthKeys = [
-        ...MONTH_KEYS_BY_STAGE.f1,
-        ...MONTH_KEYS_BY_STAGE.mid,
-        ...MONTH_KEYS_BY_STAGE.f2
-      ];
-      const added = new Set();
-      const stuGrades = gradesData[studentId] || {};
-      SUBJECTS.forEach(sub => {
-        const subObj = stuGrades[sub] || {};
-        allMonthKeys.forEach(mKey => {
-          if (getNumericScore(subObj, mKey) !== null) added.add(mKey);
-        });
-      });
-      return allMonthKeys.filter(k => added.has(k));
-    }
-
-    function getAddedMonthKeysForSectionSubject(sectionStudents, subject) {
-      const allMonthKeys = [
-        ...MONTH_KEYS_BY_STAGE.f1,
-        ...MONTH_KEYS_BY_STAGE.mid,
-        ...MONTH_KEYS_BY_STAGE.f2
-      ];
-      const added = new Set();
-      sectionStudents.forEach(stu => {
-        const subObj = (gradesData[stu.id] || {})[subject] || {};
-        allMonthKeys.forEach(mKey => {
-          if (getNumericScore(subObj, mKey) !== null) added.add(mKey);
-        });
-      });
-      return allMonthKeys.filter(k => added.has(k));
     }
 
     async function copyPortalLinkOneClick() {
@@ -2069,8 +2020,7 @@
     }
 
     /**
-     * يعرض أمام الطالب الدرجات المضافة فعلياً من قبل المدرس (سواء الشهر الأول فقط أو غيره)
-     * مع بقاء الجدول كاملاً بكل مكوناته
+     * جدول الطالب: كامل بكل مكوناته، يظهر الدرجة المضافة فقط من قبل المدرس، وما لم يُضَف يبقى فارغاً
      */
     function renderStudentResultTable(student) {
       if (!lockedStudentSession || String(lockedStudentSession.id) !== String(student.id)) {
@@ -2083,30 +2033,31 @@
       document.getElementById("res-stu-name").textContent = student.name;
       document.getElementById("res-stu-meta").textContent = `${student.grade} — ${student.section} — ${student.code}`;
 
-      const addedMonthKeys = getAddedMonthKeysForStudentAllSubjects(student.id);
-      const addedMonthHeadersHtml = addedMonthKeys.map(mKey => `<th>${MONTH_LABELS[mKey]}</th>`).join("");
-
       const rowsHtml = SUBJECTS.map((sub, idx) => {
         const subObj = (gradesData[student.id] || {})[sub] || {};
         const calc = computeSubjectSummary(student.id, sub);
         const latestPdf = findLatestPdfForSubject(student.id, sub);
 
-        const addedMonthCellsHtml = addedMonthKeys.map(mKey => {
-          const score = getNumericScore(subObj, mKey);
-          return score !== null
-            ? `<td class="added-grade-cell">${score}</td>`
-            : `<td>—</td>`;
-        }).join("");
-
-        const f1ExamVal = getNumericScore(subObj, "f1_exam");
-        const midExamVal = getNumericScore(subObj, "mid_exam");
-        const f2ExamVal = getNumericScore(subObj, "f2_exam");
+        const s1_1 = getNumericScore(subObj, "f1_m1");
+        const s1_2 = getNumericScore(subObj, "f1_m2");
+        const s1_3 = getNumericScore(subObj, "f1_m3");
+        const s2_1 = getNumericScore(subObj, "f2_m1");
+        const s2_2 = getNumericScore(subObj, "f2_m2");
+        const s2_3 = getNumericScore(subObj, "f2_m3");
         const finalExamVal = getNumericScore(subObj, "final_exam");
+
+        const addedCell = (v) => (v !== null && v !== "")
+          ? `<td class="added-grade-cell">${v}</td>`
+          : `<td></td>`;
+
+        const calcCell = (v, cls = "auto-calc-cell") => (v !== null && v !== "")
+          ? `<td class="${cls}">${v}</td>`
+          : `<td></td>`;
 
         const fileCellHtml = `
           <div class="actions-row no-print" style="justify-content:center;">
             <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${student.id}','${encodeURIComponent(sub)}','student')">
-              إرفاق ملف
+              اضافه ملف
             </button>
             ${latestPdf ? `
               <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة</button>
@@ -2119,18 +2070,17 @@
           <tr>
             <td>${idx + 1}</td>
             <td><strong>${sub}</strong></td>
-            ${addedMonthCellsHtml}
-            <td class="auto-calc-cell">${calc.f1MonthsAvg}</td>
-            <td class="${f1ExamVal !== null ? "added-grade-cell" : ""}">${f1ExamVal !== null ? f1ExamVal : "—"}</td>
-            <td>${calc.f1Stage}</td>
-            <td class="auto-calc-cell">${calc.midMonthsAvg}</td>
-            <td class="${midExamVal !== null ? "added-grade-cell" : ""}">${midExamVal !== null ? midExamVal : "—"}</td>
-            <td>${calc.midStage}</td>
-            <td class="auto-calc-cell">${calc.f2MonthsAvg}</td>
-            <td class="${f2ExamVal !== null ? "added-grade-cell" : ""}">${f2ExamVal !== null ? f2ExamVal : "—"}</td>
-            <td>${calc.f2Stage}</td>
-            <td class="${finalExamVal !== null ? "added-grade-cell" : ""}">${finalExamVal !== null ? finalExamVal : "—"}</td>
-            <td class="student-result-highlight">${calc.finalGrade}</td>
+            ${addedCell(s1_1)}
+            ${addedCell(s1_2)}
+            ${addedCell(s1_3)}
+            ${calcCell(calc.f1MidDisplay)}
+            ${addedCell(s2_1)}
+            ${addedCell(s2_2)}
+            ${addedCell(s2_3)}
+            ${calcCell(calc.f2TermDisplay)}
+            ${calcCell(calc.annualEffortDisplay)}
+            ${addedCell(finalExamVal)}
+            ${calcCell(calc.finalGrade, "student-result-highlight")}
             <td>${fileCellHtml}</td>
           </tr>
         `;
@@ -2141,20 +2091,19 @@
           <thead>
             <tr>
               <th>ت</th>
-              <th>المادة</th>
-              ${addedMonthHeadersHtml}
-              <th>معدل شهور ف1</th>
-              <th>امتحان ف1</th>
-              <th>الفصل الأول</th>
-              <th>معدل شهور نصف السنة</th>
-              <th>امتحان نصف السنة</th>
-              <th>نصف السنة</th>
-              <th>معدل شهور ف2</th>
-              <th>امتحان ف2</th>
+              <th>الاسم</th>
+              <th>ش١</th>
+              <th>ش٢</th>
+              <th>ش٣</th>
+              <th>الفصل الاول نصف السنه</th>
+              <th>ش١</th>
+              <th>ش٢</th>
+              <th>ش٣</th>
               <th>الفصل الثاني</th>
-              <th>النهائي</th>
+              <th>السعي السنوي</th>
+              <th>نهاية السنه</th>
               <th>الدرجة النهائية</th>
-              <th>إرفاق / معاينة الملف</th>
+              <th>اضافه ملف</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2200,6 +2149,9 @@
       renderStudentsManagementTable();
     }
 
+    /**
+     * جدول المدرس: الدرجة المضافة تظهر والتي لم يُضِفها تبقى فارغة
+     */
     function renderTeacherGradeSheet() {
       if (!isTeacherUnlocked || !teacherSessionToken) return;
       renderGradesSectionsDirectory();
@@ -2218,34 +2170,22 @@
         return;
       }
 
-      const addedMonthKeys = getAddedMonthKeysForSectionSubject(list, subject);
-      const addedMonthHeadersHtml = addedMonthKeys.map(mKey => `<th>${MONTH_LABELS[mKey]}</th>`).join("");
-
-      const monthQuickAddControlsHtml = `
-        <div class="actions-row no-print" style="margin:10px 0 6px;">
-          <span class="badge badge-indigo">الشهور المضافة: ${addedMonthKeys.length}</span>
-          <select id="quick-add-month-select" style="width:auto;padding:5px 10px;font-size:0.82rem;">
-            ${Object.keys(MONTH_LABELS).map(mKey => `<option value="${mKey}">${MONTH_LABELS[mKey]}</option>`).join("")}
-          </select>
-          <button type="button" class="btn btn-outline btn-sm" onclick="addMonthColumnToTable()">+ إضافة شهر</button>
-        </div>
-      `;
-
       const headerRowHtml = `
         <tr class="group-header-row">
           <th>ت</th>
-          <th>اسم الطالب</th>
-          <th>الرمز</th>
-          ${addedMonthHeadersHtml}
-          <th>معدل شهور ف1</th>
-          <th>الفصل الأول</th>
-          <th>معدل شهور نصف السنة</th>
-          <th>نصف السنة</th>
-          <th>معدل شهور ف2</th>
+          <th>الاسم</th>
+          <th>ش١</th>
+          <th>ش٢</th>
+          <th>ش٣</th>
+          <th>الفصل الاول نصف السنه</th>
+          <th>ش١</th>
+          <th>ش٢</th>
+          <th>ش٣</th>
           <th>الفصل الثاني</th>
-          <th>النهائي</th>
+          <th>السعي السنوي</th>
+          <th>نهاية السنه</th>
           <th>الدرجة النهائية</th>
-          <th>إرفاق ملف</th>
+          <th>اضافه ملف</th>
         </tr>
       `;
 
@@ -2253,25 +2193,13 @@
         const calc = computeSubjectSummary(stu.id, subject);
         const hasPdf = Boolean(findLatestPdfForSubject(stu.id, subject));
 
-        const addedMonthCellsHtml = addedMonthKeys.map(mKey => {
-          const rec = getCellRecord(stu.id, subject, mKey);
-          const val = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
-          return `
-            <td>
-              <input type="number" min="0" max="100" step="0.5" class="grade-input"
-                     data-student-id="${stu.id}" data-period-key="${mKey}" value="${val}" placeholder="—"
-                     onchange="liveUpdateCellGrade('${stu.id}', '${mKey}', this.value)" />
-            </td>
-          `;
-        }).join("");
-
-        const makeFixedInput = (k) => {
+        const makeInput = (k) => {
           const rec = getCellRecord(stu.id, subject, k);
           const val = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
           return `
             <td>
               <input type="number" min="0" max="100" step="0.5" class="grade-input"
-                     data-student-id="${stu.id}" data-period-key="${k}" value="${val}" placeholder="—"
+                     data-student-id="${stu.id}" data-period-key="${k}" value="${val}"
                      onchange="liveUpdateCellGrade('${stu.id}', '${k}', this.value)" />
             </td>
           `;
@@ -2281,20 +2209,21 @@
           <tr>
             <td>${i + 1}</td>
             <td><strong>${stu.name}</strong></td>
-            <td><code>${stu.code}</code></td>
-            ${addedMonthCellsHtml}
-            <td class="auto-calc-cell">${calc.f1MonthsAvg}</td>
-            ${makeFixedInput("f1_exam")}
-            <td class="auto-calc-cell">${calc.midMonthsAvg}</td>
-            ${makeFixedInput("mid_exam")}
-            <td class="auto-calc-cell">${calc.f2MonthsAvg}</td>
-            ${makeFixedInput("f2_exam")}
-            ${makeFixedInput("final_exam")}
+            ${makeInput("f1_m1")}
+            ${makeInput("f1_m2")}
+            ${makeInput("f1_m3")}
+            <td class="auto-calc-cell">${calc.f1MidDisplay}</td>
+            ${makeInput("f2_m1")}
+            ${makeInput("f2_m2")}
+            ${makeInput("f2_m3")}
+            <td class="auto-calc-cell">${calc.f2TermDisplay}</td>
+            <td class="auto-calc-cell">${calc.annualEffortDisplay}</td>
+            ${makeInput("final_exam")}
             <td class="student-result-highlight">${calc.finalGrade}</td>
             <td>
               <div class="actions-row" style="justify-content:center;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
-                  إرفاق ملف
+                  اضافه ملف
                 </button>
                 ${hasPdf ? `
                   <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة</button>
@@ -2307,28 +2236,11 @@
       }).join("");
 
       document.getElementById("teacher-grades-table-container").innerHTML = `
-        ${monthQuickAddControlsHtml}
         <table class="word-table" id="teacher-official-table" dir="rtl">
           <thead>${headerRowHtml}</thead>
           <tbody>${rows}</tbody>
         </table>
       `;
-    }
-
-    async function addMonthColumnToTable() {
-      if (!canModifyScoreAsTeacher("إضافة شهر")) return;
-      const chosenMonthKey = document.getElementById("quick-add-month-select").value;
-      const grade = document.getElementById("tch-grade").value;
-      const section = document.getElementById("tch-section").value;
-      const subject = document.getElementById("tch-subject").value;
-      const list = students.filter(s => s.grade === grade && s.section === section);
-      if (list.length === 0) return;
-
-      const firstStu = list[0];
-      if (getNumericScore((gradesData[firstStu.id] || {})[subject] || {}, chosenMonthKey) === null) {
-        await writeGradeOrPaperRecord(firstStu.id, subject, chosenMonthKey, { score: 0 });
-      }
-      renderTeacherGradeSheet();
     }
 
     async function liveUpdateCellGrade(studentId, periodKey, rawVal) {
