@@ -1042,6 +1042,7 @@
             <span>الصفوف والشعب</span>
             <div class="actions-row">
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="syncFromSupabase(true)">تحديث الأسماء</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="goBackScreen()">رجوع</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">خروج</button>
             </div>
@@ -1504,7 +1505,7 @@
       try { return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) ?? DEFAULT_ADMIN_PASSWORD; } catch (_) { return DEFAULT_ADMIN_PASSWORD; }
     }
 
-    function unlockTeacherPanel(e) {
+    async function unlockTeacherPanel(e) {
       if (e) e.preventDefault();
       const inputVal = document.getElementById("teacher-pass-input").value;
       const errBox = document.getElementById("teacher-pass-error");
@@ -1518,6 +1519,7 @@
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
+        await syncFromSupabase(true);
       } else {
         errBox.classList.remove("hidden");
       }
@@ -1826,20 +1828,21 @@
       });
 
       clearInterval(pollSyncTimer);
-      pollSyncTimer = setInterval(() => syncFromSupabase(true), 10000);
+      pollSyncTimer = setInterval(() => syncFromSupabase(true), 3000);
     }
 
     async function upsertStudentToCloud(student) {
-      if (!supabaseClient) return;
+      if (!supabaseClient) return false;
       try {
-        const { data: existing } = await supabaseClient
+        const { data: existing, error: selErr } = await supabaseClient
           .from("students")
           .select("id")
           .eq("id", student.id)
           .maybeSingle();
+        if (selErr) throw selErr;
 
         if (existing) {
-          await supabaseClient
+          const { error: updErr } = await supabaseClient
             .from("students")
             .update({
               full_name: student.name,
@@ -1848,8 +1851,9 @@
               section: student.section
             })
             .eq("id", student.id);
+          if (updErr) throw updErr;
         } else {
-          await supabaseClient
+          const { error: insErr } = await supabaseClient
             .from("students")
             .insert([{
               id: student.id,
@@ -1858,8 +1862,13 @@
               grade_level: student.grade,
               section: student.section
             }]);
+          if (insErr) throw insErr;
         }
-      } catch (_) {}
+        return true;
+      } catch (err) {
+        showToast("تعذر رفع بيانات الطالب إلى قاعدة البيانات", "error");
+        return false;
+      }
     }
 
     async function deleteStudentFromCloud(studentId) {
@@ -2004,7 +2013,7 @@
       if (subSel) subSel.innerHTML = SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
     }
 
-    function switchView(viewName, recordHistory = true) {
+    async function switchView(viewName, recordHistory = true) {
       currentActiveView = viewName;
       if (recordHistory && viewHistoryStack[viewHistoryStack.length - 1] !== viewName) {
         viewHistoryStack.push(viewName);
@@ -2018,13 +2027,13 @@
       document.getElementById("view-admin").classList.toggle("hidden", viewName !== "admin");
 
       if (viewName === "student") {
-        syncFromSupabase(true);
+        await syncFromSupabase(true);
       } else if (viewName === "teacher") {
         if (!isTeacherUnlocked || !teacherSessionToken) {
           document.getElementById("teacher-lock-card").classList.remove("hidden");
           document.getElementById("teacher-panel-content").classList.add("hidden");
         } else {
-          syncFromSupabase(true);
+          await syncFromSupabase(true);
         }
       } else if (viewName === "admin") {
         if (!isAdminUnlocked || !adminSessionToken) {
@@ -2106,6 +2115,7 @@
       students.push(newStudent);
       persistStudents();
       await upsertStudentToCloud(newStudent);
+      await syncFromSupabase(false);
 
       lockedStudentSession = newStudent;
       restoreSavedStudentLoginBadge();
@@ -2414,6 +2424,7 @@
       students.push(newStu);
       persistStudents();
       await upsertStudentToCloud(newStu);
+      await syncFromSupabase(false);
 
       document.getElementById("new-stu-name").value = "";
       document.getElementById("new-stu-code").value = "";
@@ -2455,6 +2466,7 @@
 
       persistStudents();
       await upsertStudentToCloud(stu);
+      await syncFromSupabase(false);
       closeEditStudentModal();
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
