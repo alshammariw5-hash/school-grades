@@ -1,8 +1,10 @@
-تمت إضافة ميزة التكبير والتصغير المرن (85% إلى 135% + إعادة ضبط 100%) مع ضبط تلقائي ملائم لشاشات الموبايل والحاسوب، بحيث يسهل على الطالب أو المدرس تكبير الخط والبطاقات والجداول على الجوال أو الحاسوب دون كسر التنسيق أو خروج العناصر عن الشاشة.
-أبرز الإضافات الجديدة للتكبير والملاءمة:
- * أزرار تكبير وتصغير مباشرة في الشريط العلوي (-، 100%، +) تعمل على الموبايل والحاسوب وتُحفظ تلقائياً في الجهاز لكل مستخدم.
- * ملاءمة تلقائية للشاشة (fit-screen): عند اختيار حجم أكبر من 100% على شاشات الموبايل الصغيرة، يضبط النظام عرض الجداول والبطاقات بمرونة (overflow-x: auto وmax-width: 100%) لتبقى القراءة واضحة ومريحة.
- * الاحتفاظ بكافة الميزات السابقة: الشهر الثالث قبل الفصل الأول والثاني، الحساب التلقائي لأعلى شهرين ونتائج الفصول والنهائي، إدارة الأدمن لتغيير رمز الأساتذة، المسح الضوئي بالكاميرا إلى PDF بدون حفظ في الجهاز، ومزامنة Supabase وحاوية papers.
+أهلاً بك أستاذ وليد! التصميم المرفق جميل وواضح جداً، ويجمع بين الطابع الأكاديمي الرسمي والانسيابية العصرية المريحة للموبايل والحاسوب.
+لقد قمت بتحديث الكود الكامل لملف index.html ليتطابق مع روح التصميم الذي أرسلته مع لمسات إبداعية وإضافة هوية ثانوية المتفوقين الثانية - الأنبار بوضوح في الواجهة، مع الحفاظ على كل الأنظمة البرمجية السابقة (مزامنة Supabase، حساب أعلى شهرين والنتائج التلقائية، مسح الأوراق بالكاميرا إلى PDF بدون حفظ في الجهاز، إدارة الأدمن، وتكبير الشاشة المرن).
+أبرز اللمسات الإبداعية والتعديلات المضافة:
+ * هوية ثانوية المتفوقين الثانية - الأنبار: إضافة شارة رسمية واضحة باسم ثانوية المتفوقين الثانية — الأنبار في الهيدر العلوي والبطاقات والتقارير المطبوعة والمصدّرة.
+ * هيدر بانورامي وتبويبات عائمة: تصميم تدرج أزرق ملكي عميق مع لمسة ذهبية أنيقة وأيقونة التخرج والكتاب، وتبويبات عائمة كبسولية (بوابة الطالب، لوحة المدرس والطلاب، إدارة الأدمن) مع أزرار التكبير والملاءمة ونسخ الرابط.
+ * بطاقة دخول الطالب العصرية: أيقونات توضيحية بجانب كل حقل، شارة حالة الرمز المحفوظ، زر دخول بتدرج أزرق بارز، وخيارات سريعة لتحديث الرمز أو مسحه.
+ * ملاءمة كاملة للموبايل والحاسوب: دعم التكبير والتصغير (85% - 135%) مع مرونة كاملة للجداول والبطاقات على الشاشات الصغيرة والكبيرة.
 الكود الكامل المحدث لملف index.html:
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -10,26 +12,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>نظام إدارة الدرجات والنتائج — المنصة المدرسية</title>
+  <title>نظام إدارة الدرجات والنتائج — ثانوية المتفوقين الثانية - الأنبار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #eef2f6;
+      --bg: #e9eff7;
+      --bg-grad: linear-gradient(180deg, #dce7f7 0%, #eef3fa 38%, #f4f7fb 100%);
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #d8e1eb;
-      --border-strong: #94a3b8;
+      --surface-alt: #f7faff;
+      --border: #d5e0ee;
+      --border-strong: #8fa4c2;
       --text: #0f172a;
-      --muted: #475569;
-      --navy: #0b192c;
-      --navy-2: #16325b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
+      --muted: #52637a;
+      --navy: #0a1f44;
+      --navy-2: #123570;
+      --royal: #164ec9;
+      --royal-dark: #0d3694;
+      --gold: #f5b727;
+      --primary: #154cc4;
+      --primary-hover: #0f3996;
+      --primary-soft: #eaf1ff;
       --teal: #0f766e;
       --teal-soft: #f0fdfa;
       --danger: #b91c1c;
@@ -38,11 +44,13 @@
       --warning-soft: #fffbeb;
       --success: #15803d;
       --success-soft: #f0fdf4;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(10, 31, 68, 0.05);
+      --shadow-md: 0 14px 34px rgba(10, 31, 68, 0.12);
+      --shadow-cta: 0 10px 22px rgba(21, 76, 196, 0.28);
       --ui-scale: 1;
     }
 
@@ -55,138 +63,285 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: var(--bg-grad);
+      min-height: 100vh;
       color: var(--text);
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
       direction: rtl;
       text-align: right;
-      line-height: 1.7;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     .container {
       width: 100%;
-      max-width: 1380px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 20px 16px 72px;
+      padding: 0 14px 80px;
+    }
+
+    /* ==================== HERO BANNER ==================== */
+    header.hero-banner {
+      position: relative;
+      background:
+        linear-gradient(125deg, rgba(8, 25, 58, 0.92) 0%, rgba(16, 56, 128, 0.86) 55%, rgba(22, 78, 201, 0.82) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360'%3E%3Crect width='900' height='360' fill='%230d2b5e'/%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Crect x='50' y='80' width='210' height='240' rx='8'/%3E%3Crect x='280' y='55' width='250' height='265' rx='8'/%3E%3Crect x='550' y='95' width='190' height='225' rx='8'/%3E%3C/g%3E%3Cpath d='M0 295 Q240 245 470 295 T900 275 L900 360 L0 360 Z' fill='%23081c3f' fill-opacity='0.65'/%3E%3C/svg%3E") center/cover no-repeat;
+      color: #ffffff;
+      border-radius: 0 0 28px 28px;
+      padding: 22px 22px 54px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 16px 20px 84px;
+      }
+      header.hero-banner {
+        border-radius: var(--radius-xl);
+        padding: 28px 30px 60px;
+      }
+    }
+
+    .hero-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 183, 39, 0.18);
+      border: 1px solid rgba(245, 183, 39, 0.45);
+      color: #fde68a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .gold-rule {
+      width: 68px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), #ffd97d);
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      margin: 0;
+      color: #e2ecff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      max-width: 660px;
+    }
+
+    .hero-emblem {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .hero-text h1 { font-size: 2rem; }
+      .hero-emblem { width: 82px; height: 82px; }
+    }
+
+    /* ==================== FLOATING CAPSULE NAV ==================== */
+    .floating-nav-wrap {
+      position: relative;
+      margin-top: -32px;
+      margin-bottom: 18px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .capsule-switcher {
+      width: 100%;
+      max-width: 780px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      box-shadow: 0 12px 28px rgba(10, 31, 68, 0.14);
+    }
+
+    .capsule-btn {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .capsule-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .capsule-btn.active {
+      background: linear-gradient(135deg, #1652d4 0%, #0d3694 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(16, 56, 150, 0.28);
+    }
+
+    @media (max-width: 600px) {
+      .capsule-switcher {
+        border-radius: 20px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .capsule-btn:last-child {
+        grid-column: span 2;
+      }
+      .capsule-btn {
+        font-size: 0.84rem;
+        padding: 9px 10px;
+      }
+    }
+
+    .sub-toolbar {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
     }
 
     .zoom-bar {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.12);
+      background: #ffffff;
       padding: 4px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     .zoom-indicator {
-      min-width: 48px;
+      min-width: 46px;
       text-align: center;
       font-size: 0.8rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--navy);
       direction: ltr;
     }
 
-    header.app-header {
-      background: radial-gradient(circle at top left, #1e3a8a 0%, #0f172a 58%, #090f1d 100%);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .brand-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #bfdbfe;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    header.app-header h1 {
-      margin: 0 0 6px;
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    header.app-header p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.92rem;
-    }
-
-    .header-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-    }
-
-    .mode-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 6px;
-      border-radius: var(--radius-md);
-    }
-
-    .mode-btn {
-      border: 0;
-      background: transparent;
-      color: #e2e8f0;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    .mode-btn.active {
-      background: #ffffff;
-      color: var(--navy);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    }
-
+    /* ==================== CARDS & FORMS ==================== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 22px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
       margin-bottom: 20px;
       max-width: 100%;
+    }
+
+    .student-auth-card {
+      max-width: 780px;
+      margin: 0 auto 22px;
+      padding: 24px 20px;
+    }
+
+    @media (min-width: 768px) {
+      .student-auth-card {
+        padding: 28px 32px;
+      }
+    }
+
+    .auth-header-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #dce8ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .auth-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .auth-subschool {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--royal);
+      margin-top: 2px;
+    }
+
+    .saved-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #eaf2ff;
+      color: #1645b8;
+      border: 1px solid #c9dcff;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 18px;
     }
 
     .card-title {
@@ -201,6 +356,87 @@
       gap: 10px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+      color: var(--navy);
+    }
+
+    .field-label svg {
+      color: var(--royal);
+      flex-shrink: 0;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid #d7e2f0;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #f5f8fc;
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+      transition: all 0.18s ease;
+    }
+
+    input::placeholder {
+      color: #8c9cb3;
+      font-weight: 600;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 4px rgba(22, 78, 201, 0.14);
+    }
+
+    .btn-login-hero {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 0;
+      background: linear-gradient(135deg, #1b5be0 0%, #0d3694 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-cta);
+      transition: transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-login-hero:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(21, 76, 196, 0.34);
+    }
+
+    .secondary-student-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
     }
 
     .stats-strip {
@@ -226,7 +462,7 @@
 
     .stat-value {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--navy);
     }
 
@@ -239,39 +475,7 @@
     }
     @media (max-width: 680px) {
       .stats-strip, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      header.app-header { padding: 16px; }
-      header.app-header h1 { font-size: 1.25rem; }
-      .card { padding: 15px; }
-      .btn { white-space: normal; text-align: center; }
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.86rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      max-width: 100%;
-      padding: 10px 13px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.94rem;
-      background: #ffffff;
-      color: var(--text);
-      direction: rtl;
-      text-align: right;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      .card { padding: 16px; border-radius: 20px; }
     }
 
     .btn {
@@ -279,12 +483,12 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.18s ease;
       text-decoration: none;
@@ -330,10 +534,10 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       background: var(--primary-soft);
       color: var(--primary);
     }
@@ -345,7 +549,7 @@
       padding: 12px 15px;
       border-radius: var(--radius-md);
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
       border: 1px solid transparent;
     }
@@ -383,10 +587,10 @@
     }
 
     table.word-table thead th {
-      background: #0f172a;
+      background: #0d2b5e;
       color: #ffffff;
       font-weight: 700;
-      border-color: #1e293b;
+      border-color: #163e82;
       white-space: nowrap;
     }
 
@@ -411,6 +615,7 @@
       text-align: center;
       direction: ltr;
       font-weight: 700;
+      background: #ffffff;
     }
 
     .grade-group-grid {
@@ -457,9 +662,9 @@
 
     .section-chip-btn:hover,
     .section-chip-btn.active {
-      background: var(--primary);
+      background: var(--royal);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: var(--royal);
     }
 
     .camera-box {
@@ -520,7 +725,7 @@
 
     .modal-card {
       background: #ffffff;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       width: 100%;
       max-width: 840px;
       max-height: 90vh;
@@ -545,75 +750,169 @@
 
     @media print {
       body { background: #fff; }
-      header.app-header, .no-print, .mode-switcher { display: none !important; }
+      header.hero-banner, .floating-nav-wrap, .no-print { display: none !important; }
       .card { box-shadow: none; border: none; padding: 0; }
       table.word-table { border: 2px solid #000; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="app-header">
-      <div class="header-top">
-        <div>
-          <div class="brand-tag">منصة النتائج والأوراق الامتحانية</div>
+  <header class="hero-banner">
+    <div class="container" style="padding-top:0;padding-bottom:0;">
+      <div class="hero-top-bar">
+        <span class="school-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          ثانوية المتفوقين الثانية — الأنبار
+        </span>
+        <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.16); color: #ffffff;">مزامنة سحابية نشطة</span>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-text">
           <h1>نظام إدارة الدرجات والنتائج والأوراق المصححة</h1>
-          <p>الرابع، الخامس، والسادس (علمي وأدبي) — 4 شعب لكل صف (أ، ب، ج، د) مع احتساب تلقائي لأعلى شهرين</p>
+          <div class="gold-rule"></div>
+          <p>ثانوية المتفوقين الثانية — الأنبار · جميع الصفوف: الرابع، الخامس، السادس (علمي وأدبي) · 4 شعب لكل صف (أ، ب، ج، د)</p>
         </div>
-        <div class="actions-row no-print">
-          <div class="zoom-bar" title="تكبير وتصغير مناسب للموبايل والحاسوب">
-            <button type="button" class="btn btn-outline btn-sm" onclick="adjustScreenZoom(-0.1)">-</button>
-            <span class="zoom-indicator" id="zoom-percent-label">100%</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="adjustScreenZoom(0.1)">+</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="resetScreenZoom()">ملاءمة</button>
-          </div>
-          <button type="button" class="btn btn-light btn-sm" onclick="copyPortalLinkOneClick()">نسخ رابط المنصة</button>
+
+        <div class="hero-emblem" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+            <path d="M12 15v6"/>
+          </svg>
         </div>
       </div>
+    </div>
+  </header>
 
-      <div class="header-nav no-print">
-        <div class="mode-switcher">
-          <button type="button" class="mode-btn active" data-view="student" onclick="switchView('student')">بوابة الطالب</button>
-          <button type="button" class="mode-btn" data-view="teacher" onclick="switchView('teacher')">لوحة المدرس والطلاب</button>
-          <button type="button" class="mode-btn" data-view="admin" onclick="switchView('admin')">إدارة الأدمن</button>
-        </div>
-        <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.14); color: #e2e8f0;">مزامنة سحابية نشطة</span>
+  <div class="container">
+    <div class="floating-nav-wrap no-print">
+      <div class="capsule-switcher" role="tablist">
+        <button type="button" class="capsule-btn active" data-view="student" onclick="switchView('student')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          بوابة الطالب
+        </button>
+        <button type="button" class="capsule-btn" data-view="teacher" onclick="switchView('teacher')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          لوحة المدرس والطالب
+        </button>
+        <button type="button" class="capsule-btn" data-view="admin" onclick="switchView('admin')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          إدارة الأدمن
+        </button>
       </div>
-    </header>
 
-    <div id="global-toast" class="alert alert-success hidden"></div>
+      <div class="sub-toolbar">
+        <div class="zoom-bar" title="تكبير وتصغير مناسب للموبايل والحاسوب">
+          <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;padding:4px 10px;" onclick="adjustScreenZoom(-0.1)">-</button>
+          <span class="zoom-indicator" id="zoom-percent-label">100%</span>
+          <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;padding:4px 10px;" onclick="adjustScreenZoom(0.1)">+</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;padding:4px 10px;" onclick="resetScreenZoom()">ملاءمة</button>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;" onclick="copyPortalLinkOneClick()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          نسخ رابط المنصة
+        </button>
+      </div>
+    </div>
+
+    <div id="global-toast" class="alert alert-success hidden" style="max-width:780px;margin:0 auto 16px;"></div>
 
     <!-- ==================== STUDENT PORTAL ==================== -->
     <section id="view-student">
-      <div class="card no-print">
-        <div class="card-title">
-          <span>دخول الطالب أو تسجيل حساب جديد وحفظ الرمز</span>
-          <span class="badge" id="saved-code-badge">لا يوجد رمز محفوظ حالياً</span>
+      <div class="card student-auth-card no-print">
+        <div class="auth-header-row">
+          <div class="avatar-circle" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="auth-title">دخول الطالب أو تسجيل حساب جديد وحفظ الرمز</h2>
+            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار</div>
+          </div>
         </div>
 
-        <div class="grid-4">
-          <div>
-            <label for="stu-name">الاسم الكامل للطالب</label>
-            <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" />
-          </div>
-          <div>
-            <label for="stu-code">الرمز السري الخاص بالطالب</label>
-            <input type="text" id="stu-code" placeholder="مثال: ST-1024" />
-          </div>
-          <div>
-            <label for="stu-grade">الصف الدراسي</label>
+        <div class="saved-status-pill" id="saved-code-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+          <span>لا يوجد رمز محفوظ حالياً</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="stu-name">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+            </svg>
+            الاسم الكامل للطالب
+          </label>
+          <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="stu-code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25s-1.01 2.25-2.25 2.25S9.75 10.24 9.75 9s1.01-2.25 2.25-2.25zM17 17H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z"/>
+            </svg>
+            الرمز السري الخاص بالطالب
+          </label>
+          <input type="text" id="stu-code" placeholder="مثال: ST-1024" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="stu-grade">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+              </svg>
+              الصف الدراسي
+            </label>
             <select id="stu-grade"></select>
           </div>
-          <div>
-            <label for="stu-section">الشعبة</label>
+
+          <div class="field-group">
+            <label class="field-label" for="stu-section">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+              الشعبة
+            </label>
             <select id="stu-section"></select>
           </div>
         </div>
 
-        <div class="actions-row" style="margin-top: 16px;">
-          <button type="button" class="btn btn-primary" onclick="studentLoginOrRegister()">دخول / حفظ الرمز وعرض الدرجات</button>
-          <button type="button" class="btn btn-accent" onclick="studentUpdateCode()">تعديل الرمز وحفظه</button>
-          <button type="button" class="btn btn-outline" onclick="clearSavedStudentSession()">مسح الرمز المحفوظ من الجهاز</button>
+        <button type="button" class="btn-login-hero" onclick="studentLoginOrRegister()">
+          <span>دخول</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </button>
+
+        <div class="secondary-student-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="studentUpdateCode()">تحديث الرمز وحفظه</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearSavedStudentSession()">مسح الرمز من الجهاز</button>
         </div>
       </div>
 
@@ -631,7 +930,7 @@
         </div>
 
         <div class="alert alert-info">
-          يعرض الجدول درجات <strong>الشهر الأول، الشهر الثاني، الشهر الثالث</strong> ثم <strong>الفصل الأول</strong> و<strong>الفصل الثاني / نصف السنة</strong> و<strong>النهائي</strong>، مع <strong>حساب تلقائي لأعلى شهرين</strong> وظهور نتيجة الفصل الأول، الثاني، والنهائي تلقائياً.
+          <strong>ثانوية المتفوقين الثانية — الأنبار:</strong> يعرض الجدول درجات <strong>الشهر الأول، الشهر الثاني، الشهر الثالث</strong> ثم <strong>الفصل الأول</strong> و<strong>الفصل الثاني / نصف السنة</strong> و<strong>النهائي</strong>، مع <strong>حساب تلقائي لأعلى شهرين</strong> وظهور نتيجة الفصل الأول، الثاني، والنهائي تلقائياً.
         </div>
 
         <div class="table-wrap" id="student-word-table-container"></div>
@@ -640,15 +939,15 @@
 
     <!-- ==================== TEACHER & STUDENTS PANEL ==================== -->
     <section id="view-teacher" class="hidden">
-      <div id="teacher-lock-card" class="card no-print" style="max-width: 520px; margin: 0 auto 20px;">
+      <div id="teacher-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
-          <span>دخول لوحة المدرس</span>
+          <span>دخول لوحة المدرس — ثانوية المتفوقين الثانية - الأنبار</span>
         </div>
         <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.92rem;">
           أدخل رمز دخول الأساتذة المعتمد من قبل الأدمن لفتح لوحة المدرس.
         </p>
         <form onsubmit="unlockTeacherPanel(event)">
-          <label for="teacher-pass-input">رمز دخول الأساتذة</label>
+          <label class="field-label" for="teacher-pass-input">رمز دخول الأساتذة</label>
           <input type="password" id="teacher-pass-input" required placeholder="أدخل رمز دخول الأساتذة" />
           <div class="actions-row" style="margin-top: 14px;">
             <button type="submit" class="btn btn-primary">فتح لوحة المدرس</button>
@@ -681,7 +980,7 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>دليل الصفوف (6 صفوف) والشعب (4 شعب لكل صف = 24 شعبة)</span>
+            <span>دليل الصفوف (6 صفوف) والشعب (4 شعب لكل صف = 24 شعبة) — ثانوية المتفوقين الثانية - الأنبار</span>
             <div class="actions-row">
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
               <button type="button" class="btn btn-outline btn-sm" onclick="lockTeacherPanel()">قفل لوحة المدرس</button>
@@ -697,19 +996,19 @@
 
           <div class="grid-4">
             <div>
-              <label for="tch-grade">الصف</label>
+              <label class="field-label" for="tch-grade">الصف</label>
               <select id="tch-grade" onchange="renderTeacherGradeSheet()"></select>
             </div>
             <div>
-              <label for="tch-section">الشعبة</label>
+              <label class="field-label" for="tch-section">الشعبة</label>
               <select id="tch-section" onchange="renderTeacherGradeSheet()"></select>
             </div>
             <div>
-              <label for="tch-subject">المادة الدراسية</label>
+              <label class="field-label" for="tch-subject">المادة الدراسية</label>
               <select id="tch-subject" onchange="renderTeacherGradeSheet()"></select>
             </div>
             <div>
-              <label for="tch-period">الفترة المدخلة</label>
+              <label class="field-label" for="tch-period">الفترة المدخلة</label>
               <select id="tch-period" onchange="renderTeacherGradeSheet()">
                 <option value="m1">الشهر الأول</option>
                 <option value="m2">الشهر الثاني</option>
@@ -750,19 +1049,19 @@
 
           <div class="grid-4">
             <div>
-              <label for="new-stu-name">اسم الطالب الجديد</label>
+              <label class="field-label" for="new-stu-name">اسم الطالب الجديد</label>
               <input type="text" id="new-stu-name" placeholder="الاسم الثلاثي للطالب" />
             </div>
             <div>
-              <label for="new-stu-code">الرمز الخاص بالطالب</label>
+              <label class="field-label" for="new-stu-code">الرمز الخاص بالطالب</label>
               <input type="text" id="new-stu-code" placeholder="مثال: 2026-101" />
             </div>
             <div>
-              <label for="new-stu-grade">الصف</label>
+              <label class="field-label" for="new-stu-grade">الصف</label>
               <select id="new-stu-grade"></select>
             </div>
             <div>
-              <label for="new-stu-section">الشعبة</label>
+              <label class="field-label" for="new-stu-section">الشعبة</label>
               <select id="new-stu-section"></select>
             </div>
           </div>
@@ -778,15 +1077,15 @@
 
     <!-- ==================== ADMIN PANEL (ONLY ADMIN CAN CHANGE TEACHER PASS) ==================== -->
     <section id="view-admin" class="hidden">
-      <div id="admin-lock-card" class="card no-print" style="max-width: 520px; margin: 0 auto 20px;">
+      <div id="admin-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
-          <span>دخول الأدمن فقط</span>
+          <span>دخول الأدمن فقط — ثانوية المتفوقين الثانية - الأنبار</span>
         </div>
         <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.92rem;">
           تغيير رمز دخول الأساتذة متاح للأدمن فقط. إذا لم يتم تعيين رمز أدمن بعد، أدخل رمز أدمن جديد لاعتماده.
         </p>
         <form onsubmit="unlockAdminPanel(event)">
-          <label for="admin-pass-input">رمز دخول الأدمن</label>
+          <label class="field-label" for="admin-pass-input">رمز دخول الأدمن</label>
           <input type="password" id="admin-pass-input" required placeholder="أدخل رمز الأدمن" />
           <div class="actions-row" style="margin-top: 14px;">
             <button type="submit" class="btn btn-primary">دخول لوحة الأدمن</button>
@@ -810,11 +1109,11 @@
 
           <div class="grid-2">
             <div>
-              <label for="admin-new-teacher-pass">رمز دخول الأساتذة الجديد</label>
+              <label class="field-label" for="admin-new-teacher-pass">رمز دخول الأساتذة الجديد</label>
               <input type="text" id="admin-new-teacher-pass" placeholder="أدخل رمز الأساتذة الجديد" />
             </div>
             <div>
-              <label for="admin-new-admin-pass">تغيير رمز الأدمن (اختياري)</label>
+              <label class="field-label" for="admin-new-admin-pass">تغيير رمز الأدمن (اختياري)</label>
               <input type="text" id="admin-new-admin-pass" placeholder="اتركه فارغاً للإبقاء على رمز الأدمن الحالي" />
             </div>
           </div>
@@ -879,19 +1178,19 @@
       <input type="hidden" id="edit-stu-id" />
       <div class="grid-2">
         <div>
-          <label for="edit-stu-name">اسم الطالب</label>
+          <label class="field-label" for="edit-stu-name">اسم الطالب</label>
           <input type="text" id="edit-stu-name" />
         </div>
         <div>
-          <label for="edit-stu-code">الرمز الخاص بالطالب</label>
+          <label class="field-label" for="edit-stu-code">الرمز الخاص بالطالب</label>
           <input type="text" id="edit-stu-code" />
         </div>
         <div>
-          <label for="edit-stu-grade">الصف</label>
+          <label class="field-label" for="edit-stu-grade">الصف</label>
           <select id="edit-stu-grade"></select>
         </div>
         <div>
-          <label for="edit-stu-section">الشعبة</label>
+          <label class="field-label" for="edit-stu-section">الشعبة</label>
           <select id="edit-stu-section"></select>
         </div>
       </div>
@@ -902,6 +1201,7 @@
   </div>
 
   <script>
+    const SCHOOL_NAME = "ثانوية المتفوقين الثانية — الأنبار";
     const SUPABASE_URL = "https://jpbbeoxyfyhuweueajuu.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_5yydBw3kuGG7omD2AChTSA_DDuzyjP8";
     const PAPERS_BUCKET = "papers";
@@ -997,12 +1297,12 @@
       if (!badge) return;
       if (online) {
         badge.textContent = "مزامنة سحابية نشطة (Supabase)";
-        badge.style.background = "rgba(21, 128, 61, 0.25)";
-        badge.style.color = "#bbf7d0";
+        badge.style.background = "rgba(21, 128, 61, 0.35)";
+        badge.style.color = "#dcfce7";
       } else {
         badge.textContent = "وضع محلي نشط (LocalStorage)";
-        badge.style.background = "rgba(180, 83, 9, 0.25)";
-        badge.style.color = "#fde68a";
+        badge.style.background = "rgba(180, 83, 9, 0.35)";
+        badge.style.color = "#fef3c7";
       }
     }
 
@@ -1454,13 +1754,20 @@
 
     function populateSelects() {
       const gradeSelectIds = ["stu-grade", "tch-grade", "new-stu-grade", "edit-stu-grade"];
-      const sectionSelectIds = ["stu-section", "tch-section", "new-stu-section", "edit-stu-section"];
+      const sectionSelectIds = ["tch-section", "new-stu-section", "edit-stu-section"];
 
       gradeSelectIds.forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         sel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join("");
       });
+
+      const stuSecSel = document.getElementById("stu-section");
+      if (stuSecSel) {
+        stuSecSel.innerHTML =
+          `<option value="" disabled selected>اختر الشعبة</option>` +
+          SECTIONS.map(s => `<option value="${s}">الشعبة ${s}</option>`).join("");
+      }
 
       sectionSelectIds.forEach(id => {
         const sel = document.getElementById(id);
@@ -1473,7 +1780,7 @@
     }
 
     function switchView(viewName) {
-      document.querySelectorAll(".mode-btn").forEach(btn => {
+      document.querySelectorAll(".capsule-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewName);
       });
       document.getElementById("view-student").classList.toggle("hidden", viewName !== "student");
@@ -1497,19 +1804,28 @@
       }
     }
 
+    function setSavedBadgeText(text, isSaved) {
+      const badge = document.getElementById("saved-code-badge");
+      if (!badge) return;
+      const iconSvg = isSaved
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>`;
+      badge.innerHTML = `${iconSvg}<span>${text}</span>`;
+      badge.style.background = isSaved ? "#dcfce7" : "#eaf2ff";
+      badge.style.color = isSaved ? "#15803d" : "#1645b8";
+      badge.style.borderColor = isSaved ? "#86efac" : "#c9dcff";
+    }
+
     function restoreSavedStudentLoginBadge() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED_LOGIN) || "null");
-      const badge = document.getElementById("saved-code-badge");
       if (saved && saved.name && saved.code) {
         document.getElementById("stu-name").value = saved.name;
         document.getElementById("stu-code").value = saved.code;
         if (saved.grade) document.getElementById("stu-grade").value = saved.grade;
         if (saved.section) document.getElementById("stu-section").value = saved.section;
-        badge.textContent = `الرمز المحفوظ: ${saved.code}`;
-        badge.className = "badge badge-success";
+        setSavedBadgeText(`الرمز المحفوظ: ${saved.code}`, true);
       } else {
-        badge.textContent = "لا يوجد رمز محفوظ حالياً";
-        badge.className = "badge";
+        setSavedBadgeText("لا يوجد رمز محفوظ حالياً", false);
       }
     }
 
@@ -1517,7 +1833,7 @@
       const name = document.getElementById("stu-name").value.trim();
       const code = document.getElementById("stu-code").value.trim();
       const grade = document.getElementById("stu-grade").value;
-      const section = document.getElementById("stu-section").value;
+      const section = document.getElementById("stu-section").value || SECTIONS[0];
 
       if (!name || !code) {
         showToast("يرجى إدخال الاسم الكامل للطالب والرمز الخاص به", "error");
@@ -1589,7 +1905,7 @@
       target.code = newCode;
       if (name) target.name = name;
       target.grade = document.getElementById("stu-grade").value;
-      target.section = document.getElementById("stu-section").value;
+      target.section = document.getElementById("stu-section").value || target.section || SECTIONS[0];
 
       persistStudents();
       await upsertStudentToCloud(target);
@@ -1618,7 +1934,7 @@
       const card = document.getElementById("student-result-card");
       card.classList.remove("hidden");
       document.getElementById("res-stu-name").textContent = student.name;
-      document.getElementById("res-stu-meta").textContent = `${student.grade} — الشعبة ${student.section} — الرمز: ${student.code}`;
+      document.getElementById("res-stu-meta").textContent = `${SCHOOL_NAME} — ${student.grade} — الشعبة ${student.section} — الرمز: ${student.code}`;
 
       let rowsHtml = "";
       SUBJECTS.forEach((sub, idx) => {
@@ -1735,7 +2051,7 @@
       if (list.length === 0) {
         document.getElementById("teacher-grades-table-container").innerHTML = `
           <div class="alert alert-info" style="margin:12px;">
-            لا يوجد طلاب مسجلون حالياً في <strong>${grade} — الشعبة ${section}</strong>. يمكنك إضافتهم من قسم إدارة الطلاب أدناه أو تسجيلهم عبر بوابة الطالب.
+            لا يوجد طلاب مسجلون حالياً في <strong>${SCHOOL_NAME} — ${grade} — الشعبة ${section}</strong>. يمكنك إضافتهم من قسم إدارة الطلاب أدناه أو تسجيلهم عبر بوابة الطالب.
           </div>
         `;
         return;
@@ -2296,7 +2612,7 @@
       const clone = tableEl.cloneNode(true);
       clone.querySelectorAll(".no-print").forEach(el => el.remove());
 
-      const html = buildStrictRtlWordHtml(`جدول درجات الطالب: ${stuName} (${stuMeta})`, clone.outerHTML);
+      const html = buildStrictRtlWordHtml(`${SCHOOL_NAME} — جدول درجات الطالب: ${stuName} (${stuMeta})`, clone.outerHTML);
       downloadWordFile(`جدول_درجات_${stuName.replace(/\s+/g, "_")}.doc`, html);
       showToast("تم تصدير جدول الطالب بصيغة Word (.doc) باتجاه من اليمين إلى اليسار");
     }
@@ -2326,7 +2642,7 @@
           </style>
         </head>
         <body dir="rtl">
-          <h2>جدول درجات الطالب: ${stuName} — ${stuMeta}</h2>
+          <h2>${SCHOOL_NAME} — جدول درجات الطالب: ${stuName} — ${stuMeta}</h2>
           ${clone.outerHTML}
           <script>window.onload = function(){ window.print(); };<\/script>
         </body>
@@ -2344,7 +2660,7 @@
         showToast("لا يوجد جدول معروض للتصدير", "error");
         return;
       }
-      const html = buildStrictRtlWordHtml(`كشف درجات: ${grade} — الشعبة ${section} — مادة ${subject}`, tableEl.outerHTML);
+      const html = buildStrictRtlWordHtml(`${SCHOOL_NAME} — كشف درجات: ${grade} — الشعبة ${section} — مادة ${subject}`, tableEl.outerHTML);
       downloadWordFile(`كشف_${grade}_${section}_${subject}.doc`, html);
       showToast("تم تصدير كشف الشعبة بصيغة Word (.doc)");
     }
@@ -2374,7 +2690,7 @@
           </style>
         </head>
         <body dir="rtl">
-          <h2>كشف درجات: ${grade} — الشعبة ${section} — مادة ${subject}</h2>
+          <h2>${SCHOOL_NAME} — كشف درجات: ${grade} — الشعبة ${section} — مادة ${subject}</h2>
           ${tableEl.outerHTML}
           <script>window.onload = function(){ window.print(); };<\/script>
         </body>
@@ -2384,7 +2700,7 @@
     }
 
     function exportBackupJSON() {
-      const payload = { students, gradesData, exportedAt: new Date().toISOString() };
+      const payload = { school: SCHOOL_NAME, students, gradesData, exportedAt: new Date().toISOString() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2428,4 +2744,4 @@
 </body>
 </html>
 
-هل تفضل أن نضبط درجة تكبير افتراضية أعلى قليلاً لشاشات الموبايل مثلاً (110%)، أم يناسبك الوضع الحالي مع أزرار + و- وملاءمة؟
+هل تفضل أن نضيف أيضاً شريط ترحيب علوي أو نصوص إرشادية خاصة بطلاب ثانوية المتفوقين الثانية - الأنبار داخل جدول الدرجات عند ظهوره للطالب؟
