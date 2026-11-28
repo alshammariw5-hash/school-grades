@@ -974,7 +974,7 @@
         </div>
 
         <div class="mode-separator-box hidden" id="student-registration-fields">
-          <div class="mode-separator-title">اختر الصف والشعبة لإتمام التسجيل</div>
+          <div class="mode-separator-title">اختر الصف والشعبة (يُثبّت نهائياً ولا يمكن تغييره إلى صف أو شعبة أخرى)</div>
           <div class="grid-2">
             <div class="field-group" style="margin-bottom:0;">
               <label class="field-label" for="stu-grade">الصف الدراسي</label>
@@ -1426,7 +1426,13 @@
     }
 
     function normalizeText(val) {
-      return String(val || "").trim().replace(/\s+/g, " ").toLowerCase();
+      return String(val || "")
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
     }
 
     function applyScreenZoom(scaleVal) {
@@ -1649,7 +1655,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 4200);
     }
 
     function persistStudents() {
@@ -1767,7 +1773,6 @@
         Object.entries(stuSubjects).forEach(([subOrPeriod, subVal]) => {
           if (!subVal || typeof subVal !== "object") return;
 
-          // إذا كان المفتاح مادة مباشرة (مثل "الحاسوب")
           if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "pdfUrl" in v || "pdfDataUrl" in v))) {
             if (!targetGrades[stuId][subOrPeriod]) targetGrades[stuId][subOrPeriod] = {};
             Object.entries(subVal).forEach(([pKey, cell]) => {
@@ -1801,7 +1806,6 @@
       try {
         const mergedStudentsMap = new Map();
 
-        // 1. إدراج الطلاب الموجودين حالياً والطلاب المحفوظين محلياً لضمان عدم ضياع أي اسم
         students.forEach(s => {
           if (s && s.name) mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
         });
@@ -1818,7 +1822,6 @@
           }
         } catch (_) {}
 
-        // 2. قراءة البيانات من Firebase Realtime Database (من /students ومن المسارات القديمة والجذر)
         const [fbStudents, fbGrades, fbRoot] = await Promise.all([
           fbGet("/students").catch(() => null),
           fbGet("/grades").catch(() => null),
@@ -1835,7 +1838,6 @@
 
         const finalStudents = sortStudentsAlphabetically(Array.from(mergedStudentsMap.values()));
 
-        // رفع أي طالب كان موجوداً محلياً أو في مسار قديم ولم يكن موجوداً في /students في Firebase
         const fbStudentIds = new Set(Object.keys(fbStudents && typeof fbStudents === "object" ? fbStudents : {}));
         for (const st of finalStudents) {
           if (!fbStudentIds.has(String(st.id))) {
@@ -1846,7 +1848,6 @@
         students = finalStudents;
         persistStudents();
 
-        // 3. دمج الدرجات والدفاتر من Firebase مع النسخة المحلية
         const rebuiltGrades = {};
         Object.keys(gradesData || {}).forEach(stuId => {
           rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
@@ -1969,7 +1970,6 @@
 
       try {
         const currentCell = gradesData[studentId][subject][periodKey];
-        // لا نرفع pdfDataUrl الضخم إلى Realtime Database إذا كان حجمه كبيراً، ونرفع الدرجات والرابط
         const cloudCell = { ...currentCell };
         if (cloudCell.pdfDataUrl && String(cloudCell.pdfDataUrl).length > 500000) {
           delete cloudCell.pdfDataUrl;
@@ -2093,7 +2093,7 @@
 
     function restoreSavedStudentLoginBadge() {
       if (lockedStudentSession) {
-        setSavedBadgeText(`${lockedStudentSession.name} (${lockedStudentSession.code})`, true);
+        setSavedBadgeText(`${lockedStudentSession.name} (${lockedStudentSession.grade} — ${lockedStudentSession.section})`, true);
       } else {
         setSavedBadgeText("لا توجد جلسة نشطة", false);
       }
@@ -2119,7 +2119,7 @@
       lockedStudentSession = found;
       restoreSavedStudentLoginBadge();
       renderStudentResultTable(found);
-      showToast(`مرحباً ${found.name}`);
+      showToast(`مرحباً ${found.name} — ${found.grade} (${found.section})`);
     }
 
     async function studentRegisterFirstTime() {
@@ -2134,10 +2134,17 @@
       }
 
       await syncFromFirebase(false);
-      if (students.some(s => normalizeText(s.name) === normalizeText(rawName))) {
-        showToast("الاسم مسجل مسبقاً", "error");
+
+      // منع تسجيل نفس الطالب بأي صف أو شعبة أخرى بعد تسجيله أول مرة
+      const existingByName = students.find(s => normalizeText(s.name) === normalizeText(rawName));
+      if (existingByName) {
+        showToast(
+          `الطالب مسجل مسبقاً في (${existingByName.grade} — شعبة ${existingByName.section}) ولا يمكن تسجيله في صف أو شعبة أخرى`,
+          "error"
+        );
         return;
       }
+
       if (students.some(s => String(s.code).trim() === rawCode)) {
         showToast("الرمز مستخدم مسبقاً", "error");
         return;
@@ -2148,7 +2155,8 @@
         name: rawName,
         code: rawCode,
         grade: selectedGrade,
-        section: selectedSection
+        section: selectedSection,
+        lockedEnrollment: true
       };
 
       students.push(newStudent);
@@ -2160,7 +2168,7 @@
       restoreSavedStudentLoginBadge();
       renderStudentResultTable(newStudent);
       refreshAllVisibleViewsAfterSync();
-      showToast("تم التسجيل");
+      showToast(`تم تسجيل الطالب في (${selectedGrade} — شعبة ${selectedSection}) حصراً`);
     }
 
     function logoutStudentSession() {
@@ -2188,7 +2196,7 @@
       const card = document.getElementById("student-result-card");
       card.classList.remove("hidden");
       document.getElementById("res-stu-name").textContent = student.name;
-      document.getElementById("res-stu-meta").textContent = `${student.grade} — ${student.section} — ${student.code}`;
+      document.getElementById("res-stu-meta").textContent = `${student.grade} — شعبة ${student.section} — رمز: ${student.code}`;
 
       const rowsHtml = SUBJECTS.map((sub, idx) => {
         const subObj = (gradesData[student.id] || {})[sub] || {};
@@ -2316,13 +2324,14 @@
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
 
+      // يعرض الطلاب المنتمين حصراً إلى هذا الصف وهذه الشعبة
       const list = sortStudentsAlphabetically(
         students.filter(s => s.grade === grade && s.section === section)
       );
 
       if (list.length === 0) {
         document.getElementById("teacher-grades-table-container").innerHTML = `
-          <div class="alert alert-danger" style="margin:12px;">لا يوجد طلاب في هذه الشعبة</div>
+          <div class="alert alert-danger" style="margin:12px;">لا يوجد طلاب في ${grade} — شعبة ${section}</div>
         `;
         return;
       }
@@ -2454,12 +2463,24 @@
         return;
       }
 
+      const dupName = students.find(s => normalizeText(s.name) === normalizeText(name));
+      if (dupName) {
+        showToast(`الطالب مسجل مسبقاً في (${dupName.grade} — شعبة ${dupName.section})`, "error");
+        return;
+      }
+
+      if (students.some(s => String(s.code).trim() === code)) {
+        showToast("الرمز مستخدم مسبقاً", "error");
+        return;
+      }
+
       const newStu = {
         id: "stu-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
         name,
         code,
         grade,
-        section
+        section,
+        lockedEnrollment: true
       };
       students.push(newStu);
       persistStudents();
@@ -2471,7 +2492,7 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تمت الإضافة");
+      showToast(`تمت الإضافة في (${grade} — شعبة ${section})`);
     }
 
     function openEditStudentModal(studentId) {
@@ -2499,10 +2520,17 @@
       const code = document.getElementById("edit-stu-code").value.trim();
       if (!name || !code) return;
 
+      const conflictName = students.find(s => s.id !== id && normalizeText(s.name) === normalizeText(name));
+      if (conflictName) {
+        showToast("هذا الاسم مستخدم لطالب آخر", "error");
+        return;
+      }
+
       stu.name = name;
       stu.code = code;
       stu.grade = document.getElementById("edit-stu-grade").value;
       stu.section = document.getElementById("edit-stu-section").value;
+      stu.lockedEnrollment = true;
 
       persistStudents();
       await upsertStudentToCloud(stu);
@@ -3224,8 +3252,3 @@
 </body>
 </html>
 
-أبرز ما تم تعديله في كودك الأصلي:
- * ربط قاعدة البيانات الجديدة: استبدال اتصال Supabase بـ [https://anbar-mutafaweqeen-grades-default-rtdb.firebaseio.com](https://anbar-mutafaweqeen-grades-default-rtdb.firebaseio.com) مع مزامنة فورية عبر EventSource وتحديث دوري.
- * استعادة كل طالب سُجّل مسبقاً: يجمع الكود تلقائياً الطلاب الموجودين في /students وأي مسارات قديمة أو مسميات حقول سابقة أو في التخزين المحلي (localStorage) ويوحّدهم في /students دون حذف أي طالب سابق.
- * الحفاظ على جميع ميزاتك الأصلية: بوابة الطالب (تسجيل الدخول والتسجيل لأول مرة)، لوحة أستاذ المادة (الدرجات، الحساب التلقائي للفصول والسعي والنتيجة النهائية، سكنر الدفاتر وتحويلها إلى PDF)، إدارة الأدمن، وتصدير Word وPDF وJSON.
-إذا كان هناك تفصيل معين في شكل أو سلوك أي زر أو صفحة لم يطابق ما تريده، أخبرني به مباشرة لأضبطه لك.
