@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -12,7 +11,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg: #e6eef9;
       --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #eef2ff 45%, #f8fafc 100%);
       --surface: #ffffff;
       --surface-alt: #f4f8ff;
@@ -21,17 +19,13 @@
       --text: #0f172a;
       --muted: #475569;
       --navy: #091d42;
-      --navy-2: #10326b;
       --royal: #1d4ed8;
-      --royal-dark: #1e3a8a;
       --indigo: #4338ca;
       --indigo-soft: #eef2ff;
       --gold: #f59e0b;
       --primary: #154cc4;
-      --primary-hover: #0e3794;
       --primary-soft: #e0ecff;
       --teal: #0d9488;
-      --teal-soft: #ccfbf1;
       --danger: #be123c;
       --danger-soft: #ffe4e6;
       --warning: #b45309;
@@ -50,9 +44,7 @@
 
     * { box-sizing: border-box; }
 
-    html {
-      font-size: calc(16px * var(--ui-scale));
-    }
+    html { font-size: calc(16px * var(--ui-scale)); }
 
     html, body {
       margin: 0;
@@ -68,9 +60,7 @@
       overflow-x: hidden;
     }
 
-    button, .btn, input, select, textarea {
-      touch-action: manipulation;
-    }
+    button, .btn, input, select, textarea { touch-action: manipulation; }
 
     .container {
       width: 100%;
@@ -560,7 +550,6 @@
 
     .badge-success { background: var(--success-soft); color: var(--success); }
     .badge-warning { background: var(--warning-soft); color: var(--warning); }
-    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
 
     .alert {
       padding: 10px 14px;
@@ -711,9 +700,7 @@
       margin-top: 12px;
     }
 
-    .scanner-period-row {
-      margin-bottom: 10px;
-    }
+    .scanner-period-row { margin-bottom: 10px; }
 
     .scanner-period-row label {
       display: block;
@@ -1114,6 +1101,7 @@
             <span>الصفوف والشعب</span>
             <div class="actions-row">
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="recoverSavedGradesFromAllSources(true)">استرجاع الدرجات السابقة</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="syncFromFirebase(true)">تحديث الأسماء</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="goBackScreen()">رجوع</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">خروج</button>
@@ -1383,7 +1371,6 @@
     let gradesData = {};
     let draftGradesData = {};
     let deletedStudentIds = new Set();
-    let cloudSyncEnabled = true;
     let isTeacherUnlocked = false;
     let teacherSessionToken = null;
     let isAdminUnlocked = false;
@@ -1398,7 +1385,6 @@
     let viewHistoryStack = ["student"];
     let confirmModalResolver = null;
     let isEditingGradeInput = false;
-    let currentPreviewContext = null;
 
     const activeScannerSessions = new Map();
 
@@ -1465,6 +1451,14 @@
       return null;
     }
 
+    function hasMeaningfulGradeValue(val) {
+      if (val === undefined || val === null) return false;
+      if (typeof val === "number") return !Number.isNaN(val);
+      const str = String(val).trim();
+      if (!str) return false;
+      return !Number.isNaN(Number(str));
+    }
+
     function collectGradesFromLocalStorage() {
       const recovered = {};
       for (const key of ALL_LEGACY_GRADE_KEYS) {
@@ -1508,9 +1502,7 @@
       });
 
       gradesData = merged;
-      try {
-        persistGrades();
-      } catch (_) {}
+      try { persistGrades(); } catch (_) {}
 
       const stuIds = Object.keys(gradesData);
       for (const sId of stuIds) {
@@ -1526,7 +1518,7 @@
 
       refreshAllVisibleViewsAfterSync();
       if (showMessage) {
-        showToast("تم فحص واسترجاع الدرجات المحفوظة وحفظها بأمان");
+        showToast("تمت استعادة وحفظ جميع الدرجات السابقة بنجاح");
       }
       return gradesData;
     }
@@ -1593,9 +1585,7 @@
     }
 
     function persistDeletedStudentIds() {
-      try {
-        localStorage.setItem(STORAGE_KEY_DELETED_IDS, JSON.stringify(Array.from(deletedStudentIds)));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY_DELETED_IDS, JSON.stringify(Array.from(deletedStudentIds))); } catch (_) {}
     }
 
     function markStudentIdsDeleted(ids) {
@@ -1625,11 +1615,7 @@
     }
 
     function triggerPrintPage() {
-      try {
-        window.print();
-      } catch (_) {
-        showToast("تعذر فتح نافذة الطباعة في هذا المتصفح", "error");
-      }
+      try { window.print(); } catch (_) { showToast("تعذر فتح نافذة الطباعة في هذا المتصفح", "error"); }
     }
 
     function askConfirmationModal(message) {
@@ -1839,6 +1825,7 @@
         errBox.classList.add("hidden");
         document.getElementById("teacher-lock-card").classList.add("hidden");
         document.getElementById("teacher-panel-content").classList.remove("hidden");
+        await recoverSavedGradesFromAllSources(false);
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
@@ -1850,10 +1837,10 @@
 
     function lockTeacherPanel() {
       clearTeacherSessionToken();
-      activeScannerSessions.forEach((sess, key) => {
+      activeScannerSessions.forEach((sess) => {
         stopSessionCamera(sess.winId, true);
-        activeScannerSessions.delete(key);
       });
+      activeScannerSessions.clear();
       renderScannerDock();
       document.getElementById("teacher-pass-input").value = "";
       document.getElementById("teacher-panel-content").classList.add("hidden");
@@ -1912,9 +1899,10 @@
     }
 
     function getNumericScoreFromSource(sourceObj, key) {
-      const val = sourceObj?.[key]?.score;
-      if (val === undefined || val === null || String(val).trim() === "") return null;
-      const num = Number(val);
+      const entry = sourceObj?.[key];
+      const rawVal = (entry && typeof entry === "object") ? entry.score : entry;
+      if (!hasMeaningfulGradeValue(rawVal)) return null;
+      const num = Number(rawVal);
       return Number.isNaN(num) ? null : num;
     }
 
@@ -2122,12 +2110,23 @@
           if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "pdfUrl" in v || "pdfDataUrl" in v || "hasPaper" in v))) {
             if (!targetGrades[stuId][subOrPeriod]) targetGrades[stuId][subOrPeriod] = {};
             Object.entries(subVal).forEach(([pKey, cell]) => {
+              const prevCell = targetGrades[stuId][subOrPeriod][pKey] || {};
               if (cell && typeof cell === "object") {
-                const prevCell = targetGrades[stuId][subOrPeriod][pKey] || {};
-                targetGrades[stuId][subOrPeriod][pKey] = {
+                const nextScore = hasMeaningfulGradeValue(cell.score)
+                  ? Number(cell.score)
+                  : (hasMeaningfulGradeValue(prevCell.score) ? Number(prevCell.score) : undefined);
+
+                const mergedCell = {
                   ...prevCell,
                   ...cell,
                   pdfDataUrl: cell.pdfDataUrl || prevCell.pdfDataUrl
+                };
+                if (nextScore !== undefined) mergedCell.score = nextScore;
+                targetGrades[stuId][subOrPeriod][pKey] = mergedCell;
+              } else if (hasMeaningfulGradeValue(cell)) {
+                targetGrades[stuId][subOrPeriod][pKey] = {
+                  ...prevCell,
+                  score: Number(cell)
                 };
               }
             });
@@ -2230,17 +2229,13 @@
         });
 
         gradesData = safeGrades;
-        try {
-          persistGrades();
-        } catch (_) {}
+        try { persistGrades(); } catch (_) {}
 
-        cloudSyncEnabled = true;
         updateSyncBadge(true);
         if (shouldRefreshViews) refreshAllVisibleViewsAfterSync();
         return true;
-      } catch (err) {
+      } catch (_) {
         mergeGradesIntoObject(gradesData, collectGradesFromLocalStorage());
-        cloudSyncEnabled = false;
         updateSyncBadge(false);
         if (shouldRefreshViews) refreshAllVisibleViewsAfterSync();
         return false;
@@ -2267,9 +2262,7 @@
           es.addEventListener("patch", () => {
             if (!isEditingGradeInput) syncFromFirebase(true);
           });
-          es.onerror = () => {
-            updateSyncBadge(false);
-          };
+          es.onerror = () => { updateSyncBadge(false); };
 
           const ges = new EventSource(`${FIREBASE_DB_URL}/grades.json`);
           gradesRealtimeSource = ges;
@@ -2323,7 +2316,7 @@
         await fbPut(`/students/${encodeURIComponent(cleanRecord.id)}`, cleanRecord);
         updateSyncBadge(true);
         return true;
-      } catch (err) {
+      } catch (_) {
         updateSyncBadge(false);
         showToast("تعذر رفع بيانات الطالب إلى Firebase", "error");
         return false;
@@ -2407,9 +2400,7 @@
       }
 
       gradesData[studentId][subject][periodKey] = nextCell;
-      try {
-        persistGrades();
-      } catch (_) {}
+      try { persistGrades(); } catch (_) {}
 
       if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) {
         renderStudentResultTable(lockedStudentSession);
@@ -2438,14 +2429,10 @@
       setStudentAuthMode("login");
 
       let rawStu = null;
-      try {
-        rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
-      } catch (_) {}
+      try { rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS); } catch (_) {}
 
       if (rawStu) {
-        try {
-          students = deduplicateExclusiveStudents(JSON.parse(rawStu));
-        } catch (_) { students = []; }
+        try { students = deduplicateExclusiveStudents(JSON.parse(rawStu)); } catch (_) { students = []; }
       } else {
         students = deduplicateExclusiveStudents([
           { id: "stu-1", name: "مصطفى أحمد محمود", code: "101", grade: "الأول", section: "أ" },
@@ -2878,7 +2865,7 @@
 
         const makeInput = (k) => {
           const rec = getCellRecord(stu.id, subject, k);
-          const val = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
+          const val = hasMeaningfulGradeValue(rec.score) ? rec.score : "";
           return `
             <td>
               <input type="number" min="0" max="100" step="0.5" class="grade-input"
@@ -2950,7 +2937,7 @@
         if (!hasDraft && !hasExisting) continue;
 
         const baseCell = { ...(existingSub[pKey] || {}), ...(hasDraft ? draftSub[pKey] : {}) };
-        const hasScore = baseCell.score !== undefined && baseCell.score !== null && String(baseCell.score).trim() !== "";
+        const hasScore = hasMeaningfulGradeValue(baseCell.score);
         const numScore = hasScore ? Number(baseCell.score) : null;
 
         if (!hasScore && Object.prototype.hasOwnProperty.call(baseCell, "score")) {
@@ -3293,7 +3280,7 @@
       const winId = "win_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const initialPeriod = "f1_m1";
       const existingRec = getCellRecord(studentId, subject, initialPeriod);
-      const initialScore = (existingRec && existingRec.score !== undefined && existingRec.score !== null) ? String(existingRec.score) : "";
+      const initialScore = hasMeaningfulGradeValue(existingRec?.score) ? String(existingRec.score) : "";
 
       const sessionObj = {
         winId,
@@ -3321,7 +3308,7 @@
       const validKey = EXAM_PERIOD_OPTIONS.some(p => p.key === newPeriodKey) ? newPeriodKey : "f1_m1";
       sess.periodKey = validKey;
       const rec = getCellRecord(sess.studentId, sess.subject, validKey);
-      sess.examScoreInput = (rec && rec.score !== undefined && rec.score !== null) ? String(rec.score) : "";
+      sess.examScoreInput = hasMeaningfulGradeValue(rec?.score) ? String(rec.score) : "";
       renderScannerDock();
     }
 
@@ -3374,7 +3361,7 @@
       if (nextSess) {
         nextSess.periodKey = chosenPeriod;
         const rec = getCellRecord(nextStudent.id, completedSession.subject, chosenPeriod);
-        nextSess.examScoreInput = (rec && rec.score !== undefined && rec.score !== null) ? String(rec.score) : "";
+        nextSess.examScoreInput = hasMeaningfulGradeValue(rec?.score) ? String(rec.score) : "";
         renderScannerDock();
       }
       showToast(`الطالب التالي: ${nextStudent.name}`);
@@ -3779,7 +3766,6 @@
       const body = document.getElementById("pdf-preview-body");
       if (modal) modal.classList.remove("open");
       if (body) body.innerHTML = "";
-      currentPreviewContext = null;
     }
 
     async function resolvePdfDataSrc(studentId, subject, periodKey) {
@@ -3808,7 +3794,6 @@
       }
 
       const effectivePeriod = rec ? rec.periodKey : periodKey;
-      currentPreviewContext = { studentId, encodedSubject, periodKey: effectivePeriod };
 
       const modal = document.getElementById("pdf-preview-modal");
       const titleEl = document.getElementById("pdf-preview-title");
@@ -3819,18 +3804,15 @@
       if (titleEl) {
         titleEl.textContent = `${subject} — ${getPeriodLabel(effectivePeriod)}`;
       }
-
       if (dlBtn) {
         dlBtn.onclick = () => downloadPdf(studentId, encodedSubject, effectivePeriod);
       }
       if (prBtn) {
         prBtn.onclick = () => printSingleStudentPdf(studentId, encodedSubject, effectivePeriod);
       }
-
       if (bodyEl) {
         bodyEl.innerHTML = `<iframe src="${src}" title="معاينة PDF"></iframe>`;
       }
-
       if (modal) modal.classList.add("open");
     }
 
