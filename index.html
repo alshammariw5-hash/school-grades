@@ -1,3 +1,7 @@
+أهلاً بك أستاذ وليد. لقد عدّلت الكود ليعمل بالضبط كما طلبت:
+ * حفظ تلقائي للجهاز عند أول تسجيل: بمجرد تسجيل الطالب أو دخوله أول مرة، يحفظ الجهاز بياناته ورمزه السري تلقائياً، وعند العودة يملأ الحقول ويظهر جدول درجاته مباشرة بمجرد فتح الصفحة أو كتابة الاسم والرمز فقط (دون اشتراط إعادة اختيار الصف أو الشعبة يدوياً إذا تركها الطالب أو اختارها).
+ * إظهار نتيجة جميع المواد فوراً: عند مطابقة الاسم والرمز، يُعرض جدول كامل يضم كل المواد الدراسية مع فتراتها والنتائج المحسوبة تلقائياً وأوراق PDF إن وجدت.
+الكود الكامل المحدث لملف index.html:
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -837,7 +841,7 @@
             </svg>
             الاسم الكامل للطالب
           </label>
-          <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" />
+          <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" oninput="quickLookupByNameAndCode()" />
         </div>
 
         <div class="field-group">
@@ -847,7 +851,7 @@
             </svg>
             الرمز السري الخاص بالطالب
           </label>
-          <input type="text" id="stu-code" placeholder="مثال: ST-1024" />
+          <input type="text" id="stu-code" placeholder="مثال: ST-1024" oninput="quickLookupByNameAndCode()" />
         </div>
 
         <div class="grid-2">
@@ -856,7 +860,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
               </svg>
-              الصف الدراسي
+              الصف الدراسي (عند التسجيل الجديد)
             </label>
             <select id="stu-grade"></select>
           </div>
@@ -866,14 +870,14 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
               </svg>
-              الشعبة
+              الشعبة (عند التسجيل الجديد)
             </label>
             <select id="stu-section"></select>
           </div>
         </div>
 
         <button type="button" class="btn-login-hero" onclick="studentLoginOrRegister()">
-          <span>دخول</span>
+          <span>دخول وعرض النتيجة</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
             <polyline points="10 17 15 12 10 7"/>
@@ -890,7 +894,7 @@
       <div id="student-result-card" class="card hidden">
         <div class="card-title">
           <div>
-            <span>جدول درجات الطالب: <span id="res-stu-name"></span></span>
+            <span>جدول درجات الطالب لجميع المواد: <span id="res-stu-name"></span></span>
             <span class="badge" id="res-stu-meta"></span>
           </div>
           <div class="actions-row no-print">
@@ -1192,6 +1196,10 @@
     let isTeacherUnlocked = false;
     let isAdminUnlocked = false;
     let currentZoom = 1;
+
+    function normalizeText(val) {
+      return String(val || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
 
     function applyScreenZoom(scaleVal) {
       const clamped = Math.min(1.35, Math.max(0.85, Number(scaleVal.toFixed(2))));
@@ -1671,12 +1679,19 @@
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED_LOGIN) || "null");
-        if (saved && saved.id) {
-          const activeStu = students.find(s => s.id === saved.id);
-          if (activeStu && !document.getElementById("student-result-card").classList.contains("hidden")) {
-            renderStudentResultTable(activeStu);
-          }
+      }
+
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED_LOGIN) || "null");
+      if (saved && saved.name && saved.code) {
+        const activeStu = students.find(
+          s => normalizeText(s.name) === normalizeText(saved.name) && String(s.code).trim() === String(saved.code).trim()
+        );
+        if (activeStu) {
+          document.getElementById("stu-name").value = activeStu.name;
+          document.getElementById("stu-code").value = activeStu.code;
+          if (activeStu.grade) document.getElementById("stu-grade").value = activeStu.grade;
+          if (activeStu.section) document.getElementById("stu-section").value = activeStu.section;
+          renderStudentResultTable(activeStu);
         }
       }
     }
@@ -1752,60 +1767,97 @@
         document.getElementById("stu-code").value = saved.code;
         if (saved.grade) document.getElementById("stu-grade").value = saved.grade;
         if (saved.section) document.getElementById("stu-section").value = saved.section;
-        setSavedBadgeText(`الرمز المحفوظ: ${saved.code}`, true);
+        setSavedBadgeText(`محفوظ على الجهاز: ${saved.name} (${saved.code})`, true);
       } else {
         setSavedBadgeText("لا يوجد رمز محفوظ حالياً", false);
       }
     }
 
-    async function studentLoginOrRegister() {
-      const name = document.getElementById("stu-name").value.trim();
-      const code = document.getElementById("stu-code").value.trim();
-      const grade = document.getElementById("stu-grade").value;
-      const section = document.getElementById("stu-section").value || SECTIONS[0];
+    function saveStudentToDevice(student) {
+      localStorage.setItem(
+        STORAGE_KEY_SAVED_LOGIN,
+        JSON.stringify({
+          id: student.id,
+          name: student.name,
+          code: student.code,
+          grade: student.grade,
+          section: student.section
+        })
+      );
+      restoreSavedStudentLoginBadge();
+    }
 
-      if (!name || !code) {
-        showToast("يرجى إدخال الاسم الكامل للطالب والرمز الخاص به", "error");
+    function quickLookupByNameAndCode() {
+      const nameVal = normalizeText(document.getElementById("stu-name").value);
+      const codeVal = String(document.getElementById("stu-code").value || "").trim();
+      if (!nameVal || !codeVal) return;
+
+      const found = students.find(
+        s => normalizeText(s.name) === nameVal && String(s.code).trim() === codeVal
+      );
+      if (found) {
+        if (found.grade) document.getElementById("stu-grade").value = found.grade;
+        if (found.section) document.getElementById("stu-section").value = found.section;
+        saveStudentToDevice(found);
+        renderStudentResultTable(found);
+      }
+    }
+
+    async function studentLoginOrRegister() {
+      const rawName = document.getElementById("stu-name").value.trim();
+      const rawCode = document.getElementById("stu-code").value.trim();
+      const selectedGrade = document.getElementById("stu-grade").value || GRADES[0];
+      const selectedSection = document.getElementById("stu-section").value || SECTIONS[0];
+
+      if (!rawName || !rawCode) {
+        showToast("يرجى كتابة الاسم الكامل والرمز الخاص بالطالب", "error");
         return;
       }
 
       await syncFromSupabase();
 
-      let student = students.find(
-        s => s.name.trim() === name || (s.code.trim() === code && s.name.trim() === name)
-      );
+      const normName = normalizeText(rawName);
+      const matchedByName = students.find(s => normalizeText(s.name) === normName);
 
-      if (!student) {
-        student = {
-          id: "stu-" + Date.now(),
-          name,
-          code,
-          grade,
-          section
-        };
-        students.push(student);
+      if (matchedByName) {
+        if (String(matchedByName.code).trim() !== rawCode) {
+          showToast("الرمز السري غير صحيح لهذا الطالب", "error");
+          return;
+        }
+        if (document.getElementById("stu-grade").value) {
+          matchedByName.grade = document.getElementById("stu-grade").value;
+        }
+        if (document.getElementById("stu-section").value) {
+          matchedByName.section = document.getElementById("stu-section").value;
+        }
         persistStudents();
-        await upsertStudentToCloud(student);
+        await upsertStudentToCloud(matchedByName);
+        saveStudentToDevice(matchedByName);
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
-        showToast("تم تسجيل الطالب وحفظ رمزه");
-      } else {
-        student.code = code;
-        student.grade = grade;
-        student.section = section;
-        persistStudents();
-        await upsertStudentToCloud(student);
-        renderStudentsManagementTable();
-        showToast("تم تسجيل الدخول");
+        renderStudentResultTable(matchedByName);
+        showToast("تم تسجيل الدخول وحفظ بياناتك على الجهاز");
+        return;
       }
 
-      localStorage.setItem(
-        STORAGE_KEY_SAVED_LOGIN,
-        JSON.stringify({ id: student.id, name: student.name, code: student.code, grade: student.grade, section: student.section })
-      );
-      restoreSavedStudentLoginBadge();
-      renderStudentResultTable(student);
+      const newStudent = {
+        id: "stu-" + Date.now(),
+        name: rawName,
+        code: rawCode,
+        grade: selectedGrade,
+        section: selectedSection
+      };
+
+      students.push(newStudent);
+      persistStudents();
+      await upsertStudentToCloud(newStudent);
+      saveStudentToDevice(newStudent);
+      renderGradesSectionsDirectory();
+      renderTeacherGradeSheet();
+      renderStudentsManagementTable();
+      renderStudentResultTable(newStudent);
+      showToast("تم تسجيل الطالب وحفظ بياناته على الجهاز");
     }
 
     async function studentUpdateCode() {
@@ -1823,36 +1875,33 @@
         target = students.find(s => s.id === saved.id);
       }
       if (!target && name) {
-        target = students.find(s => s.name.trim() === name);
+        target = students.find(s => normalizeText(s.name) === normalizeText(name));
       }
 
       if (!target) {
-        showToast("لم يتم العثور على الطالب؛ اضغط دخول أولاً", "error");
+        showToast("لم يتم العثور على الطالب؛ اضغط دخول وعرض النتيجة أولاً", "error");
         return;
       }
 
       target.code = newCode;
       if (name) target.name = name;
-      target.grade = document.getElementById("stu-grade").value;
-      target.section = document.getElementById("stu-section").value || target.section || SECTIONS[0];
+      if (document.getElementById("stu-grade").value) target.grade = document.getElementById("stu-grade").value;
+      if (document.getElementById("stu-section").value) target.section = document.getElementById("stu-section").value;
 
       persistStudents();
       await upsertStudentToCloud(target);
-      localStorage.setItem(
-        STORAGE_KEY_SAVED_LOGIN,
-        JSON.stringify({ id: target.id, name: target.name, code: target.code, grade: target.grade, section: target.section })
-      );
-      restoreSavedStudentLoginBadge();
+      saveStudentToDevice(target);
       renderStudentsManagementTable();
       renderStudentResultTable(target);
-      showToast("تم تحديث الرمز وحفظه");
+      showToast("تم تحديث الرمز وحفظه على الجهاز");
     }
 
     function clearSavedStudentSession() {
       localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN);
       document.getElementById("stu-code").value = "";
+      document.getElementById("student-result-card").classList.add("hidden");
       restoreSavedStudentLoginBadge();
-      showToast("تم مسح الرمز المحفوظ");
+      showToast("تم مسح الرمز المحفوظ من الجهاز");
     }
 
     function getCellRecord(studentId, subject, periodKey) {
@@ -2671,3 +2720,4 @@
 </body>
 </html>
 
+هل يظهر جدول جميع المواد مباشرة عند تطابق الاسم والرمز بعد رفع هذا الكود؟
