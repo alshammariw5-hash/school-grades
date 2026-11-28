@@ -1,3 +1,6 @@
+تم تحديث النظام وإضافة ميزة حذف الملف/الصور بشكل كامل:
+ * حذف صور الدفتر من لوحة الأستاذ: زر «حذف الملف» مباشر في جدول الدرجات عند وجود صور محفوظة للطالب في المادة، وزر «حذف الملف المحفوظ» داخل نافذة تصوير الدفتر للفترة المحددة، مع مسحها من الذاكرة وقاعدة بيانات IndexedDB وتحديث جدول الطالب والمدرس فوراً.
+ * حذف صفحة أو ملف من نافذة المعاينة: إمكانية حذف أي صفحة منفردة أو حذف ملف الدفتر بالكامل مباشرة من نافذة «معاينة صور الدفتر» مع تأكيد الحذف وتحديث العرض تلقائياً.
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #eef2ff 45%, #f8fafc 100%);
@@ -864,7 +866,7 @@
       color: #ffffff;
       border-radius: var(--radius-xl);
       width: 100%;
-      max-width: 920px;
+      max-width: 960px;
       height: 90vh;
       display: flex;
       flex-direction: column;
@@ -887,21 +889,48 @@
     .preview-body {
       flex: 1;
       width: 100%;
-      background: #334155;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      padding: 12px;
+      background: #1e293b;
+      overflow-y: auto;
+      padding: 16px;
     }
 
-    .preview-body iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 75vh;
-      border: 0;
-      border-radius: 12px;
+    .paper-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .paper-sheet-card {
       background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .paper-sheet-card img {
+      width: 100%;
+      height: auto;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: block;
+    }
+
+    .paper-sheet-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--navy);
+      padding: 2px 4px;
     }
 
     .modal-header {
@@ -1233,20 +1262,20 @@
 
   <div id="multi-scanner-dock" class="no-print"></div>
 
-  <div id="pdf-preview-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closePdfPreviewModal()">
+  <div id="paper-preview-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closePaperPreviewModal()">
     <div class="preview-modal-card">
       <div class="preview-topbar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="closePdfPreviewModal()">رجوع</button>
-          <span id="pdf-preview-title" style="font-weight:900;font-size:0.92rem;color:#ffffff;">معاينة الدفتر PDF</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closePaperPreviewModal()">رجوع</button>
+          <span id="paper-preview-title" style="font-weight:900;font-size:0.92rem;color:#ffffff;">معاينة صور الدفتر</span>
+          <span class="badge" id="paper-preview-count" style="background:rgba(255,255,255,0.16);color:#fff;">0 صور</span>
         </div>
-        <div class="actions-row">
-          <button type="button" class="btn btn-accent btn-sm" id="pdf-preview-download-btn">حفظ PDF</button>
-          <button type="button" class="btn btn-indigo btn-sm" id="pdf-preview-print-btn">طباعة</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="closePdfPreviewModal()">إغلاق</button>
+        <div class="actions-row" id="paper-preview-actions">
+          <button type="button" class="btn btn-indigo btn-sm" onclick="printPaperGallery()">طباعة الصور</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePaperPreviewModal()">إغلاق</button>
         </div>
       </div>
-      <div class="preview-body" id="pdf-preview-body"></div>
+      <div class="preview-body" id="paper-preview-body"></div>
     </div>
   </div>
 
@@ -1363,7 +1392,7 @@
       "hs_system_grades_v1"
     ];
 
-    const PAPER_DB_NAME = "mutafaweqeen_papers_db_v1";
+    const PAPER_DB_NAME = "mutafaweqeen_papers_db_v2";
     const PAPER_STORE_NAME = "papers_store";
     const memoryPaperCache = new Map();
 
@@ -1385,6 +1414,7 @@
     let viewHistoryStack = ["student"];
     let confirmModalResolver = null;
     let isEditingGradeInput = false;
+    let currentPreviewContext = null;
 
     const activeScannerSessions = new Map();
 
@@ -1407,9 +1437,30 @@
       });
     }
 
-    async function savePaperDataToStore(studentId, subject, periodKey, pdfDataUrl, pdfName) {
+    function normalizeImagesList(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList
+        .map(item => {
+          if (typeof item === "string") return item;
+          if (item && typeof item === "object") return item.dataUrl || item.url || item.src || "";
+          return "";
+        })
+        .filter(u => typeof u === "string" && u.trim().length > 0);
+    }
+
+    async function savePaperImagesToStore(studentId, subject, periodKey, imagesList) {
+      const cleanImages = normalizeImagesList(imagesList);
       const key = `${studentId}__${subject}__${periodKey}`;
-      const record = { pdfDataUrl, pdfName: pdfName || `warqa_${subject}_${periodKey}.pdf`, savedAt: Date.now() };
+
+      if (cleanImages.length === 0) {
+        await deletePaperImagesFromStore(studentId, subject, periodKey);
+        return;
+      }
+
+      const record = {
+        images: cleanImages,
+        savedAt: Date.now()
+      };
       memoryPaperCache.set(key, record);
 
       const db = await openPapersIndexedDB();
@@ -1427,9 +1478,32 @@
       }
     }
 
-    async function getPaperDataFromStore(studentId, subject, periodKey) {
+    async function deletePaperImagesFromStore(studentId, subject, periodKey) {
       const key = `${studentId}__${subject}__${periodKey}`;
-      if (memoryPaperCache.has(key)) return memoryPaperCache.get(key);
+      memoryPaperCache.delete(key);
+
+      const db = await openPapersIndexedDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(PAPER_STORE_NAME, "readwrite");
+            tx.objectStore(PAPER_STORE_NAME).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+    }
+
+    async function getPaperImagesFromStore(studentId, subject, periodKey) {
+      const key = `${studentId}__${subject}__${periodKey}`;
+      if (memoryPaperCache.has(key)) {
+        const mem = memoryPaperCache.get(key);
+        const imgs = normalizeImagesList(mem?.images);
+        if (imgs.length > 0) return imgs;
+      }
 
       const db = await openPapersIndexedDB();
       if (db) {
@@ -1444,11 +1518,128 @@
           }
         });
         if (val) {
-          memoryPaperCache.set(key, val);
-          return val;
+          const imgs = normalizeImagesList(val.images);
+          if (imgs.length > 0) {
+            memoryPaperCache.set(key, { images: imgs, savedAt: val.savedAt || Date.now() });
+            return imgs;
+          }
         }
       }
-      return null;
+      return [];
+    }
+
+    async function deletePaperFileCompletely(studentId, encodedSubject, periodKey = null, closePreviewAfter = false) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
+      const subject = decodeURIComponent(encodedSubject);
+      const foundPaper = findLatestPaperForSubject(studentId, subject, periodKey);
+      const targetPeriod = periodKey || (foundPaper ? foundPaper.periodKey : null);
+
+      if (!targetPeriod) {
+        showToast("لا يوجد ملف دفتر لحذفه", "error");
+        return;
+      }
+
+      const stu = students.find(s => String(s.id) === String(studentId));
+      const ok = await askConfirmationModal(
+        `تأكيد حذف ملف الدفتر (${subject} — ${getPeriodLabel(targetPeriod)}) للطالب (${stu ? stu.name : "طالب"})؟`
+      );
+      if (!ok) return;
+
+      await deletePaperImagesFromStore(studentId, subject, targetPeriod);
+
+      if (gradesData[studentId]?.[subject]?.[targetPeriod]) {
+        const cell = gradesData[studentId][subject][targetPeriod];
+        delete cell.images;
+        delete cell.pdfDataUrl;
+        cell.hasPaper = false;
+        cell.photoCount = 0;
+        try { persistGrades(); } catch (_) {}
+
+        try {
+          await fbPut(
+            `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(targetPeriod)}`,
+            cell
+          );
+          updateSyncBadge(true);
+        } catch (_) {
+          updateSyncBadge(false);
+        }
+      }
+
+      if (draftGradesData[studentId]?.[subject]?.[targetPeriod]) {
+        delete draftGradesData[studentId][subject][targetPeriod].images;
+        draftGradesData[studentId][subject][targetPeriod].hasPaper = false;
+        draftGradesData[studentId][subject][targetPeriod].photoCount = 0;
+      }
+
+      activeScannerSessions.forEach((sess) => {
+        if (String(sess.studentId) === String(studentId) && sess.subject === subject && sess.periodKey === targetPeriod) {
+          sess.capturedPhotos = [];
+          sess.statusMessage = "تم حذف الملف المحفوظ — جاهز لالتقاط صور جديدة";
+        }
+      });
+
+      if (closePreviewAfter) {
+        closePaperPreviewModal();
+      }
+
+      refreshAllVisibleViewsAfterSync();
+      renderScannerDock();
+      showToast("تم حذف ملف الدفتر بنجاح");
+    }
+
+    async function deleteSinglePageFromPaperFile(studentId, encodedSubject, periodKey, pageIndex) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
+      const subject = decodeURIComponent(encodedSubject);
+      const ok = await askConfirmationModal(`تأكيد حذف الصفحة رقم (${pageIndex + 1}) من ملف الدفتر؟`);
+      if (!ok) return;
+
+      const { images } = await resolvePaperImagesList(studentId, subject, periodKey);
+      const nextImages = images.filter((_, idx) => idx !== pageIndex);
+
+      if (nextImages.length === 0) {
+        await deletePaperImagesFromStore(studentId, subject, periodKey);
+        if (gradesData[studentId]?.[subject]?.[periodKey]) {
+          const cell = gradesData[studentId][subject][periodKey];
+          delete cell.images;
+          delete cell.pdfDataUrl;
+          cell.hasPaper = false;
+          cell.photoCount = 0;
+          try { persistGrades(); } catch (_) {}
+          try {
+            await fbPut(
+              `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}`,
+              cell
+            );
+          } catch (_) {}
+        }
+        closePaperPreviewModal();
+        refreshAllVisibleViewsAfterSync();
+        renderScannerDock();
+        showToast("تم حذف آخر صفحة وحذف ملف الدفتر");
+        return;
+      }
+
+      await savePaperImagesToStore(studentId, subject, periodKey, nextImages);
+      if (!gradesData[studentId]) gradesData[studentId] = {};
+      if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
+      if (!gradesData[studentId][subject][periodKey]) gradesData[studentId][subject][periodKey] = {};
+      gradesData[studentId][subject][periodKey].images = nextImages;
+      gradesData[studentId][subject][periodKey].hasPaper = true;
+      gradesData[studentId][subject][periodKey].photoCount = nextImages.length;
+      try { persistGrades(); } catch (_) {}
+
+      activeScannerSessions.forEach((sess) => {
+        if (String(sess.studentId) === String(studentId) && sess.subject === subject && sess.periodKey === periodKey) {
+          sess.capturedPhotos = [...nextImages];
+          sess.statusMessage = `تم حذف الصفحة — المتبقي (${nextImages.length}) صور`;
+        }
+      });
+
+      refreshAllVisibleViewsAfterSync();
+      renderScannerDock();
+      await previewPaperImages(studentId, encodeURIComponent(subject), periodKey);
+      showToast(`تم حذف الصفحة (${pageIndex + 1}) بنجاح`);
     }
 
     function hasMeaningfulGradeValue(val) {
@@ -1510,6 +1701,7 @@
         const cleanSub = JSON.parse(JSON.stringify(gradesData[sId] || {}));
         Object.keys(cleanSub).forEach(subName => {
           Object.keys(cleanSub[subName] || {}).forEach(pKey => {
+            delete cleanSub[subName][pKey]?.images;
             delete cleanSub[subName][pKey]?.pdfDataUrl;
           });
         });
@@ -1695,7 +1887,7 @@
 
     function canScanAndUploadPaperAsTeacher() {
       if (!isTeacherUnlocked || !teacherSessionToken) {
-        showToast("مسح الدفتر بالسكنر متاح للمدرس فقط", "error");
+        showToast("إدارة صور الدفتر متاحة للمدرس فقط", "error");
         return false;
       }
       return true;
@@ -1768,9 +1960,9 @@
     }
 
     function goBackScreen() {
-      const previewModal = document.getElementById("pdf-preview-modal");
+      const previewModal = document.getElementById("paper-preview-modal");
       if (previewModal && previewModal.classList.contains("open")) {
-        closePdfPreviewModal();
+        closePaperPreviewModal();
         return;
       }
       if (viewHistoryStack.length > 1) {
@@ -1783,7 +1975,7 @@
     }
 
     function exitCurrentSession() {
-      closePdfPreviewModal();
+      closePaperPreviewModal();
       if (currentActiveView === "teacher" && isTeacherUnlocked) {
         lockTeacherPanel();
         switchView("student", false);
@@ -1995,7 +2187,16 @@
     }
 
     function persistGrades() {
-      try { localStorage.setItem(STORAGE_KEY_GRADES, JSON.stringify(gradesData)); } catch (_) {}
+      const slimCopy = JSON.parse(JSON.stringify(gradesData || {}));
+      Object.keys(slimCopy).forEach(sId => {
+        Object.keys(slimCopy[sId] || {}).forEach(sub => {
+          Object.keys(slimCopy[sId][sub] || {}).forEach(pk => {
+            delete slimCopy[sId][sub][pk]?.images;
+            delete slimCopy[sId][sub][pk]?.pdfDataUrl;
+          });
+        });
+      });
+      try { localStorage.setItem(STORAGE_KEY_GRADES, JSON.stringify(slimCopy)); } catch (_) {}
     }
 
     async function fbGet(path) {
@@ -2107,7 +2308,7 @@
         Object.entries(stuSubjects).forEach(([subOrPeriod, subVal]) => {
           if (!subVal || typeof subVal !== "object") return;
 
-          if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "pdfUrl" in v || "pdfDataUrl" in v || "hasPaper" in v))) {
+          if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "images" in v || "hasPaper" in v || "photoCount" in v))) {
             if (!targetGrades[stuId][subOrPeriod]) targetGrades[stuId][subOrPeriod] = {};
             Object.entries(subVal).forEach(([pKey, cell]) => {
               const prevCell = targetGrades[stuId][subOrPeriod][pKey] || {};
@@ -2116,12 +2317,25 @@
                   ? Number(cell.score)
                   : (hasMeaningfulGradeValue(prevCell.score) ? Number(prevCell.score) : undefined);
 
+                const mergedImages = normalizeImagesList(cell.images).length > 0
+                  ? normalizeImagesList(cell.images)
+                  : normalizeImagesList(prevCell.images);
+
                 const mergedCell = {
                   ...prevCell,
-                  ...cell,
-                  pdfDataUrl: cell.pdfDataUrl || prevCell.pdfDataUrl
+                  ...cell
                 };
                 if (nextScore !== undefined) mergedCell.score = nextScore;
+                if (mergedImages.length > 0) {
+                  mergedCell.images = mergedImages;
+                  mergedCell.hasPaper = true;
+                  mergedCell.photoCount = mergedImages.length;
+                  savePaperImagesToStore(stuId, subOrPeriod, pKey, mergedImages);
+                } else if (cell.hasPaper === false) {
+                  mergedCell.hasPaper = false;
+                  mergedCell.photoCount = 0;
+                  delete mergedCell.images;
+                }
                 targetGrades[stuId][subOrPeriod][pKey] = mergedCell;
               } else if (hasMeaningfulGradeValue(cell)) {
                 targetGrades[stuId][subOrPeriod][pKey] = {
@@ -2370,29 +2584,34 @@
 
     async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj, options = {}) {
       const hasScoreChange = Object.prototype.hasOwnProperty.call(cellObj, "score");
-      const hasPaperChange = Object.prototype.hasOwnProperty.call(cellObj, "pdfUrl") || Object.prototype.hasOwnProperty.call(cellObj, "pdfDataUrl");
+      const hasPaperChange = Object.prototype.hasOwnProperty.call(cellObj, "images");
 
       if (hasScoreChange && !canModifyScoreAsTeacher("إضافة أو تعديل الدرجة")) return false;
       if (hasPaperChange && !canScanAndUploadPaperAsTeacher()) return false;
 
-      if (cellObj.pdfDataUrl) {
-        await savePaperDataToStore(studentId, subject, periodKey, cellObj.pdfDataUrl, cellObj.pdfName);
+      const nextImages = normalizeImagesList(cellObj.images);
+      if (nextImages.length > 0) {
+        await savePaperImagesToStore(studentId, subject, periodKey, nextImages);
       }
 
       if (!gradesData[studentId]) gradesData[studentId] = {};
       if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
       if (!gradesData[studentId][subject][periodKey]) gradesData[studentId][subject][periodKey] = {};
 
+      const prevCell = gradesData[studentId][subject][periodKey];
+      const finalImages = nextImages.length > 0 ? nextImages : normalizeImagesList(prevCell.images);
+
       const nextCell = {
-        ...gradesData[studentId][subject][periodKey],
+        ...prevCell,
         ...cellObj,
-        hasPaper: Boolean(cellObj.pdfDataUrl || cellObj.pdfUrl || gradesData[studentId][subject][periodKey]?.hasPaper),
+        hasPaper: Boolean(finalImages.length > 0 || prevCell.hasPaper),
+        photoCount: finalImages.length > 0 ? finalImages.length : (prevCell.photoCount || 0),
         updatedByRole: "teacher",
         updatedAt: new Date().toISOString()
       };
 
-      if (nextCell.pdfDataUrl && String(nextCell.pdfDataUrl).length > 350000) {
-        delete nextCell.pdfDataUrl;
+      if (finalImages.length > 0) {
+        nextCell.images = finalImages;
       }
 
       if (options.clearScoreIfEmpty && (cellObj.score === undefined || cellObj.score === null || String(cellObj.score).trim() === "")) {
@@ -2409,7 +2628,9 @@
       if (!options.deferCloudPut) {
         try {
           const cloudCell = { ...nextCell };
-          delete cloudCell.pdfDataUrl;
+          if (cloudCell.images && JSON.stringify(cloudCell.images).length > 450000) {
+            delete cloudCell.images;
+          }
           await fbPut(
             `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}`,
             cloudCell
@@ -2634,6 +2855,44 @@
       return (((gradesData[studentId] || {})[subject] || {})[periodKey]) || {};
     }
 
+    function findLatestPaperForSubject(studentId, subject, preferredPeriodKey = null) {
+      if (!canViewStudentPaper(studentId)) return null;
+      const subObj = (gradesData[studentId] || {})[subject] || {};
+
+      const checkKey = (pKey) => {
+        const rec = subObj[pKey] || {};
+        if (rec.hasPaper === false && (!rec.images || rec.images.length === 0)) {
+          return null;
+        }
+        const memKey = `${studentId}__${subject}__${pKey}`;
+        const memRec = memoryPaperCache.get(memKey);
+        const imgs = normalizeImagesList(rec.images).length > 0
+          ? normalizeImagesList(rec.images)
+          : normalizeImagesList(memRec?.images);
+
+        if (imgs.length > 0 || rec.hasPaper || (rec.photoCount && rec.photoCount > 0)) {
+          return {
+            ...rec,
+            images: imgs,
+            photoCount: imgs.length || rec.photoCount || 1,
+            periodKey: pKey
+          };
+        }
+        return null;
+      };
+
+      if (preferredPeriodKey) {
+        const direct = checkKey(preferredPeriodKey);
+        if (direct) return direct;
+      }
+
+      for (let i = ALL_SCORE_KEYS.length - 1; i >= 0; i--) {
+        const found = checkKey(ALL_SCORE_KEYS[i]);
+        if (found) return found;
+      }
+      return null;
+    }
+
     function renderStudentResultTable(student) {
       if (!lockedStudentSession || String(lockedStudentSession.id) !== String(student.id)) {
         document.getElementById("student-result-card").classList.add("hidden");
@@ -2648,7 +2907,7 @@
       const rowsHtml = SUBJECTS.map((sub, idx) => {
         const subObj = (gradesData[student.id] || {})[sub] || {};
         const calc = computeSubjectSummary(student.id, sub);
-        const latestPdf = findLatestPdfForSubject(student.id, sub);
+        const latestPaper = findLatestPaperForSubject(student.id, sub);
 
         const s1_1 = getNumericScore(subObj, "f1_m1");
         const s1_2 = getNumericScore(subObj, "f1_m2");
@@ -2666,12 +2925,14 @@
           ? `<td class="${cls}">${v}</td>`
           : `<td></td>`;
 
+        const countLabel = latestPaper && latestPaper.photoCount > 1 ? ` (${latestPaper.photoCount} صور)` : "";
+
         const fileCellHtml = `
           <div class="actions-row" style="justify-content:center;">
-            ${latestPdf ? `
-              <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}','${latestPdf.periodKey}')">معاينة (${getPeriodLabel(latestPdf.periodKey)})</button>
-              <button type="button" class="btn btn-outline btn-sm no-print" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}','${latestPdf.periodKey}')">حفظ</button>
-            ` : `<span style="font-size:0.75rem;color:var(--muted);font-weight:700;">بانتظار رفع الدفتر من المدرس</span>`}
+            ${latestPaper ? `
+              <button type="button" class="btn btn-accent btn-sm" onclick="previewPaperImages('${student.id}','${encodeURIComponent(sub)}','${latestPaper.periodKey}')">معاينة${countLabel}</button>
+              <button type="button" class="btn btn-indigo btn-sm no-print" onclick="printPaperImagesDirect('${student.id}','${encodeURIComponent(sub)}','${latestPaper.periodKey}')">طباعة</button>
+            ` : `<span style="font-size:0.75rem;color:var(--muted);font-weight:700;">بانتظار رفع صور الدفتر</span>`}
           </div>
         `;
 
@@ -2714,50 +2975,12 @@
               <th>السعي السنوي</th>
               <th>نهاية الشنه</th>
               <th>الدرجة النهائية</th>
-              <th>دفتر الامتحان (معاينة)</th>
+              <th>صور الدفتر (معاينة)</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       `;
-    }
-
-    function findLatestPdfForSubject(studentId, subject, preferredPeriodKey = null) {
-      if (!canViewStudentPaper(studentId)) return null;
-      const subObj = (gradesData[studentId] || {})[subject] || {};
-
-      const checkKey = (pKey) => {
-        const rec = subObj[pKey];
-        const memKey = `${studentId}__${subject}__${pKey}`;
-        const memRec = memoryPaperCache.get(memKey);
-        if (rec && (rec.pdfUrl || rec.pdfDataUrl || rec.hasPaper)) {
-          return {
-            ...rec,
-            pdfDataUrl: rec.pdfDataUrl || (memRec ? memRec.pdfDataUrl : null),
-            periodKey: pKey
-          };
-        }
-        if (memRec && memRec.pdfDataUrl) {
-          return {
-            ...(rec || {}),
-            pdfDataUrl: memRec.pdfDataUrl,
-            pdfName: memRec.pdfName,
-            periodKey: pKey
-          };
-        }
-        return null;
-      };
-
-      if (preferredPeriodKey) {
-        const direct = checkKey(preferredPeriodKey);
-        if (direct) return direct;
-      }
-
-      for (let i = ALL_SCORE_KEYS.length - 1; i >= 0; i--) {
-        const found = checkKey(ALL_SCORE_KEYS[i]);
-        if (found) return found;
-      }
-      return null;
     }
 
     function renderGradesSectionsDirectory() {
@@ -2854,14 +3077,15 @@
           <th>السعي السنوي</th>
           <th>نهاية الشنه</th>
           <th>الدرجة النهائية</th>
-          <th>سكنر الدفتر وحفظ</th>
+          <th>تصوير الدفتر وحفظ</th>
         </tr>
       `;
 
       const rows = list.map((stu, i) => {
         const calc = computeTeacherPreviewSummary(stu.id, subject);
-        const latestPdf = findLatestPdfForSubject(stu.id, subject);
-        const hasPdf = Boolean(latestPdf);
+        const latestPaper = findLatestPaperForSubject(stu.id, subject);
+        const hasPaper = Boolean(latestPaper);
+        const countBadge = latestPaper && latestPaper.photoCount > 1 ? ` (${latestPaper.photoCount})` : "";
 
         const makeInput = (k) => {
           const rec = getCellRecord(stu.id, subject, k);
@@ -2897,11 +3121,12 @@
               <div class="actions-row" style="justify-content:center;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="saveSingleStudentRowGrades('${stu.id}')">حفظ</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}')">
-                  مسح الدفتر
+                  تصوير الدفتر
                 </button>
-                ${hasPdf ? `
-                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}','${latestPdf.periodKey}')">معاينة</button>
-                  <button type="button" class="btn btn-indigo btn-sm" onclick="printSingleStudentPdf('${stu.id}','${encodeURIComponent(subject)}','${latestPdf.periodKey}')">طباعة</button>
+                ${hasPaper ? `
+                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPaperImages('${stu.id}','${encodeURIComponent(subject)}','${latestPaper.periodKey}')">معاينة${countBadge}</button>
+                  <button type="button" class="btn btn-indigo btn-sm" onclick="printPaperImagesDirect('${stu.id}','${encodeURIComponent(subject)}','${latestPaper.periodKey}')">طباعة</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deletePaperFileCompletely('${stu.id}','${encodeURIComponent(subject)}','${latestPaper.periodKey}', false)">حذف الملف</button>
                 ` : ""}
               </div>
             </td>
@@ -2946,7 +3171,7 @@
 
         if (hasScore && !Number.isNaN(numScore)) {
           await writeGradeOrPaperRecord(studentId, subject, pKey, { ...baseCell, score: numScore }, { deferCloudPut: true });
-        } else if (baseCell.pdfUrl || baseCell.pdfDataUrl || baseCell.hasPaper) {
+        } else if (baseCell.hasPaper || normalizeImagesList(baseCell.images).length > 0) {
           await writeGradeOrPaperRecord(studentId, subject, pKey, baseCell, { deferCloudPut: true, clearScoreIfEmpty: true });
         } else if (hasExisting) {
           gradesData[studentId][subject][pKey] = baseCell;
@@ -2961,7 +3186,9 @@
         const subjectPayload = gradesData[studentId]?.[subject] || {};
         const cleanSubjectPayload = JSON.parse(JSON.stringify(subjectPayload));
         Object.keys(cleanSubjectPayload).forEach(pk => {
-          delete cleanSubjectPayload[pk]?.pdfDataUrl;
+          if (cleanSubjectPayload[pk]?.images && JSON.stringify(cleanSubjectPayload[pk].images).length > 450000) {
+            delete cleanSubjectPayload[pk].images;
+          }
         });
         await fbPut(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}`, cleanSubjectPayload);
         updateSyncBadge(true);
@@ -3281,6 +3508,7 @@
       const initialPeriod = "f1_m1";
       const existingRec = getCellRecord(studentId, subject, initialPeriod);
       const initialScore = hasMeaningfulGradeValue(existingRec?.score) ? String(existingRec.score) : "";
+      const initialPhotos = normalizeImagesList(existingRec?.images);
 
       const sessionObj = {
         winId,
@@ -3290,10 +3518,11 @@
         subject,
         periodKey: initialPeriod,
         examScoreInput: initialScore,
-        pendingPdfPayload: null,
-        capturedPhotos: [],
+        capturedPhotos: initialPhotos,
         stream: null,
-        statusMessage: "وجّه السكنر نحو الورقة (1) ثم اضغط مسح الورقة"
+        statusMessage: initialPhotos.length > 0
+          ? `تم تحميل (${initialPhotos.length}) صورة سابقة — يمكنك إضافة المزيد أو حذف الملف`
+          : "وجّه الكاميرا نحو الورقة (1) ثم اضغط التقاط صورة"
       };
 
       activeScannerSessions.set(sessionKey, sessionObj);
@@ -3301,7 +3530,7 @@
       startSessionCamera(winId);
     }
 
-    function changeSessionPeriodKey(winId, newPeriodKey) {
+    async function changeSessionPeriodKey(winId, newPeriodKey) {
       if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
@@ -3309,6 +3538,15 @@
       sess.periodKey = validKey;
       const rec = getCellRecord(sess.studentId, sess.subject, validKey);
       sess.examScoreInput = hasMeaningfulGradeValue(rec?.score) ? String(rec.score) : "";
+
+      let imgs = normalizeImagesList(rec?.images);
+      if (imgs.length === 0) {
+        imgs = await getPaperImagesFromStore(sess.studentId, sess.subject, validKey);
+      }
+      sess.capturedPhotos = imgs;
+      sess.statusMessage = imgs.length > 0
+        ? `يوجد (${imgs.length}) صورة لهذه الفترة — يمكنك إضافة صور أخرى أو حذف الملف`
+        : "وجّه الكاميرا نحو الورقة (1) ثم اضغط التقاط صورة";
       renderScannerDock();
     }
 
@@ -3359,10 +3597,7 @@
       openScannerWindow(nextStudent.id, encodeURIComponent(completedSession.subject));
       const nextSess = Array.from(activeScannerSessions.values()).find(s => s.studentId === nextStudent.id && s.subject === completedSession.subject);
       if (nextSess) {
-        nextSess.periodKey = chosenPeriod;
-        const rec = getCellRecord(nextStudent.id, completedSession.subject, chosenPeriod);
-        nextSess.examScoreInput = hasMeaningfulGradeValue(rec?.score) ? String(rec.score) : "";
-        renderScannerDock();
+        changeSessionPeriodKey(nextSess.winId, chosenPeriod);
       }
       showToast(`الطالب التالي: ${nextStudent.name}`);
     }
@@ -3378,7 +3613,7 @@
 
       const cardsHtml = [];
       activeScannerSessions.forEach((sess) => {
-        const existingPdf = findLatestPdfForSubject(sess.studentId, sess.subject, sess.periodKey);
+        const existingPaper = findLatestPaperForSubject(sess.studentId, sess.subject, sess.periodKey);
         const nextPageNumber = sess.capturedPhotos.length + 1;
 
         const periodOptionsHtml = EXAM_PERIOD_OPTIONS.map(opt => `
@@ -3387,47 +3622,45 @@
 
         const photosHtml = sess.capturedPhotos.map((src, idx) => `
           <div class="photo-item">
-            <img src="${src}" alt="ورقة ${idx + 1}" />
-            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;">ورقة ${idx + 1}</div>
+            <img src="${src}" alt="صورة ${idx + 1}" />
+            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;">صورة ${idx + 1}</div>
             <button type="button" class="btn btn-danger btn-sm" style="padding:2px 7px;font-size:0.72rem;" onclick="removeSessionPhoto('${sess.winId}', ${idx})">حذف</button>
           </div>
         `).join("");
-
-        const hasCompiledReady = Boolean(sess.pendingPdfPayload);
 
         cardsHtml.push(`
           <div class="scanner-window-card" id="scanner-win-${sess.winId}">
             <div class="scanner-window-header">
               <div>
-                <h4>سكنر دفتر الامتحان — ${sess.studentName} (${sess.subject})</h4>
+                <h4>تصوير دفتر الطالب — ${sess.studentName} (${sess.subject})</h4>
               </div>
               <button type="button" class="btn btn-outline btn-sm" onclick="closeScannerWindow('${sess.winId}')">إغلاق</button>
             </div>
 
             <div class="scanner-period-row">
-              <label for="period-sel-${sess.winId}">نوع الامتحان / الشهر (مكان حفظ الدفتر والدرجة):</label>
+              <label for="period-sel-${sess.winId}">نوع الامتحان / الشهر:</label>
               <select id="period-sel-${sess.winId}" onchange="changeSessionPeriodKey('${sess.winId}', this.value)">
                 ${periodOptionsHtml}
               </select>
             </div>
 
-            ${existingPdf ? `
+            ${existingPaper ? `
               <div class="alert alert-success" style="padding:8px 10px;font-size:0.8rem;">
-                دفتر PDF محفوظ للفترة (${getPeriodLabel(existingPdf.periodKey)})
+                يوجد (${existingPaper.photoCount}) صورة محفوظة للفترة (${getPeriodLabel(existingPaper.periodKey)})
                 <div class="actions-row" style="margin-top:6px;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPdf.periodKey}')">معاينة</button>
-                  <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPdf.periodKey}')">حفظ PDF</button>
+                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPaperImages('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPaper.periodKey}')">معاينة الصور</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deletePaperFileCompletely('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPaper.periodKey}', false)">حذف الملف المحفوظ</button>
                 </div>
               </div>
             ` : ""}
 
             <div class="camera-box" style="margin-top:6px;">
               <div class="actions-row">
-                <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل السكنر</button>
-                <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">مسح الورقة (${nextPageNumber})</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل الكاميرا</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">التقاط صورة (${nextPageNumber})</button>
                 <label class="btn btn-outline btn-sm" style="margin:0;">
-                  إضافة أوراق / PDF
-                  <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleSessionFilesInput(event, '${sess.winId}')" />
+                  إضافة عدة صور
+                  <input type="file" accept="image/*" multiple style="display:none;" onchange="handleSessionFilesInput(event, '${sess.winId}')" />
                 </label>
                 <button type="button" class="btn btn-outline btn-sm" onclick="stopSessionCamera('${sess.winId}', false)">إيقاف</button>
               </div>
@@ -3438,7 +3671,7 @@
               <div class="scanner-status-bar" id="status-${sess.winId}">
                 <span>${sess.statusMessage}</span>
                 <span class="badge ${sess.capturedPhotos.length > 0 ? "badge-success" : "badge-warning"}">
-                  أوراق الدفتر: ${sess.capturedPhotos.length}
+                  عدد الصور: ${sess.capturedPhotos.length}
                 </span>
               </div>
 
@@ -3453,13 +3686,10 @@
             </div>
 
             <div class="actions-row" style="margin-top:12px;justify-content:space-between;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="clearSessionPhotos('${sess.winId}')">مسح الأوراق</button>
-              <div class="actions-row">
-                <button type="button" class="btn btn-accent btn-sm" onclick="compileSessionPhotosToPdf('${sess.winId}')">اكتمال المسح (تحويل PDF)</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="saveScannerPaperAndScoreToStudentTable('${sess.winId}')">
-                  ${hasCompiledReady ? "حفظ الدفتر والدرجة في جدول الطالب" : "حفظ"}
-                </button>
-              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearSessionPhotos('${sess.winId}')">مسح الصور</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveScannerImagesAndScoreToStudentTable('${sess.winId}')">
+                حفظ الصور والدرجة
+              </button>
             </div>
           </div>
         `);
@@ -3492,7 +3722,7 @@
       if (!sess) return;
 
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-        updateSessionStatusText(winId, "يمكنك اختيار صور أوراق الدفتر من الجهاز مباشرة");
+        updateSessionStatusText(winId, "يمكنك اختيار عدة صور للدفتر من الجهاز مباشرة");
         return;
       }
 
@@ -3509,9 +3739,9 @@
           video.style.display = "block";
         }
         const nextNum = sess.capturedPhotos.length + 1;
-        updateSessionStatusText(winId, `السكنر جاهز — ضع الورقة (${nextNum}) ثم اضغط مسح الورقة`);
+        updateSessionStatusText(winId, `الكاميرا جاهزة — التقط الصورة (${nextNum}) ثم استمر بإضافة صور أخرى`);
       } catch (_) {
-        updateSessionStatusText(winId, "يمكنك اختيار صور أوراق الدفتر من الجهاز مباشرة");
+        updateSessionStatusText(winId, "يمكنك اختيار عدة صور للدفتر من الجهاز مباشرة");
       }
     }
 
@@ -3529,21 +3759,21 @@
         video.style.display = "none";
         video.srcObject = null;
       }
-      if (!silent) updateSessionStatusText(winId, "تم إيقاف السكنر");
+      if (!silent) updateSessionStatusText(winId, "تم إيقاف الكاميرا");
     }
 
-    function enhanceScannedImageToDataUrl(sourceCanvas, maxWidth = 1400) {
+    function enhanceScannedImageToDataUrl(sourceCanvas, maxWidth = 1200) {
       const scale = Math.min(1, maxWidth / (sourceCanvas.width || maxWidth));
       const outCanvas = document.createElement("canvas");
       outCanvas.width = Math.max(1, Math.round((sourceCanvas.width || 1280) * scale));
       outCanvas.height = Math.max(1, Math.round((sourceCanvas.height || 720) * scale));
 
       const ctx = outCanvas.getContext("2d");
-      ctx.filter = "contrast(1.22) brightness(1.06) saturate(0.85)";
+      ctx.filter = "contrast(1.18) brightness(1.05)";
       ctx.drawImage(sourceCanvas, 0, 0, outCanvas.width, outCanvas.height);
       ctx.filter = "none";
 
-      return outCanvas.toDataURL("image/jpeg", 0.88);
+      return outCanvas.toDataURL("image/jpeg", 0.82);
     }
 
     function manualCaptureSessionPhoto(winId) {
@@ -3554,7 +3784,7 @@
       const video = document.getElementById(`video-${winId}`);
       const canvas = document.getElementById(`canvas-${winId}`);
       if (!video || !video.srcObject || !canvas) {
-        showToast("شغّل السكنر أو اختر صورة الورقة", "error");
+        showToast("شغّل الكاميرا أو اختر صوراً من الجهاز", "error");
         return;
       }
 
@@ -3565,10 +3795,9 @@
 
       const scannedDataUrl = enhanceScannedImageToDataUrl(canvas);
       sess.capturedPhotos.push(scannedDataUrl);
-      sess.pendingPdfPayload = null;
 
       const pageNum = sess.capturedPhotos.length;
-      const nextAlert = `تم مسح الورقة (${pageNum}) — انتقل للورقة (${pageNum + 1}) أو اضغط (اكتمال المسح)`;
+      const nextAlert = `تمت إضافة الصورة (${pageNum}) — يمكنك التقاط الصورة (${pageNum + 1}) أو الضغط على حفظ`;
       sess.statusMessage = nextAlert;
 
       renderScannerDock();
@@ -3580,9 +3809,8 @@
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos.splice(idx, 1);
-      sess.pendingPdfPayload = null;
       const nextNum = sess.capturedPhotos.length + 1;
-      sess.statusMessage = `تم حذف الورقة — جاهز لمسح الورقة (${nextNum})`;
+      sess.statusMessage = `تم حذف الصورة — جاهز لالتقاط الصورة (${nextNum})`;
       renderScannerDock();
     }
 
@@ -3591,8 +3819,7 @@
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos = [];
-      sess.pendingPdfPayload = null;
-      sess.statusMessage = "تم مسح الأوراق — جاهز لمسح الورقة (1)";
+      sess.statusMessage = "تم مسح الصور — جاهز لالتقاط الصورة (1)";
       renderScannerDock();
     }
 
@@ -3609,118 +3836,63 @@
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
 
-      const periodKey = sess.periodKey || "f1_m1";
-
-      if (files.length === 1 && files[0].type === "application/pdf") {
-        const file = files[0];
-        const reader = new FileReader();
-        reader.onload = () => {
-          sess.pendingPdfPayload = {
-            pdfDataUrl: reader.result,
-            pdfName: file.name || `warqa_${sess.subject}_${periodKey}.pdf`
-          };
-          sess.statusMessage = `تم تجهيز ملف PDF (${file.name}) — اكتب الدرجة ثم اضغط (حفظ)`;
-          renderScannerDock();
-          showToast("تم تجهيز ملف PDF — اضغط «حفظ» لإرساله إلى جدول الطالب");
-        };
-        reader.readAsDataURL(file);
-        event.target.value = "";
-        return;
-      }
-
+      let addedCount = 0;
       for (const file of files) {
         if (!file.type.startsWith("image/")) continue;
-        const dataUrl = await new Promise((resolve) => {
+        const rawDataUrl = await new Promise((resolve) => {
           const r = new FileReader();
           r.onload = () => resolve(r.result);
           r.readAsDataURL(file);
         });
-        sess.capturedPhotos.push(dataUrl);
+        const compressed = await compressImageDataUrl(rawDataUrl, 1200, 0.82);
+        sess.capturedPhotos.push(compressed);
+        addedCount++;
       }
 
-      sess.pendingPdfPayload = null;
-      const pageNum = sess.capturedPhotos.length;
-      const nextAlert = `تمت إضافة (${pageNum}) ورقة — اضغط (اكتمال المسح) ثم (حفظ)`;
-      sess.statusMessage = nextAlert;
-      renderScannerDock();
-      showToast(nextAlert);
+      if (addedCount > 0) {
+        const total = sess.capturedPhotos.length;
+        const msg = `تمت إضافة (${addedCount}) صورة — إجمالي صور الدفتر: ${total}`;
+        sess.statusMessage = msg;
+        renderScannerDock();
+        showToast(msg);
+      }
       event.target.value = "";
     }
 
-    async function compileSessionPhotosToPdf(winId) {
-      if (!canScanAndUploadPaperAsTeacher()) return;
-      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess) return;
-
-      if (sess.capturedPhotos.length === 0) {
-        showToast("امسح ورقة واحدة على الأقل قبل اكتمال المسح", "error");
-        return;
-      }
-
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        showToast("مكتبة PDF غير متاحة حالياً", "error");
-        return;
-      }
-
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const pdfPageW = pdf.internal.pageSize.getWidth();
-      const pdfPageH = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-
-      for (let i = 0; i < sess.capturedPhotos.length; i++) {
-        if (i > 0) pdf.addPage();
-        const imgProps = await getImageDimensions(sess.capturedPhotos[i]);
-        const maxW = pdfPageW - margin * 2;
-        const maxH = pdfPageH - margin * 2;
-        const imgAspect = imgProps.width / imgProps.height;
-        const boxAspect = maxW / maxH;
-
-        let drawW = maxW;
-        let drawH = maxH;
-        if (imgAspect > boxAspect) {
-          drawW = maxW;
-          drawH = maxW / imgAspect;
-        } else {
-          drawH = maxH;
-          drawW = maxH * imgAspect;
-        }
-
-        const x = (pdfPageW - drawW) / 2;
-        const y = (pdfPageH - drawH) / 2;
-        pdf.addImage(sess.capturedPhotos[i], "JPEG", x, y, drawW, drawH);
-      }
-
-      const pagesCount = sess.capturedPhotos.length;
-      const pdfDataUri = pdf.output("datauristring");
-      const periodKey = sess.periodKey || "f1_m1";
-
-      sess.pendingPdfPayload = {
-        pdfDataUrl: pdfDataUri,
-        pdfName: `warqa_${sess.subject.replace(/\s+/g, "_")}_${periodKey}_${pagesCount}_pages.pdf`
-      };
-      sess.statusMessage = `اكتمل المسح (${pagesCount} أوراق) بصيغة PDF — اكتب الدرجة واضغط (حفظ)`;
-
-      renderScannerDock();
-      showToast(`تم تحويل (${pagesCount}) أوراق إلى ملف PDF — اضغط «حفظ» لإرساله إلى جدول الطالب`);
+    function compressImageDataUrl(dataUrl, maxWidth = 1200, quality = 0.82) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || img.width || 1000;
+          const h = img.naturalHeight || img.height || 1400;
+          const scale = Math.min(1, maxWidth / w);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(w * scale));
+          canvas.height = Math.max(1, Math.round(h * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
-    async function saveScannerPaperAndScoreToStudentTable(winId) {
-      if (!canModifyScoreAsTeacher("حفظ الدرجة والدفتر")) return;
+    async function saveScannerImagesAndScoreToStudentTable(winId) {
+      if (!canModifyScoreAsTeacher("حفظ الصور والدرجة")) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
 
       const scoreInputEl = document.getElementById(`scanner-score-${winId}`);
       const rawScore = scoreInputEl ? scoreInputEl.value.trim() : String(sess.examScoreInput || "").trim();
       const periodKey = sess.periodKey || "f1_m1";
-
-      if (!sess.pendingPdfPayload && sess.capturedPhotos.length > 0) {
-        await compileSessionPhotosToPdf(winId);
-      }
+      const photosToSave = normalizeImagesList(sess.capturedPhotos);
 
       const payloadToSave = {};
-      if (sess.pendingPdfPayload) {
-        Object.assign(payloadToSave, sess.pendingPdfPayload);
+      if (photosToSave.length > 0) {
+        payloadToSave.images = photosToSave;
+        payloadToSave.hasPaper = true;
+        payloadToSave.photoCount = photosToSave.length;
       }
 
       let hasValidScore = false;
@@ -3734,8 +3906,8 @@
         hasValidScore = true;
       }
 
-      if (!sess.pendingPdfPayload && !hasValidScore) {
-        showToast("أدخل الدرجة أو أكمل مسح الدفتر قبل الحفظ", "error");
+      if (photosToSave.length === 0 && !hasValidScore) {
+        showToast("التقط صورة واحدة على الأقل أو أدخل الدرجة قبل الحفظ", "error");
         return;
       }
 
@@ -3743,117 +3915,150 @@
         clearScoreIfEmpty: !hasValidScore
       });
 
-      sess.capturedPhotos = [];
-      sess.pendingPdfPayload = null;
       sess.examScoreInput = hasValidScore ? String(payloadToSave.score) : "";
 
       refreshAllVisibleViewsAfterSync();
-      showToast(`تم حفظ الدفتر والدرجة في (${getPeriodLabel(periodKey)}) وأصبحا ظاهرين في جدول (${sess.studentName})`);
+      showToast(`تم حفظ (${photosToSave.length}) صورة والدرجة في (${getPeriodLabel(periodKey)}) لجدول (${sess.studentName})`);
       advanceToNextStudentAfterScan(sess);
     }
 
-    function getImageDimensions(dataUrl) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve({ width: img.naturalWidth || img.width || 1000, height: img.naturalHeight || img.height || 1400 });
-        img.onerror = () => resolve({ width: 1000, height: 1400 });
-        img.src = dataUrl;
-      });
-    }
-
-    function closePdfPreviewModal() {
-      const modal = document.getElementById("pdf-preview-modal");
-      const body = document.getElementById("pdf-preview-body");
+    function closePaperPreviewModal() {
+      const modal = document.getElementById("paper-preview-modal");
+      const body = document.getElementById("paper-preview-body");
+      currentPreviewContext = null;
       if (modal) modal.classList.remove("open");
       if (body) body.innerHTML = "";
     }
 
-    async function resolvePdfDataSrc(studentId, subject, periodKey) {
-      const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+    async function resolvePaperImagesList(studentId, subject, periodKey) {
+      const rec = findLatestPaperForSubject(studentId, subject, periodKey);
       const targetPeriod = rec ? rec.periodKey : periodKey;
-
-      if (!targetSrc && targetPeriod) {
-        const stored = await getPaperDataFromStore(studentId, subject, targetPeriod);
-        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
+      if (rec && rec.hasPaper === false && (!rec.images || rec.images.length === 0)) {
+        return { images: [], periodKey: targetPeriod };
       }
-      return { src: targetSrc, rec };
+      let imgs = normalizeImagesList(rec?.images);
+
+      if (imgs.length === 0 && targetPeriod) {
+        imgs = await getPaperImagesFromStore(studentId, subject, targetPeriod);
+      }
+      return { images: imgs, periodKey: targetPeriod };
     }
 
-    async function previewPdf(studentId, encodedSubject, periodKey = null) {
+    async function previewPaperImages(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) {
         showToast("يرجى تسجيل الدخول أولاً", "error");
         return;
       }
       const subject = decodeURIComponent(encodedSubject);
-      const { src, rec } = await resolvePdfDataSrc(studentId, subject, periodKey);
+      const { images, periodKey: effectivePeriod } = await resolvePaperImagesList(studentId, subject, periodKey);
 
-      if (!src) {
-        showToast("لم يتم العثور على ملف PDF في هذا المتصفح — أعد رفع الملف ثم اضغط حفظ", "error");
+      if (!images || images.length === 0) {
+        showToast("لا توجد صور محفوظة لهذا الدفتر حالياً", "error");
         return;
       }
 
-      const effectivePeriod = rec ? rec.periodKey : periodKey;
+      currentPreviewContext = { studentId, subject, periodKey: effectivePeriod };
 
-      const modal = document.getElementById("pdf-preview-modal");
-      const titleEl = document.getElementById("pdf-preview-title");
-      const bodyEl = document.getElementById("pdf-preview-body");
-      const dlBtn = document.getElementById("pdf-preview-download-btn");
-      const prBtn = document.getElementById("pdf-preview-print-btn");
+      const modal = document.getElementById("paper-preview-modal");
+      const titleEl = document.getElementById("paper-preview-title");
+      const countEl = document.getElementById("paper-preview-count");
+      const actionsEl = document.getElementById("paper-preview-actions");
+      const bodyEl = document.getElementById("paper-preview-body");
 
       if (titleEl) {
         titleEl.textContent = `${subject} — ${getPeriodLabel(effectivePeriod)}`;
       }
-      if (dlBtn) {
-        dlBtn.onclick = () => downloadPdf(studentId, encodedSubject, effectivePeriod);
+      if (countEl) {
+        countEl.textContent = `${images.length} ${images.length === 1 ? "صورة" : "صور"}`;
       }
-      if (prBtn) {
-        prBtn.onclick = () => printSingleStudentPdf(studentId, encodedSubject, effectivePeriod);
+      if (actionsEl) {
+        actionsEl.innerHTML = `
+          ${isTeacherUnlocked && teacherSessionToken ? `
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePaperFileCompletely('${studentId}','${encodeURIComponent(subject)}','${effectivePeriod}', true)">حذف الملف</button>
+          ` : ""}
+          <button type="button" class="btn btn-indigo btn-sm" onclick="printPaperGallery()">طباعة الصور</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePaperPreviewModal()">إغلاق</button>
+        `;
       }
       if (bodyEl) {
-        bodyEl.innerHTML = `<iframe src="${src}" title="معاينة PDF"></iframe>`;
+        bodyEl.innerHTML = `
+          <div class="paper-gallery-grid">
+            ${images.map((src, index) => `
+              <div class="paper-sheet-card">
+                <div class="paper-sheet-caption">
+                  <span>صفحة ${index + 1} من ${images.length}</span>
+                  <div class="actions-row">
+                    <a href="${src}" download="warqa_${subject}_${effectivePeriod}_${index + 1}.jpg" class="btn btn-outline btn-sm">حفظ الصورة</a>
+                    ${isTeacherUnlocked && teacherSessionToken ? `
+                      <button type="button" class="btn btn-danger btn-sm" onclick="deleteSinglePageFromPaperFile('${studentId}','${encodeURIComponent(subject)}','${effectivePeriod}', ${index})">حذف الصفحة</button>
+                    ` : ""}
+                  </div>
+                </div>
+                <img src="${src}" alt="صفحة ${index + 1}" />
+              </div>
+            `).join("")}
+          </div>
+        `;
       }
       if (modal) modal.classList.add("open");
     }
 
-    async function printSingleStudentPdf(studentId, encodedSubject, periodKey = null) {
+    async function printPaperImagesDirect(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
-      const { src } = await resolvePdfDataSrc(studentId, subject, periodKey);
-      if (!src) return;
+      const { images, periodKey: effectivePeriod } = await resolvePaperImagesList(studentId, subject, periodKey);
+      if (!images || images.length === 0) {
+        showToast("لا توجد صور للطباعة", "error");
+        return;
+      }
 
       const win = window.open("", "_blank");
       if (!win) {
         showToast("يرجى السماح بفتح النوافذ المنبثقة للطباعة", "error");
         return;
       }
+      const imgsHtml = images.map((src, i) => `
+        <div style="page-break-after:always;text-align:center;margin-bottom:16px;">
+          <div style="font-weight:bold;margin-bottom:8px;">${subject} — ${getPeriodLabel(effectivePeriod)} — صفحة ${i + 1}</div>
+          <img src="${src}" style="max-width:100%;max-height:90vh;object-fit:contain;" />
+        </div>
+      `).join("");
+
       win.document.write(`
         <html dir="rtl" lang="ar">
           <head><meta charset="utf-8" /><title>${subject}</title></head>
-          <body style="margin:0;">
-            <iframe src="${src}" style="width:100%;height:100vh;border:0;" onload="setTimeout(function(){ window.print(); }, 450);"></iframe>
+          <body style="font-family:'Cairo',Arial,sans-serif;direction:rtl;">
+            ${imgsHtml}
+            <script>window.onload=function(){ setTimeout(function(){ window.print(); }, 350); };<\/script>
           </body>
         </html>
       `);
       win.document.close();
     }
 
-    async function downloadPdf(studentId, encodedSubject, periodKey = null) {
-      if (!canViewStudentPaper(studentId)) return;
-      const subject = decodeURIComponent(encodedSubject);
-      const { src, rec } = await resolvePdfDataSrc(studentId, subject, periodKey);
+    function printPaperGallery() {
+      const bodyEl = document.getElementById("paper-preview-body");
+      if (!bodyEl) return;
+      const imgs = Array.from(bodyEl.querySelectorAll("img"));
+      if (imgs.length === 0) return;
 
-      if (!src) {
-        showToast("الملف غير متوفر للتنزيل في هذا المتصفح", "error");
-        return;
-      }
-
-      const a = document.createElement("a");
-      a.href = src;
-      a.download = (rec && rec.pdfName) || `warqa_${subject}_${rec ? rec.periodKey : "file"}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      const win = window.open("", "_blank");
+      if (!win) return;
+      win.document.write(`
+        <html dir="rtl" lang="ar">
+          <head><meta charset="utf-8" /></head>
+          <body style="font-family:'Cairo',Arial,sans-serif;direction:rtl;">
+            ${imgs.map((img, i) => `
+              <div style="page-break-after:always;text-align:center;margin-bottom:16px;">
+                <div style="font-weight:bold;margin-bottom:8px;">صفحة ${i + 1}</div>
+                <img src="${img.src}" style="max-width:100%;max-height:90vh;object-fit:contain;" />
+              </div>
+            `).join("")}
+            <script>window.onload=function(){ setTimeout(function(){ window.print(); }, 350); };<\/script>
+          </body>
+        </html>
+      `);
+      win.document.close();
     }
 
     function buildStrictRtlWordHtml(titleText, tableHtml) {
@@ -4005,3 +4210,5 @@
   </script>
 </body>
 </html>
+
+هل تحتاج إلى إضافة زر لحذف جميع ملفات الدفتر لمادة أو شعبة كاملة دفعة واحدة، أم أن الحذف الفردي لكل طالب وملف مناسب لك؟
