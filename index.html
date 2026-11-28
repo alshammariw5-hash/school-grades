@@ -1268,6 +1268,7 @@
 
     const STORAGE_KEY_STUDENTS = "hs_system_students_v2";
     const STORAGE_KEY_GRADES = "hs_system_grades_v5";
+    const STORAGE_KEY_DELETED_IDS = "hs_system_deleted_student_ids_v1";
     const STORAGE_KEY_SAVED_LOGIN = "hs_system_saved_student_login_v2";
     const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v3";
     const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
@@ -1275,6 +1276,7 @@
 
     let students = [];
     let gradesData = {};
+    let deletedStudentIds = new Set();
     let cloudSyncEnabled = true;
     let isTeacherUnlocked = false;
     let teacherSessionToken = null;
@@ -1284,12 +1286,50 @@
     let lockedStudentSession = null;
     let studentAuthMode = "login";
     let realtimeSource = null;
+    let gradesRealtimeSource = null;
     let pollSyncTimer = null;
     let currentActiveView = "student";
     let viewHistoryStack = ["student"];
     let confirmModalResolver = null;
 
     const activeScannerSessions = new Map();
+
+    function loadDeletedStudentIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DELETED_IDS);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) deletedStudentIds = new Set(arr.map(String));
+        }
+      } catch (_) {}
+    }
+
+    function persistDeletedStudentIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DELETED_IDS, JSON.stringify(Array.from(deletedStudentIds)));
+      } catch (_) {}
+    }
+
+    function markStudentIdsDeleted(ids) {
+      ids.forEach(id => {
+        if (id !== undefined && id !== null && String(id).trim() !== "") {
+          deletedStudentIds.add(String(id));
+        }
+      });
+      persistDeletedStudentIds();
+    }
+
+    function unmarkStudentIdDeleted(id) {
+      if (id !== undefined && id !== null) {
+        deletedStudentIds.delete(String(id));
+        persistDeletedStudentIds();
+      }
+    }
+
+    function clearAllDeletedStudentMarks() {
+      deletedStudentIds.clear();
+      persistDeletedStudentIds();
+    }
 
     function getPeriodLabel(periodKey) {
       const found = EXAM_PERIOD_OPTIONS.find(p => p.key === periodKey);
@@ -1653,7 +1693,9 @@
     }
 
     function persistStudents() {
-      students = sortStudentsAlphabetically(students);
+      students = sortStudentsAlphabetically(
+        students.filter(s => s && s.name && !deletedStudentIds.has(String(s.id)))
+      );
       try { localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students)); } catch (_) {}
     }
 
@@ -1739,6 +1781,7 @@
       const name = extractStudentNameAny(rawSource);
       if (name) {
         const id = String(rawSource.id || fallbackId || ("stu-" + normalizeText(name).replace(/\s+/g, "-")));
+        if (deletedStudentIds.has(id)) return;
         const prev = map.get(id);
         const merged = {
           id,
@@ -1753,6 +1796,7 @@
 
       Object.entries(rawSource).forEach(([key, val]) => {
         if (["grades", "attendance", "classes", "subjects", "settings"].includes(key)) return;
+        if (deletedStudentIds.has(String(key))) return;
         if (val && typeof val === "object") mergeStudentsIntoMap(map, val, key);
       });
     }
@@ -1760,6 +1804,7 @@
     function mergeGradesIntoObject(targetGrades, rawGrades) {
       if (!rawGrades || typeof rawGrades !== "object") return;
       Object.entries(rawGrades).forEach(([stuId, stuSubjects]) => {
+        if (deletedStudentIds.has(String(stuId))) return;
         if (!stuSubjects || typeof stuSubjects !== "object") return;
         if (!targetGrades[stuId]) targetGrades[stuId] = {};
 
@@ -1782,16 +1827,22 @@
     }
 
     function refreshAllVisibleViewsAfterSync() {
-      students = sortStudentsAlphabetically(students);
+      students = sortStudentsAlphabetically(
+        students.filter(s => s && s.name && !deletedStudentIds.has(String(s.id)))
+      );
       renderGradesSectionsDirectory();
       if (isTeacherUnlocked && teacherSessionToken) {
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
       }
       if (lockedStudentSession) {
-        const updatedStu = students.find(s => s.id === lockedStudentSession.id) || lockedStudentSession;
-        lockedStudentSession = updatedStu;
-        renderStudentResultTable(updatedStu);
+        const updatedStu = students.find(s => s.id === lockedStudentSession.id);
+        if (!updatedStu) {
+          logoutStudentSession();
+        } else {
+          lockedStudentSession = updatedStu;
+          renderStudentResultTable(updatedStu);
+        }
       }
     }
 
@@ -1800,7 +1851,9 @@
         const mergedStudentsMap = new Map();
 
         students.forEach(s => {
-          if (s && s.name) mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+          if (s && s.name && !deletedStudentIds.has(String(s.id))) {
+            mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+          }
         });
 
         try {
@@ -1809,7 +1862,9 @@
             const parsedLocal = JSON.parse(localRaw);
             if (Array.isArray(parsedLocal)) {
               parsedLocal.forEach(s => {
-                if (s && s.name) mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+                if (s && s.name && !deletedStudentIds.has(String(s.id))) {
+                  mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+                }
               });
             }
           }
@@ -1821,19 +1876,29 @@
           fbGet("/").catch(() => null)
         ]);
 
-        if (fbStudents) mergeStudentsIntoMap(mergedStudentsMap, fbStudents);
-        if (fbRoot) {
+        if (fbStudents && typeof fbStudents === "object") {
+          const fbIds = new Set(Object.keys(fbStudents));
+          Array.from(mergedStudentsMap.keys()).forEach(existingId => {
+            if (!fbIds.has(existingId)) {
+              mergedStudentsMap.delete(existingId);
+            }
+          });
+          mergeStudentsIntoMap(mergedStudentsMap, fbStudents);
+        } else if (fbStudents === null) {
+          mergedStudentsMap.clear();
+        }
+
+        if (fbRoot && typeof fbRoot === "object") {
           ["students_list", "roster", "records", "grades_students"].forEach(legacyKey => {
             if (fbRoot[legacyKey]) mergeStudentsIntoMap(mergedStudentsMap, fbRoot[legacyKey]);
           });
-          if (fbRoot.students) mergeStudentsIntoMap(mergedStudentsMap, fbRoot.students);
         }
 
         const finalStudents = sortStudentsAlphabetically(Array.from(mergedStudentsMap.values()));
 
         const fbStudentIds = new Set(Object.keys(fbStudents && typeof fbStudents === "object" ? fbStudents : {}));
         for (const st of finalStudents) {
-          if (!fbStudentIds.has(String(st.id))) {
+          if (!fbStudentIds.has(String(st.id)) && !deletedStudentIds.has(String(st.id))) {
             await fbPut(`/students/${encodeURIComponent(st.id)}`, st).catch(() => {});
           }
         }
@@ -1842,12 +1907,14 @@
         persistStudents();
 
         const rebuiltGrades = {};
-        Object.keys(gradesData || {}).forEach(stuId => {
-          rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
-        });
-        if (fbGrades) {
+        if (fbGrades && typeof fbGrades === "object") {
           mergeGradesIntoObject(rebuiltGrades, fbGrades);
         }
+        Object.keys(gradesData || {}).forEach(stuId => {
+          if (!deletedStudentIds.has(String(stuId)) && students.some(s => String(s.id) === String(stuId)) && !rebuiltGrades[stuId]) {
+            rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
+          }
+        });
 
         gradesData = rebuiltGrades;
         persistGrades();
@@ -1869,6 +1936,10 @@
           realtimeSource.close();
           realtimeSource = null;
         }
+        if (gradesRealtimeSource) {
+          gradesRealtimeSource.close();
+          gradesRealtimeSource = null;
+        }
         if (typeof EventSource !== "undefined") {
           const es = new EventSource(`${FIREBASE_DB_URL}/students.json`);
           realtimeSource = es;
@@ -1882,12 +1953,22 @@
           es.onerror = () => {
             updateSyncBadge(false);
           };
+
+          const ges = new EventSource(`${FIREBASE_DB_URL}/grades.json`);
+          gradesRealtimeSource = ges;
+          ges.addEventListener("put", () => {
+            syncFromFirebase(true);
+          });
+          ges.addEventListener("patch", () => {
+            syncFromFirebase(true);
+          });
         }
       } catch (_) {}
 
       window.addEventListener("storage", (event) => {
-        if (event.key === STORAGE_KEY_STUDENTS || event.key === STORAGE_KEY_GRADES) {
+        if (event.key === STORAGE_KEY_STUDENTS || event.key === STORAGE_KEY_GRADES || event.key === STORAGE_KEY_DELETED_IDS) {
           try {
+            loadDeletedStudentIds();
             const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
             const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
             if (rawStu) students = sortStudentsAlphabetically(JSON.parse(rawStu));
@@ -1903,10 +1984,11 @@
       });
 
       clearInterval(pollSyncTimer);
-      pollSyncTimer = setInterval(() => syncFromFirebase(true), 4000);
+      pollSyncTimer = setInterval(() => syncFromFirebase(true), 3500);
     }
 
     async function upsertStudentToCloud(student) {
+      unmarkStudentIdDeleted(student.id);
       try {
         await fbPut(`/students/${encodeURIComponent(student.id)}`, student);
         updateSyncBadge(true);
@@ -1920,12 +2002,34 @@
 
     async function deleteStudentFromCloud(studentId) {
       if (!canModifyScoreAsTeacher("حذف طالب")) return;
+      markStudentIdsDeleted([studentId]);
       try {
         await Promise.all([
           fbDelete(`/students/${encodeURIComponent(studentId)}`),
           fbDelete(`/grades/${encodeURIComponent(studentId)}`)
         ]);
-      } catch (_) {}
+        updateSyncBadge(true);
+      } catch (_) {
+        updateSyncBadge(false);
+      }
+    }
+
+    async function deleteSectionStudentsFromCloud(sectionStudentIds) {
+      if (!canModifyScoreAsTeacher("حذف طلاب الشعبة")) return;
+      markStudentIdsDeleted(sectionStudentIds);
+      try {
+        await Promise.all(
+          sectionStudentIds.map(id =>
+            Promise.all([
+              fbDelete(`/students/${encodeURIComponent(id)}`),
+              fbDelete(`/grades/${encodeURIComponent(id)}`)
+            ])
+          )
+        );
+        updateSyncBadge(true);
+      } catch (_) {
+        updateSyncBadge(false);
+      }
     }
 
     async function deleteAllStudentsFromCloud() {
@@ -1935,7 +2039,10 @@
           fbDelete("/students"),
           fbDelete("/grades")
         ]);
-      } catch (_) {}
+        updateSyncBadge(true);
+      } catch (_) {
+        updateSyncBadge(false);
+      }
     }
 
     async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj) {
@@ -1980,6 +2087,7 @@
 
     async function loadInitialData() {
       initDefaultCredentialsOnce();
+      loadDeletedStudentIds();
       initScreenZoom();
       setStudentAuthMode("login");
 
@@ -1991,7 +2099,11 @@
       } catch (_) {}
 
       if (rawStu) {
-        try { students = sortStudentsAlphabetically(JSON.parse(rawStu)); } catch (_) { students = []; }
+        try {
+          students = sortStudentsAlphabetically(
+            JSON.parse(rawStu).filter(s => s && s.name && !deletedStudentIds.has(String(s.id)))
+          );
+        } catch (_) { students = []; }
       } else {
         students = sortStudentsAlphabetically([
           { id: "stu-1", name: "مصطفى أحمد محمود", code: "101", grade: "الأول", section: "أ" },
@@ -2000,7 +2112,7 @@
           { id: "stu-4", name: "مريم خالد إبراهيم", code: "104", grade: "الرابع العلمي", section: "ج" },
           { id: "stu-5", name: "حيدر جاسم محمد", code: "105", grade: "الخامس العلمي", section: "أ" },
           { id: "stu-6", name: "نور الهدى طارق", code: "106", grade: "السادس العلمي", section: "ب" }
-        ]);
+        ].filter(s => !deletedStudentIds.has(String(s.id))));
         persistStudents();
       }
 
@@ -2151,6 +2263,7 @@
         lockedEnrollment: true
       };
 
+      unmarkStudentIdDeleted(newStudent.id);
       students.push(newStudent);
       persistStudents();
       await upsertStudentToCloud(newStudent);
@@ -2473,6 +2586,7 @@
         section,
         lockedEnrollment: true
       };
+      unmarkStudentIdDeleted(newStu.id);
       students.push(newStu);
       persistStudents();
       await upsertStudentToCloud(newStu);
@@ -2535,59 +2649,91 @@
 
     async function deleteSingleStudent(studentId) {
       if (!canModifyScoreAsTeacher("حذف طالب")) return;
-      const ok = await askConfirmationModal("تأكيد حذف الطالب؟");
+      const targetStu = students.find(s => String(s.id) === String(studentId));
+      const ok = await askConfirmationModal(
+        targetStu
+          ? `تأكيد حذف الطالب (${targetStu.name}) من (${targetStu.grade} — شعبة ${targetStu.section})؟`
+          : "تأكيد حذف الطالب؟"
+      );
       if (!ok) return;
-      students = students.filter(s => s.id !== studentId);
+
+      markStudentIdsDeleted([studentId]);
+      students = students.filter(s => String(s.id) !== String(studentId));
       delete gradesData[studentId];
       persistStudents();
       persistGrades();
-      await deleteStudentFromCloud(studentId);
+
+      if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) {
+        logoutStudentSession();
+      }
+
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم حذف الطالب");
+      showToast("تم الحذف الفوري");
+
+      await deleteStudentFromCloud(studentId);
     }
 
     async function deleteCurrentSectionStudents() {
       if (!canModifyScoreAsTeacher("حذف طلاب الشعبة")) return;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
-      const ok = await askConfirmationModal("تأكيد حذف طلاب الشعبة؟");
+
+      const sectionMatches = students.filter(s => s.grade === grade && s.section === section);
+      if (sectionMatches.length === 0) {
+        showToast(`لا يوجد طلاب لحذفهم في ${grade} — شعبة ${section}`, "error");
+        return;
+      }
+
+      const ok = await askConfirmationModal(
+        `تأكيد حذف طلاب (${grade} — شعبة ${section}) فقط؟ لن يتأثر أي صف أو شعبة أخرى.`
+      );
       if (!ok) return;
 
-      const remaining = [];
-      const removedIds = [];
-      students.forEach(s => {
-        if (s.grade === grade && s.section === section) {
-          delete gradesData[s.id];
-          removedIds.push(s.id);
-        } else {
-          remaining.push(s);
-        }
+      const sectionIds = sectionMatches.map(s => String(s.id));
+      const sectionIdSet = new Set(sectionIds);
+
+      markStudentIdsDeleted(sectionIds);
+      students = students.filter(s => !(s.grade === grade && s.section === section));
+      sectionIds.forEach(id => {
+        delete gradesData[id];
       });
-      students = remaining;
+
       persistStudents();
       persistGrades();
-      await Promise.all(removedIds.map(id => deleteStudentFromCloud(id)));
+
+      if (lockedStudentSession && sectionIdSet.has(String(lockedStudentSession.id))) {
+        logoutStudentSession();
+      }
+
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم حذف طلاب الشعبة");
+      showToast(`تم حذف طلاب (${grade} — شعبة ${section}) فقط بشكل لحظي`);
+
+      await deleteSectionStudentsFromCloud(sectionIds);
     }
 
     async function deleteAllStudents() {
       if (!canModifyScoreAsTeacher("حذف جميع الطلاب")) return;
-      const ok = await askConfirmationModal("تأكيد حذف جميع الطلاب؟");
+      const ok = await askConfirmationModal("تأكيد حذف جميع الطلاب من جميع الصفوف والشعب؟");
       if (!ok) return;
+
+      const allIds = students.map(s => String(s.id));
+      markStudentIdsDeleted(allIds);
       students = [];
       gradesData = {};
       persistStudents();
       persistGrades();
-      await deleteAllStudentsFromCloud();
+      logoutStudentSession();
+
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم حذف جميع الطلاب");
+      showToast("تم حذف جميع الطلاب بشكل لحظي");
+
+      await deleteAllStudentsFromCloud();
     }
 
     function renderStudentsManagementTable() {
@@ -3212,6 +3358,7 @@
         try {
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.students)) {
+            clearAllDeletedStudentMarks();
             students = sortStudentsAlphabetically(data.students);
             persistStudents();
             for (const st of students) {
