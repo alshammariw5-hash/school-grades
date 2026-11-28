@@ -1,3 +1,8 @@
+تم تعديل النظام بحيث يكون زر «حفظ» واضحاً ومباشراً في جميع مراحل إضافة الدرجة ورفع الدفتر الممسوح، بحيث لا تُثبت الدرجة أو الدفتر وتُرحّلان إلى جدول الطالب إلا عند الضغط على زر الحفظ، مع إبقاء إمكانية التعديل السريع بحرية قبل الحفظ.
+ما الذي تم تعديله؟
+ * عدم الحفظ التلقائي قبل الضغط على «حفظ»: أُلغي الحفظ الفوري عند مجرد تغيير رقم الدرجة في الخلية (onchange)، وأصبح إدخال الدرجة يُحدّث المجاميع في جدول الأستاذ مؤقتاً لحين الضغط على زر «حفظ الدرجات» أو زر «حفظ» المخصص للصف.
+ * زر «حفظ» عند اكتمال المسح وكتابة الدرجة داخل نافذة السكنر: أُضيف حقل إدخال درجة الدفتر مباشرةً مع زر «حفظ الدفتر والدرجة في جدول الطالب» داخل كل نافذة سكنر، وعند الضغط عليه يتم إرفاق ملف PDF وترحيل الدرجة إن وُجدت وحفظهما في Firebase وتحديث جدول الطالب فوراً ليراها.
+ * زر «حفظ» في كل صف بجدول الشعبة: أُضيف زر «حفظ» مباشر في عمود الإجراءات لكل طالب لتأكيد وحفظ درجات ذلك الطالب تحديداً ورفعها إلى جدوله في أي لحظة.
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -722,6 +727,35 @@
       margin-bottom: 4px;
     }
 
+    .scanner-score-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fbff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scanner-score-box label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .scanner-score-input {
+      width: 110px;
+      padding: 6px 8px;
+      text-align: center;
+      direction: ltr;
+      font-weight: 900;
+      background: #ffffff;
+    }
+
     .scanner-video {
       width: 100%;
       max-height: 300px;
@@ -1276,6 +1310,7 @@
 
     let students = [];
     let gradesData = {};
+    let draftGradesData = {};
     let deletedStudentIds = new Set();
     let cloudSyncEnabled = true;
     let isTeacherUnlocked = false;
@@ -1293,6 +1328,57 @@
     let confirmModalResolver = null;
 
     const activeScannerSessions = new Map();
+
+    function ensureDraftSubject(studentId, subject) {
+      if (!draftGradesData[studentId]) draftGradesData[studentId] = {};
+      if (!draftGradesData[studentId][subject]) {
+        const savedSub = (gradesData[studentId] && gradesData[studentId][subject]) || {};
+        draftGradesData[studentId][subject] = JSON.parse(JSON.stringify(savedSub));
+      }
+      return draftGradesData[studentId][subject];
+    }
+
+    function clearDraftForStudentSubject(studentId, subject) {
+      if (draftGradesData[studentId] && draftGradesData[studentId][subject]) {
+        delete draftGradesData[studentId][subject];
+      }
+    }
+
+    function deduplicateExclusiveStudents(list) {
+      const seenNames = new Map();
+      const seenCodes = new Set();
+      const uniqueList = [];
+
+      for (const item of list) {
+        if (!item || !item.name) continue;
+        const id = String(item.id || "").trim();
+        if (!id || deletedStudentIds.has(id)) continue;
+
+        const normName = normalizeText(item.name);
+        const normCode = String(item.code || "").trim();
+
+        if (!normName || !normCode) continue;
+        if (seenNames.has(normName)) continue;
+        if (seenCodes.has(normCode)) continue;
+
+        const cleanGrade = GRADES.includes(item.grade) ? item.grade : extractGradeAny(item);
+        const cleanSection = SECTIONS.includes(item.section) ? item.section : extractSectionAny(item);
+
+        seenNames.set(normName, id);
+        seenCodes.add(normCode);
+
+        uniqueList.push({
+          id,
+          name: String(item.name).trim(),
+          code: normCode,
+          grade: cleanGrade,
+          section: cleanSection,
+          lockedEnrollment: true
+        });
+      }
+
+      return sortStudentsAlphabetically(uniqueList);
+    }
 
     function loadDeletedStudentIds() {
       try {
@@ -1616,11 +1702,15 @@
       showToast("تمت إعادة التعيين إلى W و A");
     }
 
-    function getNumericScore(subObj, key) {
-      const val = subObj?.[key]?.score;
+    function getNumericScoreFromSource(sourceObj, key) {
+      const val = sourceObj?.[key]?.score;
       if (val === undefined || val === null || String(val).trim() === "") return null;
       const num = Number(val);
       return Number.isNaN(num) ? null : num;
+    }
+
+    function getNumericScore(subObj, key) {
+      return getNumericScoreFromSource(subObj, key);
     }
 
     function computeTopTwoMonthsAverage(scoresArr) {
@@ -1631,25 +1721,24 @@
       return Number(((sortedDesc[0] + sortedDesc[1]) / 2).toFixed(1));
     }
 
-    function computeSubjectSummary(studentId, subject) {
-      const subObj = (gradesData[studentId] || {})[subject] || {};
-
-      const f1MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScore(subObj, k)));
-      const manualF1Term = getNumericScore(subObj, "f1_term");
+    function computeSummaryFromSubObj(subObj) {
+      const safeSub = subObj || {};
+      const f1MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScoreFromSource(safeSub, k)));
+      const manualF1Term = getNumericScoreFromSource(safeSub, "f1_term");
       const f1TermVal = manualF1Term !== null ? manualF1Term : f1MonthsAvg;
 
-      const midExamVal = getNumericScore(subObj, "mid_exam");
+      const midExamVal = getNumericScoreFromSource(safeSub, "mid_exam");
 
-      const f2MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScore(subObj, k)));
-      const manualF2Term = getNumericScore(subObj, "f2_term");
+      const f2MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScoreFromSource(safeSub, k)));
+      const manualF2Term = getNumericScoreFromSource(safeSub, "f2_term");
       const f2TermVal = manualF2Term !== null ? manualF2Term : f2MonthsAvg;
 
-      const manualEffort = getNumericScore(subObj, "annual_effort");
+      const manualEffort = getNumericScoreFromSource(safeSub, "annual_effort");
       const effortCandidates = [f1TermVal, midExamVal, f2TermVal].filter(v => v !== null);
       const autoEffort = effortCandidates.length > 0 ? computeTopTwoMonthsAverage(effortCandidates) : null;
       const annualEffortVal = manualEffort !== null ? manualEffort : autoEffort;
 
-      const finalExamVal = getNumericScore(subObj, "final_exam");
+      const finalExamVal = getNumericScoreFromSource(safeSub, "final_exam");
       const yearCandidates = [annualEffortVal, finalExamVal].filter(v => v !== null);
       const finalGradeVal = yearCandidates.length > 0
         ? (yearCandidates.length >= 2
@@ -1665,6 +1754,17 @@
         finalExamDisplay: finalExamVal !== null ? finalExamVal : "",
         finalGradeDisplay: finalGradeVal !== null ? finalGradeVal : ""
       };
+    }
+
+    function computeSubjectSummary(studentId, subject) {
+      const subObj = (gradesData[studentId] || {})[subject] || {};
+      return computeSummaryFromSubObj(subObj);
+    }
+
+    function computeTeacherPreviewSummary(studentId, subject) {
+      const draftSub = draftGradesData[studentId]?.[subject];
+      const savedSub = (gradesData[studentId] || {})[subject] || {};
+      return computeSummaryFromSubObj(draftSub || savedSub);
     }
 
     async function copyPortalLinkOneClick() {
@@ -1693,9 +1793,7 @@
     }
 
     function persistStudents() {
-      students = sortStudentsAlphabetically(
-        students.filter(s => s && s.name && !deletedStudentIds.has(String(s.id)))
-      );
+      students = deduplicateExclusiveStudents(students);
       try { localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students)); } catch (_) {}
     }
 
@@ -1788,7 +1886,8 @@
           name,
           code: extractStudentCodeAny(rawSource, prev?.code || id),
           grade: rawSource.grade || rawSource.grade_level ? extractGradeAny(rawSource) : (prev?.grade || GRADES[0]),
-          section: rawSource.section || rawSource.الشعبة ? extractSectionAny(rawSource) : (prev?.section || SECTIONS[0])
+          section: rawSource.section || rawSource.الشعبة ? extractSectionAny(rawSource) : (prev?.section || SECTIONS[0]),
+          lockedEnrollment: true
         };
         map.set(id, merged);
         return;
@@ -1827,9 +1926,7 @@
     }
 
     function refreshAllVisibleViewsAfterSync() {
-      students = sortStudentsAlphabetically(
-        students.filter(s => s && s.name && !deletedStudentIds.has(String(s.id)))
-      );
+      students = deduplicateExclusiveStudents(students);
       renderGradesSectionsDirectory();
       if (isTeacherUnlocked && teacherSessionToken) {
         renderTeacherGradeSheet();
@@ -1852,7 +1949,7 @@
 
         students.forEach(s => {
           if (s && s.name && !deletedStudentIds.has(String(s.id))) {
-            mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+            mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id), lockedEnrollment: true });
           }
         });
 
@@ -1863,7 +1960,7 @@
             if (Array.isArray(parsedLocal)) {
               parsedLocal.forEach(s => {
                 if (s && s.name && !deletedStudentIds.has(String(s.id))) {
-                  mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id) });
+                  mergedStudentsMap.set(String(s.id), { ...s, id: String(s.id), lockedEnrollment: true });
                 }
               });
             }
@@ -1894,7 +1991,7 @@
           });
         }
 
-        const finalStudents = sortStudentsAlphabetically(Array.from(mergedStudentsMap.values()));
+        const finalStudents = deduplicateExclusiveStudents(Array.from(mergedStudentsMap.values()));
 
         const fbStudentIds = new Set(Object.keys(fbStudents && typeof fbStudents === "object" ? fbStudents : {}));
         for (const st of finalStudents) {
@@ -1971,7 +2068,7 @@
             loadDeletedStudentIds();
             const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
             const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
-            if (rawStu) students = sortStudentsAlphabetically(JSON.parse(rawStu));
+            if (rawStu) students = deduplicateExclusiveStudents(JSON.parse(rawStu));
             if (rawGrd) gradesData = JSON.parse(rawGrd);
             refreshAllVisibleViewsAfterSync();
           } catch (_) {}
@@ -1989,8 +2086,16 @@
 
     async function upsertStudentToCloud(student) {
       unmarkStudentIdDeleted(student.id);
+      const cleanRecord = {
+        id: String(student.id),
+        name: String(student.name).trim(),
+        code: String(student.code).trim(),
+        grade: student.grade,
+        section: student.section,
+        lockedEnrollment: true
+      };
       try {
-        await fbPut(`/students/${encodeURIComponent(student.id)}`, student);
+        await fbPut(`/students/${encodeURIComponent(cleanRecord.id)}`, cleanRecord);
         updateSyncBadge(true);
         return true;
       } catch (err) {
@@ -2045,7 +2150,7 @@
       }
     }
 
-    async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj) {
+    async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj, options = {}) {
       const hasScoreChange = Object.prototype.hasOwnProperty.call(cellObj, "score");
       const hasPaperChange = Object.prototype.hasOwnProperty.call(cellObj, "pdfUrl") || Object.prototype.hasOwnProperty.call(cellObj, "pdfDataUrl");
 
@@ -2056,31 +2161,38 @@
       if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
       if (!gradesData[studentId][subject][periodKey]) gradesData[studentId][subject][periodKey] = {};
 
-      gradesData[studentId][subject][periodKey] = {
+      const nextCell = {
         ...gradesData[studentId][subject][periodKey],
         ...cellObj,
         updatedByRole: "teacher",
         updatedAt: new Date().toISOString()
       };
+
+      if (options.clearScoreIfEmpty && (cellObj.score === undefined || cellObj.score === null || String(cellObj.score).trim() === "")) {
+        delete nextCell.score;
+      }
+
+      gradesData[studentId][subject][periodKey] = nextCell;
       persistGrades();
 
       if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) {
         renderStudentResultTable(lockedStudentSession);
       }
 
-      try {
-        const currentCell = gradesData[studentId][subject][periodKey];
-        const cloudCell = { ...currentCell };
-        if (cloudCell.pdfDataUrl && String(cloudCell.pdfDataUrl).length > 500000) {
-          delete cloudCell.pdfDataUrl;
+      if (!options.deferCloudPut) {
+        try {
+          const cloudCell = { ...nextCell };
+          if (cloudCell.pdfDataUrl && String(cloudCell.pdfDataUrl).length > 500000) {
+            delete cloudCell.pdfDataUrl;
+          }
+          await fbPut(
+            `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}`,
+            cloudCell
+          );
+          updateSyncBadge(true);
+        } catch (_) {
+          updateSyncBadge(false);
         }
-        await fbPut(
-          `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}`,
-          cloudCell
-        );
-        updateSyncBadge(true);
-      } catch (_) {
-        updateSyncBadge(false);
       }
       return true;
     }
@@ -2100,19 +2212,17 @@
 
       if (rawStu) {
         try {
-          students = sortStudentsAlphabetically(
-            JSON.parse(rawStu).filter(s => s && s.name && !deletedStudentIds.has(String(s.id)))
-          );
+          students = deduplicateExclusiveStudents(JSON.parse(rawStu));
         } catch (_) { students = []; }
       } else {
-        students = sortStudentsAlphabetically([
+        students = deduplicateExclusiveStudents([
           { id: "stu-1", name: "مصطفى أحمد محمود", code: "101", grade: "الأول", section: "أ" },
           { id: "stu-2", name: "زينب علي حسن", code: "102", grade: "الثاني", section: "ب" },
           { id: "stu-3", name: "يوسف محمد جاسم", code: "103", grade: "الثالث", section: "أ" },
           { id: "stu-4", name: "مريم خالد إبراهيم", code: "104", grade: "الرابع العلمي", section: "ج" },
           { id: "stu-5", name: "حيدر جاسم محمد", code: "105", grade: "الخامس العلمي", section: "أ" },
           { id: "stu-6", name: "نور الهدى طارق", code: "106", grade: "السادس العلمي", section: "ب" }
-        ].filter(s => !deletedStudentIds.has(String(s.id))));
+        ]);
         persistStudents();
       }
 
@@ -2243,14 +2353,18 @@
       const existingByName = students.find(s => normalizeText(s.name) === normalizeText(rawName));
       if (existingByName) {
         showToast(
-          `الطالب مسجل مسبقاً في (${existingByName.grade} — شعبة ${existingByName.section}) ولا يمكن تسجيله في صف أو شعبة أخرى`,
+          `الطالب مسجل مسبقاً في (${existingByName.grade} — شعبة ${existingByName.section}) ولا يمكن تكراره أو تسجيله في صف أو شعبة أخرى`,
           "error"
         );
         return;
       }
 
-      if (students.some(s => String(s.code).trim() === rawCode)) {
-        showToast("الرمز مستخدم مسبقاً", "error");
+      const existingByCode = students.find(s => String(s.code).trim() === rawCode);
+      if (existingByCode) {
+        showToast(
+          `الرمز مستخدم مسبقاً للطالب (${existingByCode.name}) في (${existingByCode.grade} — شعبة ${existingByCode.section})`,
+          "error"
+        );
         return;
       }
 
@@ -2269,11 +2383,18 @@
       await upsertStudentToCloud(newStudent);
       await syncFromFirebase(false);
 
-      lockedStudentSession = newStudent;
+      const confirmedStudent = students.find(s => String(s.id) === String(newStudent.id)) || newStudent;
+
+      document.getElementById("tch-grade").value = confirmedStudent.grade;
+      document.getElementById("tch-section").value = confirmedStudent.section;
+      document.getElementById("new-stu-grade").value = confirmedStudent.grade;
+      document.getElementById("new-stu-section").value = confirmedStudent.section;
+
+      lockedStudentSession = confirmedStudent;
       restoreSavedStudentLoginBadge();
-      renderStudentResultTable(newStudent);
+      renderStudentResultTable(confirmedStudent);
       refreshAllVisibleViewsAfterSync();
-      showToast(`تم تسجيل الطالب في (${selectedGrade} — شعبة ${selectedSection}) حصراً`);
+      showToast(`تم تسجيل (${confirmedStudent.name}) في (${confirmedStudent.grade} — شعبة ${confirmedStudent.section}) فقط`);
     }
 
     function logoutStudentSession() {
@@ -2289,6 +2410,8 @@
     function clearSavedStudentSession() { logoutStudentSession(); }
 
     function getCellRecord(studentId, subject, periodKey) {
+      const draftCell = draftGradesData[studentId]?.[subject]?.[periodKey];
+      if (draftCell) return draftCell;
       return (((gradesData[studentId] || {})[subject] || {})[periodKey]) || {};
     }
 
@@ -2456,12 +2579,12 @@
           <th>السعي السنوي</th>
           <th>نهاية الشنه</th>
           <th>الدرجة النهائية</th>
-          <th>سكنر الدفتر (للمدرس)</th>
+          <th>سكنر الدفتر وحفظ</th>
         </tr>
       `;
 
       const rows = list.map((stu, i) => {
-        const calc = computeSubjectSummary(stu.id, subject);
+        const calc = computeTeacherPreviewSummary(stu.id, subject);
         const latestPdf = findLatestPdfForSubject(stu.id, subject);
         const hasPdf = Boolean(latestPdf);
 
@@ -2472,7 +2595,7 @@
             <td>
               <input type="number" min="0" max="100" step="0.5" class="grade-input"
                      data-student-id="${stu.id}" data-period-key="${k}" value="${val}"
-                     onchange="liveUpdateCellGrade('${stu.id}', '${k}', this.value)" />
+                     onchange="stageDraftCellGrade('${stu.id}', '${k}', this.value)" />
             </td>
           `;
         };
@@ -2495,7 +2618,8 @@
             <td class="student-result-highlight">${calc.finalGradeDisplay}</td>
             <td>
               <div class="actions-row" style="justify-content:center;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}')">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveSingleStudentRowGrades('${stu.id}')">حفظ</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}')">
                   مسح الدفتر
                 </button>
                 ${hasPdf ? `
@@ -2516,44 +2640,137 @@
       `;
     }
 
-    async function liveUpdateCellGrade(studentId, periodKey, rawVal) {
+    function stageDraftCellGrade(studentId, periodKey, rawVal) {
       if (!canModifyScoreAsTeacher("تعديل الدرجة")) return;
-      const trimmed = String(rawVal || "").trim();
       const subject = document.getElementById("tch-subject").value;
+      const draftSub = ensureDraftSubject(studentId, subject);
+      const trimmed = String(rawVal || "").trim();
+
+      if (!draftSub[periodKey]) draftSub[periodKey] = {};
 
       if (trimmed === "") {
-        if (gradesData[studentId]?.[subject]?.[periodKey]) {
-          delete gradesData[studentId][subject][periodKey].score;
-          persistGrades();
-          await fbDelete(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}/score`).catch(() => {});
-        }
-        renderTeacherGradeSheet();
-        return;
+        delete draftSub[periodKey].score;
+      } else {
+        const numVal = Number(trimmed);
+        if (Number.isNaN(numVal)) return;
+        draftSub[periodKey].score = numVal;
       }
 
-      const numVal = Number(trimmed);
-      if (Number.isNaN(numVal)) return;
-      await writeGradeOrPaperRecord(studentId, subject, periodKey, { score: numVal });
       renderTeacherGradeSheet();
+    }
+
+    async function commitStudentSubjectDraftToTable(studentId, subject) {
+      if (!canModifyScoreAsTeacher("حفظ الدرجات")) return false;
+      const draftSub = draftGradesData[studentId]?.[subject];
+      const existingSub = (gradesData[studentId] && gradesData[studentId][subject]) || {};
+
+      if (!gradesData[studentId]) gradesData[studentId] = {};
+      if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
+
+      const allPeriodKeys = new Set([
+        ...ALL_SCORE_KEYS,
+        ...Object.keys(existingSub),
+        ...(draftSub ? Object.keys(draftSub) : [])
+      ]);
+
+      for (const pKey of allPeriodKeys) {
+        const hasDraft = draftSub && Object.prototype.hasOwnProperty.call(draftSub, pKey);
+        const hasExisting = Object.prototype.hasOwnProperty.call(existingSub, pKey);
+        if (!hasDraft && !hasExisting) continue;
+
+        const baseCell = { ...(existingSub[pKey] || {}), ...(hasDraft ? draftSub[pKey] : {}) };
+        const hasScore = baseCell.score !== undefined && baseCell.score !== null && String(baseCell.score).trim() !== "";
+        const numScore = hasScore ? Number(baseCell.score) : null;
+
+        if (!hasScore && Object.prototype.hasOwnProperty.call(baseCell, "score")) {
+          delete baseCell.score;
+        }
+
+        if (hasScore && !Number.isNaN(numScore)) {
+          await writeGradeOrPaperRecord(studentId, subject, pKey, { ...baseCell, score: numScore }, { deferCloudPut: true });
+        } else if (baseCell.pdfUrl || baseCell.pdfDataUrl) {
+          await writeGradeOrPaperRecord(studentId, subject, pKey, baseCell, { deferCloudPut: true, clearScoreIfEmpty: true });
+        } else if (hasExisting) {
+          gradesData[studentId][subject][pKey] = baseCell;
+          persistGrades();
+          await fbDelete(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(pKey)}/score`).catch(() => {});
+        }
+      }
+
+      clearDraftForStudentSubject(studentId, subject);
+
+      try {
+        const subjectPayload = gradesData[studentId]?.[subject] || {};
+        const cleanSubjectPayload = JSON.parse(JSON.stringify(subjectPayload));
+        Object.keys(cleanSubjectPayload).forEach(pk => {
+          if (cleanSubjectPayload[pk]?.pdfDataUrl && String(cleanSubjectPayload[pk].pdfDataUrl).length > 500000) {
+            delete cleanSubjectPayload[pk].pdfDataUrl;
+          }
+        });
+        await fbPut(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}`, cleanSubjectPayload);
+        updateSyncBadge(true);
+      } catch (_) {
+        updateSyncBadge(false);
+      }
+
+      if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) {
+        renderStudentResultTable(lockedStudentSession);
+      }
+      return true;
+    }
+
+    async function saveSingleStudentRowGrades(studentId) {
+      if (!canModifyScoreAsTeacher("حفظ الدرجات")) return;
+      const subject = document.getElementById("tch-subject").value;
+
+      document.querySelectorAll(`input.grade-input[data-student-id="${studentId}"]`).forEach(inp => {
+        const pKey = inp.dataset.periodKey;
+        const draftSub = ensureDraftSubject(studentId, subject);
+        if (!draftSub[pKey]) draftSub[pKey] = {};
+        const trimmed = inp.value.trim();
+        if (trimmed === "") delete draftSub[pKey].score;
+        else {
+          const numVal = Number(trimmed);
+          if (!Number.isNaN(numVal)) draftSub[pKey].score = numVal;
+        }
+      });
+
+      await commitStudentSubjectDraftToTable(studentId, subject);
+      renderTeacherGradeSheet();
+      const stu = students.find(s => String(s.id) === String(studentId));
+      showToast(`تم حفظ درجات (${stu ? stu.name : "الطالب"}) وإرسالها إلى جدول الطالب`);
     }
 
     async function saveTeacherGrades() {
       if (!canModifyScoreAsTeacher("حفظ الدرجات")) return;
+      const grade = document.getElementById("tch-grade").value;
+      const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
-      const tasks = [];
+
+      const sectionStudentIds = new Set(
+        students.filter(s => s.grade === grade && s.section === section).map(s => String(s.id))
+      );
+
       document.querySelectorAll("input.grade-input").forEach(inp => {
-        const rawVal = inp.value.trim();
-        if (rawVal !== "") {
-          const numVal = Number(rawVal);
-          if (!Number.isNaN(numVal)) {
-            tasks.push(writeGradeOrPaperRecord(inp.dataset.studentId, subject, inp.dataset.periodKey, { score: numVal }));
-          }
+        const sId = String(inp.dataset.studentId);
+        if (!sectionStudentIds.has(sId)) return;
+        const pKey = inp.dataset.periodKey;
+        const draftSub = ensureDraftSubject(sId, subject);
+        if (!draftSub[pKey]) draftSub[pKey] = {};
+        const trimmed = inp.value.trim();
+        if (trimmed === "") delete draftSub[pKey].score;
+        else {
+          const numVal = Number(trimmed);
+          if (!Number.isNaN(numVal)) draftSub[pKey].score = numVal;
         }
       });
+
+      const tasks = Array.from(sectionStudentIds).map(sId => commitStudentSubjectDraftToTable(sId, subject));
       if (tasks.length > 0) await Promise.all(tasks);
+
       renderTeacherGradeSheet();
       if (lockedStudentSession) renderStudentResultTable(lockedStudentSession);
-      showToast("تم الحفظ");
+      showToast("تم حفظ الدرجات وتحديث جداول الطلاب");
     }
 
     async function addStudentFromTeacher() {
@@ -2567,14 +2784,17 @@
         return;
       }
 
+      await syncFromFirebase(false);
+
       const dupName = students.find(s => normalizeText(s.name) === normalizeText(name));
       if (dupName) {
-        showToast(`الطالب مسجل مسبقاً في (${dupName.grade} — شعبة ${dupName.section})`, "error");
+        showToast(`الطالب مسجل مسبقاً في (${dupName.grade} — شعبة ${dupName.section}) ولا يمكن تكراره`, "error");
         return;
       }
 
-      if (students.some(s => String(s.code).trim() === code)) {
-        showToast("الرمز مستخدم مسبقاً", "error");
+      const dupCode = students.find(s => String(s.code).trim() === code);
+      if (dupCode) {
+        showToast(`الرمز مستخدم مسبقاً للطالب (${dupCode.name}) في (${dupCode.grade} — شعبة ${dupCode.section})`, "error");
         return;
       }
 
@@ -2592,12 +2812,14 @@
       await upsertStudentToCloud(newStu);
       await syncFromFirebase(false);
 
+      document.getElementById("tch-grade").value = grade;
+      document.getElementById("tch-section").value = section;
       document.getElementById("new-stu-name").value = "";
       document.getElementById("new-stu-code").value = "";
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast(`تمت الإضافة في (${grade} — شعبة ${section})`);
+      showToast(`تمت الإضافة في (${grade} — شعبة ${section}) فقط`);
     }
 
     function openEditStudentModal(studentId) {
@@ -2627,7 +2849,13 @@
 
       const conflictName = students.find(s => s.id !== id && normalizeText(s.name) === normalizeText(name));
       if (conflictName) {
-        showToast("هذا الاسم مستخدم لطالب آخر", "error");
+        showToast(`هذا الاسم مستخدم للطالب (${conflictName.name}) في (${conflictName.grade} — شعبة ${conflictName.section})`, "error");
+        return;
+      }
+
+      const conflictCode = students.find(s => s.id !== id && String(s.code).trim() === code);
+      if (conflictCode) {
+        showToast(`هذا الرمز مستخدم للطالب (${conflictCode.name}) في (${conflictCode.grade} — شعبة ${conflictCode.section})`, "error");
         return;
       }
 
@@ -2660,6 +2888,7 @@
       markStudentIdsDeleted([studentId]);
       students = students.filter(s => String(s.id) !== String(studentId));
       delete gradesData[studentId];
+      delete draftGradesData[studentId];
       persistStudents();
       persistGrades();
 
@@ -2698,6 +2927,7 @@
       students = students.filter(s => !(s.grade === grade && s.section === section));
       sectionIds.forEach(id => {
         delete gradesData[id];
+        delete draftGradesData[id];
       });
 
       persistStudents();
@@ -2724,6 +2954,7 @@
       markStudentIdsDeleted(allIds);
       students = [];
       gradesData = {};
+      draftGradesData = {};
       persistStudents();
       persistGrades();
       logoutStudentSession();
@@ -2788,13 +3019,19 @@
 
       const stu = students.find(s => s.id === studentId);
       const winId = "win_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const initialPeriod = "f1_m1";
+      const existingRec = getCellRecord(studentId, subject, initialPeriod);
+      const initialScore = (existingRec && existingRec.score !== undefined && existingRec.score !== null) ? String(existingRec.score) : "";
+
       const sessionObj = {
         winId,
         sessionKey,
         studentId,
         studentName: stu ? stu.name : "طالب",
         subject,
-        periodKey: "f1_m1",
+        periodKey: initialPeriod,
+        examScoreInput: initialScore,
+        pendingPdfPayload: null,
         capturedPhotos: [],
         stream: null,
         statusMessage: "وجّه السكنر نحو الورقة (1) ثم اضغط مسح الورقة"
@@ -2809,8 +3046,18 @@
       if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
-      sess.periodKey = EXAM_PERIOD_OPTIONS.some(p => p.key === newPeriodKey) ? newPeriodKey : "f1_m1";
+      const validKey = EXAM_PERIOD_OPTIONS.some(p => p.key === newPeriodKey) ? newPeriodKey : "f1_m1";
+      sess.periodKey = validKey;
+      const rec = getCellRecord(sess.studentId, sess.subject, validKey);
+      sess.examScoreInput = (rec && rec.score !== undefined && rec.score !== null) ? String(rec.score) : "";
       renderScannerDock();
+    }
+
+    function updateSessionExamScoreDraft(winId, val) {
+      if (!canModifyScoreAsTeacher("كتابة الدرجة")) return;
+      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
+      if (!sess) return;
+      sess.examScoreInput = String(val ?? "");
     }
 
     function closeScannerWindow(winId) {
@@ -2854,6 +3101,8 @@
       const nextSess = Array.from(activeScannerSessions.values()).find(s => s.studentId === nextStudent.id && s.subject === completedSession.subject);
       if (nextSess) {
         nextSess.periodKey = chosenPeriod;
+        const rec = getCellRecord(nextStudent.id, completedSession.subject, chosenPeriod);
+        nextSess.examScoreInput = (rec && rec.score !== undefined && rec.score !== null) ? String(rec.score) : "";
         renderScannerDock();
       }
       showToast(`الطالب التالي: ${nextStudent.name}`);
@@ -2885,6 +3134,8 @@
           </div>
         `).join("");
 
+        const hasCompiledReady = Boolean(sess.pendingPdfPayload);
+
         cardsHtml.push(`
           <div class="scanner-window-card" id="scanner-win-${sess.winId}">
             <div class="scanner-window-header">
@@ -2895,7 +3146,7 @@
             </div>
 
             <div class="scanner-period-row">
-              <label for="period-sel-${sess.winId}">نوع الامتحان / الشهر (مكان حفظ الدفتر):</label>
+              <label for="period-sel-${sess.winId}">نوع الامتحان / الشهر (مكان حفظ الدفتر والدرجة):</label>
               <select id="period-sel-${sess.winId}" onchange="changeSessionPeriodKey('${sess.winId}', this.value)">
                 ${periodOptionsHtml}
               </select>
@@ -2903,7 +3154,7 @@
 
             ${existingPdf ? `
               <div class="alert alert-success" style="padding:8px 10px;font-size:0.8rem;">
-                دفتر PDF جاهز للفترة (${getPeriodLabel(existingPdf.periodKey)})
+                دفتر PDF محفوظ للفترة (${getPeriodLabel(existingPdf.periodKey)})
                 <div class="actions-row" style="margin-top:6px;">
                   <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPdf.periodKey}')">معاينة</button>
                   <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPdf.periodKey}')">حفظ PDF</button>
@@ -2933,11 +3184,23 @@
               </div>
 
               <div class="photos-grid" id="photos-${sess.winId}">${photosHtml}</div>
+
+              <div class="scanner-score-box">
+                <label for="scanner-score-${sess.winId}">درجة هذا الامتحان:</label>
+                <input type="number" min="0" max="100" step="0.5" id="scanner-score-${sess.winId}" class="scanner-score-input"
+                       value="${sess.examScoreInput}" placeholder="الدرجة"
+                       oninput="updateSessionExamScoreDraft('${sess.winId}', this.value)" />
+              </div>
             </div>
 
             <div class="actions-row" style="margin-top:12px;justify-content:space-between;">
               <button type="button" class="btn btn-outline btn-sm" onclick="clearSessionPhotos('${sess.winId}')">مسح الأوراق</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="compileSessionPhotosToPdf('${sess.winId}')">اكتمال الدفتر → تحويل إلى PDF ورفع</button>
+              <div class="actions-row">
+                <button type="button" class="btn btn-accent btn-sm" onclick="compileSessionPhotosToPdf('${sess.winId}')">اكتمال المسح (تحويل PDF)</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveScannerPaperAndScoreToStudentTable('${sess.winId}')">
+                  ${hasCompiledReady ? "حفظ الدفتر والدرجة في جدول الطالب" : "حفظ"}
+                </button>
+              </div>
             </div>
           </div>
         `);
@@ -3043,9 +3306,10 @@
 
       const scannedDataUrl = enhanceScannedImageToDataUrl(canvas);
       sess.capturedPhotos.push(scannedDataUrl);
+      sess.pendingPdfPayload = null;
 
       const pageNum = sess.capturedPhotos.length;
-      const nextAlert = `تم مسح الورقة (${pageNum}) — انتقل للورقة (${pageNum + 1}) أو اضغط (اكتمال الدفتر)`;
+      const nextAlert = `تم مسح الورقة (${pageNum}) — انتقل للورقة (${pageNum + 1}) أو اضغط (اكتمال المسح)`;
       sess.statusMessage = nextAlert;
 
       renderScannerDock();
@@ -3057,6 +3321,7 @@
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos.splice(idx, 1);
+      sess.pendingPdfPayload = null;
       const nextNum = sess.capturedPhotos.length + 1;
       sess.statusMessage = `تم حذف الورقة — جاهز لمسح الورقة (${nextNum})`;
       renderScannerDock();
@@ -3067,6 +3332,7 @@
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos = [];
+      sess.pendingPdfPayload = null;
       sess.statusMessage = "تم مسح الأوراق — جاهز لمسح الورقة (1)";
       renderScannerDock();
     }
@@ -3089,15 +3355,14 @@
       if (files.length === 1 && files[0].type === "application/pdf") {
         const file = files[0];
         const reader = new FileReader();
-        reader.onload = async () => {
-          const payload = {
+        reader.onload = () => {
+          sess.pendingPdfPayload = {
             pdfDataUrl: reader.result,
             pdfName: file.name || `warqa_${sess.subject}_${periodKey}.pdf`
           };
-          await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
-          refreshAllVisibleViewsAfterSync();
-          showToast(`تم حفظ ملف PDF (${getPeriodLabel(periodKey)})`);
-          advanceToNextStudentAfterScan(sess);
+          sess.statusMessage = `تم تجهيز ملف PDF (${file.name}) — اكتب الدرجة ثم اضغط (حفظ)`;
+          renderScannerDock();
+          showToast("تم تجهيز ملف PDF — اضغط «حفظ» لإرساله إلى جدول الطالب");
         };
         reader.readAsDataURL(file);
         event.target.value = "";
@@ -3114,8 +3379,9 @@
         sess.capturedPhotos.push(dataUrl);
       }
 
+      sess.pendingPdfPayload = null;
       const pageNum = sess.capturedPhotos.length;
-      const nextAlert = `تمت إضافة (${pageNum}) ورقة — انتقل للورقة (${pageNum + 1}) أو اضغط (اكتمال الدفتر)`;
+      const nextAlert = `تمت إضافة (${pageNum}) ورقة — اضغط (اكتمال المسح) ثم (حفظ)`;
       sess.statusMessage = nextAlert;
       renderScannerDock();
       showToast(nextAlert);
@@ -3128,7 +3394,7 @@
       if (!sess) return;
 
       if (sess.capturedPhotos.length === 0) {
-        showToast("امسح ورقة واحدة على الأقل قبل تحويل الدفتر إلى PDF", "error");
+        showToast("امسح ورقة واحدة على الأقل قبل اكتمال المسح", "error");
         return;
       }
 
@@ -3157,16 +3423,60 @@
       const pdfDataUri = pdf.output("datauristring");
       const periodKey = sess.periodKey || "f1_m1";
 
-      const payload = {
+      sess.pendingPdfPayload = {
         pdfDataUrl: pdfDataUri,
         pdfName: `warqa_${sess.subject.replace(/\s+/g, "_")}_${periodKey}_${pagesCount}_pages.pdf`
       };
+      sess.statusMessage = `اكتمل المسح (${pagesCount} أوراق) — اكتب الدرجة واضغط (حفظ) لإرساله للطالب`;
 
-      await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
+      renderScannerDock();
+      showToast("اكتمل المسح — اكتب الدرجة واضغط «حفظ» حتى يراها الطالب في جدوله");
+    }
+
+    async function saveScannerPaperAndScoreToStudentTable(winId) {
+      if (!canModifyScoreAsTeacher("حفظ الدرجة والدفتر")) return;
+      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
+      if (!sess) return;
+
+      const scoreInputEl = document.getElementById(`scanner-score-${winId}`);
+      const rawScore = scoreInputEl ? scoreInputEl.value.trim() : String(sess.examScoreInput || "").trim();
+      const periodKey = sess.periodKey || "f1_m1";
+
+      if (!sess.pendingPdfPayload && sess.capturedPhotos.length > 0) {
+        await compileSessionPhotosToPdf(winId);
+      }
+
+      const payloadToSave = {};
+      if (sess.pendingPdfPayload) {
+        Object.assign(payloadToSave, sess.pendingPdfPayload);
+      }
+
+      let hasValidScore = false;
+      if (rawScore !== "") {
+        const numVal = Number(rawScore);
+        if (Number.isNaN(numVal)) {
+          showToast("أدخل درجة رقمية صحيحة", "error");
+          return;
+        }
+        payloadToSave.score = numVal;
+        hasValidScore = true;
+      }
+
+      if (!sess.pendingPdfPayload && !hasValidScore) {
+        showToast("أدخل الدرجة أو أكمل مسح الدفتر قبل الحفظ", "error");
+        return;
+      }
+
+      await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payloadToSave, {
+        clearScoreIfEmpty: !hasValidScore
+      });
+
       sess.capturedPhotos = [];
-      sess.statusMessage = `اكتمل الدفتر (${pagesCount} أوراق) وتم حفظه في (${getPeriodLabel(periodKey)})`;
+      sess.pendingPdfPayload = null;
+      sess.examScoreInput = hasValidScore ? String(payloadToSave.score) : "";
+
       refreshAllVisibleViewsAfterSync();
-      showToast(`تم تحويل الدفتر إلى PDF وحفظه في (${getPeriodLabel(periodKey)})`);
+      showToast(`تم حفظ الدفتر والدرجة في (${getPeriodLabel(periodKey)}) وأصبحا ظاهرين في جدول (${sess.studentName})`);
       advanceToNextStudentAfterScan(sess);
     }
 
@@ -3359,7 +3669,7 @@
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.students)) {
             clearAllDeletedStudentMarks();
-            students = sortStudentsAlphabetically(data.students);
+            students = deduplicateExclusiveStudents(data.students);
             persistStudents();
             for (const st of students) {
               await upsertStudentToCloud(st);
@@ -3367,6 +3677,7 @@
           }
           if (data.gradesData && typeof data.gradesData === "object") {
             gradesData = data.gradesData;
+            draftGradesData = {};
             persistGrades();
             await fbPut("/grades", gradesData).catch(() => {});
           }
