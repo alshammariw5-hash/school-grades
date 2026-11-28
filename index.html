@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>نظام إدارة الدرجات والنتائج — ثانوية المتفوقين الثانية - الأنبار</title>
+  <title>ثانوية المتفوقين الثانية — الأنبار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -27,12 +27,10 @@
       --indigo: #4338ca;
       --indigo-soft: #eef2ff;
       --gold: #f59e0b;
-      --gold-soft: #fef3c7;
       --primary: #154cc4;
       --primary-hover: #0e3794;
       --primary-soft: #e0ecff;
       --teal: #0d9488;
-      --teal-hover: #0f766e;
       --teal-soft: #ccfbf1;
       --danger: #be123c;
       --danger-soft: #ffe4e6;
@@ -79,8 +77,7 @@
 
     header.hero-banner {
       position: relative;
-      background:
-        linear-gradient(125deg, #071938 0%, #10326b 48%, #1d4ed8 100%);
+      background: linear-gradient(125deg, #071938 0%, #10326b 48%, #1d4ed8 100%);
       color: #ffffff;
       border-radius: 0 0 26px 26px;
       padding: 16px 16px 44px;
@@ -98,12 +95,10 @@
     }
 
     @media (min-width: 768px) {
-      .container {
-        padding: 18px 20px 92px;
-      }
+      .container { padding: 18px 20px 92px; }
       header.hero-banner {
         border-radius: var(--radius-xl);
-        padding: 28px 32px 62px;
+        padding: 26px 32px 58px;
       }
     }
 
@@ -125,11 +120,10 @@
       background: rgba(245, 158, 11, 0.2);
       border: 1px solid rgba(251, 191, 36, 0.55);
       color: #fef08a;
-      padding: 4px 13px;
+      padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      backdrop-filter: blur(6px);
     }
 
     .hero-main {
@@ -147,7 +141,6 @@
       font-weight: 900;
       line-height: 1.25;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
     }
 
     .gold-rule {
@@ -155,15 +148,6 @@
       height: 3.5px;
       border-radius: 99px;
       background: linear-gradient(90deg, var(--gold), #fde047, var(--teal));
-      margin-bottom: 8px;
-    }
-
-    .hero-text p {
-      margin: 0;
-      color: #e0f2fe;
-      font-size: 0.82rem;
-      font-weight: 600;
-      max-width: 820px;
     }
 
     .hero-emblem {
@@ -175,14 +159,11 @@
       border: 1px solid rgba(255, 255, 255, 0.3);
       display: grid;
       place-items: center;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
     }
 
     @media (min-width: 768px) {
-      .hero-text h1 { font-size: 2rem; }
-      .hero-text p { font-size: 0.92rem; }
-      .hero-emblem { width: 82px; height: 82px; border-radius: 22px; }
+      .hero-text h1 { font-size: 1.9rem; }
+      .hero-emblem { width: 76px; height: 76px; border-radius: 22px; }
     }
 
     .floating-nav-wrap {
@@ -227,10 +208,7 @@
       white-space: nowrap;
     }
 
-    .capsule-btn:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    .capsule-btn:hover { background: var(--primary-soft); color: var(--primary); }
 
     .capsule-btn.active {
       background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
@@ -245,13 +223,8 @@
         padding: 5px;
         gap: 5px;
       }
-      .capsule-btn:last-child {
-        grid-column: span 2;
-      }
-      .capsule-btn {
-        font-size: 0.8rem;
-        padding: 8px 8px;
-      }
+      .capsule-btn:last-child { grid-column: span 2; }
+      .capsule-btn { font-size: 0.8rem; padding: 8px 8px; }
     }
 
     .sub-toolbar {
@@ -310,9 +283,7 @@
     }
 
     @media (min-width: 768px) {
-      .student-auth-card {
-        padding: 28px 32px;
-      }
+      .student-auth-card { padding: 28px 32px; }
     }
 
     .auth-header-row {
@@ -421,7 +392,7 @@
     .mode-separator-title {
       font-size: 0.85rem;
       font-weight: 900;
-      color: var(--teal-hover);
+      color: var(--teal);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -442,9 +413,7 @@
       border-bottom: 2px solid var(--surface-alt);
     }
 
-    .field-group {
-      margin-bottom: 12px;
-    }
+    .field-group { margin-bottom: 12px; }
 
     .field-label {
       display: flex;
@@ -454,11 +423,6 @@
       font-size: 0.86rem;
       margin-bottom: 6px;
       color: var(--navy);
-    }
-
-    .field-label svg {
-      color: var(--royal);
-      flex-shrink: 0;
     }
 
     input, select, textarea {
@@ -475,11 +439,6 @@
       direction: rtl;
       text-align: right;
       transition: all 0.18s ease;
-    }
-
-    input::placeholder {
-      color: #8c9cb3;
-      font-weight: 600;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -505,12 +464,6 @@
       justify-content: center;
       gap: 8px;
       box-shadow: var(--shadow-cta);
-      transition: transform 0.15s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-login-hero:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 26px rgba(29, 78, 216, 0.34);
     }
 
     .btn-register-hero {
@@ -528,13 +481,6 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-register-hero:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 26px rgba(13, 148, 136, 0.34);
     }
 
     .secondary-student-actions {
@@ -550,9 +496,7 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
-    @media (max-width: 1024px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 680px) {
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .card { padding: 14px; border-radius: 18px; }
@@ -586,28 +530,15 @@
     .btn-indigo { background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff; }
     .btn-indigo:hover { background: linear-gradient(135deg, #4338ca, #312e81); }
 
-    .btn-outline {
-      background: #ffffff;
-      color: var(--navy);
-      border-color: var(--border);
-    }
+    .btn-outline { background: #ffffff; color: var(--navy); border-color: var(--border); }
     .btn-outline:hover { background: var(--surface-alt); border-color: var(--royal); color: var(--royal); }
 
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fda4af;
-    }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fda4af; }
     .btn-danger:hover { background: #fecdd3; }
 
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .badge {
       display: inline-flex;
@@ -665,9 +596,7 @@
     }
 
     table.word-table th:nth-child(2),
-    table.word-table td:nth-child(2) {
-      text-align: right;
-    }
+    table.word-table td:nth-child(2) { text-align: right; }
 
     table.word-table thead th {
       background: linear-gradient(135deg, #091d42 0%, #1e3a8a 100%);
@@ -683,12 +612,14 @@
       font-size: 0.82rem;
     }
 
-    table.word-table tbody tr:nth-child(even) td {
-      background: #f8fbff;
-    }
+    table.word-table tbody tr:nth-child(even) td { background: #f8fbff; }
+    table.word-table tbody tr:hover td { background: #eff6ff; }
 
-    table.word-table tbody tr:hover td {
-      background: #eff6ff;
+    .added-grade-cell {
+      background: #eef6ff !important;
+      color: #0f358c;
+      font-weight: 900;
+      text-align: center !important;
     }
 
     .student-result-highlight {
@@ -775,7 +706,7 @@
 
     .scanner-video {
       width: 100%;
-      max-height: 320px;
+      max-height: 300px;
       border-radius: 10px;
       background: #000;
       display: none;
@@ -800,7 +731,7 @@
 
     .photos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -815,7 +746,7 @@
 
     .photo-item img {
       width: 100%;
-      height: 95px;
+      height: 90px;
       object-fit: cover;
       border-radius: 6px;
       display: block;
@@ -835,9 +766,7 @@
       pointer-events: none;
     }
 
-    #multi-scanner-dock:empty {
-      display: none;
-    }
+    #multi-scanner-dock:empty { display: none; }
 
     .scanner-window-card {
       pointer-events: auto;
@@ -845,8 +774,8 @@
       border: 2px solid var(--royal);
       border-radius: var(--radius-xl);
       width: 100%;
-      max-width: 470px;
-      max-height: 80vh;
+      max-width: 480px;
+      max-height: 82vh;
       overflow-y: auto;
       padding: 16px;
       box-shadow: 0 20px 48px rgba(9, 29, 66, 0.28);
@@ -928,14 +857,13 @@
           </svg>
           ثانوية المتفوقين الثانية — الأنبار
         </span>
-        <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.18); color: #ffffff;">تحديث فوري مباشر نشط</span>
+        <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.18); color: #ffffff;">متصل</span>
       </div>
 
       <div class="hero-main">
         <div class="hero-text">
-          <h1>نظام إدارة الدرجات والنتائج والأوراق المصححة</h1>
+          <h1>نظام إدارة الدرجات والنتائج</h1>
           <div class="gold-rule"></div>
-          <p>ثانوية المتفوقين الثانية — الأنبار · معدل الشهور (أعلى درجتين أو شهرين مباشرة) حتى نهاية السنة · عرض الشهور المضافة مع الجدول الكامل ومعاينة الملف</p>
         </div>
 
         <div class="hero-emblem" aria-hidden="true">
@@ -953,61 +881,29 @@
     <div class="floating-nav-wrap no-print">
       <div class="capsule-switcher" role="tablist">
         <button type="button" class="capsule-btn active" data-view="student" onclick="switchView('student')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
           بوابة الطالب
         </button>
         <button type="button" class="capsule-btn" data-view="teacher" onclick="switchView('teacher')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
           لوحة أستاذ المادة
         </button>
         <button type="button" class="capsule-btn" data-view="admin" onclick="switchView('admin')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
           إدارة الأدمن
         </button>
       </div>
 
       <div class="sub-toolbar">
         <div class="nav-action-cluster">
-          <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;" onclick="goBackScreen()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-            رجوع
-          </button>
-
-          <button type="button" class="btn btn-danger btn-sm" style="border-radius:999px;" onclick="exitCurrentSession()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-              <polyline points="16 17 21 12 16 7"/>
-              <line x1="21" y1="12" x2="9" y2="12"/>
-            </svg>
-            خروج
-          </button>
-
+          <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;" onclick="goBackScreen()">رجوع</button>
+          <button type="button" class="btn btn-danger btn-sm" style="border-radius:999px;" onclick="exitCurrentSession()">خروج</button>
           <div class="zoom-bar">
-            <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;padding:3px 9px;" onclick="adjustScreenZoom(-0.1)" title="تصغير">-</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;padding:3px 9px;" onclick="adjustScreenZoom(-0.1)">-</button>
             <span class="zoom-indicator" id="zoom-percent-label">100%</span>
-            <button type="button" class="btn btn-primary btn-sm" style="border-radius:999px;padding:3px 9px;" onclick="adjustScreenZoom(0.1)" title="تكبير">+</button>
+            <button type="button" class="btn btn-primary btn-sm" style="border-radius:999px;padding:3px 9px;" onclick="adjustScreenZoom(0.1)">+</button>
             <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;padding:3px 9px;" onclick="resetScreenZoom()">ملاءمة</button>
           </div>
         </div>
 
         <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;" onclick="copyPortalLinkOneClick()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="9" y="9" width="13" height="13" rx="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
           نسخ رابط المنصة
         </button>
       </div>
@@ -1025,100 +921,54 @@
             </svg>
           </div>
           <div>
-            <h2 class="auth-title">بوابة الطالب — تسجيل الدخول أو التسجيل لأول مرة</h2>
-            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار · اختر تسجيل الدخول أو التسجيل لإظهار الحقول الخاصة به</div>
+            <h2 class="auth-title">بوابة الطالب</h2>
+            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار</div>
           </div>
         </div>
 
         <div class="saved-status-pill" id="saved-code-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-          </svg>
-          <span>لا توجد جلسة نشطة — يلزم تسجيل الدخول بالاسم والرمز</span>
+          <span>لا توجد جلسة نشطة</span>
         </div>
 
         <div class="auth-mode-tabs" role="tablist">
           <button type="button" id="tab-mode-login" class="auth-mode-btn active-login" onclick="setStudentAuthMode('login')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-              <polyline points="10 17 15 12 10 7"/>
-              <line x1="15" y1="12" x2="3" y2="12"/>
-            </svg>
             <span>تسجيل الدخول</span>
           </button>
-
           <button type="button" id="tab-mode-register" class="auth-mode-btn" onclick="setStudentAuthMode('register')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <line x1="19" y1="8" x2="19" y2="14"/>
-              <line x1="22" y1="11" x2="16" y2="11"/>
-            </svg>
             <span>التسجيل لأول مرة</span>
           </button>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="stu-name">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
-            </svg>
-            الاسم الكامل للطالب
-          </label>
+          <label class="field-label" for="stu-name">الاسم الكامل للطالب</label>
           <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" onkeydown="if(event.key==='Enter'){event.preventDefault();handleStudentPrimarySubmit();}" />
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="stu-code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25s-1.01 2.25-2.25 2.25S9.75 10.24 9.75 9s1.01-2.25 2.25-2.25zM17 17H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z"/>
-            </svg>
-            الرمز السري الخاص بالطالب
-          </label>
+          <label class="field-label" for="stu-code">الرمز السري الخاص بالطالب</label>
           <input type="text" id="stu-code" placeholder="مثال: ST-1024" onkeydown="if(event.key==='Enter'){event.preventDefault();handleStudentPrimarySubmit();}" />
         </div>
 
-        <!-- ملحقات تسجيل الدخول فقط -->
         <div id="student-login-panel" style="margin-top: 10px;">
           <button type="button" class="btn-login-hero" id="btn-student-login" onclick="studentLoginOnly()">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-              <polyline points="10 17 15 12 10 7"/>
-              <line x1="15" y1="12" x2="3" y2="12"/>
-            </svg>
             <span>تسجيل الدخول</span>
           </button>
         </div>
 
-        <!-- ملحقات التسجيل لأول مرة فقط -->
         <div class="mode-separator-box hidden" id="student-registration-fields">
-          <div class="mode-separator-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-            </svg>
-            <span>ملحقات التسجيل لأول مرة — اختر الصف والشعبة ثم أنشئ الحساب</span>
-          </div>
-
+          <div class="mode-separator-title">اختر الصف والشعبة لإتمام التسجيل</div>
           <div class="grid-2">
             <div class="field-group" style="margin-bottom:0;">
               <label class="field-label" for="stu-grade">الصف الدراسي</label>
               <select id="stu-grade"></select>
             </div>
-
             <div class="field-group" style="margin-bottom:0;">
               <label class="field-label" for="stu-section">الشعبة</label>
               <select id="stu-section"></select>
             </div>
           </div>
-
           <div style="margin-top:12px;">
             <button type="button" class="btn-register-hero" id="btn-student-register" onclick="studentRegisterFirstTime()">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <line x1="19" y1="8" x2="19" y2="14"/>
-                <line x1="22" y1="11" x2="16" y2="11"/>
-              </svg>
               <span>إتمام التسجيل لأول مرة</span>
             </button>
           </div>
@@ -1133,15 +983,14 @@
       <div id="student-result-card" class="card hidden">
         <div class="card-title">
           <div>
-            <span>نتائج الطالب لجميع المواد: <span id="res-stu-name"></span></span>
+            <span>نتائج الطالب: <span id="res-stu-name"></span></span>
             <span class="badge" id="res-stu-meta"></span>
-            <span class="badge badge-success">معدل الشهور (أعلى درجتين) + معاينة الملفات</span>
           </div>
           <div class="actions-row no-print">
-            <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentTableToWord()">تصدير النتائج Word (.doc)</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="exportStudentTableToPDF()">تصدير النتائج PDF</button>
-            <button type="button" class="btn btn-indigo btn-sm" onclick="window.print()">طباعة النتائج</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="logoutStudentSession()">خروج من الحساب</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentTableToWord()">تصدير Word (.doc)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportStudentTableToPDF()">تصدير PDF</button>
+            <button type="button" class="btn btn-indigo btn-sm" onclick="window.print()">طباعة</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logoutStudentSession()">خروج</button>
           </div>
         </div>
 
@@ -1153,17 +1002,17 @@
     <section id="view-teacher" class="hidden">
       <div id="teacher-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
-          <span>دخول أستاذ المادة — ثانوية المتفوقين الثانية - الأنبار</span>
+          <span>دخول أستاذ المادة</span>
         </div>
         <form onsubmit="unlockTeacherPanel(event)">
           <label class="field-label" for="teacher-pass-input">رمز دخول أستاذ المادة</label>
           <input type="password" id="teacher-pass-input" required placeholder="أدخل رمز دخول أستاذ المادة" />
           <div class="actions-row" style="margin-top: 14px;">
-            <button type="submit" class="btn btn-primary">فتح لوحة أستاذ المادة</button>
+            <button type="submit" class="btn btn-primary">فتح اللوحة</button>
             <button type="button" class="btn btn-outline" onclick="goBackScreen()">رجوع</button>
           </div>
           <div id="teacher-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
-            رمز الدخول غير صحيح، حاول مرة أخرى.
+            رمز الدخول غير صحيح.
           </div>
         </form>
       </div>
@@ -1171,13 +1020,11 @@
       <div id="teacher-panel-content" class="hidden">
         <div class="card no-print">
           <div class="card-title">
-            <span>ثانوية المتفوقين الثانية — الأنبار (6 صفوف · 24 شعبة)</span>
+            <span>الصفوف والشعب</span>
             <div class="actions-row">
-              <span class="badge badge-success">جدول الشعبة والمادة للمدرس فقط</span>
-              <span class="badge badge-indigo">ترتيب أبجدي تلقائي</span>
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
               <button type="button" class="btn btn-outline btn-sm" onclick="goBackScreen()">رجوع</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">خروج / قفل اللوحة</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">خروج</button>
             </div>
           </div>
           <div id="grades-sections-directory" class="grade-group-grid"></div>
@@ -1185,7 +1032,7 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>جدول طلاب الشعبة والمادة (إظهار الشهور المضافة فقط مع الجدول الكامل ومعاينة الملف)</span>
+            <span>جدول درجات الشعبة والمادة</span>
           </div>
 
           <div class="grid-3">
@@ -1204,10 +1051,10 @@
           </div>
 
           <div class="actions-row" style="margin-top: 14px;">
-            <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ جميع درجات الشعبة</button>
-            <button type="button" class="btn btn-accent" onclick="exportSectionSheetToWord()">تصدير كشف الشعبة Word (.doc)</button>
-            <button type="button" class="btn btn-outline" onclick="exportSectionSheetToPDF()">تصدير كشف الشعبة PDF</button>
-            <button type="button" class="btn btn-indigo" onclick="window.print()">طباعة كشف الشعبة</button>
+            <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ الدرجات</button>
+            <button type="button" class="btn btn-accent" onclick="exportSectionSheetToWord()">تصدير Word (.doc)</button>
+            <button type="button" class="btn btn-outline" onclick="exportSectionSheetToPDF()">تصدير PDF</button>
+            <button type="button" class="btn btn-indigo" onclick="window.print()">طباعة</button>
           </div>
 
           <div class="table-wrap" id="teacher-grades-table-container"></div>
@@ -1215,25 +1062,25 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>إدارة قائمة الطلاب (مرتبة أبجدياً تلقائياً)</span>
+            <span>إدارة قائمة الطلاب</span>
             <div class="actions-row">
-              <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">تصدير نسخة JSON</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">تصدير JSON</button>
               <label class="btn btn-outline btn-sm" style="margin:0;">
                 استيراد JSON
                 <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
               </label>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentSectionStudents()">حذف طلاب الشعبة الحالية</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAllStudents()">حذف جميع الطلاب</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentSectionStudents()">حذف طلاب الشعبة</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAllStudents()">حذف الكل</button>
             </div>
           </div>
 
           <div class="grid-4">
             <div>
-              <label class="field-label" for="new-stu-name">اسم الطالب الجديد</label>
+              <label class="field-label" for="new-stu-name">اسم الطالب</label>
               <input type="text" id="new-stu-name" placeholder="الاسم الثلاثي للطالب" />
             </div>
             <div>
-              <label class="field-label" for="new-stu-code">الرمز الخاص بالطالب</label>
+              <label class="field-label" for="new-stu-code">الرمز</label>
               <input type="text" id="new-stu-code" placeholder="مثال: 2026-101" />
             </div>
             <div>
@@ -1247,7 +1094,7 @@
           </div>
 
           <div style="margin-top: 14px;">
-            <button type="button" class="btn btn-primary" onclick="addStudentFromTeacher()">إضافة طالب إلى القائمة</button>
+            <button type="button" class="btn btn-primary" onclick="addStudentFromTeacher()">إضافة طالب</button>
           </div>
 
           <div class="table-wrap" id="students-management-table-container"></div>
@@ -1259,13 +1106,13 @@
     <section id="view-admin" class="hidden">
       <div id="admin-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
-          <span>دخول الأدمن فقط — ثانوية المتفوقين الثانية - الأنبار</span>
+          <span>دخول الأدمن</span>
         </div>
         <form onsubmit="unlockAdminPanel(event)">
           <label class="field-label" for="admin-pass-input">رمز دخول الأدمن</label>
           <input type="password" id="admin-pass-input" required placeholder="أدخل رمز الأدمن" />
           <div class="actions-row" style="margin-top: 14px;">
-            <button type="submit" class="btn btn-primary">دخول لوحة الأدمن</button>
+            <button type="submit" class="btn btn-primary">دخول</button>
             <button type="button" class="btn btn-outline" onclick="goBackScreen()">رجوع</button>
           </div>
           <div id="admin-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
@@ -1277,10 +1124,10 @@
       <div id="admin-panel-content" class="hidden" style="max-width: 680px; margin: 0 auto;">
         <div class="card">
           <div class="card-title">
-            <span>إدارة رمز دخول المدرسين ورمز الأدمن (للأدمن فقط)</span>
+            <span>إدارة الرموز</span>
             <div class="actions-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="goBackScreen()">رجوع</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="lockAdminPanel()">خروج / قفل اللوحة</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="lockAdminPanel()">خروج</button>
             </div>
           </div>
 
@@ -1296,22 +1143,22 @@
           </div>
 
           <div class="actions-row" style="margin-top: 16px;">
-            <button type="button" class="btn btn-primary" onclick="adminSavePasswords()">حفظ وتحديث الرمزين (للأدمن فقط)</button>
-            <button type="button" class="btn btn-outline" onclick="adminResetPasswordsToDefault()">إعادة تعيين الرمزين إلى W و A (للأدمن فقط)</button>
+            <button type="button" class="btn btn-primary" onclick="adminSavePasswords()">حفظ الرمزين</button>
+            <button type="button" class="btn btn-outline" onclick="adminResetPasswordsToDefault()">إعادة تعيين الرمزين (W و A)</button>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- ==================== MULTI-WINDOW AUTO-CAPTURE SCANNER & PDF DOCK ==================== -->
+  <!-- ==================== SCANNER & MULTI-PHOTO TO PDF DOCK ==================== -->
   <div id="multi-scanner-dock" class="no-print"></div>
 
   <!-- ==================== EDIT STUDENT MODAL ==================== -->
   <div id="edit-student-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closeEditStudentModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>تعديل بيانات الطالب ورمزه</h3>
+        <h3>تعديل بيانات الطالب</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeEditStudentModal()">إغلاق</button>
       </div>
       <input type="hidden" id="edit-stu-id" />
@@ -1321,7 +1168,7 @@
           <input type="text" id="edit-stu-name" />
         </div>
         <div>
-          <label class="field-label" for="edit-stu-code">الرمز الخاص بالطالب</label>
+          <label class="field-label" for="edit-stu-code">الرمز</label>
           <input type="text" id="edit-stu-code" />
         </div>
         <div>
@@ -1445,11 +1292,8 @@
     }
 
     function handleStudentPrimarySubmit() {
-      if (studentAuthMode === "register") {
-        studentRegisterFirstTime();
-      } else {
-        studentLoginOnly();
-      }
+      if (studentAuthMode === "register") studentRegisterFirstTime();
+      else studentLoginOnly();
     }
 
     function sortStudentsAlphabetically(list) {
@@ -1463,20 +1307,17 @@
       localStorage.removeItem("hs_system_admin_pass_v1");
       localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN);
 
-      const currentTeacher = localStorage.getItem(STORAGE_KEY_TEACHER_PASS);
-      if (currentTeacher === null || currentTeacher === "") {
+      if (!localStorage.getItem(STORAGE_KEY_TEACHER_PASS)) {
         localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
       }
-
-      const currentAdmin = localStorage.getItem(STORAGE_KEY_ADMIN_PASS);
-      if (currentAdmin === null || currentAdmin === "") {
+      if (!localStorage.getItem(STORAGE_KEY_ADMIN_PASS)) {
         localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
       }
     }
 
     function canModifyScoreAsTeacher(actionLabel = "إضافة أو تعديل الدرجة") {
       if (!isTeacherUnlocked || !teacherSessionToken) {
-        showToast(`ممنوع بالكود: ${actionLabel} متاح لأستاذ المادة فقط`, "error");
+        showToast(`${actionLabel} متاح لأستاذ المادة فقط`, "error");
         return false;
       }
       return true;
@@ -1490,7 +1331,7 @@
 
     function assertAdminCanUpdatePasswords() {
       if (!isAdminUnlocked || !adminSessionToken) {
-        showToast("ممنوع بالكود: تغيير الرمزين متاح للأدمن فقط", "error");
+        showToast("تغيير الرمزين متاح للأدمن فقط", "error");
         return false;
       }
       return true;
@@ -1527,22 +1368,17 @@
       localStorage.setItem(STORAGE_KEY_ZOOM, String(clamped));
     }
 
-    function adjustScreenZoom(delta) {
-      applyScreenZoom(currentZoom + delta);
-    }
+    function adjustScreenZoom(delta) { applyScreenZoom(currentZoom + delta); }
 
     function resetScreenZoom() {
       applyScreenZoom(1.0);
-      showToast("تمت ملاءمة العرض للشاشة (100%)");
+      showToast("100%");
     }
 
     function initScreenZoom() {
       const savedZoom = parseFloat(localStorage.getItem(STORAGE_KEY_ZOOM) || "");
-      if (!Number.isNaN(savedZoom) && savedZoom >= 0.85 && savedZoom <= 1.35) {
-        applyScreenZoom(savedZoom);
-      } else {
-        applyScreenZoom(1.0);
-      }
+      if (!Number.isNaN(savedZoom) && savedZoom >= 0.85 && savedZoom <= 1.35) applyScreenZoom(savedZoom);
+      else applyScreenZoom(1.0);
     }
 
     function goBackScreen() {
@@ -1550,7 +1386,6 @@
         viewHistoryStack.pop();
         const prevView = viewHistoryStack[viewHistoryStack.length - 1] || "student";
         switchView(prevView, false);
-        showToast("تم الرجوع إلى الشاشة السابقة");
       } else {
         switchView("student", false);
       }
@@ -1560,13 +1395,11 @@
       if (currentActiveView === "teacher" && isTeacherUnlocked) {
         lockTeacherPanel();
         switchView("student", false);
-        showToast("تم تسجيل الخروج من لوحة أستاذ المادة");
         return;
       }
       if (currentActiveView === "admin" && isAdminUnlocked) {
         lockAdminPanel();
         switchView("student", false);
-        showToast("تم تسجيل الخروج من لوحة الأدمن");
         return;
       }
       logoutStudentSession();
@@ -1576,34 +1409,25 @@
     function updateSyncBadge(online) {
       const badge = document.getElementById("sync-status-badge");
       if (!badge) return;
-      if (online) {
-        badge.textContent = "تحديث فوري مباشر نشط";
-        badge.style.background = "rgba(21, 128, 61, 0.35)";
-        badge.style.color = "#dcfce7";
-      } else {
-        badge.textContent = "تحديث فوري محلي نشط";
-        badge.style.background = "rgba(180, 83, 9, 0.35)";
-        badge.style.color = "#fef3c7";
-      }
+      badge.textContent = online ? "متصل" : "محلي";
+      badge.style.background = online ? "rgba(21, 128, 61, 0.35)" : "rgba(180, 83, 9, 0.35)";
+      badge.style.color = online ? "#dcfce7" : "#fef3c7";
     }
 
     function getTeacherPassword() {
-      const saved = localStorage.getItem(STORAGE_KEY_TEACHER_PASS);
-      return saved !== null ? saved : DEFAULT_TEACHER_PASSWORD;
+      return localStorage.getItem(STORAGE_KEY_TEACHER_PASS) ?? DEFAULT_TEACHER_PASSWORD;
     }
 
     function getAdminPassword() {
-      const saved = localStorage.getItem(STORAGE_KEY_ADMIN_PASS);
-      return saved !== null ? saved : DEFAULT_ADMIN_PASSWORD;
+      return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) ?? DEFAULT_ADMIN_PASSWORD;
     }
 
     function unlockTeacherPanel(e) {
       if (e) e.preventDefault();
       const inputVal = document.getElementById("teacher-pass-input").value;
       const errBox = document.getElementById("teacher-pass-error");
-      const activeTeacherPass = getTeacherPassword();
 
-      if (inputVal === activeTeacherPass) {
+      if (inputVal === getTeacherPassword()) {
         isTeacherUnlocked = true;
         createTeacherSessionToken();
         errBox.classList.add("hidden");
@@ -1612,9 +1436,7 @@
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
-        showToast("تم فتح لوحة أستاذ المادة");
       } else {
-        errBox.textContent = "رمز دخول أستاذ المادة غير صحيح.";
         errBox.classList.remove("hidden");
       }
     }
@@ -1637,9 +1459,8 @@
       if (e) e.preventDefault();
       const inputVal = document.getElementById("admin-pass-input").value;
       const errBox = document.getElementById("admin-pass-error");
-      const activeAdminPass = getAdminPassword();
 
-      if (inputVal === activeAdminPass) {
+      if (inputVal === getAdminPassword()) {
         isAdminUnlocked = true;
         createAdminSessionToken();
         errBox.classList.add("hidden");
@@ -1647,9 +1468,7 @@
         document.getElementById("admin-panel-content").classList.remove("hidden");
         document.getElementById("admin-new-teacher-pass").value = getTeacherPassword();
         document.getElementById("admin-new-admin-pass").value = getAdminPassword();
-        showToast("تم فتح لوحة الأدمن");
       } else {
-        errBox.textContent = "رمز الأدمن غير صحيح.";
         errBox.classList.remove("hidden");
       }
     }
@@ -1663,39 +1482,27 @@
 
     function adminSavePasswords() {
       if (!assertAdminCanUpdatePasswords()) return;
-
-      const newTeacherPass = document.getElementById("admin-new-teacher-pass").value;
-      const newAdminPass = document.getElementById("admin-new-admin-pass").value;
-
-      if (!newTeacherPass || !newTeacherPass.trim()) {
-        showToast("أدخل رمز دخول المدرسين الجديد", "error");
+      const tPass = document.getElementById("admin-new-teacher-pass").value.trim();
+      const aPass = document.getElementById("admin-new-admin-pass").value.trim();
+      if (!tPass || !aPass) {
+        showToast("أدخل الرمزين", "error");
         return;
       }
-
-      if (!newAdminPass || !newAdminPass.trim()) {
-        showToast("أدخل رمز دخول الأدمن الجديد", "error");
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, newTeacherPass.trim());
-      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newAdminPass.trim());
-
-      showToast("تم تحديث رمز الأدمن ورمز المدرسين بنجاح (للأدمن فقط)");
+      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, tPass);
+      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, aPass);
+      showToast("تم حفظ الرمزين");
     }
 
     function adminResetPasswordsToDefault() {
       if (!assertAdminCanUpdatePasswords()) return;
-
       localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
       localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
-
       document.getElementById("admin-new-admin-pass").value = DEFAULT_ADMIN_PASSWORD;
       document.getElementById("admin-new-teacher-pass").value = DEFAULT_TEACHER_PASSWORD;
-
-      showToast("تمت إعادة تعيين رمز الأدمن إلى W ورمز المدرسين إلى A (للأدمن فقط)");
+      showToast("تمت إعادة التعيين إلى W و A");
     }
 
-    /* ==================== RULE: TOP-TWO MONTHS AVERAGE FOR ENTIRE YEAR ==================== */
+    /* ==================== MONTHS AVERAGE (TOP TWO OR TWO MONTHS DIRECTLY) UNTIL END OF YEAR ==================== */
     function getNumericScore(subObj, key) {
       const val = subObj?.[key]?.score;
       if (val === undefined || val === null || String(val).trim() === "") return null;
@@ -1703,34 +1510,24 @@
       return Number.isNaN(num) ? null : num;
     }
 
-    /**
-     * يحسب معدل الأشهر لمرحلة معينة:
-     * - يأخذ أعلى درجتين من الدرجات الشهرية المدخلة.
-     * - إذا أضاف المدرس شهرين فقط، يأخذ هذين الشهرين ويعطي المعدل مباشرة.
-     * - إذا أضاف شهراً واحداً فقط، يعطيه مباشرة حتى تُضاف بقية الأشهر.
-     */
     function computeTopTwoMonthsAverage(scoresArr) {
       const valid = scoresArr.filter(v => typeof v === "number" && !Number.isNaN(v));
       if (valid.length === 0) return null;
       if (valid.length === 1) return Number(valid[0].toFixed(1));
       const sortedDesc = [...valid].sort((a, b) => b - a);
-      const topTwo = sortedDesc.slice(0, 2);
-      return Number(((topTwo[0] + topTwo[1]) / 2).toFixed(1));
+      return Number(((sortedDesc[0] + sortedDesc[1]) / 2).toFixed(1));
     }
 
     function computeSubjectSummary(studentId, subject) {
       const subObj = (gradesData[studentId] || {})[subject] || {};
 
-      const f1Months = MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScore(subObj, k));
-      const f1MonthsAvg = computeTopTwoMonthsAverage(f1Months);
+      const f1MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScore(subObj, k)));
       const f1Exam = getNumericScore(subObj, "f1_exam");
 
-      const midMonths = MONTH_KEYS_BY_STAGE.mid.map(k => getNumericScore(subObj, k));
-      const midMonthsAvg = computeTopTwoMonthsAverage(midMonths);
+      const midMonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.mid.map(k => getNumericScore(subObj, k)));
       const midExam = getNumericScore(subObj, "mid_exam");
 
-      const f2Months = MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScore(subObj, k));
-      const f2MonthsAvg = computeTopTwoMonthsAverage(f2Months);
+      const f2MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScore(subObj, k)));
       const f2Exam = getNumericScore(subObj, "f2_exam");
 
       const finalExam = getNumericScore(subObj, "final_exam");
@@ -1747,16 +1544,8 @@
         ? Number(((f2Exam + f2MonthsAvg) / 2).toFixed(1))
         : (f2Exam !== null ? f2Exam : f2MonthsAvg);
 
-      // تطبيق نفس قاعدة معدل الشهور (أعلى درجتين) عند توفر أكثر من مرحلة/درجة ختامية لنهاية السنة
-      const yearComponents = [f1Stage, midStage, f2Stage, finalExam].filter(v => v !== null);
-      let finalGrade = null;
-      if (yearComponents.length > 0) {
-        if (yearComponents.length >= 2) {
-          finalGrade = computeTopTwoMonthsAverage(yearComponents);
-        } else {
-          finalGrade = Number(yearComponents[0].toFixed(1));
-        }
-      }
+      const yearValues = [f1Stage, midStage, f2Stage, finalExam].filter(v => v !== null);
+      const finalGrade = yearValues.length > 0 ? computeTopTwoMonthsAverage(yearValues) : null;
 
       return {
         f1MonthsAvg: f1MonthsAvg !== null ? f1MonthsAvg : "—",
@@ -1770,9 +1559,23 @@
       };
     }
 
-    /**
-     * يُرجع مفاتيح الأشهر التي أضاف المدرس قيماً لها بالفعل في الشعبة والمادة المحددة
-     */
+    function getAddedMonthKeysForStudentAllSubjects(studentId) {
+      const allMonthKeys = [
+        ...MONTH_KEYS_BY_STAGE.f1,
+        ...MONTH_KEYS_BY_STAGE.mid,
+        ...MONTH_KEYS_BY_STAGE.f2
+      ];
+      const added = new Set();
+      const stuGrades = gradesData[studentId] || {};
+      SUBJECTS.forEach(sub => {
+        const subObj = stuGrades[sub] || {};
+        allMonthKeys.forEach(mKey => {
+          if (getNumericScore(subObj, mKey) !== null) added.add(mKey);
+        });
+      });
+      return allMonthKeys.filter(k => added.has(k));
+    }
+
     function getAddedMonthKeysForSectionSubject(sectionStudents, subject) {
       const allMonthKeys = [
         ...MONTH_KEYS_BY_STAGE.f1,
@@ -1783,27 +1586,24 @@
       sectionStudents.forEach(stu => {
         const subObj = (gradesData[stu.id] || {})[subject] || {};
         allMonthKeys.forEach(mKey => {
-          if (getNumericScore(subObj, mKey) !== null) {
-            added.add(mKey);
-          }
+          if (getNumericScore(subObj, mKey) !== null) added.add(mKey);
         });
       });
       return allMonthKeys.filter(k => added.has(k));
     }
 
     async function copyPortalLinkOneClick() {
-      const linkText = window.location.href;
       try {
-        await navigator.clipboard.writeText(linkText);
-        showToast("تم نسخ رابط المنصة");
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("تم نسخ الرابط");
       } catch (_) {
         const temp = document.createElement("input");
-        temp.value = linkText;
+        temp.value = window.location.href;
         document.body.appendChild(temp);
         temp.select();
         document.execCommand("copy");
         document.body.removeChild(temp);
-        showToast("تم نسخ رابط المنصة");
+        showToast("تم نسخ الرابط");
       }
     }
 
@@ -1813,7 +1613,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
     function persistStudents() {
@@ -1874,14 +1674,12 @@
           .from("students")
           .select("*")
           .order("full_name", { ascending: true });
-
         if (stuErr) throw stuErr;
 
         const { data: dbGrades, error: grdErr } = await supabaseClient
           .from("grades")
           .select("*")
           .order("created_at", { ascending: false });
-
         if (grdErr) throw grdErr;
 
         if (Array.isArray(dbStudents)) {
@@ -1926,7 +1724,6 @@
         if (shouldRefreshViews) refreshAllVisibleViewsAfterSync();
         return true;
       } catch (err) {
-        console.warn("Supabase sync fallback to localStorage:", err.message || err);
         cloudSyncEnabled = false;
         updateSyncBadge(false);
         return false;
@@ -1938,16 +1735,11 @@
         if (realtimeChannel && typeof supabaseClient.removeChannel === "function") {
           supabaseClient.removeChannel(realtimeChannel);
         }
-
         if (typeof supabaseClient.channel === "function") {
           realtimeChannel = supabaseClient
             .channel("desktop_web_grades_sync")
-            .on("postgres_changes", { event: "*", schema: "public", table: "students" }, () => {
-              syncFromSupabase(true);
-            })
-            .on("postgres_changes", { event: "*", schema: "public", table: "grades" }, () => {
-              syncFromSupabase(true);
-            })
+            .on("postgres_changes", { event: "*", schema: "public", table: "students" }, () => syncFromSupabase(true))
+            .on("postgres_changes", { event: "*", schema: "public", table: "grades" }, () => syncFromSupabase(true))
             .subscribe();
         }
       }
@@ -1962,35 +1754,26 @@
         }
       });
 
-      window.addEventListener("focus", () => {
-        syncFromSupabase(true);
-      });
-
+      window.addEventListener("focus", () => syncFromSupabase(true));
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-          syncFromSupabase(true);
-        }
+        if (!document.hidden) syncFromSupabase(true);
       });
 
       clearInterval(pollSyncTimer);
-      pollSyncTimer = setInterval(() => {
-        syncFromSupabase(true);
-      }, 10000);
+      pollSyncTimer = setInterval(() => syncFromSupabase(true), 10000);
     }
 
     async function upsertStudentToCloud(student) {
       if (!supabaseClient) return;
       try {
-        const { data: existing, error: selErr } = await supabaseClient
+        const { data: existing } = await supabaseClient
           .from("students")
           .select("id")
           .eq("id", student.id)
           .maybeSingle();
 
-        if (selErr && selErr.code !== "PGRST116") throw selErr;
-
         if (existing) {
-          const { error: updErr } = await supabaseClient
+          await supabaseClient
             .from("students")
             .update({
               full_name: student.name,
@@ -1999,9 +1782,8 @@
               section: student.section
             })
             .eq("id", student.id);
-          if (updErr) throw updErr;
         } else {
-          const { error: insErr } = await supabaseClient
+          await supabaseClient
             .from("students")
             .insert([{
               id: student.id,
@@ -2010,12 +1792,8 @@
               grade_level: student.grade,
               section: student.section
             }]);
-          if (insErr) throw insErr;
         }
-        updateSyncBadge(true);
-      } catch (err) {
-        console.warn("Failed to sync student to Supabase:", err.message || err);
-      }
+      } catch (_) {}
     }
 
     async function deleteStudentFromCloud(studentId) {
@@ -2023,9 +1801,7 @@
       try {
         await supabaseClient.from("grades").delete().eq("student_id", studentId);
         await supabaseClient.from("students").delete().eq("id", studentId);
-      } catch (err) {
-        console.warn("Failed to delete student from Supabase:", err.message || err);
-      }
+      } catch (_) {}
     }
 
     async function deleteAllStudentsFromCloud() {
@@ -2033,18 +1809,14 @@
       try {
         await supabaseClient.from("grades").delete().neq("id", "");
         await supabaseClient.from("students").delete().neq("id", "");
-      } catch (err) {
-        console.warn("Failed to clear students in Supabase:", err.message || err);
-      }
+      } catch (_) {}
     }
 
     async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj, options = {}) {
       const hasScoreChange = Object.prototype.hasOwnProperty.call(cellObj, "score");
-      if (hasScoreChange && !canModifyScoreAsTeacher("إضافة أو تعديل الدرجة")) {
-        return false;
-      }
+      if (hasScoreChange && !canModifyScoreAsTeacher("إضافة أو تعديل الدرجة")) return false;
       if (!options.skipPaperGuard && !canAccessStudentPaper(studentId)) {
-        showToast("يرجى تسجيل الدخول كطالب أو فتح لوحة المدرس أولاً", "error");
+        showToast("يرجى تسجيل الدخول أولاً", "error");
         return false;
       }
 
@@ -2073,27 +1845,19 @@
             : 0;
           const paperUrlVal = currentCell.pdfUrl || null;
 
-          const { data: existingRows, error: selErr } = await supabaseClient
+          const { data: existingRows } = await supabaseClient
             .from("grades")
             .select("id")
             .eq("student_id", studentId)
             .eq("exam_title", examTitle);
 
-          if (selErr) throw selErr;
-
           if (Array.isArray(existingRows) && existingRows.length > 0) {
-            const targetId = existingRows[0].id;
-            const { error: updErr } = await supabaseClient
+            await supabaseClient
               .from("grades")
-              .update({
-                score: scoreVal,
-                max_score: 100,
-                paper_url: paperUrlVal
-              })
-              .eq("id", targetId);
-            if (updErr) throw updErr;
+              .update({ score: scoreVal, max_score: 100, paper_url: paperUrlVal })
+              .eq("id", existingRows[0].id);
           } else {
-            const { error: insErr } = await supabaseClient
+            await supabaseClient
               .from("grades")
               .insert([{
                 student_id: studentId,
@@ -2102,12 +1866,8 @@
                 max_score: 100,
                 paper_url: paperUrlVal
               }]);
-            if (insErr) throw insErr;
           }
-          updateSyncBadge(true);
-        } catch (err) {
-          console.warn("Failed to sync grade to Supabase:", err.message || err);
-        }
+        } catch (_) {}
       }
       return true;
     }
@@ -2136,16 +1896,7 @@
       if (rawGrd) {
         gradesData = JSON.parse(rawGrd);
       } else {
-        gradesData = {
-          "stu-1": {
-            "الرياضيات": {
-              f1_m1: { score: 88 }, f1_m2: { score: 94 },
-              mid_m1: { score: 86 }, mid_m2: { score: 90 },
-              f2_m1: { score: 92 }, f2_m2: { score: 89 },
-              final_exam: { score: 91 }
-            }
-          }
-        };
+        gradesData = {};
         persistGrades();
       }
 
@@ -2154,24 +1905,17 @@
       renderGradesSectionsDirectory();
 
       const synced = await syncFromSupabase(false);
-      if (synced) {
-        renderGradesSectionsDirectory();
-      }
+      if (synced) renderGradesSectionsDirectory();
 
       startRealtimeSyncListeners();
-
       lockedStudentSession = null;
       document.getElementById("student-result-card").classList.add("hidden");
     }
 
     function populateSelects() {
-      const gradeSelectIds = ["stu-grade", "tch-grade", "new-stu-grade", "edit-stu-grade"];
-      const sectionSelectIds = ["tch-section", "new-stu-section", "edit-stu-section"];
-
-      gradeSelectIds.forEach(id => {
+      ["stu-grade", "tch-grade", "new-stu-grade", "edit-stu-grade"].forEach(id => {
         const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join("");
+        if (sel) sel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join("");
       });
 
       const stuSecSel = document.getElementById("stu-section");
@@ -2181,10 +1925,9 @@
           SECTIONS.map(s => `<option value="${s}">الشعبة ${s}</option>`).join("");
       }
 
-      sectionSelectIds.forEach(id => {
+      ["tch-section", "new-stu-section", "edit-stu-section"].forEach(id => {
         const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = SECTIONS.map(s => `<option value="${s}">الشعبة ${s}</option>`).join("");
+        if (sel) sel.innerHTML = SECTIONS.map(s => `<option value="${s}">الشعبة ${s}</option>`).join("");
       });
 
       const subSel = document.getElementById("tch-subject");
@@ -2224,10 +1967,7 @@
     function setSavedBadgeText(text, isActiveSession) {
       const badge = document.getElementById("saved-code-badge");
       if (!badge) return;
-      const iconSvg = isActiveSession
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`
-        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>`;
-      badge.innerHTML = `${iconSvg}<span>${text}</span>`;
+      badge.innerHTML = `<span>${text}</span>`;
       badge.style.background = isActiveSession ? "#dcfce7" : "#eaf2ff";
       badge.style.color = isActiveSession ? "#15803d" : "#1645b8";
       badge.style.borderColor = isActiveSession ? "#86efac" : "#c9dcff";
@@ -2235,37 +1975,33 @@
 
     function restoreSavedStudentLoginBadge() {
       if (lockedStudentSession) {
-        setSavedBadgeText(`مسجل دخول حالياً: ${lockedStudentSession.name} (${lockedStudentSession.code})`, true);
+        setSavedBadgeText(`${lockedStudentSession.name} (${lockedStudentSession.code})`, true);
       } else {
-        setSavedBadgeText("غير مسجل دخول — أدخل الاسم والرمز لتسجيل الدخول", false);
+        setSavedBadgeText("لا توجد جلسة نشطة", false);
       }
     }
 
     async function studentLoginOnly() {
       const rawName = document.getElementById("stu-name").value.trim();
       const rawCode = document.getElementById("stu-code").value.trim();
-
       if (!rawName || !rawCode) {
-        showToast("لتسجيل الدخول: أدخل الاسم الكامل والرمز فقط", "error");
+        showToast("أدخل الاسم والرمز", "error");
         return;
       }
 
       await syncFromSupabase(false);
-
-      const normName = normalizeText(rawName);
       const found = students.find(
-        s => normalizeText(s.name) === normName && String(s.code).trim() === rawCode
+        s => normalizeText(s.name) === normalizeText(rawName) && String(s.code).trim() === rawCode
       );
-
       if (!found) {
-        showToast("الاسم أو الرمز غير صحيح؛ إذا لم يكن لديك حساب فاختر (التسجيل لأول مرة)", "error");
+        showToast("الاسم أو الرمز غير صحيح", "error");
         return;
       }
 
       lockedStudentSession = found;
       restoreSavedStudentLoginBadge();
       renderStudentResultTable(found);
-      showToast(`تم تسجيل الدخول بنجاح: ${found.name}`);
+      showToast(`مرحباً ${found.name}`);
     }
 
     async function studentRegisterFirstTime() {
@@ -2274,29 +2010,18 @@
       const selectedGrade = document.getElementById("stu-grade").value;
       const selectedSection = document.getElementById("stu-section").value;
 
-      if (!rawName || !rawCode) {
-        showToast("للتسجيل لأول مرة: أدخل الاسم الكامل والرمز الخاص بالطالب", "error");
-        return;
-      }
-
-      if (!selectedGrade || !selectedSection) {
-        showToast("للتسجيل لأول مرة: يرجى اختيار الصف والشعبة", "error");
+      if (!rawName || !rawCode || !selectedGrade || !selectedSection) {
+        showToast("أكمل جميع الحقول", "error");
         return;
       }
 
       await syncFromSupabase(false);
-
-      const normName = normalizeText(rawName);
-      const existingByName = students.find(s => normalizeText(s.name) === normName);
-
-      if (existingByName) {
-        showToast("هذا الاسم مسجل مسبقاً؛ اختر (تسجيل الدخول) بالاسم والرمز فقط", "error");
+      if (students.some(s => normalizeText(s.name) === normalizeText(rawName))) {
+        showToast("الاسم مسجل مسبقاً", "error");
         return;
       }
-
-      const existingByCode = students.find(s => String(s.code).trim() === rawCode);
-      if (existingByCode) {
-        showToast("هذا الرمز مستخدم مسبقاً؛ اختر رمزاً آخر أو اختر (تسجيل الدخول)", "error");
+      if (students.some(s => String(s.code).trim() === rawCode)) {
+        showToast("الرمز مستخدم مسبقاً", "error");
         return;
       }
 
@@ -2316,7 +2041,7 @@
       restoreSavedStudentLoginBadge();
       renderStudentResultTable(newStudent);
       refreshAllVisibleViewsAfterSync();
-      showToast(`تم إنشاء الحساب وتسجيل الدخول لـ ${newStudent.name} في ${newStudent.grade} — الشعبة ${newStudent.section}`);
+      showToast("تم التسجيل");
     }
 
     function logoutStudentSession() {
@@ -2335,17 +2060,18 @@
       document.getElementById("student-result-card").classList.add("hidden");
       setStudentAuthMode("login");
       restoreSavedStudentLoginBadge();
-      showToast("تم تسجيل الخروج؛ يلزم إدخال الاسم والرمز لتسجيل الدخول مرة أخرى");
     }
 
-    function clearSavedStudentSession() {
-      logoutStudentSession();
-    }
+    function clearSavedStudentSession() { logoutStudentSession(); }
 
     function getCellRecord(studentId, subject, periodKey) {
       return (((gradesData[studentId] || {})[subject] || {})[periodKey]) || {};
     }
 
+    /**
+     * يعرض أمام الطالب الدرجات المضافة فعلياً من قبل المدرس (سواء الشهر الأول فقط أو غيره)
+     * مع بقاء الجدول كاملاً بكل مكوناته
+     */
     function renderStudentResultTable(student) {
       if (!lockedStudentSession || String(lockedStudentSession.id) !== String(student.id)) {
         document.getElementById("student-result-card").classList.add("hidden");
@@ -2355,56 +2081,80 @@
       const card = document.getElementById("student-result-card");
       card.classList.remove("hidden");
       document.getElementById("res-stu-name").textContent = student.name;
-      document.getElementById("res-stu-meta").textContent = `${SCHOOL_NAME} — ${student.grade} — الشعبة ${student.section} — الرمز: ${student.code}`;
+      document.getElementById("res-stu-meta").textContent = `${student.grade} — ${student.section} — ${student.code}`;
 
-      let rowsHtml = "";
-      SUBJECTS.forEach((sub, idx) => {
+      const addedMonthKeys = getAddedMonthKeysForStudentAllSubjects(student.id);
+      const addedMonthHeadersHtml = addedMonthKeys.map(mKey => `<th>${MONTH_LABELS[mKey]}</th>`).join("");
+
+      const rowsHtml = SUBJECTS.map((sub, idx) => {
+        const subObj = (gradesData[student.id] || {})[sub] || {};
         const calc = computeSubjectSummary(student.id, sub);
         const latestPdf = findLatestPdfForSubject(student.id, sub);
+
+        const addedMonthCellsHtml = addedMonthKeys.map(mKey => {
+          const score = getNumericScore(subObj, mKey);
+          return score !== null
+            ? `<td class="added-grade-cell">${score}</td>`
+            : `<td>—</td>`;
+        }).join("");
+
+        const f1ExamVal = getNumericScore(subObj, "f1_exam");
+        const midExamVal = getNumericScore(subObj, "mid_exam");
+        const f2ExamVal = getNumericScore(subObj, "f2_exam");
+        const finalExamVal = getNumericScore(subObj, "final_exam");
+
         const fileCellHtml = `
           <div class="actions-row no-print" style="justify-content:center;">
             <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${student.id}','${encodeURIComponent(sub)}','student')">
-              إضافة ملف
+              إرفاق ملف
             </button>
             ${latestPdf ? `
-              <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة الملف</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}')">حفظ</button>
-            ` : `<span style="color:var(--muted);font-size:0.78rem;">لا يوجد ملف</span>`}
+            ` : ""}
           </div>
         `;
 
-        rowsHtml += `
+        return `
           <tr>
             <td>${idx + 1}</td>
             <td><strong>${sub}</strong></td>
-            <td>${calc.f1MonthsAvg}</td>
+            ${addedMonthCellsHtml}
+            <td class="auto-calc-cell">${calc.f1MonthsAvg}</td>
+            <td class="${f1ExamVal !== null ? "added-grade-cell" : ""}">${f1ExamVal !== null ? f1ExamVal : "—"}</td>
             <td>${calc.f1Stage}</td>
-            <td>${calc.midMonthsAvg}</td>
+            <td class="auto-calc-cell">${calc.midMonthsAvg}</td>
+            <td class="${midExamVal !== null ? "added-grade-cell" : ""}">${midExamVal !== null ? midExamVal : "—"}</td>
             <td>${calc.midStage}</td>
-            <td>${calc.f2MonthsAvg}</td>
+            <td class="auto-calc-cell">${calc.f2MonthsAvg}</td>
+            <td class="${f2ExamVal !== null ? "added-grade-cell" : ""}">${f2ExamVal !== null ? f2ExamVal : "—"}</td>
             <td>${calc.f2Stage}</td>
-            <td>${calc.finalExamDisplay}</td>
+            <td class="${finalExamVal !== null ? "added-grade-cell" : ""}">${finalExamVal !== null ? finalExamVal : "—"}</td>
             <td class="student-result-highlight">${calc.finalGrade}</td>
             <td>${fileCellHtml}</td>
           </tr>
         `;
-      });
+      }).join("");
 
       document.getElementById("student-word-table-container").innerHTML = `
         <table class="word-table" id="student-official-table" dir="rtl">
           <thead>
             <tr>
               <th>ت</th>
-              <th>المادة الدراسية</th>
-              <th>معدل شهور ف1 (أعلى 2)</th>
+              <th>المادة</th>
+              ${addedMonthHeadersHtml}
+              <th>معدل شهور ف1</th>
+              <th>امتحان ف1</th>
               <th>الفصل الأول</th>
-              <th>معدل شهور نصف السنة (أعلى 2)</th>
+              <th>معدل شهور نصف السنة</th>
+              <th>امتحان نصف السنة</th>
               <th>نصف السنة</th>
-              <th>معدل شهور ف2 (أعلى 2)</th>
+              <th>معدل شهور ف2</th>
+              <th>امتحان ف2</th>
               <th>الفصل الثاني</th>
               <th>النهائي</th>
               <th>الدرجة النهائية</th>
-              <th>إضافة / معاينة الملف</th>
+              <th>إرفاق / معاينة الملف</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2415,11 +2165,8 @@
     function findLatestPdfForSubject(studentId, subject) {
       const subObj = (gradesData[studentId] || {})[subject] || {};
       for (let i = ALL_SCORE_KEYS.length - 1; i >= 0; i--) {
-        const key = ALL_SCORE_KEYS[i];
-        const rec = subObj[key];
-        if (rec && (rec.pdfUrl || rec.pdfDataUrl)) {
-          return { ...rec, periodKey: key };
-        }
+        const rec = subObj[ALL_SCORE_KEYS[i]];
+        if (rec && (rec.pdfUrl || rec.pdfDataUrl)) return { ...rec, periodKey: ALL_SCORE_KEYS[i] };
       }
       return null;
     }
@@ -2429,7 +2176,7 @@
       const curSec = document.getElementById("tch-section").value;
       document.getElementById("total-students-count").textContent = `إجمالي الطلاب: ${students.length}`;
 
-      const html = GRADES.map(grade => {
+      document.getElementById("grades-sections-directory").innerHTML = GRADES.map(grade => {
         const chips = SECTIONS.map(sec => {
           const count = students.filter(s => s.grade === grade && s.section === sec).length;
           const isActive = (grade === curGrade && sec === curSec) ? "active" : "";
@@ -2441,15 +2188,8 @@
           `;
         }).join("");
 
-        return `
-          <div class="grade-box">
-            <div class="grade-box-title">${grade}</div>
-            <div class="section-chips">${chips}</div>
-          </div>
-        `;
+        return `<div class="grade-box"><div class="grade-box-title">${grade}</div><div class="section-chips">${chips}</div></div>`;
       }).join("");
-
-      document.getElementById("grades-sections-directory").innerHTML = html;
     }
 
     function jumpToGradeSection(grade, section) {
@@ -2460,10 +2200,6 @@
       renderStudentsManagementTable();
     }
 
-    /**
-     * يعرض الجدول الكامل دائماً (الفصل الأول، نصف السنة، الفصل الثاني، النهائي، الدرجة النهائية، والملفات)
-     * مع إظهار أعمدة الأشهر التي أضافها المدرس فقط وإتاحة إضافة شهر جديد بسهولة
-     */
     function renderTeacherGradeSheet() {
       if (!isTeacherUnlocked || !teacherSessionToken) return;
       renderGradesSectionsDirectory();
@@ -2477,30 +2213,28 @@
 
       if (list.length === 0) {
         document.getElementById("teacher-grades-table-container").innerHTML = `
-          <div class="alert alert-danger" style="margin:12px;">
-            لا يوجد طلاب في ${grade} — الشعبة ${section}
-          </div>
+          <div class="alert alert-danger" style="margin:12px;">لا يوجد طلاب في هذه الشعبة</div>
         `;
         return;
       }
 
       const addedMonthKeys = getAddedMonthKeysForSectionSubject(list, subject);
-
       const addedMonthHeadersHtml = addedMonthKeys.map(mKey => `<th>${MONTH_LABELS[mKey]}</th>`).join("");
+
       const monthQuickAddControlsHtml = `
         <div class="actions-row no-print" style="margin:10px 0 6px;">
-          <span class="badge badge-indigo">الشهور الظاهرة في الجدول: ${addedMonthKeys.length} (تظهر الشهور المضافة فقط)</span>
+          <span class="badge badge-indigo">الشهور المضافة: ${addedMonthKeys.length}</span>
           <select id="quick-add-month-select" style="width:auto;padding:5px 10px;font-size:0.82rem;">
             ${Object.keys(MONTH_LABELS).map(mKey => `<option value="${mKey}">${MONTH_LABELS[mKey]}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm" onclick="addMonthColumnToTable()">+ إضافة شهر للجدول</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="addMonthColumnToTable()">+ إضافة شهر</button>
         </div>
       `;
 
       const headerRowHtml = `
         <tr class="group-header-row">
           <th>ت</th>
-          <th>اسم الطالب (أبجدي)</th>
+          <th>اسم الطالب</th>
           <th>الرمز</th>
           ${addedMonthHeadersHtml}
           <th>معدل شهور ف1</th>
@@ -2511,11 +2245,9 @@
           <th>الفصل الثاني</th>
           <th>النهائي</th>
           <th>الدرجة النهائية</th>
-          <th>إضافة / معاينة الملف</th>
+          <th>إرفاق ملف</th>
         </tr>
       `;
-
-      const fixedKeys = ["f1_exam", "mid_exam", "f2_exam", "final_exam"];
 
       const rows = list.map((stu, i) => {
         const calc = computeSubjectSummary(stu.id, subject);
@@ -2533,7 +2265,7 @@
           `;
         }).join("");
 
-        const fixedInputCell = (k) => {
+        const makeFixedInput = (k) => {
           const rec = getCellRecord(stu.id, subject, k);
           const val = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
           return `
@@ -2552,20 +2284,20 @@
             <td><code>${stu.code}</code></td>
             ${addedMonthCellsHtml}
             <td class="auto-calc-cell">${calc.f1MonthsAvg}</td>
-            ${fixedInputCell(fixedKeys[0])}
+            ${makeFixedInput("f1_exam")}
             <td class="auto-calc-cell">${calc.midMonthsAvg}</td>
-            ${fixedInputCell(fixedKeys[1])}
+            ${makeFixedInput("mid_exam")}
             <td class="auto-calc-cell">${calc.f2MonthsAvg}</td>
-            ${fixedInputCell(fixedKeys[2])}
-            ${fixedInputCell(fixedKeys[3])}
+            ${makeFixedInput("f2_exam")}
+            ${makeFixedInput("final_exam")}
             <td class="student-result-highlight">${calc.finalGrade}</td>
             <td>
               <div class="actions-row" style="justify-content:center;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
-                  ${hasPdf ? "تحديث / إضافة ملف" : "إضافة ملف"}
+                  إرفاق ملف
                 </button>
                 ${hasPdf ? `
-                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة الملف</button>
+                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة</button>
                   <button type="button" class="btn btn-indigo btn-sm" onclick="printSingleStudentPdf('${stu.id}','${encodeURIComponent(subject)}')">طباعة</button>
                 ` : ""}
               </div>
@@ -2585,23 +2317,18 @@
 
     async function addMonthColumnToTable() {
       if (!canModifyScoreAsTeacher("إضافة شهر")) return;
-      const sel = document.getElementById("quick-add-month-select");
-      if (!sel) return;
-      const chosenMonthKey = sel.value;
+      const chosenMonthKey = document.getElementById("quick-add-month-select").value;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
-
       const list = students.filter(s => s.grade === grade && s.section === section);
       if (list.length === 0) return;
 
       const firstStu = list[0];
-      const currentVal = getNumericScore((gradesData[firstStu.id] || {})[subject] || {}, chosenMonthKey);
-      if (currentVal === null) {
+      if (getNumericScore((gradesData[firstStu.id] || {})[subject] || {}, chosenMonthKey) === null) {
         await writeGradeOrPaperRecord(firstStu.id, subject, chosenMonthKey, { score: 0 });
       }
       renderTeacherGradeSheet();
-      showToast(`تم إظهار ${MONTH_LABELS[chosenMonthKey]} في الجدول؛ أدخل الدرجات الآن`);
     }
 
     async function liveUpdateCellGrade(studentId, periodKey, rawVal) {
@@ -2620,37 +2347,27 @@
 
       const numVal = Number(trimmed);
       if (Number.isNaN(numVal)) return;
-
       await writeGradeOrPaperRecord(studentId, subject, periodKey, { score: numVal });
       renderTeacherGradeSheet();
     }
 
     async function saveTeacherGrades() {
-      if (!canModifyScoreAsTeacher("إضافة أو حفظ الدرجات")) return;
+      if (!canModifyScoreAsTeacher("حفظ الدرجات")) return;
       const subject = document.getElementById("tch-subject").value;
-      const inputs = document.querySelectorAll("input.grade-input");
-
       const tasks = [];
-      inputs.forEach(inp => {
-        const stuId = inp.dataset.studentId;
-        const periodKey = inp.dataset.periodKey;
+      document.querySelectorAll("input.grade-input").forEach(inp => {
         const rawVal = inp.value.trim();
         if (rawVal !== "") {
           const numVal = Number(rawVal);
           if (!Number.isNaN(numVal)) {
-            tasks.push(writeGradeOrPaperRecord(stuId, subject, periodKey, { score: numVal }));
+            tasks.push(writeGradeOrPaperRecord(inp.dataset.studentId, subject, inp.dataset.periodKey, { score: numVal }));
           }
         }
       });
-
-      if (tasks.length > 0) {
-        await Promise.all(tasks);
-      }
+      if (tasks.length > 0) await Promise.all(tasks);
       renderTeacherGradeSheet();
-      if (lockedStudentSession) {
-        renderStudentResultTable(lockedStudentSession);
-      }
-      showToast("تمت إضافة وحفظ جميع درجات الشعبة وحساب المعدلات والدرجة النهائية");
+      if (lockedStudentSession) renderStudentResultTable(lockedStudentSession);
+      showToast("تم الحفظ");
     }
 
     async function addStudentFromTeacher() {
@@ -2659,9 +2376,8 @@
       const code = document.getElementById("new-stu-code").value.trim();
       const grade = document.getElementById("new-stu-grade").value;
       const section = document.getElementById("new-stu-section").value;
-
       if (!name || !code) {
-        showToast("يرجى إدخال اسم الطالب والرمز الخاص به", "error");
+        showToast("أدخل الاسم والرمز", "error");
         return;
       }
 
@@ -2672,7 +2388,6 @@
         grade,
         section
       };
-
       students.push(newStu);
       persistStudents();
       await upsertStudentToCloud(newStu);
@@ -2682,7 +2397,7 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تمت إضافة الطالب وترتيب القائمة أبجدياً");
+      showToast("تمت الإضافة");
     }
 
     function openEditStudentModal(studentId) {
@@ -2706,13 +2421,9 @@
       const id = document.getElementById("edit-stu-id").value;
       const stu = students.find(s => s.id === id);
       if (!stu) return;
-
       const name = document.getElementById("edit-stu-name").value.trim();
       const code = document.getElementById("edit-stu-code").value.trim();
-      if (!name || !code) {
-        showToast("الاسم والرمز مطلوبان", "error");
-        return;
-      }
+      if (!name || !code) return;
 
       stu.name = name;
       stu.code = code;
@@ -2725,12 +2436,11 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم تحديث بيانات الطالب وإعادة الترتيب الأبجدي");
     }
 
     async function deleteSingleStudent(studentId) {
       if (!canModifyScoreAsTeacher("حذف طالب")) return;
-      if (!confirm("هل أنت متأكد من حذف هذا الطالب وجميع درجاته؟")) return;
+      if (!confirm("تأكيد حذف الطالب؟")) return;
       students = students.filter(s => s.id !== studentId);
       delete gradesData[studentId];
       persistStudents();
@@ -2739,14 +2449,13 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم حذف الطالب");
     }
 
     async function deleteCurrentSectionStudents() {
       if (!canModifyScoreAsTeacher("حذف طلاب الشعبة")) return;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
-      if (!confirm(`هل أنت متأكد من حذف جميع طلاب (${grade} — الشعبة ${section})؟`)) return;
+      if (!confirm("تأكيد حذف طلاب الشعبة؟")) return;
 
       const remaining = [];
       const removedIds = [];
@@ -2765,12 +2474,11 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم حذف طلاب الشعبة");
     }
 
     async function deleteAllStudents() {
       if (!canModifyScoreAsTeacher("حذف جميع الطلاب")) return;
-      if (!confirm("هل أنت متأكد من حذف جميع الطلاب والدرجات؟")) return;
+      if (!confirm("تأكيد حذف جميع الطلاب؟")) return;
       students = [];
       gradesData = {};
       persistStudents();
@@ -2779,7 +2487,6 @@
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
-      showToast("تم حذف جميع الطلاب");
     }
 
     function renderStudentsManagementTable() {
@@ -2805,7 +2512,7 @@
           <thead>
             <tr>
               <th>ت</th>
-              <th>اسم الطالب (أبجدي)</th>
+              <th>الاسم</th>
               <th>الرمز</th>
               <th>الصف</th>
               <th>الشعبة</th>
@@ -2813,16 +2520,16 @@
             </tr>
           </thead>
           <tbody>
-            ${rows || `<tr><td colspan="6" style="text-align:center;">لا يوجد طلاب مسجلون حالياً</td></tr>`}
+            ${rows || `<tr><td colspan="6" style="text-align:center;">لا يوجد طلاب</td></tr>`}
           </tbody>
         </table>
       `;
     }
 
-    /* ==================== MULTI-WINDOW AUTO-CAPTURE SCANNER SYSTEM ==================== */
+    /* ==================== PAPER PHOTO CAPTURE -> PDF -> NEXT STUDENT ==================== */
     function openScannerWindow(studentId, encodedSubject, actorRole = "teacher") {
       if (!canAccessStudentPaper(studentId)) {
-        showToast("يرجى تسجيل الدخول في بوابة الطالب أو فتح لوحة المدرس أولاً", "error");
+        showToast("يرجى تسجيل الدخول أولاً", "error");
         return;
       }
 
@@ -2832,9 +2539,7 @@
       if (activeScannerSessions.has(sessionKey)) {
         const existing = activeScannerSessions.get(sessionKey);
         const cardEl = document.getElementById(`scanner-win-${existing.winId}`);
-        if (cardEl) {
-          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
+        if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
@@ -2849,26 +2554,12 @@
         actorRole,
         capturedPhotos: [],
         stream: null,
-        autoScanTimer: null,
-        autoCaptureEnabled: true,
-        awaitingNextPage: false,
-        lastCapturedFrameData: null,
-        lastCaptureTime: 0,
-        stableFramesCount: 0,
-        statusMessage: "الالتقاط التلقائي جاهز — يلتقط صورة واحدة لكل صفحة ثم ينتظر الانتقال للصفحة التالية"
+        statusMessage: "التقط صورة أو أكثر للورقة ثم اضغط تحويل إلى PDF"
       };
 
       activeScannerSessions.set(sessionKey, sessionObj);
       renderScannerDock();
-    }
-
-    function forceReadyForNextPage(winId) {
-      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess) return;
-      sess.awaitingNextPage = false;
-      sess.stableFramesCount = 0;
-      updateSessionStatusText(winId, `جاهز لالتقاط الصفحة رقم ${sess.capturedPhotos.length + 1} لمرة واحدة`);
-      showToast(`جاهز لالتقاط الصفحة رقم ${sess.capturedPhotos.length + 1}`);
+      startSessionCamera(winId);
     }
 
     function closeScannerWindow(winId) {
@@ -2903,13 +2594,12 @@
       const curIndex = sectionStudents.findIndex(s => s.id === stu.id);
       if (curIndex === -1) return;
 
-      const nextIndex = (curIndex + 1) % sectionStudents.length;
-      const nextStudent = sectionStudents[nextIndex];
+      const nextStudent = sectionStudents[(curIndex + 1) % sectionStudents.length];
       if (!nextStudent || nextStudent.id === stu.id) return;
 
       closeScannerWindow(completedSession.winId);
       openScannerWindow(nextStudent.id, encodeURIComponent(completedSession.subject), "teacher");
-      showToast(`انتقال تلقائي إلى الطالب التالي: ${nextStudent.name}`);
+      showToast(`الطالب التالي: ${nextStudent.name}`);
     }
 
     function renderScannerDock() {
@@ -2926,8 +2616,8 @@
         const existingPdf = findLatestPdfForSubject(sess.studentId, sess.subject);
         const photosHtml = sess.capturedPhotos.map((src, idx) => `
           <div class="photo-item">
-            <img src="${src}" alt="ورقة ${idx + 1}" />
-            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;">صفحة ${idx + 1}</div>
+            <img src="${src}" alt="صفحة ${idx + 1}" />
+            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;">صورة ${idx + 1}</div>
             <button type="button" class="btn btn-danger btn-sm" style="padding:2px 7px;font-size:0.72rem;" onclick="removeSessionPhoto('${sess.winId}', ${idx})">حذف</button>
           </div>
         `).join("");
@@ -2937,37 +2627,28 @@
             <div class="scanner-window-header">
               <div>
                 <h4>${sess.studentName} — ${sess.subject}</h4>
-                <span class="badge ${sess.actorRole === "student" ? "badge-warning" : "badge-success"}">
-                  ${sess.actorRole === "student" ? "نافذة الطالب" : "نافذة المدرس"} · نوافذ مفتوحة: ${activeScannerSessions.size}
-                </span>
               </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="closeScannerWindow('${sess.winId}')">إغلاق النافذة</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeScannerWindow('${sess.winId}')">إغلاق</button>
             </div>
 
             ${existingPdf ? `
               <div class="alert alert-success" style="padding:8px 10px;font-size:0.8rem;">
-                ملف حالي متوفر: ${existingPdf.pdfName || "warqa.pdf"}
+                يوجد ملف PDF محفوظ
                 <div class="actions-row" style="margin-top:6px;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">معاينة الملف</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">معاينة</button>
                   <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">حفظ PDF</button>
-                  ${sess.actorRole === "teacher" ? `<button type="button" class="btn btn-indigo btn-sm" onclick="printSingleStudentPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">طباعة الملف</button>` : ""}
                 </div>
               </div>
             ` : ""}
 
-            <div class="field-group">
-              <label class="field-label" for="pdf-picker-${sess.winId}">رفع ملف PDF جاهز من الجهاز</label>
-              <input type="file" id="pdf-picker-${sess.winId}" accept="application/pdf" onchange="handleSessionPdfUpload(event, '${sess.winId}')" />
-            </div>
-
-            <div class="camera-box" style="margin-top:8px;">
+            <div class="camera-box" style="margin-top:6px;">
               <div class="actions-row">
-                <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل الكاميرا والمسح التلقائي</button>
-                <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">التقاط يدوي (مرة واحدة)</button>
-                <button type="button" class="btn btn-indigo btn-sm" onclick="forceReadyForNextPage('${sess.winId}')">جاهز للصفحة التالية</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="toggleAutoCapture('${sess.winId}')">
-                  ${sess.autoCaptureEnabled ? "التقاط تلقائي: مفعل" : "التقاط تلقائي: متوقف"}
-                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل الكاميرا</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">التقاط صورة للورقة</button>
+                <label class="btn btn-outline btn-sm" style="margin:0;">
+                  اختيار صور / PDF
+                  <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleSessionFilesInput(event, '${sess.winId}')" />
+                </label>
                 <button type="button" class="btn btn-outline btn-sm" onclick="stopSessionCamera('${sess.winId}', false)">إيقاف الكاميرا</button>
               </div>
 
@@ -2977,7 +2658,7 @@
               <div class="scanner-status-bar" id="status-${sess.winId}">
                 <span>${sess.statusMessage}</span>
                 <span class="badge ${sess.capturedPhotos.length > 0 ? "badge-success" : "badge-warning"}">
-                  الصفحات الملتقطة: ${sess.capturedPhotos.length}
+                  عدد الصور: ${sess.capturedPhotos.length}
                 </span>
               </div>
 
@@ -2985,8 +2666,8 @@
             </div>
 
             <div class="actions-row" style="margin-top:12px;justify-content:space-between;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="clearSessionPhotos('${sess.winId}')">تفريغ الصور</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="compileSessionPhotosToPdf('${sess.winId}')">تجميع ورفع PDF والانتقال للتالي</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearSessionPhotos('${sess.winId}')">مسح الصور</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="compileSessionPhotosToPdf('${sess.winId}')">إنهاء وتحويل إلى PDF</button>
             </div>
           </div>
         `);
@@ -3010,18 +2691,7 @@
       if (!sess) return;
       sess.statusMessage = text;
       const bar = document.getElementById(`status-${winId}`);
-      if (bar && bar.firstElementChild) {
-        bar.firstElementChild.textContent = text;
-      }
-    }
-
-    function toggleAutoCapture(winId) {
-      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess) return;
-      sess.autoCaptureEnabled = !sess.autoCaptureEnabled;
-      sess.stableFramesCount = 0;
-      renderScannerDock();
-      showToast(sess.autoCaptureEnabled ? "تم تفعيل الالتقاط التلقائي" : "تم إيقاف الالتقاط التلقائي");
+      if (bar && bar.firstElementChild) bar.firstElementChild.textContent = text;
     }
 
     async function startSessionCamera(winId) {
@@ -3035,31 +2705,20 @@
           audio: false
         });
         sess.stream = stream;
-        sess.lastCapturedFrameData = null;
-        sess.stableFramesCount = 0;
-        sess.awaitingNextPage = false;
-
         const video = document.getElementById(`video-${winId}`);
         if (video) {
           video.srcObject = stream;
           video.style.display = "block";
         }
-
-        updateSessionStatusText(winId, "الكاميرا تعمل — سيتم التقاط صورة واحدة للصفحة الحالية ثم الانتقال للصفحة التالية");
-        startAutoCaptureLoop(winId);
-      } catch (err) {
-        showToast("تعذر تشغيل الكاميرا؛ تأكد من السماح بالوصول للكاميرا", "error");
+        updateSessionStatusText(winId, "الكاميرا جاهزة — اضغط التقاط صورة للورقة");
+      } catch (_) {
+        updateSessionStatusText(winId, "يمكنك اختيار صور من الجهاز مباشرة");
       }
     }
 
     function stopSessionCamera(winId, silent = false) {
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
-
-      if (sess.autoScanTimer) {
-        clearInterval(sess.autoScanTimer);
-        sess.autoScanTimer = null;
-      }
 
       if (sess.stream) {
         sess.stream.getTracks().forEach(t => t.stop());
@@ -3071,157 +2730,17 @@
         video.style.display = "none";
         video.srcObject = null;
       }
-
-      if (!silent) {
-        updateSessionStatusText(winId, "تم إيقاف الكاميرا");
-      }
-    }
-
-    function evaluateFrameQuality(ctx) {
-      const sampleW = 64;
-      const sampleH = 48;
-      const tempCanvas = document.createElement("canvas");
-      tempCanvas.width = sampleW;
-      tempCanvas.height = sampleH;
-      const tCtx = tempCanvas.getContext("2d");
-      tCtx.drawImage(ctx.canvas, 0, 0, sampleW, sampleH);
-      const imgData = tCtx.getImageData(0, 0, sampleW, sampleH).data;
-
-      let sumLuma = 0;
-      let edgeSum = 0;
-      const lumaArr = new Float32Array(sampleW * sampleH);
-
-      for (let i = 0, p = 0; i < imgData.length; i += 4, p++) {
-        const luma = 0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2];
-        lumaArr[p] = luma;
-        sumLuma += luma;
-      }
-
-      const avgBrightness = sumLuma / lumaArr.length;
-
-      for (let y = 1; y < sampleH - 1; y++) {
-        for (let x = 1; x < sampleW - 1; x++) {
-          const idx = y * sampleW + x;
-          const dx = Math.abs(lumaArr[idx + 1] - lumaArr[idx - 1]);
-          const dy = Math.abs(lumaArr[idx + sampleW] - lumaArr[idx - sampleW]);
-          edgeSum += dx + dy;
-        }
-      }
-
-      const sharpnessScore = edgeSum / ((sampleW - 2) * (sampleH - 2));
-      const goodBrightness = avgBrightness >= 55 && avgBrightness <= 235;
-      const goodSharpness = sharpnessScore >= 12;
-
-      return {
-        isSuitable: goodBrightness && goodSharpness,
-        avgBrightness,
-        sharpnessScore,
-        lumaArr,
-        reason: !goodBrightness
-          ? (avgBrightness < 55 ? "الإضاءة خافتة — قرّب الورقة أو زِد الإضاءة" : "الإضاءة قوية جداً — خفّف الانعكاس")
-          : (!goodSharpness ? "الصورة غير واضحة — ثبّت الكاميرا على الورقة" : "الوضع ملائم للالتقاط لمرة واحدة")
-      };
-    }
-
-    function computeFrameDifference(lumaA, lumaB) {
-      if (!lumaA || !lumaB || lumaA.length !== lumaB.length) return 999;
-      let diff = 0;
-      for (let i = 0; i < lumaA.length; i++) {
-        diff += Math.abs(lumaA[i] - lumaB[i]);
-      }
-      return diff / lumaA.length;
-    }
-
-    function startAutoCaptureLoop(winId) {
-      const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess) return;
-
-      if (sess.autoScanTimer) clearInterval(sess.autoScanTimer);
-
-      sess.autoScanTimer = setInterval(() => {
-        const currentSess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-        if (!currentSess || !currentSess.stream) {
-          clearInterval(sess.autoScanTimer);
-          return;
-        }
-        if (!currentSess.autoCaptureEnabled) return;
-
-        const video = document.getElementById(`video-${winId}`);
-        const canvas = document.getElementById(`canvas-${winId}`);
-        if (!video || !canvas || video.readyState < 2) return;
-
-        canvas.width = video.videoWidth || 1280;
-        canvas.height = video.videoHeight || 720;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-        const quality = evaluateFrameQuality(ctx);
-        const now = Date.now();
-        const cooldownPassed = (now - currentSess.lastCaptureTime) > 1800;
-
-        if (currentSess.awaitingNextPage) {
-          const movedToNewPage = computeFrameDifference(quality.lumaArr, currentSess.lastCapturedFrameData) >= 14.0;
-          if (movedToNewPage && cooldownPassed && quality.isSuitable) {
-            currentSess.awaitingNextPage = false;
-            currentSess.stableFramesCount = 1;
-            updateSessionStatusText(
-              winId,
-              `تم الانتقال للصفحة ${currentSess.capturedPhotos.length + 1} — جارٍ التقاط صورة واحدة...`
-            );
-          } else {
-            updateSessionStatusText(
-              winId,
-              `تم التقاط الصفحة ${currentSess.capturedPhotos.length} (صورة واحدة فقط) — انتقل إلى الصفحة التالية الآن`
-            );
-            return;
-          }
-        }
-
-        if (!quality.isSuitable) {
-          currentSess.stableFramesCount = 0;
-          updateSessionStatusText(winId, quality.reason);
-          return;
-        }
-
-        currentSess.stableFramesCount += 1;
-        updateSessionStatusText(
-          winId,
-          `الوضع ملائم (${currentSess.stableFramesCount}/2) — جارٍ التقاط الصفحة ${currentSess.capturedPhotos.length + 1} مرة واحدة...`
-        );
-
-        if (currentSess.stableFramesCount >= 2 && cooldownPassed) {
-          currentSess.stableFramesCount = 0;
-          currentSess.lastCaptureTime = now;
-          currentSess.lastCapturedFrameData = quality.lumaArr;
-          currentSess.awaitingNextPage = true;
-
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-          currentSess.capturedPhotos.push(dataUrl);
-          const pageNum = currentSess.capturedPhotos.length;
-
-          updateSessionStatusText(
-            winId,
-            `تم التقاط الصفحة ${pageNum} لمرة واحدة فقط — يجب الانتقال إلى الصفحة التالية لالتقاط الصفحة ${pageNum + 1}`
-          );
-          renderScannerDock();
-          showToast(`تم التقاط الصفحة ${pageNum} — انتقل إلى الصفحة التالية`);
-        }
-      }, 650);
+      if (!silent) updateSessionStatusText(winId, "تم إيقاف الكاميرا");
     }
 
     function manualCaptureSessionPhoto(winId) {
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess || !canAccessStudentPaper(sess.studentId)) return;
 
-      if (sess.awaitingNextPage) {
-        showToast(`تم التقاط الصفحة ${sess.capturedPhotos.length} مسبقاً؛ انتقل للصفحة التالية أو اضغط "جاهز للصفحة التالية"`, "error");
-        return;
-      }
-
       const video = document.getElementById(`video-${winId}`);
       const canvas = document.getElementById(`canvas-${winId}`);
       if (!video || !video.srcObject) {
-        showToast("شغّل الكاميرا أولاً", "error");
+        showToast("شغّل الكاميرا أو اختر صورة", "error");
         return;
       }
 
@@ -3230,27 +2749,15 @@
       const ctx = canvas.getContext("2d");
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      const quality = evaluateFrameQuality(ctx);
-      sess.lastCapturedFrameData = quality.lumaArr;
-      sess.lastCaptureTime = Date.now();
-      sess.awaitingNextPage = true;
-
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-      sess.capturedPhotos.push(dataUrl);
-      const pageNum = sess.capturedPhotos.length;
-      updateSessionStatusText(
-        winId,
-        `تم التقاط الصفحة ${pageNum} — انتقل للصفحة التالية لالتقاط الصفحة ${pageNum + 1}`
-      );
+      sess.capturedPhotos.push(canvas.toDataURL("image/jpeg", 0.9));
       renderScannerDock();
-      showToast(`تم التقاط الصفحة ${pageNum} — انتقل إلى الصفحة التالية`);
+      showToast(`تمت إضافة الصورة ${sess.capturedPhotos.length}`);
     }
 
     function removeSessionPhoto(winId, idx) {
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos.splice(idx, 1);
-      sess.awaitingNextPage = false;
       renderScannerDock();
     }
 
@@ -3258,39 +2765,52 @@
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos = [];
-      sess.lastCapturedFrameData = null;
-      sess.awaitingNextPage = false;
       renderScannerDock();
-      showToast("تم تفريغ الصور المؤقتة");
     }
 
-    async function handleSessionPdfUpload(event, winId) {
+    async function handleSessionFilesInput(event, winId) {
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess || !canAccessStudentPaper(sess.studentId)) {
         event.target.value = "";
         return;
       }
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
 
-      const periodKey = "f1_m1";
-      const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
-      const cloudUrl = await uploadCompiledPdfToStorage(file, safeName, sess.studentId);
+      if (files.length === 1 && files[0].type === "application/pdf") {
+        const file = files[0];
+        const periodKey = "f1_m1";
+        const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
+        const cloudUrl = await uploadCompiledPdfToStorage(file, safeName, sess.studentId);
 
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const payload = {
-          pdfDataUrl: reader.result,
-          pdfName: file.name || `warqa_${sess.subject}.pdf`
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const payload = {
+            pdfDataUrl: reader.result,
+            pdfName: file.name || `warqa_${sess.subject}.pdf`
+          };
+          if (cloudUrl) payload.pdfUrl = cloudUrl;
+          await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
+          refreshAllVisibleViewsAfterSync();
+          showToast("تم إرفاق ملف PDF");
+          advanceToNextStudentAfterScan(sess);
         };
-        if (cloudUrl) payload.pdfUrl = cloudUrl;
-        await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
-        refreshAllVisibleViewsAfterSync();
-        renderScannerDock();
-        showToast("تم رفع ملف PDF وحفظه ومزامنته");
-        advanceToNextStudentAfterScan(sess);
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+        event.target.value = "";
+        return;
+      }
+
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        const dataUrl = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(file);
+        });
+        sess.capturedPhotos.push(dataUrl);
+      }
+      renderScannerDock();
+      event.target.value = "";
     }
 
     async function uploadCompiledPdfToStorage(pdfBlob, fileName, studentId) {
@@ -3299,16 +2819,13 @@
         const { error: uploadError } = await supabaseClient.storage
           .from(PAPERS_BUCKET)
           .upload(fileName, pdfBlob, { contentType: "application/pdf", cacheControl: "3600", upsert: true });
-
         if (uploadError) throw uploadError;
 
         const { data: pubData } = supabaseClient.storage
           .from(PAPERS_BUCKET)
           .getPublicUrl(fileName);
-
-        return pubData && pubData.publicUrl ? pubData.publicUrl : null;
-      } catch (err) {
-        console.warn("Storage upload fallback:", err.message || err);
+        return pubData?.publicUrl || null;
+      } catch (_) {
         return null;
       }
     }
@@ -3318,7 +2835,7 @@
       if (!sess || !canAccessStudentPaper(sess.studentId)) return;
 
       if (sess.capturedPhotos.length === 0) {
-        showToast("التقط أو أضف صفحة واحدة على الأقل قبل التجميع إلى PDF", "error");
+        showToast("التقط صورة واحدة على الأقل", "error");
         return;
       }
 
@@ -3342,7 +2859,6 @@
       const pdfDataUri = pdf.output("datauristring");
       const pdfBlob = pdf.output("blob");
       const periodKey = "f1_m1";
-
       const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
       const cloudUrl = await uploadCompiledPdfToStorage(pdfBlob, safeName, sess.studentId);
 
@@ -3354,9 +2870,8 @@
 
       await writeGradeOrPaperRecord(sess.studentId, sess.subject, periodKey, payload);
       sess.capturedPhotos = [];
-      sess.awaitingNextPage = false;
       refreshAllVisibleViewsAfterSync();
-      showToast(`تم تجميع ${pagesCount} صفحات في ملف PDF ورفعه ومزامنته`);
+      showToast("تم التحويل إلى PDF وحفظ الملف");
       advanceToNextStudentAfterScan(sess);
     }
 
@@ -3373,13 +2888,13 @@
       const rec = findLatestPdfForSubject(studentId, subject);
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
       if (!targetSrc) {
-        showToast("لا يوجد ملف PDF مرفوع", "error");
+        showToast("لا يوجد ملف", "error");
         return;
       }
       const win = window.open("", "_blank");
       win.document.write(`
         <html dir="rtl">
-          <head><title>معاينة الورقة المصححة — ${subject}</title></head>
+          <head><title>${subject}</title></head>
           <body style="margin:0;background:#1e293b;">
             <iframe src="${targetSrc}" style="width:100vw;height:100vh;border:0;"></iframe>
           </body>
@@ -3391,23 +2906,13 @@
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject);
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
-      if (!targetSrc) {
-        showToast("لا يوجد ملف PDF لطباعته", "error");
-        return;
-      }
+      if (!targetSrc) return;
       const win = window.open("", "_blank");
       win.document.write(`
         <html dir="rtl" lang="ar">
-          <head>
-            <meta charset="utf-8" />
-            <title>طباعة الملف — ${subject}</title>
-            <style>
-              body, html { margin: 0; padding: 0; width: 100%; height: 100%; }
-              iframe { width: 100%; height: 100%; border: 0; }
-            </style>
-          </head>
-          <body>
-            <iframe id="pdf-print-frame" src="${targetSrc}" onload="setTimeout(function(){ window.print(); }, 450);"></iframe>
+          <head><meta charset="utf-8" /><title>${subject}</title></head>
+          <body style="margin:0;">
+            <iframe src="${targetSrc}" style="width:100%;height:100vh;border:0;" onload="setTimeout(function(){ window.print(); }, 450);"></iframe>
           </body>
         </html>
       `);
@@ -3418,13 +2923,10 @@
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject);
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
-      if (!targetSrc) {
-        showToast("لا يوجد ملف PDF لحفظه", "error");
-        return;
-      }
+      if (!targetSrc) return;
       const a = document.createElement("a");
       a.href = targetSrc;
-      a.download = (rec && rec.pdfName) || `warqa_${subject}.pdf`;
+      a.download = rec.pdfName || `warqa_${subject}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3438,53 +2940,13 @@
               dir="rtl" lang="ar">
         <head>
           <meta charset="utf-8" />
-          <meta name="ProgId" content="Word.Document" />
-          <meta name="Generator" content="Microsoft Word 15" />
-          <!--[if gte mso 9]>
-          <xml>
-            <w:WordDocument>
-              <w:View>Print</w:View>
-              <w:Zoom>100</w:Zoom>
-              <w:Direction>RTL</w:Direction>
-              <w:DoNotOptimizeForBrowser/>
-            </w:WordDocument>
-          </xml>
-          <![endif]-->
           <style>
             @page { size: A4; margin: 1.5cm; }
-            body {
-              font-family: "Cairo", "Traditional Arabic", Arial, sans-serif;
-              direction: rtl;
-              text-align: right;
-              color: #0f172a;
-            }
-            h2 {
-              text-align: right;
-              direction: rtl;
-              font-size: 16pt;
-              margin-bottom: 12px;
-              border-bottom: 2px solid #0f172a;
-              padding-bottom: 6px;
-            }
-            table {
-              width: 100%;
-              border-collapse: collapse;
-              direction: rtl;
-              mso-table-dir: rtl;
-              text-align: right;
-              border: 2px solid #0f172a;
-            }
-            th, td {
-              border: 1px solid #1e293b;
-              padding: 7px 9px;
-              text-align: right;
-              direction: rtl;
-              font-size: 11pt;
-            }
-            th {
-              background-color: #e2e8f0;
-              font-weight: bold;
-            }
+            body { font-family: "Cairo", Arial, sans-serif; direction: rtl; text-align: right; color: #0f172a; }
+            h2 { text-align: right; direction: rtl; font-size: 16pt; margin-bottom: 12px; }
+            table { width: 100%; border-collapse: collapse; direction: rtl; text-align: right; border: 2px solid #0f172a; }
+            th, td { border: 1px solid #1e293b; padding: 7px 9px; text-align: right; direction: rtl; font-size: 11pt; }
+            th { background-color: #e2e8f0; font-weight: bold; }
             .no-print { display: none; }
           </style>
         </head>
@@ -3497,9 +2959,7 @@
     }
 
     function downloadWordFile(filename, htmlContent) {
-      const blob = new Blob(["\ufeff", htmlContent], {
-        type: "application/msword;charset=utf-8"
-      });
+      const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -3512,47 +2972,24 @@
 
     function exportStudentTableToWord() {
       const stuName = document.getElementById("res-stu-name").textContent || "طالب";
-      const stuMeta = document.getElementById("res-stu-meta").textContent || "";
       const tableEl = document.getElementById("student-official-table");
       if (!tableEl) return;
-
       const clone = tableEl.cloneNode(true);
       clone.querySelectorAll(".no-print").forEach(el => el.remove());
-
-      const html = buildStrictRtlWordHtml(`${SCHOOL_NAME} — نتائج الطالب: ${stuName} (${stuMeta})`, clone.outerHTML);
-      downloadWordFile(`نتائج_${stuName.replace(/\s+/g, "_")}.doc`, html);
-      showToast("تم تصدير نتائج الطالب بصيغة Word (.doc)");
+      downloadWordFile(`نتائج_${stuName.replace(/\s+/g, "_")}.doc`, buildStrictRtlWordHtml(`${SCHOOL_NAME} — ${stuName}`, clone.outerHTML));
     }
 
     function exportStudentTableToPDF() {
       const stuName = document.getElementById("res-stu-name").textContent || "طالب";
-      const stuMeta = document.getElementById("res-stu-meta").textContent || "";
       const tableEl = document.getElementById("student-official-table");
       if (!tableEl) return;
-
       const clone = tableEl.cloneNode(true);
       clone.querySelectorAll(".no-print").forEach(el => el.remove());
-
       const printWin = window.open("", "_blank");
       printWin.document.write(`
         <html dir="rtl" lang="ar">
-        <head>
-          <meta charset="utf-8" />
-          <title>PDF — ${stuName}</title>
-          <style>
-            @page { size: A4 portrait; margin: 14mm; }
-            body { font-family: "Cairo", Arial, sans-serif; direction: rtl; text-align: right; margin: 0; }
-            h2 { margin: 0 0 10px; font-size: 15pt; }
-            table { width: 100%; border-collapse: collapse; direction: rtl; text-align: right; border: 2px solid #0f172a; }
-            th, td { border: 1px solid #334155; padding: 6px 8px; text-align: right; direction: rtl; font-size: 10.5pt; }
-            th { background: #e2e8f0; }
-          </style>
-        </head>
-        <body dir="rtl">
-          <h2>${SCHOOL_NAME} — نتائج الطالب: ${stuName} — ${stuMeta}</h2>
-          ${clone.outerHTML}
-          <script>window.onload = function(){ window.print(); };<\/script>
-        </body>
+        <head><meta charset="utf-8" /><style>body{font-family:"Cairo",Arial,sans-serif;direction:rtl;text-align:right;}table{width:100%;border-collapse:collapse;border:2px solid #000;}th,td{border:1px solid #333;padding:6px 8px;}</style></head>
+        <body dir="rtl"><h2>${SCHOOL_NAME} — ${stuName}</h2>${clone.outerHTML}<script>window.onload=function(){window.print();};<\/script></body>
         </html>
       `);
       printWin.document.close();
@@ -3564,13 +3001,8 @@
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
       const tableEl = document.getElementById("teacher-official-table");
-      if (!tableEl) {
-        showToast("لا يوجد جدول معروض للتصدير", "error");
-        return;
-      }
-      const html = buildStrictRtlWordHtml(`${SCHOOL_NAME} — كشف درجات: ${grade} — الشعبة ${section} — مادة ${subject}`, tableEl.outerHTML);
-      downloadWordFile(`كشف_${grade}_${section}_${subject}.doc`, html);
-      showToast("تم تصدير كشف الشعبة بصيغة Word (.doc)");
+      if (!tableEl) return;
+      downloadWordFile(`كشف_${grade}_${section}_${subject}.doc`, buildStrictRtlWordHtml(`${SCHOOL_NAME} — ${grade} ${section} — ${subject}`, tableEl.outerHTML));
     }
 
     function exportSectionSheetToPDF() {
@@ -3579,30 +3011,12 @@
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
       const tableEl = document.getElementById("teacher-official-table");
-      if (!tableEl) {
-        showToast("لا يوجد جدول معروض للتصدير", "error");
-        return;
-      }
+      if (!tableEl) return;
       const printWin = window.open("", "_blank");
       printWin.document.write(`
         <html dir="rtl" lang="ar">
-        <head>
-          <meta charset="utf-8" />
-          <title>PDF — ${grade} ${section}</title>
-          <style>
-            @page { size: A4 portrait; margin: 14mm; }
-            body { font-family: "Cairo", Arial, sans-serif; direction: rtl; text-align: right; }
-            h2 { margin: 0 0 12px; font-size: 15pt; }
-            table { width: 100%; border-collapse: collapse; direction: rtl; text-align: right; border: 2px solid #0f172a; }
-            th, td { border: 1px solid #334155; padding: 7px 9px; text-align: right; direction: rtl; }
-            th { background: #e2e8f0; }
-          </style>
-        </head>
-        <body dir="rtl">
-          <h2>${SCHOOL_NAME} — كشف درجات: ${grade} — الشعبة ${section} — مادة ${subject}</h2>
-          ${tableEl.outerHTML}
-          <script>window.onload = function(){ window.print(); };<\/script>
-        </body>
+        <head><meta charset="utf-8" /><style>body{font-family:"Cairo",Arial,sans-serif;direction:rtl;text-align:right;}table{width:100%;border-collapse:collapse;border:2px solid #000;}th,td{border:1px solid #333;padding:6px 8px;}</style></head>
+        <body dir="rtl"><h2>${SCHOOL_NAME} — ${grade} ${section} — ${subject}</h2>${tableEl.outerHTML}<script>window.onload=function(){window.print();};<\/script></body>
         </html>
       `);
       printWin.document.close();
@@ -3644,9 +3058,9 @@
           renderGradesSectionsDirectory();
           renderTeacherGradeSheet();
           renderStudentsManagementTable();
-          showToast("تم استيراد النسخة الاحتياطية وترتيب الطلاب أبجدياً");
+          showToast("تم الاستيراد");
         } catch {
-          showToast("ملف JSON غير صالح", "error");
+          showToast("ملف غير صالح", "error");
         }
       };
       reader.readAsText(file);
