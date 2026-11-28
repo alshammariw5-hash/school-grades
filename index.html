@@ -1098,6 +1098,7 @@
 
           <div class="actions-row" style="margin-top: 14px;">
             <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ الدرجات</button>
+            <button type="button" class="btn btn-outline" onclick="recoverSavedGradesFromAllSources(true)">استرجاع الدرجات السابقة</button>
             <button type="button" class="btn btn-accent" onclick="exportSectionSheetToWord()">تصدير Word (.doc)</button>
             <button type="button" class="btn btn-outline" onclick="exportSectionSheetToPDF()">تصدير PDF</button>
             <button type="button" class="btn btn-indigo" onclick="triggerPrintPage()">طباعة</button>
@@ -1303,6 +1304,14 @@
     const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
     const STORAGE_KEY_ZOOM = "hs_system_ui_zoom_v1";
 
+    const ALL_LEGACY_GRADE_KEYS = [
+      "hs_system_grades_v5",
+      "hs_system_grades_v4",
+      "hs_system_grades_v3",
+      "hs_system_grades_v2",
+      "hs_system_grades_v1"
+    ];
+
     const PAPER_DB_NAME = "mutafaweqeen_papers_db_v1";
     const PAPER_STORE_NAME = "papers_store";
     const memoryPaperCache = new Map();
@@ -1390,6 +1399,72 @@
         }
       }
       return null;
+    }
+
+    function collectGradesFromLocalStorage() {
+      const recovered = {};
+      for (const key of ALL_LEGACY_GRADE_KEYS) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            mergeGradesIntoObject(recovered, parsed);
+          }
+        } catch (_) {}
+      }
+      return recovered;
+    }
+
+    async function recoverSavedGradesFromAllSources(showMessage = true) {
+      const fromStorage = collectGradesFromLocalStorage();
+      const [fbGrades, fbRoot] = await Promise.all([
+        fbGet("/grades").catch(() => null),
+        fbGet("/").catch(() => null)
+      ]);
+
+      const merged = {};
+      mergeGradesIntoObject(merged, gradesData);
+      mergeGradesIntoObject(merged, fromStorage);
+      if (fbGrades && typeof fbGrades === "object") {
+        mergeGradesIntoObject(merged, fbGrades);
+      }
+      if (fbRoot && typeof fbRoot === "object") {
+        ["student_grades", "scores", "marks", "results"].forEach(altKey => {
+          if (fbRoot[altKey] && typeof fbRoot[altKey] === "object") {
+            mergeGradesIntoObject(merged, fbRoot[altKey]);
+          }
+        });
+      }
+
+      Object.keys(merged).forEach(stuId => {
+        if (deletedStudentIds.has(String(stuId))) {
+          delete merged[stuId];
+        }
+      });
+
+      gradesData = merged;
+      try {
+        persistGrades();
+      } catch (_) {}
+
+      const stuIds = Object.keys(gradesData);
+      for (const sId of stuIds) {
+        if (!students.some(s => String(s.id) === String(sId))) continue;
+        const cleanSub = JSON.parse(JSON.stringify(gradesData[sId] || {}));
+        Object.keys(cleanSub).forEach(subName => {
+          Object.keys(cleanSub[subName] || {}).forEach(pKey => {
+            delete cleanSub[subName][pKey]?.pdfDataUrl;
+          });
+        });
+        await fbPut(`/grades/${encodeURIComponent(sId)}`, cleanSub).catch(() => {});
+      }
+
+      refreshAllVisibleViewsAfterSync();
+      if (showMessage) {
+        showToast("تم فحص واسترجاع الدرجات المحفوظة وحفظها بأمان");
+      }
+      return gradesData;
     }
 
     function ensureDraftSubject(studentId, subject) {
@@ -2049,7 +2124,7 @@
             }
           });
           mergeStudentsIntoMap(mergedStudentsMap, fbStudents);
-        } else if (fbStudents === null) {
+        } else if (fbStudents === null && students.length === 0) {
           mergedStudentsMap.clear();
         }
 
@@ -2071,31 +2146,20 @@
         students = finalStudents;
         persistStudents();
 
-        const rebuiltGrades = {};
+        const safeGrades = {};
+        mergeGradesIntoObject(safeGrades, gradesData);
+        mergeGradesIntoObject(safeGrades, collectGradesFromLocalStorage());
         if (fbGrades && typeof fbGrades === "object") {
-          mergeGradesIntoObject(rebuiltGrades, fbGrades);
+          mergeGradesIntoObject(safeGrades, fbGrades);
         }
-        Object.keys(gradesData || {}).forEach(stuId => {
-          if (!deletedStudentIds.has(String(stuId)) && students.some(s => String(s.id) === String(stuId))) {
-            if (!rebuiltGrades[stuId]) {
-              rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
-            } else {
-              Object.entries(gradesData[stuId] || {}).forEach(([subName, subObj]) => {
-                if (!rebuiltGrades[stuId][subName]) {
-                  rebuiltGrades[stuId][subName] = JSON.parse(JSON.stringify(subObj || {}));
-                } else {
-                  Object.entries(subObj || {}).forEach(([pKey, cellObj]) => {
-                    if (cellObj && cellObj.pdfDataUrl && rebuiltGrades[stuId][subName][pKey] && !rebuiltGrades[stuId][subName][pKey].pdfDataUrl) {
-                      rebuiltGrades[stuId][subName][pKey].pdfDataUrl = cellObj.pdfDataUrl;
-                    }
-                  });
-                }
-              });
-            }
+
+        Object.keys(safeGrades).forEach(stuId => {
+          if (deletedStudentIds.has(String(stuId))) {
+            delete safeGrades[stuId];
           }
         });
 
-        gradesData = rebuiltGrades;
+        gradesData = safeGrades;
         try {
           persistGrades();
         } catch (_) {}
@@ -2105,8 +2169,10 @@
         if (shouldRefreshViews) refreshAllVisibleViewsAfterSync();
         return true;
       } catch (err) {
+        mergeGradesIntoObject(gradesData, collectGradesFromLocalStorage());
         cloudSyncEnabled = false;
         updateSyncBadge(false);
+        if (shouldRefreshViews) refreshAllVisibleViewsAfterSync();
         return false;
       }
     }
@@ -2151,9 +2217,8 @@
           try {
             loadDeletedStudentIds();
             const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
-            const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
             if (rawStu) students = deduplicateExclusiveStudents(JSON.parse(rawStu));
-            if (rawGrd) gradesData = JSON.parse(rawGrd);
+            mergeGradesIntoObject(gradesData, collectGradesFromLocalStorage());
             refreshAllVisibleViewsAfterSync();
           } catch (_) {}
         }
@@ -2303,10 +2368,8 @@
       setStudentAuthMode("login");
 
       let rawStu = null;
-      let rawGrd = null;
       try {
         rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
-        rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
       } catch (_) {}
 
       if (rawStu) {
@@ -2325,19 +2388,19 @@
         persistStudents();
       }
 
-      if (rawGrd) {
-        try { gradesData = JSON.parse(rawGrd) || {}; } catch (_) { gradesData = {}; }
-      } else {
-        gradesData = {};
-        persistGrades();
-      }
+      gradesData = collectGradesFromLocalStorage();
+      try { persistGrades(); } catch (_) {}
 
       populateSelects();
       restoreSavedStudentLoginBadge();
       renderGradesSectionsDirectory();
 
       const synced = await syncFromFirebase(false);
-      if (synced) renderGradesSectionsDirectory();
+      if (!synced) {
+        await recoverSavedGradesFromAllSources(false);
+      } else {
+        renderGradesSectionsDirectory();
+      }
 
       startRealtimeSyncListeners();
       lockedStudentSession = null;
@@ -3838,10 +3901,10 @@
             }
           }
           if (data.gradesData && typeof data.gradesData === "object") {
-            gradesData = data.gradesData;
+            mergeGradesIntoObject(gradesData, data.gradesData);
             draftGradesData = {};
             try { persistGrades(); } catch (_) {}
-            await fbPut("/grades", gradesData).catch(() => {});
+            await recoverSavedGradesFromAllSources(false);
           }
           renderGradesSectionsDirectory();
           renderTeacherGradeSheet();
