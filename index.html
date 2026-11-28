@@ -1170,7 +1170,7 @@
     </section>
   </div>
 
-  <!-- ==================== SCANNER & MULTI-PHOTO TO PDF DOCK ==================== -->
+  <!-- ==================== SCANNER & MULTI-PHOTO TO PDF DOCK (TEACHER ONLY) ==================== -->
   <div id="multi-scanner-dock" class="no-print"></div>
 
   <!-- ==================== EDIT STUDENT MODAL ==================== -->
@@ -1396,7 +1396,15 @@
       return true;
     }
 
-    function canAccessStudentPaper(studentId) {
+    function canScanAndUploadPaperAsTeacher() {
+      if (!isTeacherUnlocked || !teacherSessionToken) {
+        showToast("مسح الدفتر بالسكنر متاح للمدرس فقط", "error");
+        return false;
+      }
+      return true;
+    }
+
+    function canViewStudentPaper(studentId) {
       if (isTeacherUnlocked && teacherSessionToken) return true;
       if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) return true;
       return false;
@@ -1518,10 +1526,8 @@
     function lockTeacherPanel() {
       clearTeacherSessionToken();
       activeScannerSessions.forEach((sess, key) => {
-        if (sess.actorRole === "teacher") {
-          stopSessionCamera(sess.winId, true);
-          activeScannerSessions.delete(key);
-        }
+        stopSessionCamera(sess.winId, true);
+        activeScannerSessions.delete(key);
       });
       renderScannerDock();
       document.getElementById("teacher-pass-input").value = "";
@@ -1872,13 +1878,12 @@
       } catch (_) {}
     }
 
-    async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj, options = {}) {
+    async function writeGradeOrPaperRecord(studentId, subject, periodKey, cellObj) {
       const hasScoreChange = Object.prototype.hasOwnProperty.call(cellObj, "score");
+      const hasPaperChange = Object.prototype.hasOwnProperty.call(cellObj, "pdfUrl") || Object.prototype.hasOwnProperty.call(cellObj, "pdfDataUrl");
+
       if (hasScoreChange && !canModifyScoreAsTeacher("إضافة أو تعديل الدرجة")) return false;
-      if (!options.skipPaperGuard && !canAccessStudentPaper(studentId)) {
-        showToast("يرجى تسجيل الدخول أولاً", "error");
-        return false;
-      }
+      if (hasPaperChange && !canScanAndUploadPaperAsTeacher()) return false;
 
       if (!gradesData[studentId]) gradesData[studentId] = {};
       if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
@@ -1887,7 +1892,7 @@
       gradesData[studentId][subject][periodKey] = {
         ...gradesData[studentId][subject][periodKey],
         ...cellObj,
-        updatedByRole: (isTeacherUnlocked && teacherSessionToken) ? "teacher" : "student",
+        updatedByRole: "teacher",
         updatedAt: new Date().toISOString()
       };
       persistGrades();
@@ -2110,14 +2115,6 @@
     }
 
     function logoutStudentSession() {
-      activeScannerSessions.forEach((sess, key) => {
-        if (sess.actorRole === "student") {
-          stopSessionCamera(sess.winId, true);
-          activeScannerSessions.delete(key);
-        }
-      });
-      renderScannerDock();
-
       lockedStudentSession = null;
       try { localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN); } catch (_) {}
       document.getElementById("stu-name").value = "";
@@ -2166,14 +2163,11 @@
           : `<td></td>`;
 
         const fileCellHtml = `
-          <div class="actions-row no-print" style="justify-content:center;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${student.id}','${encodeURIComponent(sub)}','student')">
-              مسح دفتر / ملف
-            </button>
+          <div class="actions-row" style="justify-content:center;">
             ${latestPdf ? `
               <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}','${latestPdf.periodKey}')">معاينة (${getPeriodLabel(latestPdf.periodKey)})</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}','${latestPdf.periodKey}')">حفظ</button>
-            ` : `<span style="font-size:0.75rem;color:var(--muted);font-weight:700;">لا يوجد ملف</span>`}
+              <button type="button" class="btn btn-outline btn-sm no-print" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}','${latestPdf.periodKey}')">حفظ</button>
+            ` : `<span style="font-size:0.75rem;color:var(--muted);font-weight:700;">بانتظار رفع الدفتر من المدرس</span>`}
           </div>
         `;
 
@@ -2216,7 +2210,7 @@
               <th>السعي السنوي</th>
               <th>نهاية الشنه</th>
               <th>الدرجة النهائية</th>
-              <th>دفتر الامتحان (PDF)</th>
+              <th>دفتر الامتحان (معاينة)</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2225,6 +2219,7 @@
     }
 
     function findLatestPdfForSubject(studentId, subject, preferredPeriodKey = null) {
+      if (!canViewStudentPaper(studentId)) return null;
       const subObj = (gradesData[studentId] || {})[subject] || {};
       if (preferredPeriodKey && subObj[preferredPeriodKey] && (subObj[preferredPeriodKey].pdfUrl || subObj[preferredPeriodKey].pdfDataUrl)) {
         return { ...subObj[preferredPeriodKey], periodKey: preferredPeriodKey };
@@ -2299,7 +2294,7 @@
           <th>السعي السنوي</th>
           <th>نهاية الشنه</th>
           <th>الدرجة النهائية</th>
-          <th>سكنر الدفتر (PDF)</th>
+          <th>سكنر الدفتر (للمدرس)</th>
         </tr>
       `;
 
@@ -2338,7 +2333,7 @@
             <td class="student-result-highlight">${calc.finalGradeDisplay}</td>
             <td>
               <div class="actions-row" style="justify-content:center;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}')">
                   مسح الدفتر
                 </button>
                 ${hasPdf ? `
@@ -2561,15 +2556,12 @@
       `;
     }
 
-    /* ==================== PAPER PHOTO SCANNER -> PDF -> UPLOAD -> STUDENT PREVIEW ==================== */
-    function openScannerWindow(studentId, encodedSubject, actorRole = "teacher") {
-      if (!canAccessStudentPaper(studentId)) {
-        showToast("يرجى تسجيل الدخول أولاً", "error");
-        return;
-      }
+    /* ==================== PAPER PHOTO SCANNER -> PDF -> UPLOAD (TEACHER ONLY) ==================== */
+    function openScannerWindow(studentId, encodedSubject) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
 
       const subject = decodeURIComponent(encodedSubject);
-      const sessionKey = `${studentId}__${subject}__${actorRole}`;
+      const sessionKey = `${studentId}__${subject}`;
 
       if (activeScannerSessions.has(sessionKey)) {
         const existing = activeScannerSessions.get(sessionKey);
@@ -2587,7 +2579,6 @@
         studentName: stu ? stu.name : "طالب",
         subject,
         periodKey: "f1_m1",
-        actorRole,
         capturedPhotos: [],
         stream: null,
         statusMessage: "وجّه السكنر نحو الورقة (1) ثم اضغط مسح الورقة"
@@ -2599,6 +2590,7 @@
     }
 
     function changeSessionPeriodKey(winId, newPeriodKey) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.periodKey = EXAM_PERIOD_OPTIONS.some(p => p.key === newPeriodKey) ? newPeriodKey : "f1_m1";
@@ -2625,7 +2617,7 @@
     }
 
     function advanceToNextStudentAfterScan(completedSession) {
-      if (!completedSession || completedSession.actorRole !== "teacher") return;
+      if (!completedSession || !canScanAndUploadPaperAsTeacher()) return;
       const stu = students.find(s => s.id === completedSession.studentId);
       if (!stu) return;
 
@@ -2642,7 +2634,7 @@
 
       const chosenPeriod = completedSession.periodKey;
       closeScannerWindow(completedSession.winId);
-      openScannerWindow(nextStudent.id, encodeURIComponent(completedSession.subject), "teacher");
+      openScannerWindow(nextStudent.id, encodeURIComponent(completedSession.subject));
       const nextSess = Array.from(activeScannerSessions.values()).find(s => s.studentId === nextStudent.id && s.subject === completedSession.subject);
       if (nextSess) {
         nextSess.periodKey = chosenPeriod;
@@ -2655,7 +2647,7 @@
       const dock = document.getElementById("multi-scanner-dock");
       if (!dock) return;
 
-      if (activeScannerSessions.size === 0) {
+      if (!isTeacherUnlocked || !teacherSessionToken || activeScannerSessions.size === 0) {
         dock.innerHTML = "";
         return;
       }
@@ -2757,8 +2749,9 @@
     }
 
     async function startSessionCamera(winId) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess || !canAccessStudentPaper(sess.studentId)) return;
+      if (!sess) return;
 
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
         updateSessionStatusText(winId, "يمكنك اختيار صور أوراق الدفتر من الجهاز مباشرة");
@@ -2816,8 +2809,9 @@
     }
 
     function manualCaptureSessionPhoto(winId) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess || !canAccessStudentPaper(sess.studentId)) return;
+      if (!sess) return;
 
       const video = document.getElementById(`video-${winId}`);
       const canvas = document.getElementById(`canvas-${winId}`);
@@ -2843,6 +2837,7 @@
     }
 
     function removeSessionPhoto(winId, idx) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos.splice(idx, 1);
@@ -2852,6 +2847,7 @@
     }
 
     function clearSessionPhotos(winId) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
       if (!sess) return;
       sess.capturedPhotos = [];
@@ -2860,8 +2856,12 @@
     }
 
     async function handleSessionFilesInput(event, winId) {
+      if (!canScanAndUploadPaperAsTeacher()) {
+        event.target.value = "";
+        return;
+      }
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess || !canAccessStudentPaper(sess.studentId)) {
+      if (!sess) {
         event.target.value = "";
         return;
       }
@@ -2873,7 +2873,7 @@
       if (files.length === 1 && files[0].type === "application/pdf") {
         const file = files[0];
         const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
-        const cloudUrl = await uploadCompiledPdfToStorage(file, safeName, sess.studentId);
+        const cloudUrl = await uploadCompiledPdfToStorage(file, safeName);
 
         const reader = new FileReader();
         reader.onload = async () => {
@@ -2910,8 +2910,8 @@
       event.target.value = "";
     }
 
-    async function uploadCompiledPdfToStorage(pdfBlob, fileName, studentId) {
-      if (!supabaseClient || !canAccessStudentPaper(studentId)) return null;
+    async function uploadCompiledPdfToStorage(pdfBlob, fileName) {
+      if (!supabaseClient || !canScanAndUploadPaperAsTeacher()) return null;
       try {
         const { error: uploadError } = await supabaseClient.storage
           .from(PAPERS_BUCKET)
@@ -2928,8 +2928,9 @@
     }
 
     async function compileSessionPhotosToPdf(winId) {
+      if (!canScanAndUploadPaperAsTeacher()) return;
       const sess = Array.from(activeScannerSessions.values()).find(s => s.winId === winId);
-      if (!sess || !canAccessStudentPaper(sess.studentId)) return;
+      if (!sess) return;
 
       if (sess.capturedPhotos.length === 0) {
         showToast("امسح ورقة واحدة على الأقل قبل تحويل الدفتر إلى PDF", "error");
@@ -2962,7 +2963,7 @@
       const pdfBlob = pdf.output("blob");
       const periodKey = sess.periodKey || "f1_m1";
       const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
-      const cloudUrl = await uploadCompiledPdfToStorage(pdfBlob, safeName, sess.studentId);
+      const cloudUrl = await uploadCompiledPdfToStorage(pdfBlob, safeName);
 
       const payload = {
         pdfDataUrl: pdfDataUri,
@@ -2988,6 +2989,10 @@
     }
 
     function previewPdf(studentId, encodedSubject, periodKey = null) {
+      if (!canViewStudentPaper(studentId)) {
+        showToast("يرجى تسجيل الدخول أولاً", "error");
+        return;
+      }
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject, periodKey);
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
@@ -3012,6 +3017,7 @@
     }
 
     function printSingleStudentPdf(studentId, encodedSubject, periodKey = null) {
+      if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject, periodKey);
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
@@ -3030,6 +3036,7 @@
     }
 
     function downloadPdf(studentId, encodedSubject, periodKey = null) {
+      if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject, periodKey);
       const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
@@ -3186,4 +3193,3 @@
 </body>
 </html>
 
-هل ترغب في تجربة ميزة أو تعديل إضافي مثل إضافة زر لمسح كل فترة امتحان بشكل مستقل داخل جدول الطالب (بحيث يظهر لكل شهر أو نصف السنة أو نهاية السنة زر معاينة خاص به إذا وُجد له ملف)؟
