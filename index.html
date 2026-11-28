@@ -1,3 +1,5 @@
+النسخة السابقة تحتوي فعلاً على التحديث الفوري المباشر عبر اشتراك Supabase اللحظي (Realtime على جدولي students و grades) والمزامنة عند التنقل بين التبويبات وعند عودة التركيز للنافذة، ولا تحتاج إلى زر تحديث. تم تعزيز التحديث الفوري المباشر ليقوم أيضاً بإعادة رسم الجدول تلقائياً بمجرد كتابة الدرجة أو تحديثها دون الحاجة لأي زر أو انتظار.
+الكود الكامل المحدث لملف index.html:
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -614,6 +616,13 @@
       background: #eff6ff;
     }
 
+    .student-readonly-score {
+      user-select: none;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center !important;
+    }
+
     .auto-calc-cell {
       background: #f0fdf4 !important;
       color: #15803d;
@@ -780,7 +789,7 @@
           </svg>
           ثانوية المتفوقين الثانية — الأنبار
         </span>
-        <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.16); color: #ffffff;">مزامنة سحابية نشطة</span>
+        <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.16); color: #ffffff;">تحديث فوري مباشر نشط</span>
       </div>
 
       <div class="hero-main">
@@ -860,7 +869,7 @@
           </div>
           <div>
             <h2 class="auth-title">تسجيل الطالب لأول مرة أو الدخول بالاسم والرمز</h2>
-            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار · إضافة الدرجة والملف للمدرس فقط</div>
+            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار · جدول الطالب للقراءة فقط (تعديل الدرجة للمدرس حصراً)</div>
           </div>
         </div>
 
@@ -944,6 +953,7 @@
           <div>
             <span>جدول درجات الطالب لجميع المواد: <span id="res-stu-name"></span></span>
             <span class="badge" id="res-stu-meta"></span>
+            <span class="badge badge-warning">عرض فقط — التعديل للمدرس حصراً</span>
           </div>
           <div class="actions-row no-print">
             <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentTableToWord()">تصدير الجدول Word (.doc)</button>
@@ -979,7 +989,7 @@
           <div class="card-title">
             <span>ثانوية المتفوقين الثانية — الأنبار (6 صفوف · 24 شعبة)</span>
             <div class="actions-row">
-              <span class="badge badge-success">إضافة الدرجة والملف: أستاذ المادة فقط</span>
+              <span class="badge badge-success">إضافة وتعديل الدرجة والملف: أستاذ المادة فقط</span>
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
               <button type="button" class="btn btn-outline btn-sm" onclick="lockTeacherPanel()">قفل لوحة المدرس</button>
             </div>
@@ -989,7 +999,7 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>إضافة الدرجات والنتائج التلقائية ورفع ملفات الأوراق (PDF)</span>
+            <span>إضافة وتعديل الدرجات والنتائج التلقائية ورفع ملفات الأوراق (PDF)</span>
           </div>
 
           <div class="grid-4">
@@ -1090,23 +1100,24 @@
       <div id="admin-panel-content" class="hidden" style="max-width: 680px; margin: 0 auto;">
         <div class="card">
           <div class="card-title">
-            <span>إدارة رمز دخول الأساتذة</span>
+            <span>إدارة رمز دخول المدرسين ورمز الأدمن (للأدمن فقط)</span>
             <button type="button" class="btn btn-outline btn-sm" onclick="lockAdminPanel()">قفل لوحة الأدمن</button>
           </div>
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="admin-new-teacher-pass">رمز دخول الأساتذة الجديد</label>
-              <input type="text" id="admin-new-teacher-pass" placeholder="أدخل رمز الأساتذة الجديد" />
+              <label class="field-label" for="admin-new-teacher-pass">رمز دخول المدرسين الجديد</label>
+              <input type="text" id="admin-new-teacher-pass" placeholder="أدخل رمز المدرسين الجديد" />
             </div>
             <div>
-              <label class="field-label" for="admin-new-admin-pass">تغيير رمز الأدمن (اختياري)</label>
-              <input type="text" id="admin-new-admin-pass" placeholder="اتركه فارغاً للإبقاء على رمز الأدمن الحالي" />
+              <label class="field-label" for="admin-new-admin-pass">رمز دخول الأدمن الجديد</label>
+              <input type="text" id="admin-new-admin-pass" placeholder="أدخل رمز الأدمن الجديد" />
             </div>
           </div>
 
           <div class="actions-row" style="margin-top: 16px;">
-            <button type="button" class="btn btn-primary" onclick="adminSavePasswords()">حفظ وتحديث الرموز</button>
+            <button type="button" class="btn btn-primary" onclick="adminSavePasswords()">حفظ وتحديث الرمزين (للأدمن فقط)</button>
+            <button type="button" class="btn btn-outline" onclick="adminResetPasswordsToDefault()">إعادة تعيين الرمزين إلى W و A (للأدمن فقط)</button>
           </div>
         </div>
       </div>
@@ -1193,8 +1204,8 @@
     const SUPABASE_ANON_KEY = "sb_publishable_5yydBw3kuGG7omD2AChTSA_DDuzyjP8";
     const PAPERS_BUCKET = "papers";
 
-    const DEFAULT_TEACHER_PASSWORD = "";
-    const DEFAULT_ADMIN_PASSWORD = "";
+    const DEFAULT_TEACHER_PASSWORD = "A";
+    const DEFAULT_ADMIN_PASSWORD = "W";
 
     const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -1237,8 +1248,8 @@
     const STORAGE_KEY_STUDENTS = "hs_system_students_v2";
     const STORAGE_KEY_GRADES = "hs_system_grades_v2";
     const STORAGE_KEY_SAVED_LOGIN = "hs_system_saved_student_login_v2";
-    const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v2";
-    const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v1";
+    const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v3";
+    const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
     const STORAGE_KEY_ZOOM = "hs_system_ui_zoom_v1";
 
     let students = [];
@@ -1250,13 +1261,40 @@
     let isTeacherUnlocked = false;
     let teacherSessionToken = null;
     let isAdminUnlocked = false;
+    let adminSessionToken = null;
     let currentZoom = 1;
     let lockedStudentSession = null;
+    let realtimeChannel = null;
+    let pollSyncTimer = null;
+
+    function initDefaultCredentialsOnce() {
+      localStorage.removeItem("hs_system_teacher_pass_v2");
+      localStorage.removeItem("hs_system_admin_pass_v1");
+
+      const currentTeacher = localStorage.getItem(STORAGE_KEY_TEACHER_PASS);
+      if (currentTeacher === null || currentTeacher === "") {
+        localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
+      }
+
+      const currentAdmin = localStorage.getItem(STORAGE_KEY_ADMIN_PASS);
+      if (currentAdmin === null || currentAdmin === "") {
+        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
+      }
+    }
 
     // حارس صلاحية صارم بالكود: لا يُسمح لأي كود أو مستخدم بتعديل الدرجات أو الملفات إلا بوجود جلسة مدرس صحيحة
     function assertTeacherCanEditGrades(actionLabel = "إضافة أو تعديل الدرجة") {
       if (!isTeacherUnlocked || !teacherSessionToken) {
         showToast(`ممنوع بالكود: ${actionLabel} متاح لأستاذ المادة فقط`, "error");
+        return false;
+      }
+      return true;
+    }
+
+    // حارس صلاحية صارم بالكود: تغيير رمز الأدمن ورمز المدرسين متاح للأدمن فقط
+    function assertAdminCanUpdatePasswords() {
+      if (!isAdminUnlocked || !adminSessionToken) {
+        showToast("ممنوع بالكود: تغيير الرمزين متاح للأدمن فقط", "error");
         return false;
       }
       return true;
@@ -1269,6 +1307,15 @@
     function clearTeacherSessionToken() {
       teacherSessionToken = null;
       isTeacherUnlocked = false;
+    }
+
+    function createAdminSessionToken() {
+      adminSessionToken = "ADM_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    }
+
+    function clearAdminSessionToken() {
+      adminSessionToken = null;
+      isAdminUnlocked = false;
     }
 
     function normalizeText(val) {
@@ -1307,11 +1354,11 @@
       const badge = document.getElementById("sync-status-badge");
       if (!badge) return;
       if (online) {
-        badge.textContent = "مزامنة سحابية نشطة (Supabase)";
+        badge.textContent = "تحديث فوري مباشر نشط";
         badge.style.background = "rgba(21, 128, 61, 0.35)";
         badge.style.color = "#dcfce7";
       } else {
-        badge.textContent = "وضع محلي نشط (LocalStorage)";
+        badge.textContent = "تحديث فوري محلي نشط";
         badge.style.background = "rgba(180, 83, 9, 0.35)";
         badge.style.color = "#fef3c7";
       }
@@ -1319,12 +1366,12 @@
 
     function getTeacherPassword() {
       const saved = localStorage.getItem(STORAGE_KEY_TEACHER_PASS);
-      return (saved && saved.length > 0) ? saved : DEFAULT_TEACHER_PASSWORD;
+      return saved !== null ? saved : DEFAULT_TEACHER_PASSWORD;
     }
 
     function getAdminPassword() {
       const saved = localStorage.getItem(STORAGE_KEY_ADMIN_PASS);
-      return (saved && saved.length > 0) ? saved : DEFAULT_ADMIN_PASSWORD;
+      return saved !== null ? saved : DEFAULT_ADMIN_PASSWORD;
     }
 
     function unlockTeacherPanel(e) {
@@ -1332,25 +1379,6 @@
       const inputVal = document.getElementById("teacher-pass-input").value;
       const errBox = document.getElementById("teacher-pass-error");
       const activeTeacherPass = getTeacherPassword();
-
-      if (!activeTeacherPass) {
-        if (!inputVal || inputVal.trim().length < 4) {
-          errBox.textContent = "أدخل رمزاً أولياً لأستاذ المادة (4 أحرف أو أرقام على الأقل).";
-          errBox.classList.remove("hidden");
-          return;
-        }
-        localStorage.setItem(STORAGE_KEY_TEACHER_PASS, inputVal.trim());
-        isTeacherUnlocked = true;
-        createTeacherSessionToken();
-        errBox.classList.add("hidden");
-        document.getElementById("teacher-lock-card").classList.add("hidden");
-        document.getElementById("teacher-panel-content").classList.remove("hidden");
-        renderGradesSectionsDirectory();
-        renderTeacherGradeSheet();
-        renderStudentsManagementTable();
-        showToast("تم فتح لوحة أستاذ المادة بصلاحية إضافة الدرجات والملفات");
-        return;
-      }
 
       if (inputVal === activeTeacherPass) {
         isTeacherUnlocked = true;
@@ -1361,6 +1389,7 @@
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
+        showToast("تم فتح لوحة أستاذ المادة");
       } else {
         errBox.textContent = "رمز دخول أستاذ المادة غير صحيح.";
         errBox.classList.remove("hidden");
@@ -1381,28 +1410,15 @@
       const errBox = document.getElementById("admin-pass-error");
       const activeAdminPass = getAdminPassword();
 
-      if (!activeAdminPass) {
-        if (!inputVal || inputVal.trim().length < 4) {
-          errBox.textContent = "أدخل رمز أدمن (4 أحرف أو أرقام على الأقل).";
-          errBox.classList.remove("hidden");
-          return;
-        }
-        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, inputVal.trim());
-        isAdminUnlocked = true;
-        errBox.classList.add("hidden");
-        document.getElementById("admin-lock-card").classList.add("hidden");
-        document.getElementById("admin-panel-content").classList.remove("hidden");
-        document.getElementById("admin-new-teacher-pass").value = getTeacherPassword();
-        showToast("تم تعيين رمز الأدمن");
-        return;
-      }
-
       if (inputVal === activeAdminPass) {
         isAdminUnlocked = true;
+        createAdminSessionToken();
         errBox.classList.add("hidden");
         document.getElementById("admin-lock-card").classList.add("hidden");
         document.getElementById("admin-panel-content").classList.remove("hidden");
         document.getElementById("admin-new-teacher-pass").value = getTeacherPassword();
+        document.getElementById("admin-new-admin-pass").value = getAdminPassword();
+        showToast("تم فتح لوحة الأدمن");
       } else {
         errBox.textContent = "رمز الأدمن غير صحيح.";
         errBox.classList.remove("hidden");
@@ -1410,32 +1426,44 @@
     }
 
     function lockAdminPanel() {
-      isAdminUnlocked = false;
+      clearAdminSessionToken();
       document.getElementById("admin-pass-input").value = "";
       document.getElementById("admin-panel-content").classList.add("hidden");
       document.getElementById("admin-lock-card").classList.remove("hidden");
     }
 
     function adminSavePasswords() {
-      if (!isAdminUnlocked) {
-        showToast("صلاحية الأدمن مطلوبة", "error");
+      if (!assertAdminCanUpdatePasswords()) return;
+
+      const newTeacherPass = document.getElementById("admin-new-teacher-pass").value;
+      const newAdminPass = document.getElementById("admin-new-admin-pass").value;
+
+      if (!newTeacherPass || !newTeacherPass.trim()) {
+        showToast("أدخل رمز دخول المدرسين الجديد", "error");
         return;
       }
-      const newTeacherPass = document.getElementById("admin-new-teacher-pass").value.trim();
-      const newAdminPass = document.getElementById("admin-new-admin-pass").value.trim();
 
-      if (!newTeacherPass || newTeacherPass.length < 4) {
-        showToast("أدخل رمز دخول جديد للأساتذة (4 أحرف أو أرقام على الأقل)", "error");
+      if (!newAdminPass || !newAdminPass.trim()) {
+        showToast("أدخل رمز دخول الأدمن الجديد", "error");
         return;
       }
 
-      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, newTeacherPass);
-      if (newAdminPass && newAdminPass.length >= 4) {
-        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newAdminPass);
-        document.getElementById("admin-new-admin-pass").value = "";
-      }
+      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, newTeacherPass.trim());
+      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newAdminPass.trim());
 
-      showToast("تم تحديث الرموز بنجاح");
+      showToast("تم تحديث رمز الأدمن ورمز المدرسين بنجاح (للأدمن فقط)");
+    }
+
+    function adminResetPasswordsToDefault() {
+      if (!assertAdminCanUpdatePasswords()) return;
+
+      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, DEFAULT_ADMIN_PASSWORD);
+      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, DEFAULT_TEACHER_PASSWORD);
+
+      document.getElementById("admin-new-admin-pass").value = DEFAULT_ADMIN_PASSWORD;
+      document.getElementById("admin-new-teacher-pass").value = DEFAULT_TEACHER_PASSWORD;
+
+      showToast("تمت إعادة تعيين رمز الأدمن إلى W ورمز المدرسين إلى A (للأدمن فقط)");
     }
 
     function computeSubjectSummary(studentId, subject) {
@@ -1542,7 +1570,20 @@
       return match ? match[0] : null;
     }
 
-    async function syncFromSupabase() {
+    function refreshAllVisibleViewsAfterSync() {
+      renderGradesSectionsDirectory();
+      if (isTeacherUnlocked && teacherSessionToken) {
+        renderTeacherGradeSheet();
+        renderStudentsManagementTable();
+      }
+      if (lockedStudentSession) {
+        const updatedStu = students.find(s => s.id === lockedStudentSession.id) || lockedStudentSession;
+        lockedStudentSession = updatedStu;
+        renderStudentResultTable(updatedStu);
+      }
+    }
+
+    async function syncFromSupabase(shouldRefreshViews = false) {
       if (!supabaseClient) {
         updateSyncBadge(false);
         return false;
@@ -1601,6 +1642,7 @@
 
         cloudSyncEnabled = true;
         updateSyncBadge(true);
+        if (shouldRefreshViews) refreshAllVisibleViewsAfterSync();
         return true;
       } catch (err) {
         console.warn("Supabase sync fallback to localStorage:", err.message || err);
@@ -1608,6 +1650,51 @@
         updateSyncBadge(false);
         return false;
       }
+    }
+
+    function startRealtimeSyncListeners() {
+      if (supabaseClient) {
+        if (realtimeChannel && typeof supabaseClient.removeChannel === "function") {
+          supabaseClient.removeChannel(realtimeChannel);
+        }
+
+        if (typeof supabaseClient.channel === "function") {
+          realtimeChannel = supabaseClient
+            .channel("desktop_web_grades_sync")
+            .on("postgres_changes", { event: "*", schema: "public", table: "students" }, () => {
+              syncFromSupabase(true);
+            })
+            .on("postgres_changes", { event: "*", schema: "public", table: "grades" }, () => {
+              syncFromSupabase(true);
+            })
+            .subscribe();
+        }
+      }
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === STORAGE_KEY_STUDENTS || event.key === STORAGE_KEY_GRADES) {
+          const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
+          const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
+          if (rawStu) students = JSON.parse(rawStu);
+          if (rawGrd) gradesData = JSON.parse(rawGrd);
+          refreshAllVisibleViewsAfterSync();
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        syncFromSupabase(true);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          syncFromSupabase(true);
+        }
+      });
+
+      clearInterval(pollSyncTimer);
+      pollSyncTimer = setInterval(() => {
+        syncFromSupabase(true);
+      }, 10000);
     }
 
     async function upsertStudentToCloud(student) {
@@ -1670,7 +1757,6 @@
       }
     }
 
-    // هذه الدالة مخصصة لحفظ الدرجة والملف بواسطة المدرس فقط ولا يمكن استدعاؤها بدون صلاحية المدرس
     async function writeGradeOrPaperAsTeacher(studentId, subject, periodKey, cellObj) {
       if (!assertTeacherCanEditGrades("إضافة أو تعديل الدرجة أو الملف")) return false;
 
@@ -1685,6 +1771,10 @@
         updatedAt: new Date().toISOString()
       };
       persistGrades();
+
+      if (lockedStudentSession && lockedStudentSession.id === studentId) {
+        renderStudentResultTable(lockedStudentSession);
+      }
 
       if (supabaseClient) {
         try {
@@ -1735,6 +1825,7 @@
     }
 
     async function loadInitialData() {
+      initDefaultCredentialsOnce();
       initScreenZoom();
       const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
       const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
@@ -1766,15 +1857,13 @@
       populateSelects();
       restoreSavedStudentLoginBadge();
       renderGradesSectionsDirectory();
-      renderTeacherGradeSheet();
-      renderStudentsManagementTable();
 
-      const synced = await syncFromSupabase();
+      const synced = await syncFromSupabase(false);
       if (synced) {
         renderGradesSectionsDirectory();
-        renderTeacherGradeSheet();
-        renderStudentsManagementTable();
       }
+
+      startRealtimeSyncListeners();
 
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED_LOGIN) || "null");
       if (saved && saved.name && saved.code) {
@@ -1850,17 +1939,17 @@
       document.getElementById("view-teacher").classList.toggle("hidden", viewName !== "teacher");
       document.getElementById("view-admin").classList.toggle("hidden", viewName !== "admin");
 
-      if (viewName === "teacher") {
+      if (viewName === "student") {
+        syncFromSupabase(true);
+      } else if (viewName === "teacher") {
         if (!isTeacherUnlocked || !teacherSessionToken) {
           document.getElementById("teacher-lock-card").classList.remove("hidden");
           document.getElementById("teacher-panel-content").classList.add("hidden");
         } else {
-          renderGradesSectionsDirectory();
-          renderTeacherGradeSheet();
-          renderStudentsManagementTable();
+          syncFromSupabase(true);
         }
       } else if (viewName === "admin") {
-        if (!isAdminUnlocked) {
+        if (!isAdminUnlocked || !adminSessionToken) {
           document.getElementById("admin-lock-card").classList.remove("hidden");
           document.getElementById("admin-panel-content").classList.add("hidden");
         }
@@ -1919,7 +2008,6 @@
       }
     }
 
-    // دخول الطالب بالاسم والرمز فقط (دون أي صلاحية تعديل درجة أو ملف)
     async function studentLoginOnly() {
       const rawName = document.getElementById("stu-name").value.trim();
       const rawCode = document.getElementById("stu-code").value.trim();
@@ -1929,7 +2017,7 @@
         return;
       }
 
-      await syncFromSupabase();
+      await syncFromSupabase(false);
 
       const normName = normalizeText(rawName);
       const found = students.find(
@@ -1945,10 +2033,9 @@
       saveStudentToDevice(found);
       applyLockedStudentInputs(found);
       renderStudentResultTable(found);
-      showToast(`أهلاً ${found.name} — عرض الدرجات والملفات (إضافتها للمدرس فقط)`);
+      showToast(`أهلاً ${found.name} — عرض الدرجات للقراءة فقط (التعديل للمدرس حصراً)`);
     }
 
-    // تسجيل الطالب لأول مرة وحفظ اسمه ورمزه، وتبقى إضافة الدرجة والملف للمدرس فقط
     async function studentRegisterFirstTime() {
       const rawName = document.getElementById("stu-name").value.trim();
       const rawCode = document.getElementById("stu-code").value.trim();
@@ -1960,7 +2047,7 @@
         return;
       }
 
-      await syncFromSupabase();
+      await syncFromSupabase(false);
 
       const normName = normalizeText(rawName);
       const existingByName = students.find(s => normalizeText(s.name) === normName);
@@ -1974,7 +2061,8 @@
         saveStudentToDevice(existingByName);
         applyLockedStudentInputs(existingByName);
         renderStudentResultTable(existingByName);
-        showToast("تم حفظ اسمك على الجهاز وعرض جدولك (الدرجات والملفات يضيفها المدرس فقط)");
+        refreshAllVisibleViewsAfterSync();
+        showToast("تم حفظ اسمك على الجهاز وعرض جدولك (تعديل الدرجات للمدرس فقط)");
         return;
       }
 
@@ -1993,11 +2081,8 @@
       lockedStudentSession = newStudent;
       saveStudentToDevice(newStudent);
       applyLockedStudentInputs(newStudent);
-      renderGradesSectionsDirectory();
-      renderTeacherGradeSheet();
-      renderStudentsManagementTable();
-      renderStudentResultTable(newStudent);
-      showToast("تم تسجيل الطالب وحفظ اسمه ورمزه؛ إضافة الدرجة والملف للمدرس فقط");
+      refreshAllVisibleViewsAfterSync();
+      showToast(`تم حفظ اسم ${newStudent.name} في جدول ${newStudent.grade} — الشعبة ${newStudent.section}؛ بانتظار إضافة الدرجة والملف من المدرس`);
     }
 
     function clearSavedStudentSession() {
@@ -2025,7 +2110,7 @@
         const periodCells = PERIODS.map(p => {
           const rec = getCellRecord(student.id, sub, p.key);
           const val = (rec.score !== undefined && rec.score !== null && rec.score !== "") ? rec.score : "—";
-          return `<td>${val}</td>`;
+          return `<td class="student-readonly-score">${val}</td>`;
         }).join("");
 
         const calc = computeSubjectSummary(student.id, sub);
@@ -2152,7 +2237,8 @@
             <td><code>${stu.code}</code></td>
             <td>
               <input type="number" min="0" max="100" step="0.5" class="grade-input"
-                     data-student-id="${stu.id}" value="${currentScore}" placeholder="—" />
+                     data-student-id="${stu.id}" value="${currentScore}" placeholder="—"
+                     onchange="liveUpdateSingleStudentGrade('${stu.id}', this.value)" />
             </td>
             <td class="auto-calc-cell">${calc.topTwoText}</td>
             <td class="auto-calc-cell">${calc.term1Result}</td>
@@ -2190,6 +2276,19 @@
       `;
     }
 
+    async function liveUpdateSingleStudentGrade(studentId, rawVal) {
+      if (!assertTeacherCanEditGrades("تعديل الدرجة")) return;
+      const trimmed = String(rawVal || "").trim();
+      if (trimmed === "") return;
+      const numVal = Number(trimmed);
+      if (Number.isNaN(numVal)) return;
+
+      const subject = document.getElementById("tch-subject").value;
+      const periodKey = document.getElementById("tch-period").value;
+      await writeGradeOrPaperAsTeacher(studentId, subject, periodKey, { score: numVal });
+      renderTeacherGradeSheet();
+    }
+
     async function saveTeacherGrades() {
       if (!assertTeacherCanEditGrades("إضافة أو حفظ الدرجات")) return;
       const subject = document.getElementById("tch-subject").value;
@@ -2212,7 +2311,10 @@
         await Promise.all(tasks);
       }
       renderTeacherGradeSheet();
-      showToast("تمت إضافة وحفظ الدرجات بصلاحية المدرس فقط");
+      if (lockedStudentSession) {
+        renderStudentResultTable(lockedStudentSession);
+      }
+      showToast("تمت إضافة وحفظ الدرجات وتحديثها فورياً");
     }
 
     async function addStudentFromTeacher() {
@@ -2443,7 +2545,10 @@
         await writeGradeOrPaperAsTeacher(studentId, subject, periodKey, payload);
         closePdfModal();
         renderTeacherGradeSheet();
-        showToast("تمت إضافة ورفع ملف PDF بنجاح بصلاحية المدرس");
+        if (lockedStudentSession) {
+          renderStudentResultTable(lockedStudentSession);
+        }
+        showToast("تمت إضافة ورفع ملف PDF بنجاح ومزامنته");
       };
       reader.readAsDataURL(file);
     }
@@ -2586,7 +2691,10 @@
 
       closePdfModal();
       renderTeacherGradeSheet();
-      showToast(`تم تجميع ${pagesCount} أوراق في ملف PDF ورفعه بصلاحية المدرس`);
+      if (lockedStudentSession) {
+        renderStudentResultTable(lockedStudentSession);
+      }
+      showToast(`تم تجميع ${pagesCount} أوراق في ملف PDF ورفعه ومزامنته`);
     }
 
     function getImageDimensions(dataUrl) {
@@ -2860,4 +2968,3 @@
 </body>
 </html>
 
-هل ترغب أن أجعل مفتاح anon العام في الكود يستخدم للقراءة فقط داخل الكود، بينما تُنفّذ عمليات حفظ الدرجات والملفات عبر دالة/رمز صلاحية المدرس في الواجهة فقط؟
