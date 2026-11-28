@@ -72,7 +72,7 @@
 
     .container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 0 12px 76px;
     }
@@ -163,7 +163,7 @@
       color: #e0f2fe;
       font-size: 0.82rem;
       font-weight: 600;
-      max-width: 720px;
+      max-width: 820px;
     }
 
     .hero-emblem {
@@ -586,13 +586,6 @@
     .btn-indigo { background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff; }
     .btn-indigo:hover { background: linear-gradient(135deg, #4338ca, #312e81); }
 
-    .btn-light {
-      background: #ffffff;
-      color: var(--navy);
-      border-color: #ffffff;
-    }
-    .btn-light:hover { background: #eff6ff; }
-
     .btn-outline {
       background: #ffffff;
       color: var(--navy);
@@ -659,16 +652,21 @@
       direction: rtl;
       text-align: right;
       background: #ffffff;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
     table.word-table th,
     table.word-table td {
       border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      text-align: right;
+      padding: 7px 8px;
+      text-align: center;
       vertical-align: middle;
       direction: rtl;
+    }
+
+    table.word-table th:nth-child(2),
+    table.word-table td:nth-child(2) {
+      text-align: right;
     }
 
     table.word-table thead th {
@@ -677,6 +675,12 @@
       font-weight: 800;
       border-color: #1e40af;
       white-space: nowrap;
+    }
+
+    table.word-table thead tr.group-header-row th {
+      background: linear-gradient(135deg, #10326b 0%, #0d9488 100%);
+      color: #ffffff;
+      font-size: 0.82rem;
     }
 
     table.word-table tbody tr:nth-child(even) td {
@@ -703,12 +707,13 @@
     }
 
     .grade-input {
-      width: 78px;
-      padding: 6px 8px;
+      width: 64px;
+      padding: 5px 6px;
       text-align: center;
       direction: ltr;
       font-weight: 800;
       background: #ffffff;
+      font-size: 0.84rem;
     }
 
     .grade-group-grid {
@@ -930,7 +935,7 @@
         <div class="hero-text">
           <h1>نظام إدارة الدرجات والنتائج والأوراق المصححة</h1>
           <div class="gold-rule"></div>
-          <p>ثانوية المتفوقين الثانية — الأنبار · الصفوف: الأول، الثاني، الثالث، الرابع العلمي، الخامس العلمي، السادس العلمي · 4 شعب لكل صف (أ، ب، ج، د)</p>
+          <p>ثانوية المتفوقين الثانية — الأنبار · معدل الشهور (أعلى درجتين أو شهرين مباشرة) حتى نهاية السنة · عرض الشهور المضافة مع الجدول الكامل ومعاينة الملف</p>
         </div>
 
         <div class="hero-emblem" aria-hidden="true">
@@ -1130,7 +1135,7 @@
           <div>
             <span>نتائج الطالب لجميع المواد: <span id="res-stu-name"></span></span>
             <span class="badge" id="res-stu-meta"></span>
-            <span class="badge badge-success">عرض النتائج وملفات الأوراق فقط</span>
+            <span class="badge badge-success">معدل الشهور (أعلى درجتين) + معاينة الملفات</span>
           </div>
           <div class="actions-row no-print">
             <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentTableToWord()">تصدير النتائج Word (.doc)</button>
@@ -1180,10 +1185,10 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>جدول طلاب الشعبة والمادة (لأستاذ المادة فقط)</span>
+            <span>جدول طلاب الشعبة والمادة (إظهار الشهور المضافة فقط مع الجدول الكامل ومعاينة الملف)</span>
           </div>
 
-          <div class="grid-4">
+          <div class="grid-3">
             <div>
               <label class="field-label" for="tch-grade">الصف</label>
               <select id="tch-grade" onchange="renderTeacherGradeSheet()"></select>
@@ -1196,21 +1201,10 @@
               <label class="field-label" for="tch-subject">المادة الدراسية</label>
               <select id="tch-subject" onchange="renderTeacherGradeSheet()"></select>
             </div>
-            <div>
-              <label class="field-label" for="tch-period">الفترة المدخلة</label>
-              <select id="tch-period" onchange="renderTeacherGradeSheet()">
-                <option value="m1">الشهر الأول</option>
-                <option value="m2">الشهر الثاني</option>
-                <option value="m3">الشهر الثالث</option>
-                <option value="t1">الفصل الأول</option>
-                <option value="mid">الفصل الثاني / نصف السنة</option>
-                <option value="final">النهائي</option>
-              </select>
-            </div>
           </div>
 
           <div class="actions-row" style="margin-top: 14px;">
-            <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ درجات الشعبة للفترة المحددة</button>
+            <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ جميع درجات الشعبة</button>
             <button type="button" class="btn btn-accent" onclick="exportSectionSheetToWord()">تصدير كشف الشعبة Word (.doc)</button>
             <button type="button" class="btn btn-outline" onclick="exportSectionSheetToPDF()">تصدير كشف الشعبة PDF</button>
             <button type="button" class="btn btn-indigo" onclick="window.print()">طباعة كشف الشعبة</button>
@@ -1381,17 +1375,33 @@
       "الحاسوب"
     ];
 
-    const PERIODS = [
-      { key: "m1", label: "الشهر الأول" },
-      { key: "m2", label: "الشهر الثاني" },
-      { key: "m3", label: "الشهر الثالث" },
-      { key: "t1", label: "الفصل الأول" },
-      { key: "mid", label: "الفصل الثاني / نصف السنة" },
-      { key: "final", label: "النهائي" }
+    const MONTH_KEYS_BY_STAGE = {
+      f1: ["f1_m1", "f1_m2", "f1_m3"],
+      mid: ["mid_m1", "mid_m2", "mid_m3"],
+      f2: ["f2_m1", "f2_m2", "f2_m3"]
+    };
+
+    const MONTH_LABELS = {
+      f1_m1: "شهر 1 (ف1)",
+      f1_m2: "شهر 2 (ف1)",
+      f1_m3: "شهر 3 (ف1)",
+      mid_m1: "شهر 1 (نصف)",
+      mid_m2: "شهر 2 (نصف)",
+      mid_m3: "شهر 3 (نصف)",
+      f2_m1: "شهر 1 (ف2)",
+      f2_m2: "شهر 2 (ف2)",
+      f2_m3: "شهر 3 (ف2)"
+    };
+
+    const ALL_SCORE_KEYS = [
+      "f1_m1", "f1_m2", "f1_m3", "f1_exam",
+      "mid_m1", "mid_m2", "mid_m3", "mid_exam",
+      "f2_m1", "f2_m2", "f2_m3", "f2_exam",
+      "final_exam"
     ];
 
     const STORAGE_KEY_STUDENTS = "hs_system_students_v2";
-    const STORAGE_KEY_GRADES = "hs_system_grades_v2";
+    const STORAGE_KEY_GRADES = "hs_system_grades_v3";
     const STORAGE_KEY_SAVED_LOGIN = "hs_system_saved_student_login_v2";
     const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v3";
     const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
@@ -1406,7 +1416,7 @@
     let adminSessionToken = null;
     let currentZoom = 1;
     let lockedStudentSession = null;
-    let studentAuthMode = "login"; // "login" | "register"
+    let studentAuthMode = "login";
     let realtimeChannel = null;
     let pollSyncTimer = null;
     let currentActiveView = "student";
@@ -1685,50 +1695,100 @@
       showToast("تمت إعادة تعيين رمز الأدمن إلى W ورمز المدرسين إلى A (للأدمن فقط)");
     }
 
+    /* ==================== RULE: TOP-TWO MONTHS AVERAGE FOR ENTIRE YEAR ==================== */
+    function getNumericScore(subObj, key) {
+      const val = subObj?.[key]?.score;
+      if (val === undefined || val === null || String(val).trim() === "") return null;
+      const num = Number(val);
+      return Number.isNaN(num) ? null : num;
+    }
+
+    /**
+     * يحسب معدل الأشهر لمرحلة معينة:
+     * - يأخذ أعلى درجتين من الدرجات الشهرية المدخلة.
+     * - إذا أضاف المدرس شهرين فقط، يأخذ هذين الشهرين ويعطي المعدل مباشرة.
+     * - إذا أضاف شهراً واحداً فقط، يعطيه مباشرة حتى تُضاف بقية الأشهر.
+     */
+    function computeTopTwoMonthsAverage(scoresArr) {
+      const valid = scoresArr.filter(v => typeof v === "number" && !Number.isNaN(v));
+      if (valid.length === 0) return null;
+      if (valid.length === 1) return Number(valid[0].toFixed(1));
+      const sortedDesc = [...valid].sort((a, b) => b - a);
+      const topTwo = sortedDesc.slice(0, 2);
+      return Number(((topTwo[0] + topTwo[1]) / 2).toFixed(1));
+    }
+
     function computeSubjectSummary(studentId, subject) {
       const subObj = (gradesData[studentId] || {})[subject] || {};
-      const m1 = Number(subObj.m1?.score);
-      const m2 = Number(subObj.m2?.score);
-      const m3 = Number(subObj.m3?.score);
-      const t1Manual = Number(subObj.t1?.score);
-      const midManual = Number(subObj.mid?.score);
-      const finalManual = Number(subObj.final?.score);
 
-      const hasM1 = !Number.isNaN(m1) && subObj.m1?.score !== "" && subObj.m1?.score !== undefined;
-      const hasM2 = !Number.isNaN(m2) && subObj.m2?.score !== "" && subObj.m2?.score !== undefined;
-      const hasM3 = !Number.isNaN(m3) && subObj.m3?.score !== "" && subObj.m3?.score !== undefined;
+      const f1Months = MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScore(subObj, k));
+      const f1MonthsAvg = computeTopTwoMonthsAverage(f1Months);
+      const f1Exam = getNumericScore(subObj, "f1_exam");
 
-      const monthlyScores = [
-        hasM1 ? m1 : null,
-        hasM2 ? m2 : null,
-        hasM3 ? m3 : null
-      ].filter(v => v !== null).sort((a, b) => b - a);
+      const midMonths = MONTH_KEYS_BY_STAGE.mid.map(k => getNumericScore(subObj, k));
+      const midMonthsAvg = computeTopTwoMonthsAverage(midMonths);
+      const midExam = getNumericScore(subObj, "mid_exam");
 
-      const topTwo = monthlyScores.slice(0, 2);
-      const topTwoAvg = topTwo.length > 0
-        ? Number((topTwo.reduce((acc, v) => acc + v, 0) / topTwo.length).toFixed(1))
-        : null;
+      const f2Months = MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScore(subObj, k));
+      const f2MonthsAvg = computeTopTwoMonthsAverage(f2Months);
+      const f2Exam = getNumericScore(subObj, "f2_exam");
 
-      const hasT1 = !Number.isNaN(t1Manual) && subObj.t1?.score !== "" && subObj.t1?.score !== undefined;
-      const term1Result = hasT1 ? t1Manual : topTwoAvg;
+      const finalExam = getNumericScore(subObj, "final_exam");
 
-      const hasMid = !Number.isNaN(midManual) && subObj.mid?.score !== "" && subObj.mid?.score !== undefined;
-      const term2Result = hasMid
-        ? midManual
-        : (topTwoAvg !== null ? Number(((topTwoAvg + (hasT1 ? t1Manual : topTwoAvg)) / 2).toFixed(1)) : null);
+      const f1Stage = (f1Exam !== null && f1MonthsAvg !== null)
+        ? Number(((f1Exam + f1MonthsAvg) / 2).toFixed(1))
+        : (f1Exam !== null ? f1Exam : f1MonthsAvg);
 
-      const hasFinal = !Number.isNaN(finalManual) && subObj.final?.score !== "" && subObj.final?.score !== undefined;
-      const validComponents = [term1Result, term2Result, hasFinal ? finalManual : null].filter(v => v !== null);
-      const finalResult = validComponents.length > 0
-        ? Number((validComponents.reduce((acc, v) => acc + v, 0) / validComponents.length).toFixed(1))
-        : null;
+      const midStage = (midExam !== null && midMonthsAvg !== null)
+        ? Number(((midExam + midMonthsAvg) / 2).toFixed(1))
+        : (midExam !== null ? midExam : midMonthsAvg);
+
+      const f2Stage = (f2Exam !== null && f2MonthsAvg !== null)
+        ? Number(((f2Exam + f2MonthsAvg) / 2).toFixed(1))
+        : (f2Exam !== null ? f2Exam : f2MonthsAvg);
+
+      // تطبيق نفس قاعدة معدل الشهور (أعلى درجتين) عند توفر أكثر من مرحلة/درجة ختامية لنهاية السنة
+      const yearComponents = [f1Stage, midStage, f2Stage, finalExam].filter(v => v !== null);
+      let finalGrade = null;
+      if (yearComponents.length > 0) {
+        if (yearComponents.length >= 2) {
+          finalGrade = computeTopTwoMonthsAverage(yearComponents);
+        } else {
+          finalGrade = Number(yearComponents[0].toFixed(1));
+        }
+      }
 
       return {
-        topTwoText: topTwo.length === 2 ? `${topTwo[0]} + ${topTwo[1]} (${topTwoAvg})` : (topTwoAvg !== null ? `${topTwoAvg}` : "—"),
-        term1Result: term1Result !== null ? term1Result : "—",
-        term2Result: term2Result !== null ? term2Result : "—",
-        finalResult: finalResult !== null ? finalResult : "—"
+        f1MonthsAvg: f1MonthsAvg !== null ? f1MonthsAvg : "—",
+        midMonthsAvg: midMonthsAvg !== null ? midMonthsAvg : "—",
+        f2MonthsAvg: f2MonthsAvg !== null ? f2MonthsAvg : "—",
+        f1Stage: f1Stage !== null ? f1Stage : "—",
+        midStage: midStage !== null ? midStage : "—",
+        f2Stage: f2Stage !== null ? f2Stage : "—",
+        finalExamDisplay: finalExam !== null ? finalExam : "—",
+        finalGrade: finalGrade !== null ? finalGrade : "—"
       };
+    }
+
+    /**
+     * يُرجع مفاتيح الأشهر التي أضاف المدرس قيماً لها بالفعل في الشعبة والمادة المحددة
+     */
+    function getAddedMonthKeysForSectionSubject(sectionStudents, subject) {
+      const allMonthKeys = [
+        ...MONTH_KEYS_BY_STAGE.f1,
+        ...MONTH_KEYS_BY_STAGE.mid,
+        ...MONTH_KEYS_BY_STAGE.f2
+      ];
+      const added = new Set();
+      sectionStudents.forEach(stu => {
+        const subObj = (gradesData[stu.id] || {})[subject] || {};
+        allMonthKeys.forEach(mKey => {
+          if (getNumericScore(subObj, mKey) !== null) {
+            added.add(mKey);
+          }
+        });
+      });
+      return allMonthKeys.filter(k => added.has(k));
     }
 
     async function copyPortalLinkOneClick() {
@@ -2078,8 +2138,12 @@
       } else {
         gradesData = {
           "stu-1": {
-            "الرياضيات": { m1: { score: 88 }, m2: { score: 91 }, m3: { score: 79 } },
-            "الفيزياء": { m1: { score: 84 }, m2: { score: 90 } }
+            "الرياضيات": {
+              f1_m1: { score: 88 }, f1_m2: { score: 94 },
+              mid_m1: { score: 86 }, mid_m2: { score: 90 },
+              f2_m1: { score: 92 }, f2_m2: { score: 89 },
+              final_exam: { score: 91 }
+            }
           }
         };
         persistGrades();
@@ -2297,23 +2361,30 @@
       SUBJECTS.forEach((sub, idx) => {
         const calc = computeSubjectSummary(student.id, sub);
         const latestPdf = findLatestPdfForSubject(student.id, sub);
-        const fileCellHtml = latestPdf
-          ? `
-            <div class="actions-row no-print">
-              <span class="badge badge-success">${latestPdf.periodLabel}</span>
-              <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة الملف</button>
-              <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}')">حفظ الملف</button>
-            </div>
-          `
-          : `<span style="color:var(--muted);font-size:0.82rem;">لا يوجد ملف مضاف</span>`;
+        const fileCellHtml = `
+          <div class="actions-row no-print" style="justify-content:center;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${student.id}','${encodeURIComponent(sub)}','student')">
+              إضافة ملف
+            </button>
+            ${latestPdf ? `
+              <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة الملف</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}')">حفظ</button>
+            ` : `<span style="color:var(--muted);font-size:0.78rem;">لا يوجد ملف</span>`}
+          </div>
+        `;
 
         rowsHtml += `
           <tr>
             <td>${idx + 1}</td>
             <td><strong>${sub}</strong></td>
-            <td class="student-result-highlight">${calc.finalResult}</td>
-            <td>${calc.term1Result}</td>
-            <td>${calc.term2Result}</td>
+            <td>${calc.f1MonthsAvg}</td>
+            <td>${calc.f1Stage}</td>
+            <td>${calc.midMonthsAvg}</td>
+            <td>${calc.midStage}</td>
+            <td>${calc.f2MonthsAvg}</td>
+            <td>${calc.f2Stage}</td>
+            <td>${calc.finalExamDisplay}</td>
+            <td class="student-result-highlight">${calc.finalGrade}</td>
             <td>${fileCellHtml}</td>
           </tr>
         `;
@@ -2325,10 +2396,15 @@
             <tr>
               <th>ت</th>
               <th>المادة الدراسية</th>
-              <th>النتيجة النهائية</th>
-              <th>نتيجة الفصل الأول</th>
-              <th>نتيجة الفصل الثاني</th>
-              <th>ملف الورقة</th>
+              <th>معدل شهور ف1 (أعلى 2)</th>
+              <th>الفصل الأول</th>
+              <th>معدل شهور نصف السنة (أعلى 2)</th>
+              <th>نصف السنة</th>
+              <th>معدل شهور ف2 (أعلى 2)</th>
+              <th>الفصل الثاني</th>
+              <th>النهائي</th>
+              <th>الدرجة النهائية</th>
+              <th>إضافة / معاينة الملف</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2338,10 +2414,11 @@
 
     function findLatestPdfForSubject(studentId, subject) {
       const subObj = (gradesData[studentId] || {})[subject] || {};
-      for (let i = PERIODS.length - 1; i >= 0; i--) {
-        const rec = subObj[PERIODS[i].key];
+      for (let i = ALL_SCORE_KEYS.length - 1; i >= 0; i--) {
+        const key = ALL_SCORE_KEYS[i];
+        const rec = subObj[key];
         if (rec && (rec.pdfUrl || rec.pdfDataUrl)) {
-          return { ...rec, periodLabel: PERIODS[i].label };
+          return { ...rec, periodKey: key };
         }
       }
       return null;
@@ -2383,14 +2460,16 @@
       renderStudentsManagementTable();
     }
 
+    /**
+     * يعرض الجدول الكامل دائماً (الفصل الأول، نصف السنة، الفصل الثاني، النهائي، الدرجة النهائية، والملفات)
+     * مع إظهار أعمدة الأشهر التي أضافها المدرس فقط وإتاحة إضافة شهر جديد بسهولة
+     */
     function renderTeacherGradeSheet() {
       if (!isTeacherUnlocked || !teacherSessionToken) return;
       renderGradesSectionsDirectory();
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
-      const periodKey = document.getElementById("tch-period").value;
-      const periodObj = PERIODS.find(p => p.key === periodKey) || PERIODS[0];
 
       const list = sortStudentsAlphabetically(
         students.filter(s => s.grade === grade && s.section === section)
@@ -2405,34 +2484,89 @@
         return;
       }
 
+      const addedMonthKeys = getAddedMonthKeysForSectionSubject(list, subject);
+
+      const addedMonthHeadersHtml = addedMonthKeys.map(mKey => `<th>${MONTH_LABELS[mKey]}</th>`).join("");
+      const monthQuickAddControlsHtml = `
+        <div class="actions-row no-print" style="margin:10px 0 6px;">
+          <span class="badge badge-indigo">الشهور الظاهرة في الجدول: ${addedMonthKeys.length} (تظهر الشهور المضافة فقط)</span>
+          <select id="quick-add-month-select" style="width:auto;padding:5px 10px;font-size:0.82rem;">
+            ${Object.keys(MONTH_LABELS).map(mKey => `<option value="${mKey}">${MONTH_LABELS[mKey]}</option>`).join("")}
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" onclick="addMonthColumnToTable()">+ إضافة شهر للجدول</button>
+        </div>
+      `;
+
+      const headerRowHtml = `
+        <tr class="group-header-row">
+          <th>ت</th>
+          <th>اسم الطالب (أبجدي)</th>
+          <th>الرمز</th>
+          ${addedMonthHeadersHtml}
+          <th>معدل شهور ف1</th>
+          <th>الفصل الأول</th>
+          <th>معدل شهور نصف السنة</th>
+          <th>نصف السنة</th>
+          <th>معدل شهور ف2</th>
+          <th>الفصل الثاني</th>
+          <th>النهائي</th>
+          <th>الدرجة النهائية</th>
+          <th>إضافة / معاينة الملف</th>
+        </tr>
+      `;
+
+      const fixedKeys = ["f1_exam", "mid_exam", "f2_exam", "final_exam"];
+
       const rows = list.map((stu, i) => {
-        const rec = getCellRecord(stu.id, subject, periodKey);
-        const currentScore = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
         const calc = computeSubjectSummary(stu.id, subject);
         const hasPdf = Boolean(findLatestPdfForSubject(stu.id, subject));
+
+        const addedMonthCellsHtml = addedMonthKeys.map(mKey => {
+          const rec = getCellRecord(stu.id, subject, mKey);
+          const val = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
+          return `
+            <td>
+              <input type="number" min="0" max="100" step="0.5" class="grade-input"
+                     data-student-id="${stu.id}" data-period-key="${mKey}" value="${val}" placeholder="—"
+                     onchange="liveUpdateCellGrade('${stu.id}', '${mKey}', this.value)" />
+            </td>
+          `;
+        }).join("");
+
+        const fixedInputCell = (k) => {
+          const rec = getCellRecord(stu.id, subject, k);
+          const val = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
+          return `
+            <td>
+              <input type="number" min="0" max="100" step="0.5" class="grade-input"
+                     data-student-id="${stu.id}" data-period-key="${k}" value="${val}" placeholder="—"
+                     onchange="liveUpdateCellGrade('${stu.id}', '${k}', this.value)" />
+            </td>
+          `;
+        };
 
         return `
           <tr>
             <td>${i + 1}</td>
             <td><strong>${stu.name}</strong></td>
             <td><code>${stu.code}</code></td>
+            ${addedMonthCellsHtml}
+            <td class="auto-calc-cell">${calc.f1MonthsAvg}</td>
+            ${fixedInputCell(fixedKeys[0])}
+            <td class="auto-calc-cell">${calc.midMonthsAvg}</td>
+            ${fixedInputCell(fixedKeys[1])}
+            <td class="auto-calc-cell">${calc.f2MonthsAvg}</td>
+            ${fixedInputCell(fixedKeys[2])}
+            ${fixedInputCell(fixedKeys[3])}
+            <td class="student-result-highlight">${calc.finalGrade}</td>
             <td>
-              <input type="number" min="0" max="100" step="0.5" class="grade-input"
-                     data-student-id="${stu.id}" value="${currentScore}" placeholder="—"
-                     onchange="liveUpdateSingleStudentGrade('${stu.id}', this.value)" />
-            </td>
-            <td class="auto-calc-cell">${calc.topTwoText}</td>
-            <td class="auto-calc-cell">${calc.term1Result}</td>
-            <td class="auto-calc-cell">${calc.term2Result}</td>
-            <td class="auto-calc-cell">${calc.finalResult}</td>
-            <td>
-              <div class="actions-row">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
-                  ${hasPdf ? "تحديث / نافذة PDF" : "إضافة / نافذة PDF"}
+              <div class="actions-row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
+                  ${hasPdf ? "تحديث / إضافة ملف" : "إضافة ملف"}
                 </button>
                 ${hasPdf ? `
-                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة</button>
-                  <button type="button" class="btn btn-indigo btn-sm" onclick="printSingleStudentPdf('${stu.id}','${encodeURIComponent(subject)}')">طباعة الملف</button>
+                  <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة الملف</button>
+                  <button type="button" class="btn btn-indigo btn-sm" onclick="printSingleStudentPdf('${stu.id}','${encodeURIComponent(subject)}')">طباعة</button>
                 ` : ""}
               </div>
             </td>
@@ -2441,34 +2575,52 @@
       }).join("");
 
       document.getElementById("teacher-grades-table-container").innerHTML = `
+        ${monthQuickAddControlsHtml}
         <table class="word-table" id="teacher-official-table" dir="rtl">
-          <thead>
-            <tr>
-              <th>ت</th>
-              <th>اسم الطالب (أبجدي)</th>
-              <th>الرمز</th>
-              <th>درجة (${periodObj.label} — ${subject})</th>
-              <th>أعلى شهرين</th>
-              <th>نتيجة الفصل الأول</th>
-              <th>نتيجة الفصل الثاني</th>
-              <th>النتيجة النهائية</th>
-              <th>ملف الورقة (PDF)</th>
-            </tr>
-          </thead>
+          <thead>${headerRowHtml}</thead>
           <tbody>${rows}</tbody>
         </table>
       `;
     }
 
-    async function liveUpdateSingleStudentGrade(studentId, rawVal) {
+    async function addMonthColumnToTable() {
+      if (!canModifyScoreAsTeacher("إضافة شهر")) return;
+      const sel = document.getElementById("quick-add-month-select");
+      if (!sel) return;
+      const chosenMonthKey = sel.value;
+      const grade = document.getElementById("tch-grade").value;
+      const section = document.getElementById("tch-section").value;
+      const subject = document.getElementById("tch-subject").value;
+
+      const list = students.filter(s => s.grade === grade && s.section === section);
+      if (list.length === 0) return;
+
+      const firstStu = list[0];
+      const currentVal = getNumericScore((gradesData[firstStu.id] || {})[subject] || {}, chosenMonthKey);
+      if (currentVal === null) {
+        await writeGradeOrPaperRecord(firstStu.id, subject, chosenMonthKey, { score: 0 });
+      }
+      renderTeacherGradeSheet();
+      showToast(`تم إظهار ${MONTH_LABELS[chosenMonthKey]} في الجدول؛ أدخل الدرجات الآن`);
+    }
+
+    async function liveUpdateCellGrade(studentId, periodKey, rawVal) {
       if (!canModifyScoreAsTeacher("تعديل الدرجة")) return;
       const trimmed = String(rawVal || "").trim();
-      if (trimmed === "") return;
+      const subject = document.getElementById("tch-subject").value;
+
+      if (trimmed === "") {
+        if (gradesData[studentId]?.[subject]?.[periodKey]) {
+          delete gradesData[studentId][subject][periodKey].score;
+          persistGrades();
+        }
+        renderTeacherGradeSheet();
+        return;
+      }
+
       const numVal = Number(trimmed);
       if (Number.isNaN(numVal)) return;
 
-      const subject = document.getElementById("tch-subject").value;
-      const periodKey = document.getElementById("tch-period").value;
       await writeGradeOrPaperRecord(studentId, subject, periodKey, { score: numVal });
       renderTeacherGradeSheet();
     }
@@ -2476,12 +2628,12 @@
     async function saveTeacherGrades() {
       if (!canModifyScoreAsTeacher("إضافة أو حفظ الدرجات")) return;
       const subject = document.getElementById("tch-subject").value;
-      const periodKey = document.getElementById("tch-period").value;
       const inputs = document.querySelectorAll("input.grade-input");
 
       const tasks = [];
       inputs.forEach(inp => {
         const stuId = inp.dataset.studentId;
+        const periodKey = inp.dataset.periodKey;
         const rawVal = inp.value.trim();
         if (rawVal !== "") {
           const numVal = Number(rawVal);
@@ -2498,7 +2650,7 @@
       if (lockedStudentSession) {
         renderStudentResultTable(lockedStudentSession);
       }
-      showToast("تمت إضافة وحفظ الدرجات وتحديثها فورياً");
+      showToast("تمت إضافة وحفظ جميع درجات الشعبة وحساب المعدلات والدرجة النهائية");
     }
 
     async function addStudentFromTeacher() {
@@ -2640,7 +2792,7 @@
           <td>${s.grade}</td>
           <td>الشعبة ${s.section}</td>
           <td>
-            <div class="actions-row">
+            <div class="actions-row" style="justify-content:center;">
               <button type="button" class="btn btn-outline btn-sm" onclick="openEditStudentModal('${s.id}')">تعديل</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteSingleStudent('${s.id}')">حذف</button>
             </div>
@@ -2796,7 +2948,7 @@
               <div class="alert alert-success" style="padding:8px 10px;font-size:0.8rem;">
                 ملف حالي متوفر: ${existingPdf.pdfName || "warqa.pdf"}
                 <div class="actions-row" style="margin-top:6px;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">معاينة</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">معاينة الملف</button>
                   <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">حفظ PDF</button>
                   ${sess.actorRole === "teacher" ? `<button type="button" class="btn btn-indigo btn-sm" onclick="printSingleStudentPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">طباعة الملف</button>` : ""}
                 </div>
@@ -3121,7 +3273,7 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
-      const periodKey = document.getElementById("tch-period")?.value || "m1";
+      const periodKey = "f1_m1";
       const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
       const cloudUrl = await uploadCompiledPdfToStorage(file, safeName, sess.studentId);
 
@@ -3189,7 +3341,7 @@
       const pagesCount = sess.capturedPhotos.length;
       const pdfDataUri = pdf.output("datauristring");
       const pdfBlob = pdf.output("blob");
-      const periodKey = document.getElementById("tch-period")?.value || "m1";
+      const periodKey = "f1_m1";
 
       const safeName = `warqa_${sess.studentId}_${periodKey}_${Date.now()}.pdf`;
       const cloudUrl = await uploadCompiledPdfToStorage(pdfBlob, safeName, sess.studentId);
