@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -875,7 +874,7 @@
             <path d="M2 17l10 5 10-5"/>
             <path d="M2 12l10 5 10-5"/>
           </svg>
-‎          ثانوية المتفوقين الثانية — الأنبار
+          ثانوية المتفوقين الثانية — الأنبار
         </span>
         <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.18); color: #ffffff;">متصل</span>
       </div>
@@ -901,13 +900,13 @@
     <div class="floating-nav-wrap no-print">
       <div class="capsule-switcher" role="tablist">
         <button type="button" class="capsule-btn active" data-view="student" onclick="switchView('student')">
-‎          بوابة الطالب
+          بوابة الطالب
         </button>
         <button type="button" class="capsule-btn" data-view="teacher" onclick="switchView('teacher')">
-‎          لوحة أستاذ المادة
+          لوحة أستاذ المادة
         </button>
         <button type="button" class="capsule-btn" data-view="admin" onclick="switchView('admin')">
-‎          إدارة الأدمن
+          إدارة الأدمن
         </button>
       </div>
 
@@ -924,7 +923,7 @@
         </div>
 
         <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;" onclick="copyPortalLinkOneClick()">
-‎          نسخ رابط المنصة
+          نسخ رابط المنصة
         </button>
       </div>
     </div>
@@ -1032,7 +1031,7 @@
             <button type="button" class="btn btn-outline" onclick="goBackScreen()">رجوع</button>
           </div>
           <div id="teacher-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
-‎            رمز الدخول غير صحيح.
+            رمز الدخول غير صحيح.
           </div>
         </form>
       </div>
@@ -1086,7 +1085,7 @@
             <div class="actions-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">تصدير JSON</button>
               <label class="btn btn-outline btn-sm" style="margin:0;">
-‎                استيراد JSON
+                استيراد JSON
                 <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
               </label>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentSectionStudents()">حذف طلاب الشعبة</button>
@@ -1136,7 +1135,7 @@
             <button type="button" class="btn btn-outline" onclick="goBackScreen()">رجوع</button>
           </div>
           <div id="admin-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
-‎            رمز الأدمن غير صحيح.
+            رمز الأدمن غير صحيح.
           </div>
         </form>
       </div>
@@ -1240,26 +1239,26 @@
     })();
 
     const GRADES = [
-‎      "الأول",
-‎      "الثاني",
-‎      "الثالث",
-‎      "الرابع العلمي",
-‎      "الخامس العلمي",
-‎      "السادس العلمي"
+      "الأول",
+      "الثاني",
+      "الثالث",
+      "الرابع العلمي",
+      "الخامس العلمي",
+      "السادس العلمي"
     ];
 
     const SECTIONS = ["أ", "ب", "ج", "د"];
 
     const SUBJECTS = [
-‎      "التربية الإسلامية",
-‎      "اللغة العربية",
-‎      "اللغة الإنجليزية",
-‎      "الرياضيات",
-‎      "الفيزياء",
-‎      "الكيمياء",
-‎      "الأحياء",
-‎      "الاجتماعيات",
-‎      "الحاسوب"
+      "التربية الإسلامية",
+      "اللغة العربية",
+      "اللغة الإنجليزية",
+      "الرياضيات",
+      "الفيزياء",
+      "الكيمياء",
+      "الأحياء",
+      "الاجتماعيات",
+      "الحاسوب"
     ];
 
     const EXAM_PERIOD_OPTIONS = [
@@ -2169,7 +2168,7 @@
         const fileCellHtml = `
           <div class="actions-row no-print" style="justify-content:center;">
             <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${student.id}','${encodeURIComponent(sub)}','student')">
-‎              مسح دفتر / ملف
+              مسح دفتر / ملف
             </button>
             ${latestPdf ? `
               <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}','${latestPdf.periodKey}')">معاينة (${getPeriodLabel(latestPdf.periodKey)})</button>
@@ -2340,7 +2339,7 @@
             <td>
               <div class="actions-row" style="justify-content:center;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
-‎                  مسح الدفتر
+                  مسح الدفتر
                 </button>
                 ${hasPdf ? `
                   <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}','${latestPdf.periodKey}')">معاينة</button>
@@ -2696,7 +2695,7 @@
 
             ${existingPdf ? `
               <div class="alert alert-success" style="padding:8px 10px;font-size:0.8rem;">
-‎                دفتر PDF جاهز للفترة (${getPeriodLabel(existingPdf.periodKey)})
+                دفتر PDF جاهز للفترة (${getPeriodLabel(existingPdf.periodKey)})
                 <div class="actions-row" style="margin-top:6px;">
                   <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPdf.periodKey}')">معاينة</button>
                   <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}','${existingPdf.periodKey}')">حفظ PDF</button>
@@ -2709,7 +2708,7 @@
                 <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل السكنر</button>
                 <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">مسح الورقة (${nextPageNumber})</button>
                 <label class="btn btn-outline btn-sm" style="margin:0;">
-‎                  إضافة أوراق / PDF
+                  إضافة أوراق / PDF
                   <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleSessionFilesInput(event, '${sess.winId}')" />
                 </label>
                 <button type="button" class="btn btn-outline btn-sm" onclick="stopSessionCamera('${sess.winId}', false)">إيقاف</button>
@@ -2721,7 +2720,7 @@
               <div class="scanner-status-bar" id="status-${sess.winId}">
                 <span>${sess.statusMessage}</span>
                 <span class="badge ${sess.capturedPhotos.length > 0 ? "badge-success" : "badge-warning"}">
-‎                  أوراق الدفتر: ${sess.capturedPhotos.length}
+                  أوراق الدفتر: ${sess.capturedPhotos.length}
                 </span>
               </div>
 
@@ -3186,3 +3185,5 @@
   </script>
 </body>
 </html>
+
+هل ترغب في تجربة ميزة أو تعديل إضافي مثل إضافة زر لمسح كل فترة امتحان بشكل مستقل داخل جدول الطالب (بحيث يظهر لكل شهر أو نصف السنة أو نهاية السنة زر معاينة خاص به إذا وُجد له ملف)؟
