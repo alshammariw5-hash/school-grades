@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -871,6 +872,51 @@
       border: 1.5px solid var(--border);
     }
 
+    .preview-modal-card {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 920px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid #334155;
+    }
+
+    .preview-topbar {
+      background: #1e293b;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .preview-body {
+      flex: 1;
+      width: 100%;
+      background: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 12px;
+    }
+
+    .preview-body iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 75vh;
+      border: 0;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
     .modal-header {
       display: flex;
       align-items: center;
@@ -1199,6 +1245,23 @@
 
   <div id="multi-scanner-dock" class="no-print"></div>
 
+  <div id="pdf-preview-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closePdfPreviewModal()">
+    <div class="preview-modal-card">
+      <div class="preview-topbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closePdfPreviewModal()">رجوع</button>
+          <span id="pdf-preview-title" style="font-weight:900;font-size:0.92rem;color:#ffffff;">معاينة الدفتر PDF</span>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-accent btn-sm" id="pdf-preview-download-btn">حفظ PDF</button>
+          <button type="button" class="btn btn-indigo btn-sm" id="pdf-preview-print-btn">طباعة</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePdfPreviewModal()">إغلاق</button>
+        </div>
+      </div>
+      <div class="preview-body" id="pdf-preview-body"></div>
+    </div>
+  </div>
+
   <div id="edit-student-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closeEditStudentModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -1335,6 +1398,7 @@
     let viewHistoryStack = ["student"];
     let confirmModalResolver = null;
     let isEditingGradeInput = false;
+    let currentPreviewContext = null;
 
     const activeScannerSessions = new Map();
 
@@ -1718,6 +1782,11 @@
     }
 
     function goBackScreen() {
+      const previewModal = document.getElementById("pdf-preview-modal");
+      if (previewModal && previewModal.classList.contains("open")) {
+        closePdfPreviewModal();
+        return;
+      }
       if (viewHistoryStack.length > 1) {
         viewHistoryStack.pop();
         const prevView = viewHistoryStack[viewHistoryStack.length - 1] || "student";
@@ -1728,6 +1797,7 @@
     }
 
     function exitCurrentSession() {
+      closePdfPreviewModal();
       if (currentActiveView === "teacher" && isTeacherUnlocked) {
         lockTeacherPanel();
         switchView("student", false);
@@ -3607,17 +3677,30 @@
 
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pdfPageW = pdf.internal.pageSize.getWidth();
+      const pdfPageH = pdf.internal.pageSize.getHeight();
+      const margin = 8;
 
       for (let i = 0; i < sess.capturedPhotos.length; i++) {
         if (i > 0) pdf.addPage();
         const imgProps = await getImageDimensions(sess.capturedPhotos[i]);
-        const pageW = pdf.internal.pageSize.getWidth() - 16;
-        const pageH = pdf.internal.pageSize.getHeight() - 16;
-        const ratio = Math.min(pageW / imgProps.width, pageH / imgProps.height);
-        const drawW = imgProps.width * ratio;
-        const drawH = imgProps.height * ratio;
-        const x = (pdf.internal.pageSize.getWidth() - drawW) / 2;
-        const y = (pdf.internal.pageSize.getHeight() - drawH) / 2;
+        const maxW = pdfPageW - margin * 2;
+        const maxH = pdfPageH - margin * 2;
+        const imgAspect = imgProps.width / imgProps.height;
+        const boxAspect = maxW / maxH;
+
+        let drawW = maxW;
+        let drawH = maxH;
+        if (imgAspect > boxAspect) {
+          drawW = maxW;
+          drawH = maxW / imgAspect;
+        } else {
+          drawH = maxH;
+          drawW = maxH * imgAspect;
+        }
+
+        const x = (pdfPageW - drawW) / 2;
+        const y = (pdfPageH - drawH) / 2;
         pdf.addImage(sess.capturedPhotos[i], "JPEG", x, y, drawW, drawH);
       }
 
@@ -3629,10 +3712,10 @@
         pdfDataUrl: pdfDataUri,
         pdfName: `warqa_${sess.subject.replace(/\s+/g, "_")}_${periodKey}_${pagesCount}_pages.pdf`
       };
-      sess.statusMessage = `اكتمل المسح (${pagesCount} أوراق) — اكتب الدرجة واضغط (حفظ) لإرساله للطالب`;
+      sess.statusMessage = `اكتمل المسح (${pagesCount} أوراق) بصيغة PDF — اكتب الدرجة واضغط (حفظ)`;
 
       renderScannerDock();
-      showToast("اكتمل المسح — اكتب الدرجة واضغط «حفظ» حتى يراها الطالب في جدوله");
+      showToast(`تم تحويل (${pagesCount}) أوراق إلى ملف PDF — اضغط «حفظ» لإرساله إلى جدول الطالب`);
     }
 
     async function saveScannerPaperAndScoreToStudentTable(winId) {
@@ -3685,10 +3768,30 @@
     function getImageDimensions(dataUrl) {
       return new Promise(resolve => {
         const img = new Image();
-        img.onload = () => resolve({ width: img.width || 1000, height: img.height || 1400 });
+        img.onload = () => resolve({ width: img.naturalWidth || img.width || 1000, height: img.naturalHeight || img.height || 1400 });
         img.onerror = () => resolve({ width: 1000, height: 1400 });
         img.src = dataUrl;
       });
+    }
+
+    function closePdfPreviewModal() {
+      const modal = document.getElementById("pdf-preview-modal");
+      const body = document.getElementById("pdf-preview-body");
+      if (modal) modal.classList.remove("open");
+      if (body) body.innerHTML = "";
+      currentPreviewContext = null;
+    }
+
+    async function resolvePdfDataSrc(studentId, subject, periodKey) {
+      const rec = findLatestPdfForSubject(studentId, subject, periodKey);
+      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+      const targetPeriod = rec ? rec.periodKey : periodKey;
+
+      if (!targetSrc && targetPeriod) {
+        const stored = await getPaperDataFromStore(studentId, subject, targetPeriod);
+        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
+      }
+      return { src: targetSrc, rec };
     }
 
     async function previewPdf(studentId, encodedSubject, periodKey = null) {
@@ -3697,54 +3800,56 @@
         return;
       }
       const subject = decodeURIComponent(encodedSubject);
-      const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+      const { src, rec } = await resolvePdfDataSrc(studentId, subject, periodKey);
 
-      if (!targetSrc && rec && rec.periodKey) {
-        const stored = await getPaperDataFromStore(studentId, subject, rec.periodKey);
-        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
-      }
-
-      if (!targetSrc) {
+      if (!src) {
         showToast("لم يتم العثور على ملف PDF في هذا المتصفح — أعد رفع الملف ثم اضغط حفظ", "error");
         return;
       }
 
-      const win = window.open("", "_blank");
-      if (!win) {
-        showToast("يرجى السماح بفتح النوافذ المنبثقة لمعاينة الملف", "error");
-        return;
+      const effectivePeriod = rec ? rec.periodKey : periodKey;
+      currentPreviewContext = { studentId, encodedSubject, periodKey: effectivePeriod };
+
+      const modal = document.getElementById("pdf-preview-modal");
+      const titleEl = document.getElementById("pdf-preview-title");
+      const bodyEl = document.getElementById("pdf-preview-body");
+      const dlBtn = document.getElementById("pdf-preview-download-btn");
+      const prBtn = document.getElementById("pdf-preview-print-btn");
+
+      if (titleEl) {
+        titleEl.textContent = `${subject} — ${getPeriodLabel(effectivePeriod)}`;
       }
-      win.document.write(`
-        <html dir="rtl">
-          <head><title>${subject} — ${getPeriodLabel(rec ? rec.periodKey : periodKey)}</title></head>
-          <body style="margin:0;background:#1e293b;">
-            <iframe src="${targetSrc}" style="width:100vw;height:100vh;border:0;"></iframe>
-          </body>
-        </html>
-      `);
-      win.document.close();
+
+      if (dlBtn) {
+        dlBtn.onclick = () => downloadPdf(studentId, encodedSubject, effectivePeriod);
+      }
+      if (prBtn) {
+        prBtn.onclick = () => printSingleStudentPdf(studentId, encodedSubject, effectivePeriod);
+      }
+
+      if (bodyEl) {
+        bodyEl.innerHTML = `<iframe src="${src}" title="معاينة PDF"></iframe>`;
+      }
+
+      if (modal) modal.classList.add("open");
     }
 
     async function printSingleStudentPdf(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
-      const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+      const { src } = await resolvePdfDataSrc(studentId, subject, periodKey);
+      if (!src) return;
 
-      if (!targetSrc && rec && rec.periodKey) {
-        const stored = await getPaperDataFromStore(studentId, subject, rec.periodKey);
-        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
-      }
-
-      if (!targetSrc) return;
       const win = window.open("", "_blank");
-      if (!win) return;
+      if (!win) {
+        showToast("يرجى السماح بفتح النوافذ المنبثقة للطباعة", "error");
+        return;
+      }
       win.document.write(`
         <html dir="rtl" lang="ar">
           <head><meta charset="utf-8" /><title>${subject}</title></head>
           <body style="margin:0;">
-            <iframe src="${targetSrc}" style="width:100%;height:100vh;border:0;" onload="setTimeout(function(){ window.print(); }, 450);"></iframe>
+            <iframe src="${src}" style="width:100%;height:100vh;border:0;" onload="setTimeout(function(){ window.print(); }, 450);"></iframe>
           </body>
         </html>
       `);
@@ -3754,21 +3859,15 @@
     async function downloadPdf(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
-      const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+      const { src, rec } = await resolvePdfDataSrc(studentId, subject, periodKey);
 
-      if (!targetSrc && rec && rec.periodKey) {
-        const stored = await getPaperDataFromStore(studentId, subject, rec.periodKey);
-        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
-      }
-
-      if (!targetSrc) {
+      if (!src) {
         showToast("الملف غير متوفر للتنزيل في هذا المتصفح", "error");
         return;
       }
 
       const a = document.createElement("a");
-      a.href = targetSrc;
+      a.href = src;
       a.download = (rec && rec.pdfName) || `warqa_${subject}_${rec ? rec.periodKey : "file"}.pdf`;
       document.body.appendChild(a);
       a.click();
@@ -3924,4 +4023,3 @@
   </script>
 </body>
 </html>
-
