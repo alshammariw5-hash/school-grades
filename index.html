@@ -1321,6 +1321,7 @@
     let currentActiveView = "student";
     let viewHistoryStack = ["student"];
     let confirmModalResolver = null;
+    let isEditingGradeInput = false;
 
     const activeScannerSessions = new Map();
 
@@ -1529,6 +1530,7 @@
     function clearTeacherSessionToken() {
       teacherSessionToken = null;
       isTeacherUnlocked = false;
+      isEditingGradeInput = false;
     }
 
     function createAdminSessionToken() {
@@ -1924,7 +1926,9 @@
       students = deduplicateExclusiveStudents(students);
       renderGradesSectionsDirectory();
       if (isTeacherUnlocked && teacherSessionToken) {
-        renderTeacherGradeSheet();
+        if (!isEditingGradeInput) {
+          renderTeacherGradeSheet();
+        }
         renderStudentsManagementTable();
       }
       if (lockedStudentSession) {
@@ -2037,10 +2041,10 @@
           realtimeSource = es;
 
           es.addEventListener("put", () => {
-            syncFromFirebase(true);
+            if (!isEditingGradeInput) syncFromFirebase(true);
           });
           es.addEventListener("patch", () => {
-            syncFromFirebase(true);
+            if (!isEditingGradeInput) syncFromFirebase(true);
           });
           es.onerror = () => {
             updateSyncBadge(false);
@@ -2049,10 +2053,10 @@
           const ges = new EventSource(`${FIREBASE_DB_URL}/grades.json`);
           gradesRealtimeSource = ges;
           ges.addEventListener("put", () => {
-            syncFromFirebase(true);
+            if (!isEditingGradeInput) syncFromFirebase(true);
           });
           ges.addEventListener("patch", () => {
-            syncFromFirebase(true);
+            if (!isEditingGradeInput) syncFromFirebase(true);
           });
         }
       } catch (_) {}
@@ -2070,13 +2074,19 @@
         }
       });
 
-      window.addEventListener("focus", () => syncFromFirebase(true));
+      window.addEventListener("focus", () => {
+        if (!isEditingGradeInput) syncFromFirebase(true);
+      });
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) syncFromFirebase(true);
+        if (!document.hidden && !isEditingGradeInput) syncFromFirebase(true);
       });
 
       clearInterval(pollSyncTimer);
-      pollSyncTimer = setInterval(() => syncFromFirebase(true), 3500);
+      pollSyncTimer = setInterval(() => {
+        if (!isEditingGradeInput) {
+          syncFromFirebase(true);
+        }
+      }, 6000);
     }
 
     async function upsertStudentToCloud(student) {
@@ -2540,6 +2550,37 @@
       renderStudentsManagementTable();
     }
 
+    function stageDraftCellGrade(studentId, periodKey, rawVal, shouldRecomputeRow = false) {
+      if (!canModifyScoreAsTeacher("تعديل الدرجة")) return;
+      const subject = document.getElementById("tch-subject").value;
+      const draftSub = ensureDraftSubject(studentId, subject);
+      const trimmed = String(rawVal ?? "").trim();
+
+      if (!draftSub[periodKey]) draftSub[periodKey] = {};
+
+      if (trimmed === "") {
+        delete draftSub[periodKey].score;
+      } else {
+        const numVal = Number(trimmed);
+        if (Number.isNaN(numVal)) return;
+        draftSub[periodKey].score = numVal;
+      }
+
+      if (shouldRecomputeRow) {
+        const calc = computeTeacherPreviewSummary(studentId, subject);
+        const rowEl = document.querySelector(`input.grade-input[data-student-id="${studentId}"]`)?.closest("tr");
+        if (rowEl) {
+          const calcCells = rowEl.querySelectorAll("td.auto-calc-cell, td.student-result-highlight");
+          if (calcCells.length >= 4) {
+            calcCells[0].textContent = calc.f1TermDisplay;
+            calcCells[1].textContent = calc.f2TermDisplay;
+            calcCells[2].textContent = calc.annualEffortDisplay;
+            calcCells[3].textContent = calc.finalGradeDisplay;
+          }
+        }
+      }
+    }
+
     function renderTeacherGradeSheet() {
       if (!isTeacherUnlocked || !teacherSessionToken) return;
       renderGradesSectionsDirectory();
@@ -2590,7 +2631,9 @@
             <td>
               <input type="number" min="0" max="100" step="0.5" class="grade-input"
                      data-student-id="${stu.id}" data-period-key="${k}" value="${val}"
-                     onchange="stageDraftCellGrade('${stu.id}', '${k}', this.value)" />
+                     onfocus="isEditingGradeInput = true;"
+                     oninput="stageDraftCellGrade('${stu.id}', '${k}', this.value, false)"
+                     onblur="isEditingGradeInput = false; stageDraftCellGrade('${stu.id}', '${k}', this.value, true);" />
             </td>
           `;
         };
@@ -2633,25 +2676,6 @@
           <tbody>${rows}</tbody>
         </table>
       `;
-    }
-
-    function stageDraftCellGrade(studentId, periodKey, rawVal) {
-      if (!canModifyScoreAsTeacher("تعديل الدرجة")) return;
-      const subject = document.getElementById("tch-subject").value;
-      const draftSub = ensureDraftSubject(studentId, subject);
-      const trimmed = String(rawVal || "").trim();
-
-      if (!draftSub[periodKey]) draftSub[periodKey] = {};
-
-      if (trimmed === "") {
-        delete draftSub[periodKey].score;
-      } else {
-        const numVal = Number(trimmed);
-        if (Number.isNaN(numVal)) return;
-        draftSub[periodKey].score = numVal;
-      }
-
-      renderTeacherGradeSheet();
     }
 
     async function commitStudentSubjectDraftToTable(studentId, subject) {
@@ -2716,6 +2740,7 @@
 
     async function saveSingleStudentRowGrades(studentId) {
       if (!canModifyScoreAsTeacher("حفظ الدرجات")) return;
+      isEditingGradeInput = false;
       const subject = document.getElementById("tch-subject").value;
 
       document.querySelectorAll(`input.grade-input[data-student-id="${studentId}"]`).forEach(inp => {
@@ -2738,6 +2763,7 @@
 
     async function saveTeacherGrades() {
       if (!canModifyScoreAsTeacher("حفظ الدرجات")) return;
+      isEditingGradeInput = false;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
