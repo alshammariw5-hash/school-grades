@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -392,6 +391,12 @@
       transition: all 0.18s ease;
     }
 
+    input[readonly] {
+      background: #eef3fa;
+      color: var(--navy);
+      border-color: #bfd0e6;
+    }
+
     input::placeholder {
       color: #8c9cb3;
       font-weight: 600;
@@ -404,16 +409,28 @@
       box-shadow: 0 0 0 4px rgba(22, 78, 201, 0.14);
     }
 
+    .student-cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .student-cta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn-login-hero {
       width: 100%;
-      margin-top: 6px;
-      padding: 12px 18px;
+      padding: 12px 16px;
       border-radius: 14px;
       border: 0;
       background: linear-gradient(135deg, #1b5be0 0%, #0d3694 100%);
       color: #ffffff;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
@@ -427,6 +444,29 @@
     .btn-login-hero:hover {
       transform: translateY(-1px);
       box-shadow: 0 14px 26px rgba(21, 76, 196, 0.34);
+    }
+
+    .btn-register-hero {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-register-hero:hover {
+      background: var(--teal);
+      color: #ffffff;
     }
 
     .secondary-student-actions {
@@ -778,7 +818,7 @@
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          لوحة المدرس والطالب
+          لوحة أستاذ المادة
         </button>
         <button type="button" class="capsule-btn" data-view="admin" onclick="switchView('admin')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -819,8 +859,8 @@
             </svg>
           </div>
           <div>
-            <h2 class="auth-title">دخول الطالب أو تسجيل حساب جديد وحفظ الرمز</h2>
-            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار</div>
+            <h2 class="auth-title">تسجيل الطالب لأول مرة أو الدخول بالاسم والرمز</h2>
+            <div class="auth-subschool">ثانوية المتفوقين الثانية — الأنبار · إضافة الدرجة والملف للمدرس فقط</div>
           </div>
         </div>
 
@@ -828,7 +868,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
           </svg>
-          <span>لا يوجد رمز محفوظ حالياً</span>
+          <span>لا يوجد طالب محفوظ على هذا الجهاز</span>
         </div>
 
         <div class="field-group">
@@ -838,7 +878,7 @@
             </svg>
             الاسم الكامل للطالب
           </label>
-          <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" oninput="quickLookupByNameAndCode()" />
+          <input type="text" id="stu-name" placeholder="مثال: علي حسين كاظم" oninput="quickLookupByNameAndCode()" onkeydown="if(event.key==='Enter'){event.preventDefault();studentLoginOnly();}" />
         </div>
 
         <div class="field-group">
@@ -848,16 +888,16 @@
             </svg>
             الرمز السري الخاص بالطالب
           </label>
-          <input type="text" id="stu-code" placeholder="مثال: ST-1024" oninput="quickLookupByNameAndCode()" />
+          <input type="text" id="stu-code" placeholder="مثال: ST-1024" oninput="quickLookupByNameAndCode()" onkeydown="if(event.key==='Enter'){event.preventDefault();studentLoginOnly();}" />
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" id="student-registration-fields">
           <div class="field-group">
             <label class="field-label" for="stu-grade">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
               </svg>
-              الصف الدراسي (عند التسجيل الجديد)
+              الصف الدراسي (للتسجيل لأول مرة)
             </label>
             <select id="stu-grade"></select>
           </div>
@@ -867,24 +907,35 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
               </svg>
-              الشعبة (عند التسجيل الجديد)
+              الشعبة (للتسجيل لأول مرة)
             </label>
             <select id="stu-section"></select>
           </div>
         </div>
 
-        <button type="button" class="btn-login-hero" onclick="studentLoginOrRegister()">
-          <span>دخول وعرض النتيجة</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-            <polyline points="10 17 15 12 10 7"/>
-            <line x1="15" y1="12" x2="3" y2="12"/>
-          </svg>
-        </button>
+        <div class="student-cta-grid">
+          <button type="button" class="btn-login-hero" id="btn-student-login" onclick="studentLoginOnly()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span>دخول الطالب بالاسم والرمز</span>
+          </button>
+
+          <button type="button" class="btn-register-hero" id="btn-student-register" onclick="studentRegisterFirstTime()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="19" y1="8" x2="19" y2="14"/>
+              <line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+            <span>تسجيل لأول مرة وحفظ الاسم</span>
+          </button>
+        </div>
 
         <div class="secondary-student-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="studentUpdateCode()">تحديث الرمز وحفظه</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="clearSavedStudentSession()">مسح الرمز من الجهاز</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearSavedStudentSession()">تبديل الحساب / مسح الجلسة</button>
         </div>
       </div>
 
@@ -909,13 +960,13 @@
     <section id="view-teacher" class="hidden">
       <div id="teacher-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
-          <span>دخول لوحة المدرس — ثانوية المتفوقين الثانية - الأنبار</span>
+          <span>دخول أستاذ المادة — ثانوية المتفوقين الثانية - الأنبار</span>
         </div>
         <form onsubmit="unlockTeacherPanel(event)">
-          <label class="field-label" for="teacher-pass-input">رمز دخول الأساتذة</label>
-          <input type="password" id="teacher-pass-input" required placeholder="أدخل رمز دخول الأساتذة" />
+          <label class="field-label" for="teacher-pass-input">رمز دخول أستاذ المادة</label>
+          <input type="password" id="teacher-pass-input" required placeholder="أدخل رمز دخول أستاذ المادة" />
           <div class="actions-row" style="margin-top: 14px;">
-            <button type="submit" class="btn btn-primary">فتح لوحة المدرس</button>
+            <button type="submit" class="btn btn-primary">فتح لوحة أستاذ المادة</button>
           </div>
           <div id="teacher-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
             رمز الدخول غير صحيح، حاول مرة أخرى.
@@ -928,6 +979,7 @@
           <div class="card-title">
             <span>ثانوية المتفوقين الثانية — الأنبار (6 صفوف · 24 شعبة)</span>
             <div class="actions-row">
+              <span class="badge badge-success">إضافة الدرجة والملف: أستاذ المادة فقط</span>
               <span class="badge" id="total-students-count">إجمالي الطلاب: 0</span>
               <button type="button" class="btn btn-outline btn-sm" onclick="lockTeacherPanel()">قفل لوحة المدرس</button>
             </div>
@@ -937,7 +989,7 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>إدخال الدرجات والنتائج التلقائية ومسح الأوراق (PDF)</span>
+            <span>إضافة الدرجات والنتائج التلقائية ورفع ملفات الأوراق (PDF)</span>
           </div>
 
           <div class="grid-4">
@@ -1061,15 +1113,20 @@
     </section>
   </div>
 
-  <!-- ==================== CAMERA SCANNER TO PDF MODAL ==================== -->
+  <!-- ==================== CAMERA SCANNER TO PDF MODAL (TEACHER ONLY) ==================== -->
   <div id="pdf-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closePdfModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="pdf-modal-title">مسح ضوئي للأوراق المصححة إلى PDF</h3>
+        <h3 id="pdf-modal-title">إضافة ورفع ملف الأوراق المصححة PDF (أستاذ المادة فقط)</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closePdfModal()">إغلاق</button>
       </div>
 
       <div id="pdf-existing-preview" class="alert alert-success hidden"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="pdf-file-picker">إضافة ملف PDF جاهز من الجهاز (لأستاذ المادة فقط)</label>
+        <input type="file" id="pdf-file-picker" accept="application/pdf" onchange="handleTeacherPdfFileUpload(event)" />
+      </div>
 
       <div class="camera-box">
         <div class="actions-row">
@@ -1191,8 +1248,28 @@
     let cameraStream = null;
     let cloudSyncEnabled = Boolean(supabaseClient);
     let isTeacherUnlocked = false;
+    let teacherSessionToken = null;
     let isAdminUnlocked = false;
     let currentZoom = 1;
+    let lockedStudentSession = null;
+
+    // حارس صلاحية صارم بالكود: لا يُسمح لأي كود أو مستخدم بتعديل الدرجات أو الملفات إلا بوجود جلسة مدرس صحيحة
+    function assertTeacherCanEditGrades(actionLabel = "إضافة أو تعديل الدرجة") {
+      if (!isTeacherUnlocked || !teacherSessionToken) {
+        showToast(`ممنوع بالكود: ${actionLabel} متاح لأستاذ المادة فقط`, "error");
+        return false;
+      }
+      return true;
+    }
+
+    function createTeacherSessionToken() {
+      teacherSessionToken = "TCH_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    }
+
+    function clearTeacherSessionToken() {
+      teacherSessionToken = null;
+      isTeacherUnlocked = false;
+    }
 
     function normalizeText(val) {
       return String(val || "").trim().replace(/\s+/g, " ").toLowerCase();
@@ -1258,24 +1335,26 @@
 
       if (!activeTeacherPass) {
         if (!inputVal || inputVal.trim().length < 4) {
-          errBox.textContent = "أدخل رمزاً أولياً (4 أحرف أو أرقام على الأقل).";
+          errBox.textContent = "أدخل رمزاً أولياً لأستاذ المادة (4 أحرف أو أرقام على الأقل).";
           errBox.classList.remove("hidden");
           return;
         }
         localStorage.setItem(STORAGE_KEY_TEACHER_PASS, inputVal.trim());
         isTeacherUnlocked = true;
+        createTeacherSessionToken();
         errBox.classList.add("hidden");
         document.getElementById("teacher-lock-card").classList.add("hidden");
         document.getElementById("teacher-panel-content").classList.remove("hidden");
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
-        showToast("تم اعتماد رمز دخول الأساتذة");
+        showToast("تم فتح لوحة أستاذ المادة بصلاحية إضافة الدرجات والملفات");
         return;
       }
 
       if (inputVal === activeTeacherPass) {
         isTeacherUnlocked = true;
+        createTeacherSessionToken();
         errBox.classList.add("hidden");
         document.getElementById("teacher-lock-card").classList.add("hidden");
         document.getElementById("teacher-panel-content").classList.remove("hidden");
@@ -1283,13 +1362,14 @@
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
       } else {
-        errBox.textContent = "رمز دخول الأساتذة غير صحيح.";
+        errBox.textContent = "رمز دخول أستاذ المادة غير صحيح.";
         errBox.classList.remove("hidden");
       }
     }
 
     function lockTeacherPanel() {
-      isTeacherUnlocked = false;
+      clearTeacherSessionToken();
+      closePdfModal();
       document.getElementById("teacher-pass-input").value = "";
       document.getElementById("teacher-panel-content").classList.add("hidden");
       document.getElementById("teacher-lock-card").classList.remove("hidden");
@@ -1571,7 +1651,7 @@
     }
 
     async function deleteStudentFromCloud(studentId) {
-      if (!supabaseClient) return;
+      if (!supabaseClient || !assertTeacherCanEditGrades("حذف طالب")) return;
       try {
         await supabaseClient.from("grades").delete().eq("student_id", studentId);
         await supabaseClient.from("students").delete().eq("id", studentId);
@@ -1581,7 +1661,7 @@
     }
 
     async function deleteAllStudentsFromCloud() {
-      if (!supabaseClient) return;
+      if (!supabaseClient || !assertTeacherCanEditGrades("حذف جميع الطلاب")) return;
       try {
         await supabaseClient.from("grades").delete().neq("id", "");
         await supabaseClient.from("students").delete().neq("id", "");
@@ -1590,50 +1670,68 @@
       }
     }
 
-    async function upsertGradeCellToCloud(studentId, subject, periodKey, cellObj) {
-      if (!supabaseClient) return;
-      try {
-        const examTitle = buildExamTitle(periodKey, subject);
-        const scoreVal = (cellObj.score !== undefined && cellObj.score !== null && cellObj.score !== "")
-          ? Number(cellObj.score)
-          : 0;
-        const paperUrlVal = cellObj.pdfUrl || null;
+    // هذه الدالة مخصصة لحفظ الدرجة والملف بواسطة المدرس فقط ولا يمكن استدعاؤها بدون صلاحية المدرس
+    async function writeGradeOrPaperAsTeacher(studentId, subject, periodKey, cellObj) {
+      if (!assertTeacherCanEditGrades("إضافة أو تعديل الدرجة أو الملف")) return false;
 
-        const { data: existingRows, error: selErr } = await supabaseClient
-          .from("grades")
-          .select("id")
-          .eq("student_id", studentId)
-          .eq("exam_title", examTitle);
+      if (!gradesData[studentId]) gradesData[studentId] = {};
+      if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
+      if (!gradesData[studentId][subject][periodKey]) gradesData[studentId][subject][periodKey] = {};
 
-        if (selErr) throw selErr;
+      gradesData[studentId][subject][periodKey] = {
+        ...gradesData[studentId][subject][periodKey],
+        ...cellObj,
+        updatedByRole: "teacher",
+        updatedAt: new Date().toISOString()
+      };
+      persistGrades();
 
-        if (Array.isArray(existingRows) && existingRows.length > 0) {
-          const targetId = existingRows[0].id;
-          const { error: updErr } = await supabaseClient
+      if (supabaseClient) {
+        try {
+          const examTitle = buildExamTitle(periodKey, subject);
+          const currentCell = gradesData[studentId][subject][periodKey];
+          const scoreVal = (currentCell.score !== undefined && currentCell.score !== null && currentCell.score !== "")
+            ? Number(currentCell.score)
+            : 0;
+          const paperUrlVal = currentCell.pdfUrl || null;
+
+          const { data: existingRows, error: selErr } = await supabaseClient
             .from("grades")
-            .update({
-              score: scoreVal,
-              max_score: 100,
-              paper_url: paperUrlVal
-            })
-            .eq("id", targetId);
-          if (updErr) throw updErr;
-        } else {
-          const { error: insErr } = await supabaseClient
-            .from("grades")
-            .insert([{
-              student_id: studentId,
-              exam_title: examTitle,
-              score: scoreVal,
-              max_score: 100,
-              paper_url: paperUrlVal
-            }]);
-          if (insErr) throw insErr;
+            .select("id")
+            .eq("student_id", studentId)
+            .eq("exam_title", examTitle);
+
+          if (selErr) throw selErr;
+
+          if (Array.isArray(existingRows) && existingRows.length > 0) {
+            const targetId = existingRows[0].id;
+            const { error: updErr } = await supabaseClient
+              .from("grades")
+              .update({
+                score: scoreVal,
+                max_score: 100,
+                paper_url: paperUrlVal
+              })
+              .eq("id", targetId);
+            if (updErr) throw updErr;
+          } else {
+            const { error: insErr } = await supabaseClient
+              .from("grades")
+              .insert([{
+                student_id: studentId,
+                exam_title: examTitle,
+                score: scoreVal,
+                max_score: 100,
+                paper_url: paperUrlVal
+              }]);
+            if (insErr) throw insErr;
+          }
+          updateSyncBadge(true);
+        } catch (err) {
+          console.warn("Failed to sync grade to Supabase:", err.message || err);
         }
-        updateSyncBadge(true);
-      } catch (err) {
-        console.warn("Failed to sync grade to Supabase:", err.message || err);
       }
+      return true;
     }
 
     async function loadInitialData() {
@@ -1684,13 +1782,37 @@
           s => normalizeText(s.name) === normalizeText(saved.name) && String(s.code).trim() === String(saved.code).trim()
         );
         if (activeStu) {
-          document.getElementById("stu-name").value = activeStu.name;
-          document.getElementById("stu-code").value = activeStu.code;
-          if (activeStu.grade) document.getElementById("stu-grade").value = activeStu.grade;
-          if (activeStu.section) document.getElementById("stu-section").value = activeStu.section;
+          lockedStudentSession = activeStu;
+          applyLockedStudentInputs(activeStu);
           renderStudentResultTable(activeStu);
         }
       }
+    }
+
+    function applyLockedStudentInputs(student) {
+      const nameInput = document.getElementById("stu-name");
+      const codeInput = document.getElementById("stu-code");
+      const gradeSel = document.getElementById("stu-grade");
+      const secSel = document.getElementById("stu-section");
+      const regFields = document.getElementById("student-registration-fields");
+
+      nameInput.value = student.name;
+      codeInput.value = student.code;
+      nameInput.readOnly = true;
+      codeInput.readOnly = true;
+      if (student.grade) gradeSel.value = student.grade;
+      if (student.section) secSel.value = student.section;
+      if (regFields) regFields.classList.add("hidden");
+    }
+
+    function unlockStudentInputsForNewEntry() {
+      lockedStudentSession = null;
+      const nameInput = document.getElementById("stu-name");
+      const codeInput = document.getElementById("stu-code");
+      const regFields = document.getElementById("student-registration-fields");
+      nameInput.readOnly = false;
+      codeInput.readOnly = false;
+      if (regFields) regFields.classList.remove("hidden");
     }
 
     function populateSelects() {
@@ -1729,7 +1851,7 @@
       document.getElementById("view-admin").classList.toggle("hidden", viewName !== "admin");
 
       if (viewName === "teacher") {
-        if (!isTeacherUnlocked) {
+        if (!isTeacherUnlocked || !teacherSessionToken) {
           document.getElementById("teacher-lock-card").classList.remove("hidden");
           document.getElementById("teacher-panel-content").classList.add("hidden");
         } else {
@@ -1760,13 +1882,9 @@
     function restoreSavedStudentLoginBadge() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED_LOGIN) || "null");
       if (saved && saved.name && saved.code) {
-        document.getElementById("stu-name").value = saved.name;
-        document.getElementById("stu-code").value = saved.code;
-        if (saved.grade) document.getElementById("stu-grade").value = saved.grade;
-        if (saved.section) document.getElementById("stu-section").value = saved.section;
         setSavedBadgeText(`محفوظ على الجهاز: ${saved.name} (${saved.code})`, true);
       } else {
-        setSavedBadgeText("لا يوجد رمز محفوظ حالياً", false);
+        setSavedBadgeText("لا يوجد طالب محفوظ على هذا الجهاز", false);
       }
     }
 
@@ -1785,6 +1903,7 @@
     }
 
     function quickLookupByNameAndCode() {
+      if (lockedStudentSession) return;
       const nameVal = normalizeText(document.getElementById("stu-name").value);
       const codeVal = String(document.getElementById("stu-code").value || "").trim();
       if (!nameVal || !codeVal) return;
@@ -1793,48 +1912,69 @@
         s => normalizeText(s.name) === nameVal && String(s.code).trim() === codeVal
       );
       if (found) {
-        if (found.grade) document.getElementById("stu-grade").value = found.grade;
-        if (found.section) document.getElementById("stu-section").value = found.section;
+        lockedStudentSession = found;
         saveStudentToDevice(found);
+        applyLockedStudentInputs(found);
         renderStudentResultTable(found);
       }
     }
 
-    async function studentLoginOrRegister() {
+    // دخول الطالب بالاسم والرمز فقط (دون أي صلاحية تعديل درجة أو ملف)
+    async function studentLoginOnly() {
       const rawName = document.getElementById("stu-name").value.trim();
       const rawCode = document.getElementById("stu-code").value.trim();
-      const selectedGrade = document.getElementById("stu-grade").value || GRADES[0];
-      const selectedSection = document.getElementById("stu-section").value || SECTIONS[0];
 
       if (!rawName || !rawCode) {
-        showToast("يرجى كتابة الاسم الكامل والرمز الخاص بالطالب", "error");
+        showToast("يرجى كتابة الاسم الكامل والرمز الخاص بالطالب للدخول", "error");
         return;
       }
 
       await syncFromSupabase();
 
       const normName = normalizeText(rawName);
-      const matchedByName = students.find(s => normalizeText(s.name) === normName);
+      const found = students.find(
+        s => normalizeText(s.name) === normName && String(s.code).trim() === rawCode
+      );
 
-      if (matchedByName) {
-        if (String(matchedByName.code).trim() !== rawCode) {
-          showToast("الرمز السري غير صحيح لهذا الطالب", "error");
+      if (!found) {
+        showToast("الاسم أو الرمز غير صحيح؛ إذا كانت هذه أول مرة فسجّل وحفظ اسمك أولاً", "error");
+        return;
+      }
+
+      lockedStudentSession = found;
+      saveStudentToDevice(found);
+      applyLockedStudentInputs(found);
+      renderStudentResultTable(found);
+      showToast(`أهلاً ${found.name} — عرض الدرجات والملفات (إضافتها للمدرس فقط)`);
+    }
+
+    // تسجيل الطالب لأول مرة وحفظ اسمه ورمزه، وتبقى إضافة الدرجة والملف للمدرس فقط
+    async function studentRegisterFirstTime() {
+      const rawName = document.getElementById("stu-name").value.trim();
+      const rawCode = document.getElementById("stu-code").value.trim();
+      const selectedGrade = document.getElementById("stu-grade").value || GRADES[0];
+      const selectedSection = document.getElementById("stu-section").value || SECTIONS[0];
+
+      if (!rawName || !rawCode) {
+        showToast("يرجى كتابة الاسم الكامل والرمز الخاص بالطالب للتسجيل لأول مرة", "error");
+        return;
+      }
+
+      await syncFromSupabase();
+
+      const normName = normalizeText(rawName);
+      const existingByName = students.find(s => normalizeText(s.name) === normName);
+
+      if (existingByName) {
+        if (String(existingByName.code).trim() !== rawCode) {
+          showToast("هذا الاسم مسجل مسبقاً برمز آخر؛ أدخل الرمز الصحيح واضغط دخول الطالب بالاسم والرمز", "error");
           return;
         }
-        if (document.getElementById("stu-grade").value) {
-          matchedByName.grade = document.getElementById("stu-grade").value;
-        }
-        if (document.getElementById("stu-section").value) {
-          matchedByName.section = document.getElementById("stu-section").value;
-        }
-        persistStudents();
-        await upsertStudentToCloud(matchedByName);
-        saveStudentToDevice(matchedByName);
-        renderGradesSectionsDirectory();
-        renderTeacherGradeSheet();
-        renderStudentsManagementTable();
-        renderStudentResultTable(matchedByName);
-        showToast("تم تسجيل الدخول وحفظ بياناتك على الجهاز");
+        lockedStudentSession = existingByName;
+        saveStudentToDevice(existingByName);
+        applyLockedStudentInputs(existingByName);
+        renderStudentResultTable(existingByName);
+        showToast("تم حفظ اسمك على الجهاز وعرض جدولك (الدرجات والملفات يضيفها المدرس فقط)");
         return;
       }
 
@@ -1849,56 +1989,25 @@
       students.push(newStudent);
       persistStudents();
       await upsertStudentToCloud(newStudent);
+
+      lockedStudentSession = newStudent;
       saveStudentToDevice(newStudent);
+      applyLockedStudentInputs(newStudent);
       renderGradesSectionsDirectory();
       renderTeacherGradeSheet();
       renderStudentsManagementTable();
       renderStudentResultTable(newStudent);
-      showToast("تم تسجيل الطالب وحفظ بياناته على الجهاز");
-    }
-
-    async function studentUpdateCode() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED_LOGIN) || "null");
-      const name = document.getElementById("stu-name").value.trim();
-      const newCode = document.getElementById("stu-code").value.trim();
-
-      if (!newCode) {
-        showToast("أدخل الرمز الجديد أولاً", "error");
-        return;
-      }
-
-      let target = null;
-      if (saved && saved.id) {
-        target = students.find(s => s.id === saved.id);
-      }
-      if (!target && name) {
-        target = students.find(s => normalizeText(s.name) === normalizeText(name));
-      }
-
-      if (!target) {
-        showToast("لم يتم العثور على الطالب؛ اضغط دخول وعرض النتيجة أولاً", "error");
-        return;
-      }
-
-      target.code = newCode;
-      if (name) target.name = name;
-      if (document.getElementById("stu-grade").value) target.grade = document.getElementById("stu-grade").value;
-      if (document.getElementById("stu-section").value) target.section = document.getElementById("stu-section").value;
-
-      persistStudents();
-      await upsertStudentToCloud(target);
-      saveStudentToDevice(target);
-      renderStudentsManagementTable();
-      renderStudentResultTable(target);
-      showToast("تم تحديث الرمز وحفظه على الجهاز");
+      showToast("تم تسجيل الطالب وحفظ اسمه ورمزه؛ إضافة الدرجة والملف للمدرس فقط");
     }
 
     function clearSavedStudentSession() {
       localStorage.removeItem(STORAGE_KEY_SAVED_LOGIN);
+      unlockStudentInputsForNewEntry();
+      document.getElementById("stu-name").value = "";
       document.getElementById("stu-code").value = "";
       document.getElementById("student-result-card").classList.add("hidden");
       restoreSavedStudentLoginBadge();
-      showToast("تم مسح الرمز المحفوظ من الجهاز");
+      showToast("تم مسح الجلسة المحفوظة من الجهاز");
     }
 
     function getCellRecord(studentId, subject, periodKey) {
@@ -1925,9 +2034,8 @@
           ? `<div class="actions-row no-print">
                <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة PDF</button>
                <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${student.id}','${encodeURIComponent(sub)}')">حفظ PDF</button>
-               <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('${student.id}','${encodeURIComponent(sub)}','student')">مسح أوراق PDF</button>
              </div>`
-          : `<button type="button" class="btn btn-outline btn-sm no-print" onclick="openPdfModal('${student.id}','${encodeURIComponent(sub)}','student')">مسح أوراق PDF</button>`;
+          : `<span class="badge" style="background:#f1f5f9;color:#64748b;">يضيفه المدرس</span>`;
 
         rowsHtml += `
           <tr>
@@ -1956,7 +2064,7 @@
               <th>نتيجة الفصل الأول</th>
               <th>نتيجة الفصل الثاني</th>
               <th>النتيجة النهائية</th>
-              <th>الورقة المصححة (PDF)</th>
+              <th>ملف الورقة (PDF)</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2012,6 +2120,7 @@
     }
 
     function renderTeacherGradeSheet() {
+      if (!isTeacherUnlocked || !teacherSessionToken) return;
       renderGradesSectionsDirectory();
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
@@ -2051,8 +2160,8 @@
             <td class="auto-calc-cell">${calc.finalResult}</td>
             <td>
               <div class="actions-row">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('${stu.id}','${encodeURIComponent(subject)}','teacher')">
-                  ${hasPdf ? "إعادة مسح PDF" : "مسح أوراق PDF"}
+                <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('${stu.id}','${encodeURIComponent(subject)}')">
+                  ${hasPdf ? "تحديث ملف PDF" : "إضافة ملف PDF"}
                 </button>
                 ${hasPdf ? `<button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة</button>` : ""}
               </div>
@@ -2073,7 +2182,7 @@
               <th>نتيجة الفصل الأول</th>
               <th>نتيجة الفصل الثاني</th>
               <th>النتيجة النهائية</th>
-              <th>الورقة المصححة (PDF)</th>
+              <th>ملف الورقة (PDF)</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -2082,35 +2191,32 @@
     }
 
     async function saveTeacherGrades() {
+      if (!assertTeacherCanEditGrades("إضافة أو حفظ الدرجات")) return;
       const subject = document.getElementById("tch-subject").value;
       const periodKey = document.getElementById("tch-period").value;
       const inputs = document.querySelectorAll("input.grade-input");
 
-      const syncPromises = [];
+      const tasks = [];
       inputs.forEach(inp => {
         const stuId = inp.dataset.studentId;
         const rawVal = inp.value.trim();
-        if (!gradesData[stuId]) gradesData[stuId] = {};
-        if (!gradesData[stuId][subject]) gradesData[stuId][subject] = {};
-        if (!gradesData[stuId][subject][periodKey]) gradesData[stuId][subject][periodKey] = {};
-
-        gradesData[stuId][subject][periodKey].score = rawVal === "" ? "" : Number(rawVal);
-        gradesData[stuId][subject][periodKey].updatedAt = new Date().toISOString();
-
         if (rawVal !== "") {
-          syncPromises.push(upsertGradeCellToCloud(stuId, subject, periodKey, gradesData[stuId][subject][periodKey]));
+          const numVal = Number(rawVal);
+          if (!Number.isNaN(numVal)) {
+            tasks.push(writeGradeOrPaperAsTeacher(stuId, subject, periodKey, { score: numVal }));
+          }
         }
       });
 
-      persistGrades();
-      if (syncPromises.length > 0) {
-        await Promise.all(syncPromises);
+      if (tasks.length > 0) {
+        await Promise.all(tasks);
       }
       renderTeacherGradeSheet();
-      showToast("تم حفظ الدرجات");
+      showToast("تمت إضافة وحفظ الدرجات بصلاحية المدرس فقط");
     }
 
     async function addStudentFromTeacher() {
+      if (!assertTeacherCanEditGrades("إضافة طالب")) return;
       const name = document.getElementById("new-stu-name").value.trim();
       const code = document.getElementById("new-stu-code").value.trim();
       const grade = document.getElementById("new-stu-grade").value;
@@ -2142,6 +2248,7 @@
     }
 
     function openEditStudentModal(studentId) {
+      if (!assertTeacherCanEditGrades("تعديل بيانات الطالب")) return;
       const stu = students.find(s => s.id === studentId);
       if (!stu) return;
       document.getElementById("edit-stu-id").value = stu.id;
@@ -2157,6 +2264,7 @@
     }
 
     async function saveEditedStudent() {
+      if (!assertTeacherCanEditGrades("تعديل بيانات الطالب")) return;
       const id = document.getElementById("edit-stu-id").value;
       const stu = students.find(s => s.id === id);
       if (!stu) return;
@@ -2183,6 +2291,7 @@
     }
 
     async function deleteSingleStudent(studentId) {
+      if (!assertTeacherCanEditGrades("حذف طالب")) return;
       if (!confirm("هل أنت متأكد من حذف هذا الطالب وجميع درجاته؟")) return;
       students = students.filter(s => s.id !== studentId);
       delete gradesData[studentId];
@@ -2196,6 +2305,7 @@
     }
 
     async function deleteCurrentSectionStudents() {
+      if (!assertTeacherCanEditGrades("حذف طلاب الشعبة")) return;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
       if (!confirm(`هل أنت متأكد من حذف جميع طلاب (${grade} — الشعبة ${section})؟`)) return;
@@ -2221,6 +2331,7 @@
     }
 
     async function deleteAllStudents() {
+      if (!assertTeacherCanEditGrades("حذف جميع الطلاب")) return;
       if (!confirm("هل أنت متأكد من حذف جميع الطلاب والدرجات؟")) return;
       students = [];
       gradesData = {};
@@ -2269,15 +2380,18 @@
       `;
     }
 
-    function openPdfModal(studentId, encodedSubject, returnTo) {
+    function openPdfModal(studentId, encodedSubject) {
+      if (!assertTeacherCanEditGrades("إضافة أو تحديث ملف PDF")) return;
       const subject = decodeURIComponent(encodedSubject);
       const stu = students.find(s => s.id === studentId);
-      activePdfContext = { studentId, subject, returnTo };
+      activePdfContext = { studentId, subject };
       capturedPhotos = [];
       renderCapturedPhotos();
+      const filePicker = document.getElementById("pdf-file-picker");
+      if (filePicker) filePicker.value = "";
 
       document.getElementById("pdf-modal-title").textContent =
-        `مسح أوراق PDF — ${stu ? stu.name : ""} — ${subject}`;
+        `إضافة ملف PDF (أستاذ المادة فقط) — ${stu ? stu.name : ""} — ${subject}`;
 
       const existing = findLatestPdfForSubject(studentId, subject);
       const existingBox = document.getElementById("pdf-existing-preview");
@@ -2305,13 +2419,44 @@
       activePdfContext = null;
     }
 
+    async function handleTeacherPdfFileUpload(event) {
+      if (!assertTeacherCanEditGrades("رفع ملف PDF")) {
+        event.target.value = "";
+        return;
+      }
+      if (!activePdfContext) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const { studentId, subject } = activePdfContext;
+      const periodKey = document.getElementById("tch-period").value;
+      const safeName = `warqa_${studentId}_${periodKey}_${Date.now()}.pdf`;
+      const cloudUrl = await uploadCompiledPdfToStorage(file, safeName);
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const payload = {
+          pdfDataUrl: reader.result,
+          pdfName: file.name || `warqa_${subject}.pdf`
+        };
+        if (cloudUrl) payload.pdfUrl = cloudUrl;
+        await writeGradeOrPaperAsTeacher(studentId, subject, periodKey, payload);
+        closePdfModal();
+        renderTeacherGradeSheet();
+        showToast("تمت إضافة ورفع ملف PDF بنجاح بصلاحية المدرس");
+      };
+      reader.readAsDataURL(file);
+    }
+
     function clearScannedBuffer() {
+      if (!assertTeacherCanEditGrades("تعديل الأوراق الممسوحة")) return;
       capturedPhotos = [];
       renderCapturedPhotos();
       showToast("تم تفريغ الأوراق المؤقتة");
     }
 
     async function startCamera() {
+      if (!assertTeacherCanEditGrades("تشغيل الكاميرا لمسح الأوراق")) return;
       try {
         stopCamera();
         const video = document.getElementById("camera-video");
@@ -2340,6 +2485,7 @@
     }
 
     function capturePhoto() {
+      if (!assertTeacherCanEditGrades("التقاط صور الأوراق")) return;
       const video = document.getElementById("camera-video");
       if (!video || !video.srcObject) {
         showToast("شغّل الكاميرا أولاً", "error");
@@ -2357,6 +2503,7 @@
     }
 
     function removeCapturedPhoto(idx) {
+      if (!assertTeacherCanEditGrades("حذف ورقة ممسوحة")) return;
       capturedPhotos.splice(idx, 1);
       renderCapturedPhotos();
     }
@@ -2377,7 +2524,7 @@
     }
 
     async function uploadCompiledPdfToStorage(pdfBlob, fileName) {
-      if (!supabaseClient) return null;
+      if (!supabaseClient || !assertTeacherCanEditGrades("رفع ملف PDF")) return null;
       try {
         const { error: uploadError } = await supabaseClient.storage
           .from(PAPERS_BUCKET)
@@ -2397,6 +2544,7 @@
     }
 
     async function compilePhotosToPdfAndSave() {
+      if (!assertTeacherCanEditGrades("تجميع ورفع ملف PDF")) return;
       if (!activePdfContext) return;
       if (capturedPhotos.length === 0) {
         showToast("امسح ورقة واحدة على الأقل قبل التجميع إلى PDF", "error");
@@ -2422,35 +2570,23 @@
       const pagesCount = capturedPhotos.length;
       const pdfDataUri = pdf.output("datauristring");
       const pdfBlob = pdf.output("blob");
-      const { studentId, subject, returnTo } = activePdfContext;
-      const periodKey = returnTo === "teacher" ? document.getElementById("tch-period").value : "final";
-
-      if (!gradesData[studentId]) gradesData[studentId] = {};
-      if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
-      if (!gradesData[studentId][subject][periodKey]) gradesData[studentId][subject][periodKey] = {};
+      const { studentId, subject } = activePdfContext;
+      const periodKey = document.getElementById("tch-period").value;
 
       const safeName = `warqa_${studentId}_${periodKey}_${Date.now()}.pdf`;
       const cloudUrl = await uploadCompiledPdfToStorage(pdfBlob, safeName);
 
-      gradesData[studentId][subject][periodKey].pdfDataUrl = pdfDataUri;
-      if (cloudUrl) {
-        gradesData[studentId][subject][periodKey].pdfUrl = cloudUrl;
-      }
-      gradesData[studentId][subject][periodKey].pdfName = `warqa_${subject.replace(/\s+/g, "_")}_${pagesCount}_pages.pdf`;
-      gradesData[studentId][subject][periodKey].updatedAt = new Date().toISOString();
+      const payload = {
+        pdfDataUrl: pdfDataUri,
+        pdfName: `warqa_${subject.replace(/\s+/g, "_")}_${pagesCount}_pages.pdf`
+      };
+      if (cloudUrl) payload.pdfUrl = cloudUrl;
 
-      persistGrades();
-      await upsertGradeCellToCloud(studentId, subject, periodKey, gradesData[studentId][subject][periodKey]);
+      await writeGradeOrPaperAsTeacher(studentId, subject, periodKey, payload);
 
       closePdfModal();
-
-      if (returnTo === "student") {
-        const stu = students.find(s => s.id === studentId);
-        if (stu) renderStudentResultTable(stu);
-      } else {
-        renderTeacherGradeSheet();
-      }
-      showToast(`تم تجميع ${pagesCount} أوراق في ملف PDF ورفعه`);
+      renderTeacherGradeSheet();
+      showToast(`تم تجميع ${pagesCount} أوراق في ملف PDF ورفعه بصلاحية المدرس`);
     }
 
     function getImageDimensions(dataUrl) {
@@ -2625,6 +2761,7 @@
     }
 
     function exportSectionSheetToWord() {
+      if (!assertTeacherCanEditGrades("تصدير كشف الشعبة")) return;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
@@ -2639,6 +2776,7 @@
     }
 
     function exportSectionSheetToPDF() {
+      if (!assertTeacherCanEditGrades("تصدير كشف الشعبة PDF")) return;
       const grade = document.getElementById("tch-grade").value;
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
@@ -2673,6 +2811,7 @@
     }
 
     function exportBackupJSON() {
+      if (!assertTeacherCanEditGrades("تصدير النسخة الاحتياطية")) return;
       const payload = { school: SCHOOL_NAME, students, gradesData, exportedAt: new Date().toISOString() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -2686,6 +2825,10 @@
     }
 
     function importBackupJSON(event) {
+      if (!assertTeacherCanEditGrades("استيراد نسخة احتياطية")) {
+        event.target.value = "";
+        return;
+      }
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2717,4 +2860,4 @@
 </body>
 </html>
 
-هل يظهر جدول جميع المواد مباشرة عند تطابق الاسم والرمز بعد رفع هذا الكود؟
+هل ترغب أن أجعل مفتاح anon العام في الكود يستخدم للقراءة فقط داخل الكود، بينما تُنفّذ عمليات حفظ الدرجات والملفات عبر دالة/رمز صلاحية المدرس في الواجهة فقط؟
