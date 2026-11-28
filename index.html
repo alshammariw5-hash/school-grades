@@ -1303,6 +1303,10 @@
     const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
     const STORAGE_KEY_ZOOM = "hs_system_ui_zoom_v1";
 
+    const PAPER_DB_NAME = "mutafaweqeen_papers_db_v1";
+    const PAPER_STORE_NAME = "papers_store";
+    const memoryPaperCache = new Map();
+
     let students = [];
     let gradesData = {};
     let draftGradesData = {};
@@ -1324,6 +1328,69 @@
     let isEditingGradeInput = false;
 
     const activeScannerSessions = new Map();
+
+    function openPapersIndexedDB() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        try {
+          const req = indexedDB.open(PAPER_DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(PAPER_STORE_NAME)) {
+              db.createObjectStore(PAPER_STORE_NAME);
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function savePaperDataToStore(studentId, subject, periodKey, pdfDataUrl, pdfName) {
+      const key = `${studentId}__${subject}__${periodKey}`;
+      const record = { pdfDataUrl, pdfName: pdfName || `warqa_${subject}_${periodKey}.pdf`, savedAt: Date.now() };
+      memoryPaperCache.set(key, record);
+
+      const db = await openPapersIndexedDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(PAPER_STORE_NAME, "readwrite");
+            tx.objectStore(PAPER_STORE_NAME).put(record, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+    }
+
+    async function getPaperDataFromStore(studentId, subject, periodKey) {
+      const key = `${studentId}__${subject}__${periodKey}`;
+      if (memoryPaperCache.has(key)) return memoryPaperCache.get(key);
+
+      const db = await openPapersIndexedDB();
+      if (db) {
+        const val = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(PAPER_STORE_NAME, "readonly");
+            const req = tx.objectStore(PAPER_STORE_NAME).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+        if (val) {
+          memoryPaperCache.set(key, val);
+          return val;
+        }
+      }
+      return null;
+    }
 
     function ensureDraftSubject(studentId, subject) {
       if (!draftGradesData[studentId]) draftGradesData[studentId] = {};
@@ -1907,13 +1974,15 @@
         Object.entries(stuSubjects).forEach(([subOrPeriod, subVal]) => {
           if (!subVal || typeof subVal !== "object") return;
 
-          if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "pdfUrl" in v || "pdfDataUrl" in v))) {
+          if (SUBJECTS.includes(subOrPeriod) || Object.values(subVal).some(v => v && typeof v === "object" && ("score" in v || "pdfUrl" in v || "pdfDataUrl" in v || "hasPaper" in v))) {
             if (!targetGrades[stuId][subOrPeriod]) targetGrades[stuId][subOrPeriod] = {};
             Object.entries(subVal).forEach(([pKey, cell]) => {
               if (cell && typeof cell === "object") {
+                const prevCell = targetGrades[stuId][subOrPeriod][pKey] || {};
                 targetGrades[stuId][subOrPeriod][pKey] = {
-                  ...(targetGrades[stuId][subOrPeriod][pKey] || {}),
-                  ...cell
+                  ...prevCell,
+                  ...cell,
+                  pdfDataUrl: cell.pdfDataUrl || prevCell.pdfDataUrl
                 };
               }
             });
@@ -2007,13 +2076,29 @@
           mergeGradesIntoObject(rebuiltGrades, fbGrades);
         }
         Object.keys(gradesData || {}).forEach(stuId => {
-          if (!deletedStudentIds.has(String(stuId)) && students.some(s => String(s.id) === String(stuId)) && !rebuiltGrades[stuId]) {
-            rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
+          if (!deletedStudentIds.has(String(stuId)) && students.some(s => String(s.id) === String(stuId))) {
+            if (!rebuiltGrades[stuId]) {
+              rebuiltGrades[stuId] = JSON.parse(JSON.stringify(gradesData[stuId] || {}));
+            } else {
+              Object.entries(gradesData[stuId] || {}).forEach(([subName, subObj]) => {
+                if (!rebuiltGrades[stuId][subName]) {
+                  rebuiltGrades[stuId][subName] = JSON.parse(JSON.stringify(subObj || {}));
+                } else {
+                  Object.entries(subObj || {}).forEach(([pKey, cellObj]) => {
+                    if (cellObj && cellObj.pdfDataUrl && rebuiltGrades[stuId][subName][pKey] && !rebuiltGrades[stuId][subName][pKey].pdfDataUrl) {
+                      rebuiltGrades[stuId][subName][pKey].pdfDataUrl = cellObj.pdfDataUrl;
+                    }
+                  });
+                }
+              });
+            }
           }
         });
 
         gradesData = rebuiltGrades;
-        persistGrades();
+        try {
+          persistGrades();
+        } catch (_) {}
 
         cloudSyncEnabled = true;
         updateSyncBadge(true);
@@ -2162,6 +2247,10 @@
       if (hasScoreChange && !canModifyScoreAsTeacher("إضافة أو تعديل الدرجة")) return false;
       if (hasPaperChange && !canScanAndUploadPaperAsTeacher()) return false;
 
+      if (cellObj.pdfDataUrl) {
+        await savePaperDataToStore(studentId, subject, periodKey, cellObj.pdfDataUrl, cellObj.pdfName);
+      }
+
       if (!gradesData[studentId]) gradesData[studentId] = {};
       if (!gradesData[studentId][subject]) gradesData[studentId][subject] = {};
       if (!gradesData[studentId][subject][periodKey]) gradesData[studentId][subject][periodKey] = {};
@@ -2169,16 +2258,23 @@
       const nextCell = {
         ...gradesData[studentId][subject][periodKey],
         ...cellObj,
+        hasPaper: Boolean(cellObj.pdfDataUrl || cellObj.pdfUrl || gradesData[studentId][subject][periodKey]?.hasPaper),
         updatedByRole: "teacher",
         updatedAt: new Date().toISOString()
       };
+
+      if (nextCell.pdfDataUrl && String(nextCell.pdfDataUrl).length > 350000) {
+        delete nextCell.pdfDataUrl;
+      }
 
       if (options.clearScoreIfEmpty && (cellObj.score === undefined || cellObj.score === null || String(cellObj.score).trim() === "")) {
         delete nextCell.score;
       }
 
       gradesData[studentId][subject][periodKey] = nextCell;
-      persistGrades();
+      try {
+        persistGrades();
+      } catch (_) {}
 
       if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) {
         renderStudentResultTable(lockedStudentSession);
@@ -2187,9 +2283,7 @@
       if (!options.deferCloudPut) {
         try {
           const cloudCell = { ...nextCell };
-          if (cloudCell.pdfDataUrl && String(cloudCell.pdfDataUrl).length > 500000) {
-            delete cloudCell.pdfDataUrl;
-          }
+          delete cloudCell.pdfDataUrl;
           await fbPut(
             `/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(periodKey)}`,
             cloudCell
@@ -2511,12 +2605,37 @@
     function findLatestPdfForSubject(studentId, subject, preferredPeriodKey = null) {
       if (!canViewStudentPaper(studentId)) return null;
       const subObj = (gradesData[studentId] || {})[subject] || {};
-      if (preferredPeriodKey && subObj[preferredPeriodKey] && (subObj[preferredPeriodKey].pdfUrl || subObj[preferredPeriodKey].pdfDataUrl)) {
-        return { ...subObj[preferredPeriodKey], periodKey: preferredPeriodKey };
+
+      const checkKey = (pKey) => {
+        const rec = subObj[pKey];
+        const memKey = `${studentId}__${subject}__${pKey}`;
+        const memRec = memoryPaperCache.get(memKey);
+        if (rec && (rec.pdfUrl || rec.pdfDataUrl || rec.hasPaper)) {
+          return {
+            ...rec,
+            pdfDataUrl: rec.pdfDataUrl || (memRec ? memRec.pdfDataUrl : null),
+            periodKey: pKey
+          };
+        }
+        if (memRec && memRec.pdfDataUrl) {
+          return {
+            ...(rec || {}),
+            pdfDataUrl: memRec.pdfDataUrl,
+            pdfName: memRec.pdfName,
+            periodKey: pKey
+          };
+        }
+        return null;
+      };
+
+      if (preferredPeriodKey) {
+        const direct = checkKey(preferredPeriodKey);
+        if (direct) return direct;
       }
+
       for (let i = ALL_SCORE_KEYS.length - 1; i >= 0; i--) {
-        const rec = subObj[ALL_SCORE_KEYS[i]];
-        if (rec && (rec.pdfUrl || rec.pdfDataUrl)) return { ...rec, periodKey: ALL_SCORE_KEYS[i] };
+        const found = checkKey(ALL_SCORE_KEYS[i]);
+        if (found) return found;
       }
       return null;
     }
@@ -2707,11 +2826,11 @@
 
         if (hasScore && !Number.isNaN(numScore)) {
           await writeGradeOrPaperRecord(studentId, subject, pKey, { ...baseCell, score: numScore }, { deferCloudPut: true });
-        } else if (baseCell.pdfUrl || baseCell.pdfDataUrl) {
+        } else if (baseCell.pdfUrl || baseCell.pdfDataUrl || baseCell.hasPaper) {
           await writeGradeOrPaperRecord(studentId, subject, pKey, baseCell, { deferCloudPut: true, clearScoreIfEmpty: true });
         } else if (hasExisting) {
           gradesData[studentId][subject][pKey] = baseCell;
-          persistGrades();
+          try { persistGrades(); } catch (_) {}
           await fbDelete(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}/${encodeURIComponent(pKey)}/score`).catch(() => {});
         }
       }
@@ -2722,9 +2841,7 @@
         const subjectPayload = gradesData[studentId]?.[subject] || {};
         const cleanSubjectPayload = JSON.parse(JSON.stringify(subjectPayload));
         Object.keys(cleanSubjectPayload).forEach(pk => {
-          if (cleanSubjectPayload[pk]?.pdfDataUrl && String(cleanSubjectPayload[pk].pdfDataUrl).length > 500000) {
-            delete cleanSubjectPayload[pk].pdfDataUrl;
-          }
+          delete cleanSubjectPayload[pk]?.pdfDataUrl;
         });
         await fbPut(`/grades/${encodeURIComponent(studentId)}/${encodeURIComponent(subject)}`, cleanSubjectPayload);
         updateSyncBadge(true);
@@ -2911,7 +3028,7 @@
       delete gradesData[studentId];
       delete draftGradesData[studentId];
       persistStudents();
-      persistGrades();
+      try { persistGrades(); } catch (_) {}
 
       if (lockedStudentSession && String(lockedStudentSession.id) === String(studentId)) {
         logoutStudentSession();
@@ -2952,7 +3069,7 @@
       });
 
       persistStudents();
-      persistGrades();
+      try { persistGrades(); } catch (_) {}
 
       if (lockedStudentSession && sectionIdSet.has(String(lockedStudentSession.id))) {
         logoutStudentSession();
@@ -2976,8 +3093,9 @@
       students = [];
       gradesData = {};
       draftGradesData = {};
+      memoryPaperCache.clear();
       persistStudents();
-      persistGrades();
+      try { persistGrades(); } catch (_) {}
       logoutStudentSession();
 
       renderGradesSectionsDirectory();
@@ -3510,18 +3628,25 @@
       });
     }
 
-    function previewPdf(studentId, encodedSubject, periodKey = null) {
+    async function previewPdf(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) {
         showToast("يرجى تسجيل الدخول أولاً", "error");
         return;
       }
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+
+      if (!targetSrc && rec && rec.periodKey) {
+        const stored = await getPaperDataFromStore(studentId, subject, rec.periodKey);
+        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
+      }
+
       if (!targetSrc) {
-        showToast("لا يوجد ملف", "error");
+        showToast("لم يتم العثور على ملف PDF في هذا المتصفح — أعد رفع الملف ثم اضغط حفظ", "error");
         return;
       }
+
       const win = window.open("", "_blank");
       if (!win) {
         showToast("يرجى السماح بفتح النوافذ المنبثقة لمعاينة الملف", "error");
@@ -3529,7 +3654,7 @@
       }
       win.document.write(`
         <html dir="rtl">
-          <head><title>${subject} — ${getPeriodLabel(rec.periodKey)}</title></head>
+          <head><title>${subject} — ${getPeriodLabel(rec ? rec.periodKey : periodKey)}</title></head>
           <body style="margin:0;background:#1e293b;">
             <iframe src="${targetSrc}" style="width:100vw;height:100vh;border:0;"></iframe>
           </body>
@@ -3538,11 +3663,17 @@
       win.document.close();
     }
 
-    function printSingleStudentPdf(studentId, encodedSubject, periodKey = null) {
+    async function printSingleStudentPdf(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+
+      if (!targetSrc && rec && rec.periodKey) {
+        const stored = await getPaperDataFromStore(studentId, subject, rec.periodKey);
+        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
+      }
+
       if (!targetSrc) return;
       const win = window.open("", "_blank");
       if (!win) return;
@@ -3557,15 +3688,25 @@
       win.document.close();
     }
 
-    function downloadPdf(studentId, encodedSubject, periodKey = null) {
+    async function downloadPdf(studentId, encodedSubject, periodKey = null) {
       if (!canViewStudentPaper(studentId)) return;
       const subject = decodeURIComponent(encodedSubject);
       const rec = findLatestPdfForSubject(studentId, subject, periodKey);
-      const targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
-      if (!targetSrc) return;
+      let targetSrc = rec ? (rec.pdfUrl || rec.pdfDataUrl) : null;
+
+      if (!targetSrc && rec && rec.periodKey) {
+        const stored = await getPaperDataFromStore(studentId, subject, rec.periodKey);
+        if (stored && stored.pdfDataUrl) targetSrc = stored.pdfDataUrl;
+      }
+
+      if (!targetSrc) {
+        showToast("الملف غير متوفر للتنزيل في هذا المتصفح", "error");
+        return;
+      }
+
       const a = document.createElement("a");
       a.href = targetSrc;
-      a.download = rec.pdfName || `warqa_${subject}_${rec.periodKey}.pdf`;
+      a.download = (rec && rec.pdfName) || `warqa_${subject}_${rec ? rec.periodKey : "file"}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3699,7 +3840,7 @@
           if (data.gradesData && typeof data.gradesData === "object") {
             gradesData = data.gradesData;
             draftGradesData = {};
-            persistGrades();
+            try { persistGrades(); } catch (_) {}
             await fbPut("/grades", gradesData).catch(() => {});
           }
           renderGradesSectionsDirectory();
