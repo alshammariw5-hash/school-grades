@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -70,7 +71,7 @@
 
     .container {
       width: 100%;
-      max-width: 1480px;
+      max-width: 1520px;
       margin: 0 auto;
       padding: 0 12px 76px;
     }
@@ -638,7 +639,7 @@
     }
 
     .grade-input {
-      width: 58px;
+      width: 56px;
       padding: 4px 5px;
       text-align: center;
       direction: ltr;
@@ -855,7 +856,7 @@
             <path d="M2 17l10 5 10-5"/>
             <path d="M2 12l10 5 10-5"/>
           </svg>
-          ثانوية المتفوقين الثانية — الأنبار
+‎          ثانوية المتفوقين الثانية — الأنبار
         </span>
         <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.18); color: #ffffff;">متصل</span>
       </div>
@@ -881,13 +882,13 @@
     <div class="floating-nav-wrap no-print">
       <div class="capsule-switcher" role="tablist">
         <button type="button" class="capsule-btn active" data-view="student" onclick="switchView('student')">
-          بوابة الطالب
+‎          بوابة الطالب
         </button>
         <button type="button" class="capsule-btn" data-view="teacher" onclick="switchView('teacher')">
-          لوحة أستاذ المادة
+‎          لوحة أستاذ المادة
         </button>
         <button type="button" class="capsule-btn" data-view="admin" onclick="switchView('admin')">
-          إدارة الأدمن
+‎          إدارة الأدمن
         </button>
       </div>
 
@@ -904,7 +905,7 @@
         </div>
 
         <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px;" onclick="copyPortalLinkOneClick()">
-          نسخ رابط المنصة
+‎          نسخ رابط المنصة
         </button>
       </div>
     </div>
@@ -1012,7 +1013,7 @@
             <button type="button" class="btn btn-outline" onclick="goBackScreen()">رجوع</button>
           </div>
           <div id="teacher-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
-            رمز الدخول غير صحيح.
+‎            رمز الدخول غير صحيح.
           </div>
         </form>
       </div>
@@ -1066,7 +1067,7 @@
             <div class="actions-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">تصدير JSON</button>
               <label class="btn btn-outline btn-sm" style="margin:0;">
-                استيراد JSON
+‎                استيراد JSON
                 <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
               </label>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentSectionStudents()">حذف طلاب الشعبة</button>
@@ -1116,7 +1117,7 @@
             <button type="button" class="btn btn-outline" onclick="goBackScreen()">رجوع</button>
           </div>
           <div id="admin-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
-            رمز الأدمن غير صحيح.
+‎            رمز الأدمن غير صحيح.
           </div>
         </form>
       </div>
@@ -1200,26 +1201,26 @@
       : null;
 
     const GRADES = [
-      "الأول",
-      "الثاني",
-      "الثالث",
-      "الرابع العلمي",
-      "الخامس العلمي",
-      "السادس العلمي"
+‎      "الأول",
+‎      "الثاني",
+‎      "الثالث",
+‎      "الرابع العلمي",
+‎      "الخامس العلمي",
+‎      "السادس العلمي"
     ];
 
     const SECTIONS = ["أ", "ب", "ج", "د"];
 
     const SUBJECTS = [
-      "التربية الإسلامية",
-      "اللغة العربية",
-      "اللغة الإنجليزية",
-      "الرياضيات",
-      "الفيزياء",
-      "الكيمياء",
-      "الأحياء",
-      "الاجتماعيات",
-      "الحاسوب"
+‎      "التربية الإسلامية",
+‎      "اللغة العربية",
+‎      "اللغة الإنجليزية",
+‎      "الرياضيات",
+‎      "الفيزياء",
+‎      "الكيمياء",
+‎      "الأحياء",
+‎      "الاجتماعيات",
+‎      "الحاسوب"
     ];
 
     const MONTH_KEYS_BY_STAGE = {
@@ -1228,13 +1229,13 @@
     };
 
     const ALL_SCORE_KEYS = [
-      "f1_m1", "f1_m2", "f1_m3", "f1_mid",
+      "f1_m1", "f1_m2", "f1_m3", "f1_term", "mid_exam",
       "f2_m1", "f2_m2", "f2_m3", "f2_term",
       "annual_effort", "final_exam"
     ];
 
     const STORAGE_KEY_STUDENTS = "hs_system_students_v2";
-    const STORAGE_KEY_GRADES = "hs_system_grades_v4";
+    const STORAGE_KEY_GRADES = "hs_system_grades_v5";
     const STORAGE_KEY_SAVED_LOGIN = "hs_system_saved_student_login_v2";
     const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v3";
     const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v3";
@@ -1508,38 +1509,35 @@
       const subObj = (gradesData[studentId] || {})[subject] || {};
 
       const f1MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f1.map(k => getNumericScore(subObj, k)));
-      const f1MidExam = getNumericScore(subObj, "f1_mid");
+      const manualF1Term = getNumericScore(subObj, "f1_term");
+      const f1TermVal = manualF1Term !== null ? manualF1Term : f1MonthsAvg;
+
+      const midExamVal = getNumericScore(subObj, "mid_exam");
 
       const f2MonthsAvg = computeTopTwoMonthsAverage(MONTH_KEYS_BY_STAGE.f2.map(k => getNumericScore(subObj, k)));
-      const f2TermExam = getNumericScore(subObj, "f2_term");
-
-      const f1Combined = (f1MonthsAvg !== null && f1MidExam !== null)
-        ? Number(((f1MonthsAvg + f1MidExam) / 2).toFixed(1))
-        : (f1MonthsAvg !== null ? f1MonthsAvg : f1MidExam);
-
-      const f2Combined = (f2MonthsAvg !== null && f2TermExam !== null)
-        ? Number(((f2MonthsAvg + f2TermExam) / 2).toFixed(1))
-        : (f2MonthsAvg !== null ? f2MonthsAvg : f2TermExam);
+      const manualF2Term = getNumericScore(subObj, "f2_term");
+      const f2TermVal = manualF2Term !== null ? manualF2Term : f2MonthsAvg;
 
       const manualEffort = getNumericScore(subObj, "annual_effort");
-      const effortCandidates = [f1Combined, f2Combined].filter(v => v !== null);
+      const effortCandidates = [f1TermVal, midExamVal, f2TermVal].filter(v => v !== null);
       const autoEffort = effortCandidates.length > 0 ? computeTopTwoMonthsAverage(effortCandidates) : null;
-      const annualEffort = manualEffort !== null ? manualEffort : autoEffort;
+      const annualEffortVal = manualEffort !== null ? manualEffort : autoEffort;
 
-      const finalExam = getNumericScore(subObj, "final_exam");
-      const yearCandidates = [annualEffort, finalExam].filter(v => v !== null);
-      const finalGrade = yearCandidates.length > 0
+      const finalExamVal = getNumericScore(subObj, "final_exam");
+      const yearCandidates = [annualEffortVal, finalExamVal].filter(v => v !== null);
+      const finalGradeVal = yearCandidates.length > 0
         ? (yearCandidates.length >= 2
             ? Number(((yearCandidates[0] + yearCandidates[1]) / 2).toFixed(1))
             : Number(yearCandidates[0].toFixed(1)))
         : null;
 
       return {
-        f1MidDisplay: f1Combined !== null ? f1Combined : "",
-        f2TermDisplay: f2Combined !== null ? f2Combined : "",
-        annualEffortDisplay: annualEffort !== null ? annualEffort : "",
-        finalExamDisplay: finalExam !== null ? finalExam : "",
-        finalGrade: finalGrade !== null ? finalGrade : ""
+        f1TermDisplay: f1TermVal !== null ? f1TermVal : "",
+        midExamDisplay: midExamVal !== null ? midExamVal : "",
+        f2TermDisplay: f2TermVal !== null ? f2TermVal : "",
+        annualEffortDisplay: annualEffortVal !== null ? annualEffortVal : "",
+        finalExamDisplay: finalExamVal !== null ? finalExamVal : "",
+        finalGradeDisplay: finalGradeVal !== null ? finalGradeVal : ""
       };
     }
 
@@ -2020,7 +2018,8 @@
     }
 
     /**
-     * جدول الطالب: كامل بكل مكوناته، يظهر الدرجة المضافة فقط من قبل المدرس، وما لم يُضَف يبقى فارغاً
+‎     * جدول الطالب:
+‎     * ت ،الاسم ،ش١ ،ش٢ ،ش٣ ،الفصل الاول ,نصف السنه ، ش١ ، ش٢ ، ش٣ ، الفصل الثاني ، السعي السنوي ، نهاية الشنه ، الدرجة النهائية ، اضافه ملف
      */
     function renderStudentResultTable(student) {
       if (!lockedStudentSession || String(lockedStudentSession.id) !== String(student.id)) {
@@ -2057,7 +2056,7 @@
         const fileCellHtml = `
           <div class="actions-row no-print" style="justify-content:center;">
             <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${student.id}','${encodeURIComponent(sub)}','student')">
-              اضافه ملف
+‎              اضافه ملف
             </button>
             ${latestPdf ? `
               <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${student.id}','${encodeURIComponent(sub)}')">معاينة</button>
@@ -2073,14 +2072,15 @@
             ${addedCell(s1_1)}
             ${addedCell(s1_2)}
             ${addedCell(s1_3)}
-            ${calcCell(calc.f1MidDisplay)}
+            ${calcCell(calc.f1TermDisplay)}
+            ${addedCell(calc.midExamDisplay)}
             ${addedCell(s2_1)}
             ${addedCell(s2_2)}
             ${addedCell(s2_3)}
             ${calcCell(calc.f2TermDisplay)}
             ${calcCell(calc.annualEffortDisplay)}
             ${addedCell(finalExamVal)}
-            ${calcCell(calc.finalGrade, "student-result-highlight")}
+            ${calcCell(calc.finalGradeDisplay, "student-result-highlight")}
             <td>${fileCellHtml}</td>
           </tr>
         `;
@@ -2095,13 +2095,14 @@
               <th>ش١</th>
               <th>ش٢</th>
               <th>ش٣</th>
-              <th>الفصل الاول نصف السنه</th>
+              <th>الفصل الاول</th>
+              <th>نصف السنه</th>
               <th>ش١</th>
               <th>ش٢</th>
               <th>ش٣</th>
               <th>الفصل الثاني</th>
               <th>السعي السنوي</th>
-              <th>نهاية السنه</th>
+              <th>نهاية الشنه</th>
               <th>الدرجة النهائية</th>
               <th>اضافه ملف</th>
             </tr>
@@ -2150,7 +2151,8 @@
     }
 
     /**
-     * جدول المدرس: الدرجة المضافة تظهر والتي لم يُضِفها تبقى فارغة
+‎     * جدول المدرس:
+‎     * ت ،الاسم ،ش١ ،ش٢ ،ش٣ ،الفصل الاول ,نصف السنه ، ش١ ، ش٢ ، ش٣ ، الفصل الثاني ، السعي السنوي ، نهاية الشنه ، الدرجة النهائية ، اضافه ملف
      */
     function renderTeacherGradeSheet() {
       if (!isTeacherUnlocked || !teacherSessionToken) return;
@@ -2177,13 +2179,14 @@
           <th>ش١</th>
           <th>ش٢</th>
           <th>ش٣</th>
-          <th>الفصل الاول نصف السنه</th>
+          <th>الفصل الاول</th>
+          <th>نصف السنه</th>
           <th>ش١</th>
           <th>ش٢</th>
           <th>ش٣</th>
           <th>الفصل الثاني</th>
           <th>السعي السنوي</th>
-          <th>نهاية السنه</th>
+          <th>نهاية الشنه</th>
           <th>الدرجة النهائية</th>
           <th>اضافه ملف</th>
         </tr>
@@ -2212,18 +2215,19 @@
             ${makeInput("f1_m1")}
             ${makeInput("f1_m2")}
             ${makeInput("f1_m3")}
-            <td class="auto-calc-cell">${calc.f1MidDisplay}</td>
+            <td class="auto-calc-cell">${calc.f1TermDisplay}</td>
+            ${makeInput("mid_exam")}
             ${makeInput("f2_m1")}
             ${makeInput("f2_m2")}
             ${makeInput("f2_m3")}
             <td class="auto-calc-cell">${calc.f2TermDisplay}</td>
             <td class="auto-calc-cell">${calc.annualEffortDisplay}</td>
             ${makeInput("final_exam")}
-            <td class="student-result-highlight">${calc.finalGrade}</td>
+            <td class="student-result-highlight">${calc.finalGradeDisplay}</td>
             <td>
               <div class="actions-row" style="justify-content:center;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="openScannerWindow('${stu.id}','${encodeURIComponent(subject)}','teacher')">
-                  اضافه ملف
+‎                  اضافه ملف
                 </button>
                 ${hasPdf ? `
                   <button type="button" class="btn btn-accent btn-sm" onclick="previewPdf('${stu.id}','${encodeURIComponent(subject)}')">معاينة</button>
@@ -2545,7 +2549,7 @@
 
             ${existingPdf ? `
               <div class="alert alert-success" style="padding:8px 10px;font-size:0.8rem;">
-                يوجد ملف PDF محفوظ
+‎                يوجد ملف PDF محفوظ
                 <div class="actions-row" style="margin-top:6px;">
                   <button type="button" class="btn btn-outline btn-sm" onclick="previewPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">معاينة</button>
                   <button type="button" class="btn btn-accent btn-sm" onclick="downloadPdf('${sess.studentId}','${encodeURIComponent(sess.subject)}')">حفظ PDF</button>
@@ -2558,7 +2562,7 @@
                 <button type="button" class="btn btn-primary btn-sm" onclick="startSessionCamera('${sess.winId}')">تشغيل الكاميرا</button>
                 <button type="button" class="btn btn-accent btn-sm" onclick="manualCaptureSessionPhoto('${sess.winId}')">التقاط صورة للورقة</button>
                 <label class="btn btn-outline btn-sm" style="margin:0;">
-                  اختيار صور / PDF
+‎                  اختيار صور / PDF
                   <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleSessionFilesInput(event, '${sess.winId}')" />
                 </label>
                 <button type="button" class="btn btn-outline btn-sm" onclick="stopSessionCamera('${sess.winId}', false)">إيقاف الكاميرا</button>
@@ -2570,7 +2574,7 @@
               <div class="scanner-status-bar" id="status-${sess.winId}">
                 <span>${sess.statusMessage}</span>
                 <span class="badge ${sess.capturedPhotos.length > 0 ? "badge-success" : "badge-warning"}">
-                  عدد الصور: ${sess.capturedPhotos.length}
+‎                  عدد الصور: ${sess.capturedPhotos.length}
                 </span>
               </div>
 
@@ -2983,4 +2987,3 @@
   </script>
 </body>
 </html>
-
