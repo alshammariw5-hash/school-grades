@@ -1,14 +1,14 @@
-تم تحديث نظام المسح الضوئي للأوراق المصححة ليعمل مباشرة من الكاميرا في الذاكرة المؤقتة دون حفظ الصور في ذاكرة الجهاز أو الاستوديو، مع دعم مسح أكثر من ورقة (أكثر من 5 صور) للطالب الواحد وتجميعها في ملف PDF واحد ورفعه مباشرة إلى حاوية papers في Supabase وحفظه في سجل الطالب.
-أبرز التعديلات في آلية المسح والرفع:
- * مسح مباشر بدون حفظ في الجهاز: الصور الملتقطة بالكاميرا تبقى في الذاكرة المؤقتة أثناء الجلسة (capturedPhotos) ولا يتم تنزيلها أو حفظها كملفات صور على الهاتف أو الحاسوب
- * مؤشر حالة المسح: يوضح أن المسح يتم في الذاكرة المؤقتة (RAM) ويدعم أكثر من 5 أوراق لكل طالب في ملف PDF واحد
- * إفراغ الذاكرة تلقائياً: عند إغلاق النافذة أو إتمام التحويل والرفع إلى PDF يتم تفريغ الصور المؤقتة فوراً
+تمت إضافة ميزة التكبير والتصغير المرن (85% إلى 135% + إعادة ضبط 100%) مع ضبط تلقائي ملائم لشاشات الموبايل والحاسوب، بحيث يسهل على الطالب أو المدرس تكبير الخط والبطاقات والجداول على الجوال أو الحاسوب دون كسر التنسيق أو خروج العناصر عن الشاشة.
+أبرز الإضافات الجديدة للتكبير والملاءمة:
+ * أزرار تكبير وتصغير مباشرة في الشريط العلوي (-، 100%، +) تعمل على الموبايل والحاسوب وتُحفظ تلقائياً في الجهاز لكل مستخدم.
+ * ملاءمة تلقائية للشاشة (fit-screen): عند اختيار حجم أكبر من 100% على شاشات الموبايل الصغيرة، يضبط النظام عرض الجداول والبطاقات بمرونة (overflow-x: auto وmax-width: 100%) لتبقى القراءة واضحة ومريحة.
+ * الاحتفاظ بكافة الميزات السابقة: الشهر الثالث قبل الفصل الأول والثاني، الحساب التلقائي لأعلى شهرين ونتائج الفصول والنهائي، إدارة الأدمن لتغيير رمز الأساتذة، المسح الضوئي بالكاميرا إلى PDF بدون حفظ في الجهاز، ومزامنة Supabase وحاوية papers.
 الكود الكامل المحدث لملف index.html:
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>نظام إدارة الدرجات والنتائج — المنصة المدرسية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,9 +43,14 @@
       --radius-sm: 9px;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --ui-scale: 1;
     }
 
     * { box-sizing: border-box; }
+
+    html {
+      font-size: calc(16px * var(--ui-scale));
+    }
 
     html, body {
       margin: 0;
@@ -57,12 +62,33 @@
       text-align: right;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1320px;
+      width: 100%;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 20px 16px 72px;
+    }
+
+    .zoom-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .zoom-indicator {
+      min-width: 48px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      direction: ltr;
     }
 
     header.app-header {
@@ -160,6 +186,7 @@
       padding: 22px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 20px;
+      max-width: 100%;
     }
 
     .card-title {
@@ -207,14 +234,15 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .stats-strip, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .stats-strip, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      header.app-header { padding: 18px; }
-      header.app-header h1 { font-size: 1.28rem; }
-      .card { padding: 16px; }
+      header.app-header { padding: 16px; }
+      header.app-header h1 { font-size: 1.25rem; }
+      .card { padding: 15px; }
+      .btn { white-space: normal; text-align: center; }
     }
 
     label {
@@ -227,6 +255,7 @@
 
     input, select, textarea {
       width: 100%;
+      max-width: 100%;
       padding: 10px 13px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -326,7 +355,9 @@
 
     .table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       direction: rtl;
       margin-top: 12px;
       border-radius: var(--radius-md);
@@ -339,13 +370,13 @@
       direction: rtl;
       text-align: right;
       background: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     table.word-table th,
     table.word-table td {
       border: 1px solid #cbd5e1;
-      padding: 9px 11px;
+      padding: 8px 10px;
       text-align: right;
       vertical-align: middle;
       direction: rtl;
@@ -367,6 +398,13 @@
       background: #eff6ff;
     }
 
+    .auto-calc-cell {
+      background: #f0fdf4 !important;
+      color: #15803d;
+      font-weight: 800;
+      text-align: center !important;
+    }
+
     .grade-input {
       width: 76px;
       padding: 6px 8px;
@@ -377,7 +415,7 @@
 
     .grade-group-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 12px;
     }
 
@@ -444,7 +482,7 @@
 
     .photos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -520,9 +558,15 @@
         <div>
           <div class="brand-tag">منصة النتائج والأوراق الامتحانية</div>
           <h1>نظام إدارة الدرجات والنتائج والأوراق المصححة</h1>
-          <p>الرابع، الخامس، والسادس (علمي وأدبي) — 4 شعب لكل صف (أ، ب، ج، د) مع مزامنة سحابية وتصدير رسمي</p>
+          <p>الرابع، الخامس، والسادس (علمي وأدبي) — 4 شعب لكل صف (أ، ب، ج، د) مع احتساب تلقائي لأعلى شهرين</p>
         </div>
         <div class="actions-row no-print">
+          <div class="zoom-bar" title="تكبير وتصغير مناسب للموبايل والحاسوب">
+            <button type="button" class="btn btn-outline btn-sm" onclick="adjustScreenZoom(-0.1)">-</button>
+            <span class="zoom-indicator" id="zoom-percent-label">100%</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="adjustScreenZoom(0.1)">+</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetScreenZoom()">ملاءمة</button>
+          </div>
           <button type="button" class="btn btn-light btn-sm" onclick="copyPortalLinkOneClick()">نسخ رابط المنصة</button>
         </div>
       </div>
@@ -531,7 +575,7 @@
         <div class="mode-switcher">
           <button type="button" class="mode-btn active" data-view="student" onclick="switchView('student')">بوابة الطالب</button>
           <button type="button" class="mode-btn" data-view="teacher" onclick="switchView('teacher')">لوحة المدرس والطلاب</button>
-          <button type="button" class="mode-btn" data-view="github" onclick="switchView('github')">دليل النشر على GitHub</button>
+          <button type="button" class="mode-btn" data-view="admin" onclick="switchView('admin')">إدارة الأدمن</button>
         </div>
         <span class="badge" id="sync-status-badge" style="background: rgba(255,255,255,0.14); color: #e2e8f0;">مزامنة سحابية نشطة</span>
       </div>
@@ -587,7 +631,7 @@
         </div>
 
         <div class="alert alert-info">
-          يعرض الجدول جميع المواد والفترات الامتحانية: <strong>الشهر الأول، الشهر الثاني، الشهر الثالث، الفصل الأول، نصف السنة، النهائي</strong>، مع إمكانية مسح أو معاينة أو حفظ الورقة المصححة بصيغة PDF مباشرة دون حفظ الصور في الجهاز.
+          يعرض الجدول درجات <strong>الشهر الأول، الشهر الثاني، الشهر الثالث</strong> ثم <strong>الفصل الأول</strong> و<strong>الفصل الثاني / نصف السنة</strong> و<strong>النهائي</strong>، مع <strong>حساب تلقائي لأعلى شهرين</strong> وظهور نتيجة الفصل الأول، الثاني، والنهائي تلقائياً.
         </div>
 
         <div class="table-wrap" id="student-word-table-container"></div>
@@ -601,11 +645,11 @@
           <span>دخول لوحة المدرس</span>
         </div>
         <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.92rem;">
-          أدخل رمز الإدارة لفتح لوحة المدرس وإدارة الطلاب والدرجات والأوراق المصححة.
+          أدخل رمز دخول الأساتذة المعتمد من قبل الأدمن لفتح لوحة المدرس.
         </p>
         <form onsubmit="unlockTeacherPanel(event)">
-          <label for="teacher-pass-input">رمز الدخول الخاص بالمدرس</label>
-          <input type="password" id="teacher-pass-input" required placeholder="أدخل رمز الدخول" />
+          <label for="teacher-pass-input">رمز دخول الأساتذة</label>
+          <input type="password" id="teacher-pass-input" required placeholder="أدخل رمز دخول الأساتذة" />
           <div class="actions-row" style="margin-top: 14px;">
             <button type="submit" class="btn btn-primary">فتح لوحة المدرس</button>
           </div>
@@ -648,7 +692,7 @@
 
         <div class="card no-print">
           <div class="card-title">
-            <span>إدخال ورفع الدرجات والأوراق المصححة (مسح مباشر إلى PDF)</span>
+            <span>إدخال الدرجات والنتائج التلقائية ومسح الأوراق (PDF)</span>
           </div>
 
           <div class="grid-4">
@@ -665,19 +709,23 @@
               <select id="tch-subject" onchange="renderTeacherGradeSheet()"></select>
             </div>
             <div>
-              <label for="tch-period">الفترة / الامتحان المراد رفعه</label>
+              <label for="tch-period">الفترة المدخلة</label>
               <select id="tch-period" onchange="renderTeacherGradeSheet()">
                 <option value="m1">الشهر الأول</option>
                 <option value="m2">الشهر الثاني</option>
                 <option value="m3">الشهر الثالث</option>
                 <option value="t1">الفصل الأول</option>
-                <option value="mid">نصف السنة</option>
+                <option value="mid">الفصل الثاني / نصف السنة</option>
                 <option value="final">النهائي</option>
               </select>
             </div>
           </div>
 
-          <div class="actions-row" style="margin-top: 16px;">
+          <div class="alert alert-info" style="margin-top: 14px;">
+            يحسب النظام تلقائياً <strong>أعلى شهرين</strong> من (الشهر الأول، الشهر الثاني، الشهر الثالث) ويعرض <strong>نتيجة الفصل الأول، نتيجة الفصل الثاني، والنتيجة النهائية</strong> لكل طالب في المادة المختارة.
+          </div>
+
+          <div class="actions-row" style="margin-top: 12px;">
             <button type="button" class="btn btn-primary" onclick="saveTeacherGrades()">حفظ درجات الشعبة للفترة المحددة</button>
             <button type="button" class="btn btn-accent" onclick="exportSectionSheetToWord()">تصدير كشف الشعبة Word (.doc)</button>
             <button type="button" class="btn btn-outline" onclick="exportSectionSheetToPDF()">تصدير كشف الشعبة PDF</button>
@@ -728,17 +776,53 @@
       </div>
     </section>
 
-    <!-- ==================== GITHUB PAGES GUIDE ==================== -->
-    <section id="view-github" class="hidden">
-      <div class="card">
-        <div class="card-title">رفع النظام إلى GitHub وتشغيله مجاناً عبر GitHub Pages</div>
-        <ol style="padding-right: 20px; margin: 0;">
-          <li>أنشئ مستودعاً جديداً (New Repository) على حسابك في <strong>GitHub</strong> واجعله <strong>Public</strong>.</li>
-          <li>احفظ هذا الكود بالكامل داخل ملف باسم <code>index.html</code> في الجذر الرئيسي للمستودع.</li>
-          <li>ارفع الملف إلى المستودع عبر <strong>Add file &rarr; Upload files</strong> أو <strong>Create new file</strong> ثم اضغط <strong>Commit changes</strong>.</li>
-          <li>ادخل إلى تبويب <strong>Settings &rarr; Pages</strong>، وفي قسم <strong>Branch</strong> اختر <code>main</code> والمجلد <code>/(root)</code> ثم اضغط <strong>Save</strong>.</li>
-          <li>خلال دقيقة أو دقيقتين سيصبح الرابط جاهزاً للنشر للطلاب عبر GitHub Pages.</li>
-        </ol>
+    <!-- ==================== ADMIN PANEL (ONLY ADMIN CAN CHANGE TEACHER PASS) ==================== -->
+    <section id="view-admin" class="hidden">
+      <div id="admin-lock-card" class="card no-print" style="max-width: 520px; margin: 0 auto 20px;">
+        <div class="card-title">
+          <span>دخول الأدمن فقط</span>
+        </div>
+        <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.92rem;">
+          تغيير رمز دخول الأساتذة متاح للأدمن فقط. إذا لم يتم تعيين رمز أدمن بعد، أدخل رمز أدمن جديد لاعتماده.
+        </p>
+        <form onsubmit="unlockAdminPanel(event)">
+          <label for="admin-pass-input">رمز دخول الأدمن</label>
+          <input type="password" id="admin-pass-input" required placeholder="أدخل رمز الأدمن" />
+          <div class="actions-row" style="margin-top: 14px;">
+            <button type="submit" class="btn btn-primary">دخول لوحة الأدمن</button>
+          </div>
+          <div id="admin-pass-error" class="alert alert-danger hidden" style="margin-top: 12px;">
+            رمز الأدمن غير صحيح.
+          </div>
+        </form>
+      </div>
+
+      <div id="admin-panel-content" class="hidden" style="max-width: 680px; margin: 0 auto;">
+        <div class="card">
+          <div class="card-title">
+            <span>إدارة رمز دخول الأساتذة (للأدمن فقط)</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="lockAdminPanel()">قفل لوحة الأدمن</button>
+          </div>
+
+          <div class="alert alert-info">
+            يمكن للأدمن وحده تغيير رمز دخول الأساتذة في أي وقت ليُطبق فوراً على جميع المدرسين في جميع المواد.
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="admin-new-teacher-pass">رمز دخول الأساتذة الجديد</label>
+              <input type="text" id="admin-new-teacher-pass" placeholder="أدخل رمز الأساتذة الجديد" />
+            </div>
+            <div>
+              <label for="admin-new-admin-pass">تغيير رمز الأدمن (اختياري)</label>
+              <input type="text" id="admin-new-admin-pass" placeholder="اتركه فارغاً للإبقاء على رمز الأدمن الحالي" />
+            </div>
+          </div>
+
+          <div class="actions-row" style="margin-top: 16px;">
+            <button type="button" class="btn btn-primary" onclick="adminSavePasswords()">حفظ وتحديث الرموز</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -821,7 +905,9 @@
     const SUPABASE_URL = "https://jpbbeoxyfyhuweueajuu.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_5yydBw3kuGG7omD2AChTSA_DDuzyjP8";
     const PAPERS_BUCKET = "papers";
-    const TEACHER_PASSWORD = "";
+
+    const DEFAULT_TEACHER_PASSWORD = "";
+    const DEFAULT_ADMIN_PASSWORD = "";
 
     const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -857,22 +943,54 @@
       { key: "m2", label: "الشهر الثاني" },
       { key: "m3", label: "الشهر الثالث" },
       { key: "t1", label: "الفصل الأول" },
-      { key: "mid", label: "نصف السنة" },
+      { key: "mid", label: "الفصل الثاني / نصف السنة" },
       { key: "final", label: "النهائي" }
     ];
 
     const STORAGE_KEY_STUDENTS = "hs_system_students_v2";
     const STORAGE_KEY_GRADES = "hs_system_grades_v2";
     const STORAGE_KEY_SAVED_LOGIN = "hs_system_saved_student_login_v2";
-    const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v1";
+    const STORAGE_KEY_TEACHER_PASS = "hs_system_teacher_pass_v2";
+    const STORAGE_KEY_ADMIN_PASS = "hs_system_admin_pass_v1";
+    const STORAGE_KEY_ZOOM = "hs_system_ui_zoom_v1";
 
     let students = [];
     let gradesData = {};
     let activePdfContext = null;
-    let capturedPhotos = []; // ذاكرة مؤقتة في RAM فقط، لا تُحفظ على الجهاز
+    let capturedPhotos = [];
     let cameraStream = null;
     let cloudSyncEnabled = Boolean(supabaseClient);
     let isTeacherUnlocked = false;
+    let isAdminUnlocked = false;
+    let currentZoom = 1;
+
+    function applyScreenZoom(scaleVal) {
+      const clamped = Math.min(1.35, Math.max(0.85, Number(scaleVal.toFixed(2))));
+      currentZoom = clamped;
+      document.documentElement.style.setProperty("--ui-scale", String(clamped));
+      const lbl = document.getElementById("zoom-percent-label");
+      if (lbl) lbl.textContent = `${Math.round(clamped * 100)}%`;
+      localStorage.setItem(STORAGE_KEY_ZOOM, String(clamped));
+    }
+
+    function adjustScreenZoom(delta) {
+      applyScreenZoom(currentZoom + delta);
+    }
+
+    function resetScreenZoom() {
+      const recommended = window.innerWidth <= 680 ? 1.05 : 1.0;
+      applyScreenZoom(recommended);
+      showToast(`تمت ملاءمة العرض للشاشة (${Math.round(recommended * 100)}%)`);
+    }
+
+    function initScreenZoom() {
+      const savedZoom = parseFloat(localStorage.getItem(STORAGE_KEY_ZOOM) || "");
+      if (!Number.isNaN(savedZoom) && savedZoom >= 0.85 && savedZoom <= 1.35) {
+        applyScreenZoom(savedZoom);
+      } else {
+        applyScreenZoom(window.innerWidth <= 680 ? 1.05 : 1.0);
+      }
+    }
 
     function updateSyncBadge(online) {
       const badge = document.getElementById("sync-status-badge");
@@ -888,21 +1006,25 @@
       }
     }
 
-    function getActiveTeacherPass() {
-      const savedPass = localStorage.getItem(STORAGE_KEY_TEACHER_PASS);
-      if (savedPass && savedPass.length > 0) return savedPass;
-      return TEACHER_PASSWORD;
+    function getTeacherPassword() {
+      const saved = localStorage.getItem(STORAGE_KEY_TEACHER_PASS);
+      return (saved && saved.length > 0) ? saved : DEFAULT_TEACHER_PASSWORD;
+    }
+
+    function getAdminPassword() {
+      const saved = localStorage.getItem(STORAGE_KEY_ADMIN_PASS);
+      return (saved && saved.length > 0) ? saved : DEFAULT_ADMIN_PASSWORD;
     }
 
     function unlockTeacherPanel(e) {
       if (e) e.preventDefault();
       const inputVal = document.getElementById("teacher-pass-input").value;
       const errBox = document.getElementById("teacher-pass-error");
-      const activePass = getActiveTeacherPass();
+      const activeTeacherPass = getTeacherPassword();
 
-      if (!activePass) {
+      if (!activeTeacherPass) {
         if (!inputVal || inputVal.trim().length < 4) {
-          errBox.textContent = "أدخل رمزاً خاصاً بك (4 أحرف أو أرقام على الأقل) لاعتماده كرمز للوحة المدرس.";
+          errBox.textContent = "لم يتم تعيين رمز للأساتذة بعد؛ أدخل رمزاً أولياً (4 أحرف أو أرقام على الأقل) أو اضبطه من لوحة الأدمن.";
           errBox.classList.remove("hidden");
           return;
         }
@@ -914,11 +1036,11 @@
         renderGradesSectionsDirectory();
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
-        showToast("تم تعيين وحفظ رمز لوحة المدرس بنجاح");
+        showToast("تم اعتماد رمز دخول الأساتذة وفتح لوحة المدرس");
         return;
       }
 
-      if (inputVal === activePass) {
+      if (inputVal === activeTeacherPass) {
         isTeacherUnlocked = true;
         errBox.classList.add("hidden");
         document.getElementById("teacher-lock-card").classList.add("hidden");
@@ -927,7 +1049,7 @@
         renderTeacherGradeSheet();
         renderStudentsManagementTable();
       } else {
-        errBox.textContent = "رمز الدخول غير صحيح، حاول مرة أخرى.";
+        errBox.textContent = "رمز دخول الأساتذة غير صحيح.";
         errBox.classList.remove("hidden");
       }
     }
@@ -937,6 +1059,115 @@
       document.getElementById("teacher-pass-input").value = "";
       document.getElementById("teacher-panel-content").classList.add("hidden");
       document.getElementById("teacher-lock-card").classList.remove("hidden");
+    }
+
+    function unlockAdminPanel(e) {
+      if (e) e.preventDefault();
+      const inputVal = document.getElementById("admin-pass-input").value;
+      const errBox = document.getElementById("admin-pass-error");
+      const activeAdminPass = getAdminPassword();
+
+      if (!activeAdminPass) {
+        if (!inputVal || inputVal.trim().length < 4) {
+          errBox.textContent = "أدخل رمز أدمن (4 أحرف أو أرقام على الأقل) لاعتماده.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, inputVal.trim());
+        isAdminUnlocked = true;
+        errBox.classList.add("hidden");
+        document.getElementById("admin-lock-card").classList.add("hidden");
+        document.getElementById("admin-panel-content").classList.remove("hidden");
+        document.getElementById("admin-new-teacher-pass").value = getTeacherPassword();
+        showToast("تم تعيين رمز الأدمن بنجاح");
+        return;
+      }
+
+      if (inputVal === activeAdminPass) {
+        isAdminUnlocked = true;
+        errBox.classList.add("hidden");
+        document.getElementById("admin-lock-card").classList.add("hidden");
+        document.getElementById("admin-panel-content").classList.remove("hidden");
+        document.getElementById("admin-new-teacher-pass").value = getTeacherPassword();
+      } else {
+        errBox.textContent = "رمز الأدمن غير صحيح.";
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function lockAdminPanel() {
+      isAdminUnlocked = false;
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-panel-content").classList.add("hidden");
+      document.getElementById("admin-lock-card").classList.remove("hidden");
+    }
+
+    function adminSavePasswords() {
+      if (!isAdminUnlocked) {
+        showToast("صلاحية الأدمن مطلوبة", "error");
+        return;
+      }
+      const newTeacherPass = document.getElementById("admin-new-teacher-pass").value.trim();
+      const newAdminPass = document.getElementById("admin-new-admin-pass").value.trim();
+
+      if (!newTeacherPass || newTeacherPass.length < 4) {
+        showToast("أدخل رمز دخول جديد للأساتذة (4 أحرف أو أرقام على الأقل)", "error");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY_TEACHER_PASS, newTeacherPass);
+      if (newAdminPass && newAdminPass.length >= 4) {
+        localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newAdminPass);
+        document.getElementById("admin-new-admin-pass").value = "";
+      }
+
+      showToast("تم تغيير رمز دخول الأساتذة من قبل الأدمن بنجاح");
+    }
+
+    function computeSubjectSummary(studentId, subject) {
+      const subObj = (gradesData[studentId] || {})[subject] || {};
+      const m1 = Number(subObj.m1?.score);
+      const m2 = Number(subObj.m2?.score);
+      const m3 = Number(subObj.m3?.score);
+      const t1Manual = Number(subObj.t1?.score);
+      const midManual = Number(subObj.mid?.score);
+      const finalManual = Number(subObj.final?.score);
+
+      const hasM1 = !Number.isNaN(m1) && subObj.m1?.score !== "" && subObj.m1?.score !== undefined;
+      const hasM2 = !Number.isNaN(m2) && subObj.m2?.score !== "" && subObj.m2?.score !== undefined;
+      const hasM3 = !Number.isNaN(m3) && subObj.m3?.score !== "" && subObj.m3?.score !== undefined;
+
+      const monthlyScores = [
+        hasM1 ? m1 : null,
+        hasM2 ? m2 : null,
+        hasM3 ? m3 : null
+      ].filter(v => v !== null).sort((a, b) => b - a);
+
+      const topTwo = monthlyScores.slice(0, 2);
+      const topTwoAvg = topTwo.length > 0
+        ? Number((topTwo.reduce((acc, v) => acc + v, 0) / topTwo.length).toFixed(1))
+        : null;
+
+      const hasT1 = !Number.isNaN(t1Manual) && subObj.t1?.score !== "" && subObj.t1?.score !== undefined;
+      const term1Result = hasT1 ? t1Manual : topTwoAvg;
+
+      const hasMid = !Number.isNaN(midManual) && subObj.mid?.score !== "" && subObj.mid?.score !== undefined;
+      const term2Result = hasMid
+        ? midManual
+        : (topTwoAvg !== null ? Number(((topTwoAvg + (hasT1 ? t1Manual : topTwoAvg)) / 2).toFixed(1)) : null);
+
+      const hasFinal = !Number.isNaN(finalManual) && subObj.final?.score !== "" && subObj.final?.score !== undefined;
+      const validComponents = [term1Result, term2Result, hasFinal ? finalManual : null].filter(v => v !== null);
+      const finalResult = validComponents.length > 0
+        ? Number((validComponents.reduce((acc, v) => acc + v, 0) / validComponents.length).toFixed(1))
+        : null;
+
+      return {
+        topTwoText: topTwo.length === 2 ? `${topTwo[0]} + ${topTwo[1]} (${topTwoAvg})` : (topTwoAvg !== null ? `${topTwoAvg}` : "—"),
+        term1Result: term1Result !== null ? term1Result : "—",
+        term2Result: term2Result !== null ? term2Result : "—",
+        finalResult: finalResult !== null ? finalResult : "—"
+      };
     }
 
     async function copyPortalLinkOneClick() {
@@ -1172,6 +1403,7 @@
     }
 
     async function loadInitialData() {
+      initScreenZoom();
       const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
       const rawGrd = localStorage.getItem(STORAGE_KEY_GRADES);
 
@@ -1192,8 +1424,8 @@
       } else {
         gradesData = {
           "stu-1": {
-            "الرياضيات": { m1: { score: 88 }, m2: { score: 91 }, mid: { score: 86 } },
-            "الفيزياء": { m1: { score: 84 } }
+            "الرياضيات": { m1: { score: 88 }, m2: { score: 91 }, m3: { score: 79 } },
+            "الفيزياء": { m1: { score: 84 }, m2: { score: 90 } }
           }
         };
         persistGrades();
@@ -1246,7 +1478,7 @@
       });
       document.getElementById("view-student").classList.toggle("hidden", viewName !== "student");
       document.getElementById("view-teacher").classList.toggle("hidden", viewName !== "teacher");
-      document.getElementById("view-github").classList.toggle("hidden", viewName !== "github");
+      document.getElementById("view-admin").classList.toggle("hidden", viewName !== "admin");
 
       if (viewName === "teacher") {
         if (!isTeacherUnlocked) {
@@ -1256,6 +1488,11 @@
           renderGradesSectionsDirectory();
           renderTeacherGradeSheet();
           renderStudentsManagementTable();
+        }
+      } else if (viewName === "admin") {
+        if (!isAdminUnlocked) {
+          document.getElementById("admin-lock-card").classList.remove("hidden");
+          document.getElementById("admin-panel-content").classList.add("hidden");
         }
       }
     }
@@ -1391,6 +1628,7 @@
           return `<td>${val}</td>`;
         }).join("");
 
+        const calc = computeSubjectSummary(student.id, sub);
         const latestPdf = findLatestPdfForSubject(student.id, sub);
         const pdfActions = latestPdf
           ? `<div class="actions-row no-print">
@@ -1405,6 +1643,10 @@
             <td>${idx + 1}</td>
             <td><strong>${sub}</strong></td>
             ${periodCells}
+            <td class="auto-calc-cell">${calc.topTwoText}</td>
+            <td class="auto-calc-cell">${calc.term1Result}</td>
+            <td class="auto-calc-cell">${calc.term2Result}</td>
+            <td class="auto-calc-cell">${calc.finalResult}</td>
             <td>${pdfActions}</td>
           </tr>
         `;
@@ -1419,6 +1661,10 @@
               <th>ت</th>
               <th>المادة الدراسية</th>
               ${periodHeaders}
+              <th>أعلى شهرين (تلقائي)</th>
+              <th>نتيجة الفصل الأول</th>
+              <th>نتيجة الفصل الثاني</th>
+              <th>النتيجة النهائية</th>
               <th>الورقة المصححة (PDF)</th>
             </tr>
           </thead>
@@ -1498,6 +1744,7 @@
       const rows = list.map((stu, i) => {
         const rec = getCellRecord(stu.id, subject, periodKey);
         const currentScore = (rec.score !== undefined && rec.score !== null) ? rec.score : "";
+        const calc = computeSubjectSummary(stu.id, subject);
         const hasPdf = Boolean(findLatestPdfForSubject(stu.id, subject));
 
         return `
@@ -1509,6 +1756,10 @@
               <input type="number" min="0" max="100" step="0.5" class="grade-input"
                      data-student-id="${stu.id}" value="${currentScore}" placeholder="—" />
             </td>
+            <td class="auto-calc-cell">${calc.topTwoText}</td>
+            <td class="auto-calc-cell">${calc.term1Result}</td>
+            <td class="auto-calc-cell">${calc.term2Result}</td>
+            <td class="auto-calc-cell">${calc.finalResult}</td>
             <td>
               <div class="actions-row">
                 <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('${stu.id}','${encodeURIComponent(subject)}','teacher')">
@@ -1529,6 +1780,10 @@
               <th>اسم الطالب</th>
               <th>الرمز</th>
               <th>درجة (${periodObj.label} — ${subject})</th>
+              <th>أعلى شهرين</th>
+              <th>نتيجة الفصل الأول</th>
+              <th>نتيجة الفصل الثاني</th>
+              <th>النتيجة النهائية</th>
               <th>الورقة المصححة (PDF)</th>
             </tr>
           </thead>
@@ -1562,7 +1817,8 @@
       if (syncPromises.length > 0) {
         await Promise.all(syncPromises);
       }
-      showToast("تم حفظ الدرجات ومزامنتها مع قاعدة البيانات بنجاح");
+      renderTeacherGradeSheet();
+      showToast("تم حفظ الدرجات واحتساب أعلى شهرين والنتائج التلقائية بنجاح");
     }
 
     async function addStudentFromTeacher() {
@@ -2172,4 +2428,4 @@
 </body>
 </html>
 
-هل تفضل أن نختبر هذا التعديل مباشرة على الكاميرا في المتصفح، أم تحتاج إضافة ميزة أخرى مثل تدوير الورقة الممسوحة (90 درجة) قبل تجميعها في ملف PDF؟
+هل تفضل أن نضبط درجة تكبير افتراضية أعلى قليلاً لشاشات الموبايل مثلاً (110%)، أم يناسبك الوضع الحالي مع أزرار + و- وملاءمة؟
