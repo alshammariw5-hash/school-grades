@@ -929,7 +929,6 @@
 
     <div id="global-toast" class="alert alert-success hidden" style="max-width:820px;margin:0 auto 14px;"></div>
 
-    <!-- ==================== STUDENT PORTAL ==================== -->
     <section id="view-student">
       <div class="card student-auth-card no-print">
         <div class="auth-header-row">
@@ -1016,7 +1015,6 @@
       </div>
     </section>
 
-    <!-- ==================== TEACHER & STUDENTS PANEL ==================== -->
     <section id="view-teacher" class="hidden">
       <div id="teacher-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
@@ -1121,7 +1119,6 @@
       </div>
     </section>
 
-    <!-- ==================== ADMIN PANEL ==================== -->
     <section id="view-admin" class="hidden">
       <div id="admin-lock-card" class="card no-print" style="max-width: 540px; margin: 0 auto 20px;">
         <div class="card-title">
@@ -1170,10 +1167,8 @@
     </section>
   </div>
 
-  <!-- ==================== SCANNER & MULTI-PHOTO TO PDF DOCK (TEACHER ONLY) ==================== -->
   <div id="multi-scanner-dock" class="no-print"></div>
 
-  <!-- ==================== EDIT STUDENT MODAL ==================== -->
   <div id="edit-student-modal" class="modal-backdrop no-print" onclick="if(event.target===this)closeEditStudentModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -1205,7 +1200,6 @@
     </div>
   </div>
 
-  <!-- ==================== CONFIRM ACTION MODAL ==================== -->
   <div id="confirm-action-modal" class="modal-backdrop no-print" onclick="if(event.target===this)resolveConfirmModal(false)">
     <div class="modal-card" style="max-width: 400px;">
       <div class="modal-header">
@@ -1667,7 +1661,6 @@
       try { localStorage.setItem(STORAGE_KEY_GRADES, JSON.stringify(gradesData)); } catch (_) {}
     }
 
-    /* ==================== FIREBASE REALTIME DATABASE LAYER ==================== */
     async function fbGet(path) {
       const cleanPath = path === "/" ? "" : path.replace(/^\/+|\/+$/g, "");
       const url = `${FIREBASE_DB_URL}${cleanPath ? "/" + cleanPath : ""}.json`;
@@ -2135,7 +2128,6 @@
 
       await syncFromFirebase(false);
 
-      // منع تسجيل نفس الطالب بأي صف أو شعبة أخرى بعد تسجيله أول مرة
       const existingByName = students.find(s => normalizeText(s.name) === normalizeText(rawName));
       if (existingByName) {
         showToast(
@@ -2324,7 +2316,6 @@
       const section = document.getElementById("tch-section").value;
       const subject = document.getElementById("tch-subject").value;
 
-      // يعرض الطلاب المنتمين حصراً إلى هذا الصف وهذه الشعبة
       const list = sortStudentsAlphabetically(
         students.filter(s => s.grade === grade && s.section === section)
       );
@@ -2636,7 +2627,6 @@
       `;
     }
 
-    /* ==================== PAPER PHOTO SCANNER -> PDF (TEACHER ONLY) ==================== */
     function openScannerWindow(studentId, encodedSubject) {
       if (!canScanAndUploadPaperAsTeacher()) return;
 
