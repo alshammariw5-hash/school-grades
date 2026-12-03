@@ -174,6 +174,102 @@
 
     .content-wrap { padding: 10px 10px 28px; max-width: 1320px; width: 100%; margin: 0 auto; }
 
+    /* محرر المستندات الشبيه بـ Word وأدواته الخاصة */
+    .word-ribbon {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .word-ribbon-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .word-tool-btn {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .word-tool-btn:hover {
+      background: #e2e8f0;
+      color: #0b1f3a;
+    }
+    .word-ribbon select,
+    .word-ribbon input[type="text"],
+    .word-ribbon input[type="color"] {
+      width: auto;
+      padding: 4px 7px;
+      font-size: 11.5px;
+    }
+    .word-desk-bg {
+      background: #cbd5e1;
+      padding: 18px 10px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-strong);
+      overflow-x: auto;
+    }
+    body.dark-mode .word-desk-bg {
+      background: #08162c;
+    }
+    .word-a4-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 820px;
+      min-height: 760px;
+      margin: 0 auto;
+      padding: 36px 42px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      outline: none;
+      font-size: 15px;
+      line-height: 1.85;
+      direction: rtl;
+      text-align: right;
+    }
+    .word-a4-sheet:focus {
+      box-shadow: 0 0 0 2px #2563eb, 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .word-a4-sheet img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 8px 0;
+      display: block;
+    }
+    .word-a4-sheet table.doc-insert-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      min-width: 0;
+      font-size: 13.5px;
+    }
+    .word-a4-sheet table.doc-insert-table th,
+    .word-a4-sheet table.doc-insert-table td {
+      border: 1px solid #475569;
+      padding: 7px 9px;
+      text-align: right;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .word-a4-sheet table.doc-insert-table th {
+      background: #e2e8f0;
+      font-weight: 800;
+    }
+
     .hero-banner {
       position: relative; border-radius: var(--r-xl); overflow: hidden; min-height: 135px;
       background: linear-gradient(105deg, #061836 0%, #0d336b 42%, #1d5bb5 75%, #2b75dc 100%);
@@ -429,12 +525,14 @@
       .content-wrap { padding: 8px 6px 24px; }
       .card { padding: 8px; }
       .sub-card { padding: 7px; }
+      .word-a4-sheet { padding: 18px 16px; min-height: 460px; }
     }
 
     @media print {
-      .sidebar, .topbar, .top-filter-bar, .no-print { display: none !important; }
+      .sidebar, .topbar, .top-filter-bar, .word-ribbon, .no-print { display: none !important; }
       .shell { grid-template-columns: 1fr !important; }
-      body { background: #fff !important; }
+      body, .word-desk-bg { background: #fff !important; padding: 0 !important; border: none !important; }
+      .word-a4-sheet { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -450,6 +548,7 @@
 
       <nav class="side-menu">
         <button type="button" class="side-link active teacher-only-panel" data-nav="home" onclick="navigateTo('home')">🏠 الرئيسية</button>
+        <button type="button" class="side-link" data-nav="word" onclick="navigateTo('word')">📝 محرر المستندات (Word)</button>
         <button type="button" class="side-link" data-nav="library" onclick="navigateTo('library')">📚 المكتبة الرقمية</button>
         <button type="button" class="side-link" data-nav="prep" onclick="navigateTo('prep')">📖 التحضير اليومي</button>
         <button type="button" class="side-link teacher-only-panel" data-nav="grades" onclick="navigateTo('grades')">🧮 إدارة الدرجات</button>
@@ -669,14 +768,14 @@
 
             <div class="sys-card blue">
               <div>
-                <h3>الامتحان الشهري</h3>
-                <div class="sys-card-sub">اختبار شامل برمز امتحان خاص</div>
+                <h3>محرر المستندات (Word)</h3>
+                <div class="sys-card-sub">تنسيق وحفظ وطباعة وتصدير خاص</div>
                 <ul class="sys-features">
-                  <li>✓ تحديد المادة والصف والشعبة</li>
-                  <li>✓ فصل كامل لدخول المنصة عن دخول الامتحان</li>
+                  <li>✓ إدراج جداول وصور وأسئلة ونتائج</li>
+                  <li>✓ تصدير DOC / HTML / TXT وحفظ وطباعة</li>
                 </ul>
               </div>
-              <button type="button" class="sys-start-btn" onclick="navigateTo('monthly')">← ابدأ الآن</button>
+              <button type="button" class="sys-start-btn" onclick="navigateTo('word')">← افتح المحرر</button>
             </div>
           </section>
 
@@ -761,6 +860,83 @@
           </section>
         </div>
 
+        <!-- محرر المستندات المتكامل الشبيه بـ Word -->
+        <div id="pageWord" style="display:none;">
+          <section class="card">
+            <div class="sec-head no-print">
+              <h2>📝 محرر المستندات المتكامل (شبيه Word)</h2>
+              <div class="head-actions">
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+
+            <div class="word-ribbon no-print" aria-label="شريط أدوات محرر المستندات الخاص بالتنسيق والحفظ والطباعة والتصدير">
+              <div class="word-ribbon-row">
+                <input type="text" id="wordDocTitle" value="مستند جديد" placeholder="عنوان المستند..." style="min-width:170px; font-weight:900;" />
+                <button type="button" class="word-tool-btn" onclick="newWordDocument()">📄 مستند جديد</button>
+                <button type="button" class="word-tool-btn" onclick="saveWordDocumentLocal()">💾 حفظ المستند</button>
+                <button type="button" class="word-tool-btn" onclick="loadWordDocumentLocal()">📂 فتح المحفوظ</button>
+                <button type="button" class="word-tool-btn" onclick="printWordSheetOnly()">🖨️ طباعة المستند</button>
+                <select id="wordExportFormatSel" aria-label="صيغة تصدير المستند">
+                  <option value="doc">تصدير بصيغة Word (.doc)</option>
+                  <option value="html">تصدير بصيغة صفحة ويب (.html)</option>
+                  <option value="txt">تصدير بصيغة نص عادي (.txt)</option>
+                  <option value="json">تصدير بصيغة بيانات (.json)</option>
+                </select>
+                <button type="button" class="mini-btn emerald-btn" onclick="exportWordSheetFile()">⬇ تصدير المستند</button>
+                <button type="button" class="word-tool-btn" onclick="copyWordSheetText()">📋 نسخ النص</button>
+              </div>
+
+              <div class="word-ribbon-row">
+                <select onchange="execWordCmd('fontName', this.value)" title="نوع الخط">
+                  <option value="Cairo">خط Cairo</option>
+                  <option value="Tahoma">خط Tahoma</option>
+                  <option value="Arial">خط Arial</option>
+                  <option value="Traditional Arabic">خط Traditional Arabic</option>
+                </select>
+                <select onchange="execWordCmd('fontSize', this.value)" title="حجم الخط">
+                  <option value="3">حجم عادي (12)</option>
+                  <option value="4" selected>حجم متوسط (14)</option>
+                  <option value="5">حجم كبير (18)</option>
+                  <option value="6">عنوان فرعي (24)</option>
+                  <option value="7">عنوان رئيسي (32)</option>
+                </select>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('bold')" title="غامق"><b>B</b></button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('italic')" title="مائل"><i>I</i></button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('underline')" title="تسطير"><u>U</u></button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('justifyRight')" title="محاذاة لليمين">يمين</button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('justifyCenter')" title="توسيط">وسط</button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('justifyLeft')" title="محاذاة لليسار">يسار</button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('insertUnorderedList')" title="قائمة نقطية">• قائمة</button>
+                <button type="button" class="word-tool-btn" onclick="execWordCmd('insertOrderedList')" title="قائمة مرقمة">1. ترقيم</button>
+                <button type="button" class="word-tool-btn" onclick="insertTableIntoWordSheet()" title="إدراج جدول">▦ جدول</button>
+                <button type="button" class="word-tool-btn" onclick="triggerWordImagePicker()" title="إدراج صورة">🖼️ صورة</button>
+                <input type="file" id="wordImageFileInp" accept="image/*" style="display:none;" onchange="handleWordImageInsert(event)" />
+                <input type="color" value="#0b1f3a" onchange="execWordCmd('foreColor', this.value)" title="لون الخط" style="height:28px; width:36px; padding:1px;" />
+              </div>
+
+              <div class="word-ribbon-row" style="border-top:1px dashed var(--border-strong); padding-top:6px;">
+                <span style="font-weight:900; font-size:11.5px;">📥 إدراج محتوى من المنصة إلى المستند:</span>
+                <button type="button" class="mini-btn" onclick="importIntoWordEditor('questions')">+ إدراج الأسئلة المولّدة</button>
+                <button type="button" class="mini-btn" onclick="importIntoWordEditor('prep')">+ إدراج أسئلة التحضير</button>
+                <button type="button" class="mini-btn teacher-only-panel" onclick="importIntoWordEditor('results')">+ إدراج جدول النتائج</button>
+                <button type="button" class="mini-btn" onclick="insertWordHeaderTemplate()">+ ترويسة امتحان رسمية</button>
+              </div>
+              <div id="wordEditorStatusMsg" class="muted"></div>
+            </div>
+
+            <div class="word-desk-bg">
+              <div id="wordSheetCanvas" class="word-a4-sheet" contenteditable="true" spellcheck="true">
+                <h2 style="text-align:center; margin-top:0;">بسم الله الرحمن الرحيم</h2>
+                <p style="text-align:center;"><strong>منصة التفوق الرقمية — ورقة عمل ومستند تحريري</strong></p>
+                <hr />
+                <p>اكتب هنا مباشرة كما في برنامج Word، أو استخدم أزرار <strong>جدول</strong> و<strong>صورة</strong> و<strong>إدراج محتوى من المنصة</strong> لتنسيق مستندك ثم حفظه أو طباعته أو تصديره.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
         <div id="pageLibrary" style="display:none;">
           <section class="card">
             <div class="sec-head">
@@ -836,6 +1012,7 @@
               <h2>📖 التحضير اليومي</h2>
               <div class="head-actions no-print">
                 <span id="badge_prep" class="badge b-ok"></span>
+                <button type="button" class="mini-btn soft-btn" onclick="openInWordEditor('prep')">📝 فتح في محرر Word</button>
                 <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
@@ -1100,6 +1277,7 @@
             <div class="sec-head">
               <h2>📊 التقارير الشاملة ونتائج الطلاب (خاص بالأستاذ)</h2>
               <div class="head-actions no-print">
+                <button type="button" class="mini-btn soft-btn" onclick="openInWordEditor('results')">📝 فتح في محرر Word</button>
                 <button type="button" class="mini-btn emerald-btn" onclick="exportComprehensiveReportCsv()">📥 تصدير CSV</button>
                 <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️ طباعة</button>
                 <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
@@ -1178,7 +1356,7 @@
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
-            <div class="notice">يسجّل الطالب حسابه باسمه الكامل وكلمة السر ثم يدخل إلى المنصة، وعند فتح أي امتحان يُدخل رمز الامتحان الخاص المتفق عليه بين المدرس والطالب، ويتم توليد الأسئلة وتصحيح الإجابات عبر Gemini AI وتظهر النتائج للأستاذ فقط.</div>
+            <div class="notice">يسجّل الطالب حسابه باسمه الكامل وكلمة السر ثم يدخل إلى المنصة، وعند فتح أي امتحان يُدخل رمز الامتحان الخاص المتفق عليه بين المدرس والطالب، ويمكن استخدام <strong>محرر المستندات (Word)</strong> لإدراج الجداول والصور والأسئلة أو النتائج وتنسيقها وحفظها وطباعتها وتصديرها.</div>
           </section>
         </div>
       </div>
@@ -1212,7 +1390,8 @@
     studentAccounts: "tafawoq_student_accounts_v15",
     geminiKey: "tafawoq_gemini_key_v15",
     darkTheme: "tafawoq_dark_theme_v15",
-    customBranding: "tafawoq_custom_branding_v15"
+    customBranding: "tafawoq_custom_branding_v15",
+    wordSavedDoc: "tafawoq_word_saved_doc_v1"
   };
 
   const EXAM_KINDS = {
@@ -1238,7 +1417,7 @@
     "التاريخ", "الجغرافية", "الوطنية", "الفنية", "الرياضة", "الاقتصاد", "المنطق", "الفلسفة"
   ];
   const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
-  const PAGES = ["home", "library", "prep", "grades", "daily", "practical", "monthly", "students", "subjects", "sections", "reports", "settings", "help"];
+  const PAGES = ["home", "word", "library", "prep", "grades", "daily", "practical", "monthly", "students", "subjects", "sections", "reports", "settings", "help"];
 
   const ARABIC_GLYPH_MAP = {
     "\uFE80": "ء", "\uFE81": "آ", "\uFE82": "آ", "\uFE83": "أ", "\uFE84": "أ",
@@ -1253,19 +1432,19 @@
     "\uFEAD": "ر", "\uFEAE": "ر", "\uFEAF": "ز", "\uFEB0": "ز", "\uFEB1": "س",
     "\uFEB2": "س", "\uFEB3": "س", "\uFEB4": "س", "\uFEB5": "ش", "\uFEB6": "ش",
     "\uFEB7": "ش", "\uFEB8": "ش", "\uFEB9": "ص", "\uFEBA": "ص", "\uFEBB": "ص",
-    "\uFEBC": "ص", "\uFEBD": "ض", "\uFEBE": "ض", "\uFEBF": "ض", "\uFEC0": "ض",
-    "\uFEC1": "ط", "\uFEC2": "ط", "\uFEC3": "ط", "\uFEC4": "ط", "\uFEC5": "ظ",
-    "\uFEC6": "ظ", "\uFEC7": "ظ", "\uFEC8": "ظ", "\uFEC9": "ع", "\uFECA": "ع",
-    "\uFECB": "ع", "\uFECC": "ع", "\uFECD": "غ", "\uFECE": "غ", "\uFECF": "غ",
-    "\uFED0": "غ", "\uFED1": "ف", "\uFED2": "ف", "\uFED3": "ف", "\uFED4": "ف",
-    "\uFED5": "ق", "\uFED6": "ق", "\uFED7": "ق", "\uFED8": "ق", "\uFED9": "ك",
-    "\uFEDA": "ك", "\uFEDB": "ك", "\uFEDC": "ك", "\uFEDD": "ل", "\uFEDE": "ل",
-    "\uFEDF": "ل", "\uFEE0": "ل", "\uFEE1": "م", "\uFEE2": "م", "\uFEE3": "م",
-    "\uFEE4": "م", "\uFEE5": "ن", "\uFEE6": "ن", "\uFEE7": "ن", "\uFEE8": "ن",
-    "\uFEE9": "ه", "\uFEEA": "ه", "\uFEEB": "ه", "\uFEEC": "ه", "\uFEED": "و",
-    "\uFEEE": "و", "\uFEEF": "ى", "\uFEF0": "ى", "\uFEF1": "ي", "\uFEF2": "ي",
-    "\uFEF3": "ي", "\uFEF4": "ي", "\uFEFB": "لا", "\uFEFC": "لا", "\uFEF7": "لأ",
-    "\uFEF8": "لأ", "\uFEF9": "لإ", "\uFEFA": "لإ", "\uFEF5": "لآ", "\uFEF6": "لآ"
+    "\uFEBC": "ص", "\uFEC0": "ض", "\uFEBF": "ض", "\uFEC1": "ط", "\uFEC2": "ط",
+    "\uFEC3": "ط", "\uFEC4": "ط", "\uFEC5": "ظ", "\uFEC6": "ظ", "\uFEC7": "ظ",
+    "\uFEC8": "ظ", "\uFEC9": "ع", "\uFECA": "ع", "\uFECB": "ع", "\uFECC": "ع",
+    "\uFECD": "غ", "\uFECE": "غ", "\uFECF": "غ", "\uFED0": "غ", "\uFED1": "ف",
+    "\uFED2": "ف", "\uFED3": "ف", "\uFED4": "ف", "\uFED5": "ق", "\uFED6": "ق",
+    "\uFED7": "ق", "\uFED8": "ق", "\uFED9": "ك", "\uFEDA": "ك", "\uFEDB": "ك",
+    "\uFEDC": "ك", "\uFEDD": "ل", "\uFEDE": "ل", "\uFEDF": "ل", "\uFEE0": "ل",
+    "\uFEE1": "م", "\uFEE2": "م", "\uFEE3": "م", "\uFEE4": "م", "\uFEE5": "ن",
+    "\uFEE6": "ن", "\uFEE7": "ن", "\uFEE8": "ن", "\uFEE9": "ه", "\uFEEA": "ه",
+    "\uFEEB": "ه", "\uFEEC": "ه", "\uFEED": "و", "\uFEEE": "و", "\uFEEF": "ى",
+    "\uFEF0": "ى", "\uFEF1": "ي", "\uFEF2": "ي", "\uFEF3": "ي", "\uFEF4": "ي",
+    "\uFEFB": "لا", "\uFEFC": "لا", "\uFEF7": "لأ", "\uFEF8": "لأ", "\uFEF9": "لإ",
+    "\uFEFA": "لإ", "\uFEF5": "لآ", "\uFEF6": "لآ"
   };
 
   let state = {
@@ -1757,6 +1936,7 @@
             <h2>${escapeHtml(cfg.label)}</h2>
             <div class="head-actions no-print">
               <span id="badge_${k}" class="badge b-ok"></span>
+              <button type="button" class="mini-btn soft-btn" onclick="openInWordEditor('${k}')">📝 فتح في محرر Word</button>
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
             </div>
@@ -1919,7 +2099,7 @@
       syncAccessLockState();
       return;
     }
-    const allowedForStudent = ["library", "prep", "daily", "practical", "monthly", "help"];
+    const allowedForStudent = ["word", "library", "prep", "daily", "practical", "monthly", "help"];
     let target = PAGES.includes(pageName) ? pageName : "home";
     if (isStudentSession() && !allowedForStudent.includes(target)) {
       target = "daily";
@@ -1982,6 +2162,225 @@
   window.toggleDarkTheme = function () {
     document.body.classList.toggle("dark-mode");
     localStorage.setItem(STORAGE_KEYS.darkTheme, document.body.classList.contains("dark-mode") ? "1" : "0");
+  };
+
+  /* وظائف محرر المستندات (شبيه Word) الخاصة بالتنسيق والحفظ والطباعة والتصدير والجداول والصور */
+  window.execWordCmd = function (cmd, val = null) {
+    const canvas = document.getElementById("wordSheetCanvas");
+    if (!canvas) return;
+    canvas.focus();
+    document.execCommand(cmd, false, val);
+  };
+
+  window.insertTableIntoWordSheet = function () {
+    const canvas = document.getElementById("wordSheetCanvas");
+    if (!canvas) return;
+    const rows = Math.max(1, Math.min(20, parseInt(prompt("عدد الصفوف:", "3") || "3", 10) || 3));
+    const cols = Math.max(1, Math.min(10, parseInt(prompt("عدد الأعمدة:", "3") || "3", 10) || 3));
+
+    let html = `<table class="doc-insert-table"><thead><tr>`;
+    for (let c = 0; c < cols; c++) html += `<th>عمود ${c + 1}</th>`;
+    html += `</tr></thead><tbody>`;
+    for (let r = 0; r < rows; r++) {
+      html += `<tr>`;
+      for (let c = 0; c < cols; c++) html += `<td>...</td>`;
+      html += `</tr>`;
+    }
+    html += `</tbody></table><p><br/></p>`;
+
+    canvas.focus();
+    document.execCommand("insertHTML", false, html);
+    document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم إدراج جدول (${rows}×${cols}) داخل المستند</span>`;
+  };
+
+  window.triggerWordImagePicker = function () {
+    const inp = document.getElementById("wordImageFileInp");
+    if (inp) {
+      inp.value = "";
+      inp.click();
+    }
+  };
+
+  window.handleWordImageInsert = async function (ev) {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const rawUrl = await readFileAsDataUrl(file);
+    const compUrl = await createCompressedImageDataUrl(rawUrl, 900, 0.72);
+    const canvas = document.getElementById("wordSheetCanvas");
+    if (!canvas || !compUrl) return;
+    canvas.focus();
+    document.execCommand("insertHTML", false, `<p><img src="${escapeAttr(compUrl)}" alt="${escapeAttr(file.name)}" /></p><p><br/></p>`);
+    document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم إدراج الصورة (${escapeHtml(file.name)}) داخل المستند</span>`;
+  };
+
+  window.newWordDocument = function () {
+    const titleInp = document.getElementById("wordDocTitle");
+    const canvas = document.getElementById("wordSheetCanvas");
+    if (titleInp) titleInp.value = "مستند جديد";
+    if (canvas) {
+      canvas.innerHTML = `<h2 style="text-align:center; margin-top:0;">بسم الله الرحمن الرحيم</h2><p></p>`;
+      canvas.focus();
+    }
+    document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم فتح ورقة مستند جديدة</span>`;
+  };
+
+  window.saveWordDocumentLocal = function () {
+    const title = document.getElementById("wordDocTitle")?.value.trim() || "مستند بدون عنوان";
+    const html = document.getElementById("wordSheetCanvas")?.innerHTML || "";
+    localStorage.setItem(STORAGE_KEYS.wordSavedDoc, JSON.stringify({ title, html, savedAt: new Date().toISOString() }));
+    document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم حفظ المستند (${escapeHtml(title)}) بنجاح</span>`;
+  };
+
+  window.loadWordDocumentLocal = function () {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.wordSavedDoc) || "null");
+      if (!raw) {
+        document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="bad">لا يوجد مستند محفوظ مسبقاً</span>`;
+        return;
+      }
+      document.getElementById("wordDocTitle").value = raw.title || "مستند محفوظ";
+      document.getElementById("wordSheetCanvas").innerHTML = raw.html || "";
+      document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم استرجاع المستند المحفوظ (${escapeHtml(raw.title)})</span>`;
+    } catch (_) {}
+  };
+
+  window.printWordSheetOnly = function () {
+    navigateTo("word");
+    setTimeout(() => { window.print(); }, 120);
+  };
+
+  window.exportWordSheetFile = function () {
+    const title = document.getElementById("wordDocTitle")?.value.trim() || "document";
+    const safeName = title.replace(/[^\w\u0600-\u06FF_-]+/g, "_") || "document";
+    const fmt = document.getElementById("wordExportFormatSel")?.value || "doc";
+    const canvas = document.getElementById("wordSheetCanvas");
+    const htmlContent = canvas?.innerHTML || "";
+    const textContent = (canvas?.innerText || "").trim();
+
+    if (fmt === "txt") {
+      triggerFileDownload(textContent, `${safeName}.txt`, "text/plain;charset=utf-8;");
+    } else if (fmt === "html") {
+      const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title><style>body{font-family:Cairo,Tahoma,sans-serif;line-height:1.85;padding:30px;max-width:820px;margin:auto;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #475569;padding:6px 8px;}img{max-width:100%;height:auto;}</style></head><body>${htmlContent}</body></html>`;
+      triggerFileDownload(fullHtml, `${safeName}.html`, "text/html;charset=utf-8;");
+    } else if (fmt === "json") {
+      const jsonStr = JSON.stringify({ title, exportedAt: new Date().toISOString(), text: textContent, html: htmlContent }, null, 2);
+      triggerFileDownload(jsonStr, `${safeName}.json`, "application/json;charset=utf-8;");
+    } else {
+      const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title></head><body style="font-family:Tahoma,Arial,sans-serif;line-height:1.85;direction:rtl;text-align:right;">${htmlContent}</body></html>`;
+      triggerFileDownload(wordHtml, `${safeName}.doc`, "application/msword;charset=utf-8;");
+    }
+    document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم تصدير المستند بصيغة (${escapeHtml(fmt.toUpperCase())})</span>`;
+  };
+
+  window.copyWordSheetText = async function () {
+    const txt = (document.getElementById("wordSheetCanvas")?.innerText || "").trim();
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      document.getElementById("wordEditorStatusMsg").innerHTML = `<span class="ok">✓ تم نسخ محتوى المستند</span>`;
+    } catch (_) {}
+  };
+
+  window.insertWordHeaderTemplate = function () {
+    const { grade, branch, subject } = getCurrentContext();
+    const canvas = document.getElementById("wordSheetCanvas");
+    if (!canvas) return;
+    const tpl = `
+      <div style="border:2px solid #0b2856; padding:12px; margin-bottom:14px; border-radius:6px;">
+        <h3 style="text-align:center; margin:0 0 6px;">بسم الله الرحمن الرحيم</h3>
+        <table class="doc-insert-table" style="margin:0;">
+          <tr>
+            <td><strong>المادة:</strong> ${escapeHtml(subject)}</td>
+            <td><strong>الصف:</strong> ${escapeHtml(grade)}</td>
+            <td><strong>الشعبة:</strong> ${escapeHtml(branch)}</td>
+            <td><strong>التاريخ:</strong> ${escapeHtml(getTodayKey())}</td>
+          </tr>
+        </table>
+      </div>
+    `;
+    canvas.innerHTML = tpl + canvas.innerHTML;
+  };
+
+  function buildQuestionsHtmlForWord(sourceKey) {
+    const blocks = [];
+    const collectFromMap = (map, label) => {
+      Object.entries(map || {}).forEach(([code, list]) => {
+        if (!Array.isArray(list) || !list.length) return;
+        const sName = list[0]?.studentName || code;
+        blocks.push(`<h3>${escapeHtml(label)} — الطالب: ${escapeHtml(sName)} (${escapeHtml(code)})</h3>`);
+        list.forEach((q, idx) => {
+          const opts = Array.isArray(q.options) && q.options.length
+            ? `<div style="margin-right:16px;">الخيارات: ${q.options.map((o) => escapeHtml(o)).join(" &nbsp;|&nbsp; ")}</div>`
+            : "";
+          const ans = q.correctAnswer ? `<div style="margin-right:16px; color:#065f46;"><strong>الإجابة النموذجية:</strong> ${escapeHtml(q.correctAnswer)}</div>` : "";
+          blocks.push(`<p style="margin:6px 0;"><strong>س${idx + 1}:</strong> ${escapeHtml(q.question)}${opts}${ans}</p>`);
+        });
+        blocks.push(`<hr/>`);
+      });
+    };
+
+    if (sourceKey === "prep") {
+      collectFromMap(state.prepPerStudent, "أسئلة التحضير اليومي");
+    } else if (EXAM_KINDS[sourceKey]) {
+      collectFromMap(state.perStudentExams[sourceKey], EXAM_KINDS[sourceKey].label);
+    } else {
+      ["daily", "practical", "monthly"].forEach((k) => collectFromMap(state.perStudentExams[k], EXAM_KINDS[k].label));
+      if (!blocks.length) collectFromMap(state.prepPerStudent, "أسئلة التحضير اليومي");
+    }
+    return blocks.join("");
+  }
+
+  window.importIntoWordEditor = function (mode) {
+    const canvas = document.getElementById("wordSheetCanvas");
+    const msg = document.getElementById("wordEditorStatusMsg");
+    if (!canvas) return;
+
+    if (mode === "results") {
+      const subs = state.submissions || [];
+      if (!subs.length) {
+        msg.innerHTML = `<span class="bad">لا توجد نتائج مسجلة للإدراج حالياً</span>`;
+        return;
+      }
+      const rowsHtml = subs.map((s, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(s.studentName || "")}</td>
+          <td>${escapeHtml(s.grade || "")} / ${escapeHtml(s.branch || "")}</td>
+          <td>${escapeHtml(s.subject || "")}</td>
+          <td>${escapeHtml(String(s.score ?? 0))} / ${escapeHtml(String(s.maxScore ?? 0))}</td>
+        </tr>
+      `).join("");
+      canvas.innerHTML += `
+        <h3>تقرير درجات ونتائج الطلاب</h3>
+        <table class="doc-insert-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اسم الطالب</th>
+              <th>الصف والشعبة</th>
+              <th>المادة</th>
+              <th>الدرجة</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+      msg.innerHTML = `<span class="ok">✓ تم إدراج جدول النتائج داخل المستند</span>`;
+      return;
+    }
+
+    const qHtml = buildQuestionsHtmlForWord(mode);
+    if (!qHtml) {
+      msg.innerHTML = `<span class="bad">لا توجد أسئلة مولّدة حالياً؛ قم بتوليد الأسئلة أولاً ثم أدرجها هنا</span>`;
+      return;
+    }
+    canvas.innerHTML += qHtml;
+    msg.innerHTML = `<span class="ok">✓ تم إدراج الأسئلة داخل المستند بنجاح</span>`;
+  };
+
+  window.openInWordEditor = function (sourceKey) {
+    navigateTo("word");
+    importIntoWordEditor(sourceKey);
   };
 
   window.unlockTeacher = function () {
@@ -2590,6 +2989,18 @@ ${lectureText.slice(0, 14000)}`;
     }
   }
 
+  function triggerFileDownload(content, filename, mimeType) {
+    const blob = new Blob(["\uFEFF" + content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   window.handleLibraryFiles = async function (ev) {
     const files = Array.from(ev.target.files || []);
     if (!files.length) return;
@@ -2728,11 +3139,7 @@ ${lectureText.slice(0, 14000)}`;
     if (!it) return;
     const safeName = (it.title || "material").replace(/[^\w\u0600-\u06FF_-]+/g, "_");
     const docHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(it.title)}</title><style>body{font-family:Cairo,Tahoma,sans-serif;padding:24px;line-height:1.7;white-space:pre-wrap;}img{max-width:100%;display:block;margin:12px auto;}</style></head><body><h2>${escapeHtml(it.title)}</h2><div>الأستاذ: ${escapeHtml(it.teacherName || "")} • ${escapeHtml(it.grade)} • ${escapeHtml(it.subject)} • ${escapeHtml(it.itemType || "")}</div><hr/>${buildLibraryItemHtml(it)}</body></html>`;
-    const blob = new Blob(["\uFEFF" + docHtml], { type: "text/html;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `${safeName}.html`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    triggerFileDownload(docHtml, `${safeName}.html`, "text/html;charset=utf-8;");
   };
 
   window.printLibraryItem = function (id) {
@@ -3772,11 +4179,7 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
 
   function downloadCsv(rows, filename) {
     const csv = rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    triggerFileDownload(csv, filename, "text/csv;charset=utf-8;");
   }
 
   function updateClock() {
@@ -3819,4 +4222,3 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
 </script>
 </body>
 </html>
-
