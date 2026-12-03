@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#06193b" />
-  <title>منصة التفوق الرقمية — المنظومة التعليمية المتكاملة</title>
+  <meta name="theme-color" content="#0b2854" />
+  <title>منصة التفوق الرقمية — نظام كلاسيكي مرن</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -13,32 +12,27 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <style>
     :root {
-      --bg-deep: #05142e;
-      --navy-900: #092354;
-      --blue-800: #0e3d8a;
-      --blue-700: #1556bd;
-      --blue-600: #1e73eb;
-      --cyan-400: #22d3ee;
-      --amber-500: #f59e0b;
-      --amber-300: #fcd34d;
-      --emerald-600: #059669;
-      --emerald-100: #d1fae5;
-      --rose-600: #e11d48;
-      --rose-100: #ffe4e6;
-      --indigo-600: #4f46e5;
-      --surface: rgba(255, 255, 255, 0.97);
-      --surface-soft: #f2f7ff;
-      --border: #c5dbf9;
-      --border-strong: #83b0ee;
-      --text-main: #091d42;
-      --text-sub: #234272;
-      --text-muted: #59759e;
-      --r-2xl: 24px;
-      --r-xl: 18px;
-      --r-lg: 14px;
-      --r-md: 10px;
-      --shadow-lg: 0 20px 45px -16px rgba(5, 20, 46, 0.45);
-      --shadow-sm: 0 10px 24px -12px rgba(9, 29, 66, 0.18);
+      --bg-classic: #eef3f9;
+      --surface: #ffffff;
+      --surface-alt: #f7f9fc;
+      --navy-900: #0c274e;
+      --blue-700: #16498f;
+      --blue-600: #1d5eb8;
+      --border: #c8d6e8;
+      --border-strong: #8ba6c7;
+      --text-main: #0f223d;
+      --text-sub: #2c466b;
+      --text-muted: #5d7494;
+      --emerald-600: #0d7a55;
+      --emerald-100: #dcfce7;
+      --rose-600: #b91c1c;
+      --rose-100: #fee2e2;
+      --amber-800: #92400e;
+      --amber-100: #fef3c7;
+      --r-lg: 12px;
+      --r-md: 8px;
+      --r-sm: 6px;
+      --shadow-card: 0 4px 14px rgba(12, 39, 78, 0.08);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -47,201 +41,221 @@
     body {
       font-family: "Cairo", Tahoma, Arial, sans-serif;
       margin: 0;
-      padding: 12px 10px 48px;
+      padding: 10px 10px 36px;
       min-height: 100dvh;
       color: var(--text-main);
-      line-height: 1.65;
-      background:
-        radial-gradient(circle at 10% 5%, rgba(34, 211, 238, 0.25), transparent 34%),
-        radial-gradient(circle at 90% 8%, rgba(79, 70, 229, 0.28), transparent 38%),
-        linear-gradient(165deg, #05142e 0%, #0d3678 36%, #3f82d8 70%, #e2eefc 100%);
+      line-height: 1.6;
+      background-color: var(--bg-classic);
+      background-image: linear-gradient(180deg, #dde6f2 0%, #eef3f9 220px, #f5f8fc 100%);
     }
 
     .app-container { max-width: 1320px; margin: 0 auto; }
 
+    /* شريط علوي كلاسيكي مرن */
     .topbar {
-      background: linear-gradient(130deg, #05142e 0%, #0b2f6e 55%, #1454b8 100%);
-      border: 1.5px solid rgba(147, 197, 253, 0.45);
-      border-radius: var(--r-2xl);
-      padding: 13px 18px;
+      background: linear-gradient(180deg, #123566 0%, #0b2345 100%);
+      border: 1px solid #2b548c;
+      border-radius: var(--r-lg);
+      padding: 10px 14px;
       color: #fff;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-card);
       position: sticky;
-      top: 8px;
+      top: 6px;
       z-index: 50;
-      backdrop-filter: blur(12px);
     }
 
     .topbar-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
+      display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 48px; height: 48px; border-radius: 15px;
-      background: linear-gradient(145deg, #fef08a, #f59e0b 65%, #b45309);
-      padding: 2.5px; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: var(--r-md);
+      background: #f8fafc; color: var(--navy-900);
+      border: 2px solid #eab308;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; flex-shrink: 0;
     }
-    .brand-icon-inner {
-      width: 100%; height: 100%; border-radius: 13px;
-      background: #061838; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      color: #fef08a; font-weight: 900; font-size: 11px; line-height: 1.05;
+    .brand-title { margin: 0; font-size: 16.5px; font-weight: 900; }
+    .brand-sub { margin: 0; font-size: 11.5px; color: #dbeafe; font-weight: 600; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .brand-title { margin: 0; font-size: 17.5px; font-weight: 900; }
-    .brand-sub { margin: 1px 0 0; font-size: 12px; font-weight: 700; color: #cffafe; }
+
+    .nav-action-btn {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border-radius: var(--r-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      color: var(--navy-900);
+      border: 1px solid #94a3b8;
+    }
+    .nav-action-btn.exit-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #f87171;
+    }
 
     .pill-chip {
-      background: rgba(5, 20, 46, 0.7);
-      border: 1px solid rgba(186, 230, 253, 0.4);
-      color: #fff; padding: 7px 13px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; padding: 5px 11px; border-radius: var(--r-sm);
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
     }
-    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
 
-    .fs-btn {
-      width: auto; padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      background: rgba(34, 211, 238, 0.2); border: 1px solid rgba(186, 230, 253, 0.5); color: #fff;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-
+    /* شريط البوابات الكلاسيكي */
     .role-nav {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0;
     }
     .role-btn {
-      margin: 0; padding: 13px 14px; border-radius: var(--r-xl);
-      font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #e7f0fc 100%);
-      color: var(--navy-900); border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+      margin: 0; padding: 10px 12px; border-radius: var(--r-md);
+      font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 7px;
+      background: #ffffff; color: var(--navy-900); border: 1.5px solid var(--border);
+      box-shadow: 0 2px 6px rgba(12, 39, 78, 0.05);
     }
     .role-btn.active {
-      background: linear-gradient(135deg, #1e73eb 0%, #0b3c8a 100%);
-      color: #fff; border-color: #93c5fd;
+      background: var(--blue-700);
+      color: #ffffff;
+      border-color: var(--navy-900);
     }
 
     .module-nav {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
     }
     .mod-btn {
-      margin: 0; padding: 12px; border-radius: var(--r-lg);
-      font-size: 14px; font-weight: 800;
+      margin: 0; padding: 9px 12px; border-radius: var(--r-md);
+      font-size: 13px; font-weight: 800;
       background: #ffffff; color: var(--text-sub); border: 1.5px solid var(--border);
     }
     .mod-btn.active {
-      background: linear-gradient(135deg, #0f3f8c, #1d70eb);
-      color: #fff; border-color: #93c5fd;
+      background: var(--navy-900);
+      color: #fff; border-color: var(--navy-900);
     }
 
     .card {
-      background: var(--surface); border: 1.5px solid rgba(255,255,255,0.9);
-      border-radius: var(--r-2xl); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-lg);
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--r-lg); padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow-card);
     }
     .sub-card {
-      background: #ffffff; border: 1.5px solid var(--border);
-      border-radius: var(--r-xl); padding: 15px; margin-top: 12px; box-shadow: var(--shadow-sm);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 13px; margin-top: 10px;
     }
     .card-header {
-      background: linear-gradient(135deg, #092861 0%, #124da8 60%, #1b6fe0 100%);
-      color: #fff; border-radius: var(--r-xl); padding: 12px 16px; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--navy-900);
+      color: #fff; border-radius: var(--r-md); padding: 9px 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .card-header h2 { margin: 0; font-size: 17px; font-weight: 900; }
+    .card-header h2 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .section-isolated-banner {
-      background: linear-gradient(135deg, #eef5ff 0%, #e0ecfe 100%);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--r-lg);
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      background: #eef4fc;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 8px 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       font-weight: 800;
+      font-size: 13px;
       color: var(--navy-900);
     }
 
     .levels-legend {
-      background: #f8fbff;
-      border: 1.5px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 10px 13px;
-      margin-bottom: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 8px 11px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
     .filter-bar {
-      background: var(--surface-soft); border: 1.5px solid var(--border);
-      border-radius: var(--r-xl); padding: 12px; margin-bottom: 12px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; align-items: end;
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 10px; margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; align-items: end;
     }
 
     .field-row {
-      background: var(--surface-soft); border: 1.5px solid var(--border);
-      border-radius: var(--r-lg); padding: 10px 13px; margin-bottom: 9px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 9px 12px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .field-label { font-size: 13.5px; font-weight: 800; color: var(--text-main); flex: 1 1 220px; }
-    .field-ctrl { flex: 1 1 280px; }
+    .field-label { font-size: 13px; font-weight: 800; color: var(--text-main); flex: 1 1 210px; }
+    .field-ctrl { flex: 1 1 270px; }
 
-    label { display: block; margin: 4px 0; font-size: 12.5px; font-weight: 800; color: var(--text-main); }
+    label { display: block; margin: 3px 0; font-size: 12px; font-weight: 800; color: var(--text-main); }
 
     input, textarea, select, button {
-      font-family: inherit; font-size: 14px; border-radius: var(--r-md);
-      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      font-family: inherit; font-size: 13.5px; border-radius: var(--r-sm);
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
     input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
-      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border);
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong);
       background: #fff; color: var(--text-main); font-weight: 700;
     }
     input:focus, textarea:focus, select:focus {
-      outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(30, 115, 235, 0.18);
+      outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 2px rgba(29, 94, 184, 0.16);
     }
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 100px; resize: vertical; }
 
     button {
-      width: 100%; padding: 10px 14px; border: 1px solid rgba(191,219,254,0.5);
+      width: 100%; padding: 9px 13px; border: 1px solid var(--navy-900);
       font-weight: 800; cursor: pointer; color: #fff;
-      background: linear-gradient(180deg, #2684ff 0%, #0f4fb5 100%);
+      background: var(--blue-700);
     }
-    button:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+    button:hover:not(:disabled) { background: var(--blue-600); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    button.cta-btn { padding: 13px 18px; font-size: 15px; font-weight: 900; border-radius: var(--r-xl); }
-    button.soft-btn { background: linear-gradient(180deg, #fff 0%, #e7f0fc 100%); color: var(--navy-900); border: 1.5px solid var(--border-strong); }
-    button.emerald-btn { background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%); color: #065f46; border: 1.5px solid #34d399; }
-    button.rose-btn { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%); color: #9f1239; border: 1.5px solid #fb7185; }
-    button.amber-btn { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); color: #92400e; border: 1.5px solid #f59e0b; }
-    button.mini-btn { width: auto; padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+    button.cta-btn { padding: 11px 16px; font-size: 14.5px; font-weight: 900; }
+    button.soft-btn { background: #ffffff; color: var(--navy-900); border: 1px solid var(--border-strong); }
+    button.soft-btn:hover:not(:disabled) { background: #eef4fc; }
+    button.emerald-btn { background: var(--emerald-600); color: #ffffff; border: 1px solid #065f46; }
+    button.rose-btn { background: var(--rose-600); color: #ffffff; border: 1px solid #7f1d1d; }
+    button.amber-btn { background: #b45309; color: #ffffff; border: 1px solid #78350f; }
+    button.mini-btn { width: auto; padding: 4px 9px; font-size: 12px; }
 
-    .btn-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 8px; }
-    .btn-row button { flex: 1 1 160px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-row button { flex: 1 1 155px; }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 10px;
     }
     .kpi {
-      background: #fff; border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: 10px 13px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-md); padding: 9px 12px;
     }
     .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
-    .kpi-num { font-size: 19px; font-weight: 900; color: var(--text-main); margin-top: 2px; }
+    .kpi-num { font-size: 18px; font-weight: 900; color: var(--text-main); margin-top: 2px; }
 
     .table-wrap {
-      overflow-x: auto; border-radius: var(--r-lg); border: 1.5px solid var(--border); background: #fff;
+      overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: #fff;
       -webkit-overflow-scrolling: touch;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1120px; }
-    th, td { padding: 7px 8px; border-bottom: 1px solid #e2ecfa; text-align: right; vertical-align: middle; }
-    th { background: linear-gradient(180deg, #0d3b85 0%, #072252 100%); color: #fff; font-weight: 800; white-space: nowrap; }
-    tr:nth-child(even) td { background: #f8fbff; }
-    tr:hover td { background: #ebf3ff; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1100px; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid #dbe4f0; text-align: right; vertical-align: middle; }
+    th { background: var(--navy-900); color: #fff; font-weight: 800; white-space: nowrap; }
+    tr:nth-child(even) td { background: #f8fafd; }
+    tr:hover td { background: #edf3fc; }
 
     .grade-cell-input {
       width: 62px !important; padding: 4px 5px !important; text-align: center; font-weight: 800 !important; font-size: 12.5px !important;
@@ -249,7 +263,7 @@
 
     .sub-eval-tag {
       display: block;
-      margin-top: 3px;
+      margin-top: 2px;
       font-size: 10.5px;
       font-weight: 800;
       color: var(--text-sub);
@@ -259,46 +273,46 @@
       width: auto !important; padding: 4px 7px !important; font-size: 12px !important;
     }
 
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .b-ok { background: var(--emerald-100); color: var(--emerald-600); border: 1px solid #6ee7b7; }
-    .b-bad { background: var(--rose-100); color: var(--rose-600); border: 1px solid #fda4af; }
-    .b-info { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
-    .b-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: var(--r-sm); font-size: 11px; font-weight: 800; }
+    .b-ok { background: var(--emerald-100); color: var(--emerald-600); border: 1px solid #86efac; }
+    .b-bad { background: var(--rose-100); color: var(--rose-600); border: 1px solid #fca5a5; }
+    .b-info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .b-warn { background: var(--amber-100); color: var(--amber-800); border: 1px solid #fcd34d; }
     .b-lvl { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
 
     .notice {
-      background: linear-gradient(180deg, #e8f2fe 0%, #dbeafe 100%);
-      border: 1.5px solid #93c5fd; border-radius: var(--r-lg);
-      padding: 10px 13px; margin: 9px 0; font-size: 13px; font-weight: 800; color: var(--text-sub);
+      background: #e8f1fc;
+      border: 1px solid #93c5fd; border-radius: var(--r-md);
+      padding: 9px 12px; margin: 8px 0; font-size: 12.5px; font-weight: 800; color: var(--text-sub);
     }
 
     .q-item {
-      background: #fff; border: 1.5px solid var(--border); border-radius: var(--r-lg);
-      padding: 13px; margin-bottom: 10px;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 12px; margin-bottom: 9px;
     }
     .opt-label {
-      display: flex; align-items: center; gap: 9px; margin-top: 7px; padding: 8px 11px;
-      border-radius: var(--r-md); background: #f3f8ff; border: 1px solid #cde0fa; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 7px 10px;
+      border-radius: var(--r-sm); background: #f4f7fb; border: 1px solid #cbd5e1; font-weight: 700; cursor: pointer;
     }
     .opt-label input[type="radio"] { width: auto; margin: 0; }
 
     .lock-box {
       max-width: 440px; margin: 16px auto; background: #fff; border: 1.5px solid var(--border-strong);
-      border-radius: var(--r-xl); padding: 20px; text-align: center; box-shadow: var(--shadow-sm);
+      border-radius: var(--r-lg); padding: 18px; text-align: center; box-shadow: var(--shadow-card);
     }
 
     .timer-bar {
-      position: sticky; top: 76px; z-index: 35;
-      background: linear-gradient(135deg, #092354, #1556bd);
-      color: #fff; padding: 10px 16px; border-radius: var(--r-lg);
-      display: flex; justify-content: space-between; align-items: center; font-weight: 900; margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+      position: sticky; top: 64px; z-index: 35;
+      background: var(--navy-900);
+      color: #fff; padding: 9px 14px; border-radius: var(--r-md);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-weight: 800; margin-bottom: 10px;
     }
 
     .student-report-card {
-      border: 2px solid var(--navy-900);
-      border-radius: var(--r-xl);
-      padding: 16px;
+      border: 1.5px solid var(--navy-900);
+      border-radius: var(--r-md);
+      padding: 14px;
       background: #ffffff;
     }
 
@@ -308,9 +322,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .ok { color: var(--emerald-600); font-weight: 800; }
@@ -318,14 +332,12 @@
     .muted { font-size: 12px; color: var(--text-muted); font-weight: 700; }
 
     .footer {
-      margin-top: 18px; text-align: center; padding: 13px;
-      border-radius: var(--r-xl); background: linear-gradient(135deg, #05142e, #0b2f6e);
-      color: #fff; font-size: 13px; font-weight: 800;
+      margin-top: 14px; text-align: center; padding: 10px;
+      border-radius: var(--r-md); background: var(--navy-900);
+      color: #fff; font-size: 12px; font-weight: 700;
     }
 
     @media (max-width: 780px) {
-      .topbar-row { grid-template-columns: 1fr auto; }
-      .pill-chip { grid-column: 1 / -1; justify-content: center; }
       .role-nav, .module-nav { grid-template-columns: 1fr; }
     }
 
@@ -342,42 +354,43 @@
 </head>
 <body>
 <div class="app-container">
-  <header class="topbar">
+  <header class="topbar no-print">
     <div class="topbar-row">
       <div class="brand">
-        <div class="brand-icon">
-          <div class="brand-icon-inner">
-            <span>🎓</span>
-            <span>التفوق</span>
-          </div>
-        </div>
+        <div class="brand-icon">🎓</div>
         <div>
           <h1 class="brand-title">منصة التفوق الرقمية</h1>
-          <p class="brand-sub">المنظومة التعليمية الموحدة • تقييمات كل مادة معززة بالمستويات • الصفوف (الأول — السادس) • الشعب (أ، ب، ج)</p>
+          <p class="brand-sub">نظام كلاسيكي مرن • تقييمات كل مادة ومستوياتها • الصفوف (الأول — السادس) • الشعب (أ، ب، ج)</p>
         </div>
       </div>
 
-      <button type="button" class="fs-btn" onclick="toggleFullscreen()">
-        <span id="fsIcon">⛶</span>
-        <span id="fsText">ملء الشاشة</span>
-      </button>
-
-      <div class="pill-chip">
-        <span class="dot-green"></span>
-        <span id="headerClock">جاري التحديث...</span>
+      <div class="topbar-actions">
+        <button type="button" class="nav-action-btn" onclick="goBackClassic()">
+          <span>↩️</span><span>رجوع</span>
+        </button>
+        <button type="button" class="nav-action-btn exit-btn" onclick="exitAppClassic()">
+          <span>↪️</span><span>خروج</span>
+        </button>
+        <button type="button" class="nav-action-btn" onclick="toggleFullscreen()">
+          <span id="fsIcon">⛶</span><span id="fsText">ملء الشاشة</span>
+        </button>
+        <div class="pill-chip">
+          <span class="dot-green"></span>
+          <span id="headerClock">جاري التحديث...</span>
+        </div>
       </div>
     </div>
   </header>
 
   <nav class="role-nav no-print">
     <button id="roleTeacherBtn" class="role-btn active" onclick="switchRole('teacher')">
-      <span>👨‍🏫</span><span>بوابة المعلم (الأنظمة الثلاثة)</span>
+      <span>👨‍🏫</span><span>بوابة المعلم</span>
     </button>
     <button id="roleStudentBtn" class="role-btn" onclick="switchRole('student')">
-      <span>🧑‍🎓</span><span>بوابة الطالب الموحدة</span>
+      <span>🧑‍🎓</span><span>بوابة الطالب</span>
     </button>
     <button id="roleAdminBtn" class="role-btn" onclick="switchRole('admin')">
-      <span>🏛️</span><span>لوحة تحكم المدير المركزي</span>
+      <span>🏛️</span><span>لوحة المدير المركزي</span>
     </button>
   </nav>
 
@@ -389,27 +402,33 @@
       <h3 style="margin-top:0;">🔒 دخول بوابة المعلم</h3>
       <p class="muted">أدخل رمز المعلم للوصول إلى الأنظمة التعليمية الثلاثة.</p>
       <input type="password" id="teacherCodeInput" placeholder="رمز المعلم (الافتراضي: A)" onkeydown="if(event.key==='Enter') unlockRole('teacher')" />
-      <button type="button" class="cta-btn" style="margin-top:10px;" onclick="unlockRole('teacher')">دخول المعلم</button>
+      <div class="btn-row">
+        <button type="button" class="cta-btn" onclick="unlockRole('teacher')">دخول المعلم</button>
+        <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+      </div>
       <div id="teacherLockErr" class="bad" style="margin-top:6px;"></div>
     </div>
 
     <div id="teacherWorkspace" style="display:none;">
       <div class="module-nav no-print">
         <button id="modGradesBtn" class="mod-btn active" onclick="switchTeacherModule('grades')">
-          📊 1. نظام إدارة الدرجات والتقييمات
+          📊 1. إدارة الدرجات والتقييمات
         </button>
         <button id="modPracticalBtn" class="mod-btn" onclick="switchTeacherModule('practical')">
-          🤖 2. الامتحان العملي بالذكاء الاصطناعي
+          🤖 2. الامتحان العملي (AI)
         </button>
         <button id="modDailyBtn" class="mod-btn" onclick="switchTeacherModule('daily')">
-          📝 3. امتحانات التحضير اليومي
+          📝 3. التحضير اليومي
         </button>
       </div>
 
-      <div class="card no-print" style="padding:13px 16px;">
+      <div class="card no-print" style="padding:12px 14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <strong style="font-size:14px;">🎯 السياق الدراسي المستقل (كل صف وشعبة ومادة مستقلة تماماً في التقييمات والمستويات):</strong>
-          <button type="button" class="mini-btn soft-btn" onclick="lockRole('teacher')">🔒 قفل البوابة</button>
+          <strong style="font-size:13.5px;">🎯 السياق الدراسي المستقل (كل صف وشعبة ومادة مستقلة تماماً):</strong>
+          <div class="header-controls">
+            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج من المعلم</button>
+          </div>
         </div>
         <div class="filter-bar" style="margin-bottom:0;">
           <div>
@@ -446,7 +465,11 @@
       <section id="moduleGrades" class="card">
         <div class="card-header">
           <h2>📊 النظام الأول: استخراج وعرض وطباعة تقييمات المادة ومستوياتها</h2>
-          <span id="gradesContextBadge" class="badge b-info">الصف الرابع — شعبة أ</span>
+          <div class="header-controls no-print">
+            <span id="gradesContextBadge" class="badge b-info">الصف الرابع — شعبة أ</span>
+            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج</button>
+          </div>
         </div>
 
         <div class="section-isolated-banner">
@@ -466,7 +489,7 @@
 
         <div class="kpi-grid" id="gradesKpiStrip"></div>
 
-        <div class="btn-row no-print" style="margin-bottom:12px;">
+        <div class="btn-row no-print" style="margin-bottom:10px;">
           <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾 حفظ درجات وتقييمات المادة</button>
           <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤 استخراج ملخص التقييمات والمستويات</button>
           <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 تصدير التقييمات والمستويات (.csv)</button>
@@ -500,12 +523,16 @@
       <!-- الوحدة الثانية: الامتحان العملي بالذكاء الاصطناعي -->
       <section id="modulePractical" class="card" style="display:none;">
         <div class="card-header">
-          <h2>🤖 النظام الثاني: الامتحان العملي بالذكاء الاصطناعي (مخصص للشعبة المحددة)</h2>
-          <span id="pracContextBadge" class="badge b-warn">الصف الرابع — شعبة أ</span>
+          <h2>🤖 النظام الثاني: الامتحان العملي بالذكاء الاصطناعي</h2>
+          <div class="header-controls">
+            <span id="pracContextBadge" class="badge b-warn">الصف الرابع — شعبة أ</span>
+            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج</button>
+          </div>
         </div>
 
         <div class="field-row">
-          <div class="field-label">🔑 مفتاح Gemini API (لتحليل المحاضرة وصياغة الأسئلة)</div>
+          <div class="field-label">🔑 مفتاح Gemini API</div>
           <div class="field-ctrl">
             <input type="password" id="geminiApiKey" placeholder="أدخل مفتاح Gemini API (AIza...)" onchange="saveGeminiKey()" />
           </div>
@@ -522,7 +549,7 @@
         <div class="field-row">
           <div class="field-label">⚙️ عدد الأسئلة ونوعها ومستوى الصعوبة والمدة (بالدقائق)</div>
           <div class="field-ctrl" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
-            <input type="number" id="pracCount" value="5" min="1" max="25" title="عدد الأسئلة" />
+            <input type="number" id="pracCount" value="5" min="1" max="25" />
             <select id="pracType">
               <option value="mixed">مختلط (اختيارات + صح/خطأ + مقالي)</option>
               <option value="mcq">اختيارات من متعدد</option>
@@ -534,7 +561,7 @@
               <option value="سهل">صعوبة: سهل</option>
               <option value="متقدم">صعوبة: متقدم</option>
             </select>
-            <input type="number" id="pracDuration" value="15" min="2" max="120" title="المدة بالدقائق" />
+            <input type="number" id="pracDuration" value="15" min="2" max="120" />
           </div>
         </div>
 
@@ -545,13 +572,14 @@
           </div>
         </div>
 
-        <label>محتوى المحاضرة المستخرج (يمكنك تعديله قبل التحليل)</label>
+        <label>محتوى المحاضرة المستخرج</label>
         <textarea id="pracLectureText" placeholder="ارفع ملف المحاضرة بصيغة PDF أو Word أو الصق النص العلمي هنا..."></textarea>
 
         <div class="btn-row">
           <button type="button" class="cta-btn" id="analyzeLectureBtn" onclick="analyzeLectureWithAI()">
             ✨ 1. تحليل المحاضرة وتوليد الأسئلة للمراجعة
           </button>
+          <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
         </div>
         <div id="pracStatusMsg"></div>
 
@@ -577,8 +605,12 @@
       <!-- الوحدة الثالثة: امتحانات التحضير اليومي -->
       <section id="moduleDaily" class="card" style="display:none;">
         <div class="card-header">
-          <h2>📝 النظام الثالث: امتحانات التحضير اليومي (مستقل لكل صف وشعبة)</h2>
-          <span id="dailyContextBadge" class="badge b-ok">الصف الرابع — شعبة أ</span>
+          <h2>📝 النظام الثالث: امتحانات التحضير اليومي</h2>
+          <div class="header-controls">
+            <span id="dailyContextBadge" class="badge b-ok">الصف الرابع — شعبة أ</span>
+            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج</button>
+          </div>
         </div>
 
         <div class="field-row">
@@ -592,8 +624,8 @@
         <div class="field-row">
           <div class="field-label">⏱️ المدة (دقائق) والدرجة الكلية ونوع الأسئلة</div>
           <div class="field-ctrl" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
-            <input type="number" id="dailyDuration" value="10" min="1" max="60" title="المدة بالدقائق" />
-            <input type="number" id="dailyMaxScore" value="20" min="1" max="100" title="الدرجة الكلية" />
+            <input type="number" id="dailyDuration" value="10" min="1" max="60" />
+            <input type="number" id="dailyMaxScore" value="20" min="1" max="100" />
             <select id="dailyType">
               <option value="mcq">اختيارات من متعدد</option>
               <option value="tf">صح أو خطأ</option>
@@ -610,6 +642,7 @@
           <div id="dailyQuestionsBuilder"></div>
           <div class="btn-row">
             <button type="button" class="cta-btn" onclick="publishDailyExam()">🚀 نشر امتحان التحضير اليومي لهذه الشعبة فقط</button>
+            <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
           </div>
           <div id="dailyStatusMsg"></div>
         </div>
@@ -653,8 +686,12 @@
   <div id="viewStudent" style="display:none;">
     <section class="card">
       <div class="card-header no-print">
-        <h2>🧑‍🎓 بوابة الطالب الموحدة — منصة التفوق الرقمية</h2>
-        <span class="badge b-info">تسجيل موحد • امتحانات الشعبة • بطاقة التقييمات والمستويات</span>
+        <h2>🧑‍🎓 بوابة الطالب الموحدة</h2>
+        <div class="header-controls">
+          <span class="badge b-info">امتحانات الشعبة • بطاقة التقييمات والمستويات</span>
+          <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+          <button type="button" class="mini-btn rose-btn" onclick="exitStudentSession()">↪️ خروج</button>
+        </div>
       </div>
 
       <div class="sub-card no-print" style="margin-top:0;">
@@ -691,6 +728,7 @@
         <div class="btn-row">
           <button type="button" class="emerald-btn" onclick="registerUnifiedStudent()">💾 حفظ وتأكيد بيانات الطالب</button>
           <button type="button" class="soft-btn" onclick="loadAvailableExamsForStudent()">🔄 تحديث الامتحانات المتاحة لشعبتي</button>
+          <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
         </div>
         <div id="stuProfileMsg"></div>
       </div>
@@ -713,7 +751,10 @@
       <div class="sub-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h3 style="margin:0;">3️⃣ بطاقة تقييماتي ومستوياتي الفردية في المواد الدراسية</h3>
-          <button type="button" class="mini-btn soft-btn no-print" onclick="window.print()">🖨️ طباعة بطاقة التقييمات</button>
+          <div class="header-controls no-print">
+            <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️ طباعة بطاقة التقييمات</button>
+            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+          </div>
         </div>
         <div id="stuMyGradesArea"></div>
       </div>
@@ -728,21 +769,27 @@
       <h3 style="margin-top:0;">🏛️ دخول لوحة تحكم المدير المركزي</h3>
       <p class="muted">أدخل رمز الإدارة المركزي للتحكم الكامل بالطلاب والمواد والنقل والترقية والتقارير.</p>
       <input type="password" id="adminCodeInput" placeholder="رمز المدير (الافتراضي: ADMIN)" onkeydown="if(event.key==='Enter') unlockRole('admin')" />
-      <button type="button" class="cta-btn" style="margin-top:10px;" onclick="unlockRole('admin')">فتح لوحة المدير</button>
+      <div class="btn-row">
+        <button type="button" class="cta-btn" onclick="unlockRole('admin')">فتح لوحة المدير</button>
+        <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+      </div>
       <div id="adminLockErr" class="bad" style="margin-top:6px;"></div>
     </div>
 
     <div id="adminWorkspace" style="display:none;">
       <section class="card">
         <div class="card-header">
-          <h2>🏛️ لوحة التحكم المركزية للإدارة — منصة التفوق الرقمية</h2>
-          <button type="button" class="mini-btn soft-btn" onclick="lockRole('admin')">🔒 قفل الإدارة</button>
+          <h2>🏛️ لوحة التحكم المركزية للإدارة</h2>
+          <div class="header-controls">
+            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
+            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('admin')">↪️ خروج من الإدارة</button>
+          </div>
         </div>
 
         <div class="kpi-grid" id="adminKpiGrid"></div>
 
         <div class="sub-card">
-          <h3 style="margin-top:0;">📚 إدارة المواد الدراسية (تُضاف وتُحدّث تلقائياً في جميع الأنظمة)</h3>
+          <h3 style="margin-top:0;">📚 إدارة المواد الدراسية</h3>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
             <input type="text" id="newSubjectName" placeholder="اسم المادة الجديدة (مثال: الفيزياء، الذكاء الاصطناعي، الأحياء...)" style="flex:2; min-width:220px;" />
             <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:150px;">+ إضافة مادة دراسية</button>
@@ -785,7 +832,6 @@
           <h3 style="margin-top:0;">📥 استيراد قائمة أسماء الطلاب دفعة واحدة (CSV / Excel)</h3>
           <p class="muted">
             الصيغة المدعومة لكل سطر: <code>الرمز الخاص, الاسم الثلاثي, الصف, الشعبة</code> — مثال: <code>ST-401, علي محمد حسن, الرابع, أ</code>
-            (إذا لم يذكر الصف أو الشعبة في السطر يُستخدم الصف والشعبة الافتراضيان المختاران أدناه).
           </p>
           <div class="filter-bar">
             <div>
@@ -819,6 +865,7 @@
           <textarea id="bulkStudentsPasteArea" placeholder="أو الصق قائمة الطلاب هنا سطراً تلو الآخر:&#10;ST-401, أحمد محمود علي, الرابع, أ&#10;ST-402, مصطفى كريم جاسم, الرابع, ب&#10;ST-501, يوسف سالم حسين, الخامس, ج"></textarea>
           <div class="btn-row">
             <button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡ استيراد وحفظ جميع الطلاب في شعبهم</button>
+            <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
           </div>
           <div id="bulkImportStatusMsg"></div>
         </div>
@@ -900,7 +947,7 @@
   </div>
 
   <footer class="footer no-print">
-    منصة التفوق الرقمية — المنظومة التعليمية المتكاملة • تقييمات كل مادة ومستوياتها • الصفوف (الأول — السادس) • الشعب (أ، ب، ج)
+    منصة التفوق الرقمية — نظام كلاسيكي مرن • تقييمات كل مادة ومستوياتها • الصفوف (الأول — السادس) • الشعب (أ، ب، ج)
   </footer>
 </div>
 
@@ -936,6 +983,9 @@
   const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
 
   let state = {
+    currentRole: "teacher",
+    currentTeacherModule: "grades",
+    navHistory: [{ role: "teacher", mod: "grades" }],
     students: [],
     subjects: [...DEFAULT_SUBJECTS],
     grades: {},
@@ -946,6 +996,94 @@
     activeStudentExam: null,
     examTimerInterval: null
   };
+
+  function recordNavState(role, mod = state.currentTeacherModule) {
+    const last = state.navHistory[state.navHistory.length - 1];
+    if (!last || last.role !== role || last.mod !== mod) {
+      state.navHistory.push({ role, mod });
+      if (state.navHistory.length > 40) state.navHistory.shift();
+    }
+  }
+
+  window.goBackClassic = function () {
+    // إذا كان هناك امتحان نشط للطالب، نعود من الامتحان أولاً
+    if (state.activeStudentExam) {
+      cancelActiveStudentExam();
+      return;
+    }
+
+    if (state.navHistory.length > 1) {
+      state.navHistory.pop();
+      const prev = state.navHistory[state.navHistory.length - 1];
+      applyRoleAndModule(prev.role, prev.mod);
+    } else {
+      applyRoleAndModule("teacher", "grades");
+    }
+  };
+
+  window.exitRoleSession = function (role) {
+    if (role === "teacher") {
+      sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
+      syncAuthUI();
+    } else if (role === "admin") {
+      sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
+      syncAuthUI();
+    }
+    applyRoleAndModule("teacher", "grades");
+  };
+
+  window.exitStudentSession = function () {
+    cancelActiveStudentExam();
+    applyRoleAndModule("teacher", "grades");
+  };
+
+  window.exitAppClassic = function () {
+    cancelActiveStudentExam();
+    sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
+    sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
+    syncAuthUI();
+    applyRoleAndModule("teacher", "grades");
+    try { window.close(); } catch (_) {}
+  };
+
+  function cancelActiveStudentExam() {
+    if (state.examTimerInterval) {
+      clearInterval(state.examTimerInterval);
+      state.examTimerInterval = null;
+    }
+    state.activeStudentExam = null;
+    const box = document.getElementById("stuActiveExamContainer");
+    if (box) {
+      box.style.display = "none";
+      box.innerHTML = "";
+    }
+  }
+
+  function applyRoleAndModule(role, mod = "grades") {
+    state.currentRole = role;
+    state.currentTeacherModule = mod;
+
+    document.getElementById("viewTeacher").style.display = role === "teacher" ? "block" : "none";
+    document.getElementById("viewStudent").style.display = role === "student" ? "block" : "none";
+    document.getElementById("viewAdmin").style.display = role === "admin" ? "block" : "none";
+
+    document.getElementById("roleTeacherBtn").classList.toggle("active", role === "teacher");
+    document.getElementById("roleStudentBtn").classList.toggle("active", role === "student");
+    document.getElementById("roleAdminBtn").classList.toggle("active", role === "admin");
+
+    document.getElementById("moduleGrades").style.display = mod === "grades" ? "block" : "none";
+    document.getElementById("modulePractical").style.display = mod === "practical" ? "block" : "none";
+    document.getElementById("moduleDaily").style.display = mod === "daily" ? "block" : "none";
+
+    document.getElementById("modGradesBtn").classList.toggle("active", mod === "grades");
+    document.getElementById("modPracticalBtn").classList.toggle("active", mod === "practical");
+    document.getElementById("modDailyBtn").classList.toggle("active", mod === "daily");
+
+    if (role === "student") {
+      loadAvailableExamsForStudent();
+      renderStudentGradesView();
+    }
+  }
 
   function getTodayKey() {
     const d = new Date();
@@ -992,7 +1130,6 @@
     return fallback;
   }
 
-  // تقييم ومستوى لأي درجة ضمن حد أقصى معين (مثل 20 لليومي، 20 للشهري، 30 لنصف السنة، 30 للنهائي، 100 للمجموع)
   function evaluateComponent(score, maxVal) {
     const safeMax = maxVal > 0 ? maxVal : 100;
     const pct = Math.max(0, Math.min(100, (Number(score || 0) / safeMax) * 100));
@@ -1030,18 +1167,13 @@
   }
 
   window.switchRole = function (role) {
-    document.getElementById("viewTeacher").style.display = role === "teacher" ? "block" : "none";
-    document.getElementById("viewStudent").style.display = role === "student" ? "block" : "none";
-    document.getElementById("viewAdmin").style.display = role === "admin" ? "block" : "none";
+    recordNavState(role, state.currentTeacherModule);
+    applyRoleAndModule(role, state.currentTeacherModule);
+  };
 
-    document.getElementById("roleTeacherBtn").classList.toggle("active", role === "teacher");
-    document.getElementById("roleStudentBtn").classList.toggle("active", role === "student");
-    document.getElementById("roleAdminBtn").classList.toggle("active", role === "admin");
-
-    if (role === "student") {
-      loadAvailableExamsForStudent();
-      renderStudentGradesView();
-    }
+  window.switchTeacherModule = function (mod) {
+    recordNavState("teacher", mod);
+    applyRoleAndModule("teacher", mod);
   };
 
   window.unlockRole = function (role) {
@@ -1066,12 +1198,6 @@
     }
   };
 
-  window.lockRole = function (role) {
-    if (role === "teacher") sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
-    if (role === "admin") sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
-    syncAuthUI();
-  };
-
   function syncAuthUI() {
     const tAuth = sessionStorage.getItem(STORAGE_KEYS.teacherAuth) === "1";
     const aAuth = sessionStorage.getItem(STORAGE_KEYS.adminAuth) === "1";
@@ -1080,16 +1206,6 @@
     document.getElementById("adminLockBox").style.display = aAuth ? "none" : "block";
     document.getElementById("adminWorkspace").style.display = aAuth ? "block" : "none";
   }
-
-  window.switchTeacherModule = function (mod) {
-    document.getElementById("moduleGrades").style.display = mod === "grades" ? "block" : "none";
-    document.getElementById("modulePractical").style.display = mod === "practical" ? "block" : "none";
-    document.getElementById("moduleDaily").style.display = mod === "daily" ? "block" : "none";
-
-    document.getElementById("modGradesBtn").classList.toggle("active", mod === "grades");
-    document.getElementById("modPracticalBtn").classList.toggle("active", mod === "practical");
-    document.getElementById("modDailyBtn").classList.toggle("active", mod === "daily");
-  };
 
   function startUnifiedListeners() {
     onSnapshot(collection(db, "subjects_master"), (snap) => {
@@ -1305,7 +1421,6 @@
     tr.querySelector(".cell-level").innerHTML = `<span class="badge b-lvl">${evTot.levelTitle}</span>`;
   };
 
-  // استخراج ملخص تقييمات اليومي والشهري ونصف السنة والنهائي والمستويات للمادة والشعبة المحددة
   window.extractSubjectAssessmentsSummary = function () {
     const { grade, branch, subject } = getCurrentContext();
     const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
@@ -1410,9 +1525,9 @@
           updatedAt: new Date().toISOString()
         }, { merge: true });
       }
-      msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✓ تم حفظ درجات وتقييمات (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)} • ${escapeHtml(subject)}) بنجاح.</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم حفظ درجات وتقييمات (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)} • ${escapeHtml(subject)}) بنجاح.</span></div>`;
     } catch (err) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">خطأ في الحفظ: ${escapeHtml(err.message)}</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">خطأ في الحفظ: ${escapeHtml(err.message)}</span></div>`;
     }
   };
 
@@ -1497,9 +1612,9 @@
       }
 
       document.getElementById("pracLectureText").value = extracted.trim();
-      msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✓ تم استخراج محتوى المحاضرة بنجاح (${extracted.trim().length} حرف).</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم استخراج محتوى المحاضرة بنجاح (${extracted.trim().length} حرف).</span></div>`;
     } catch (err) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">تعذر قراءة الملف: ${escapeHtml(err.message)}</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر قراءة الملف: ${escapeHtml(err.message)}</span></div>`;
     }
   };
 
@@ -1542,7 +1657,7 @@
     const msgEl = document.getElementById("pracStatusMsg");
 
     if (!lecture) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">يرجى رفع ملف المحاضرة أو لصق نصها أولاً.</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى رفع ملف المحاضرة أو لصق نصها أولاً.</span></div>`;
       return;
     }
 
@@ -1569,7 +1684,7 @@ ${lecture.slice(0, 14000)}
 
     const res = await requestGeminiJson(prompt);
     if (res.error || !Array.isArray(res.data)) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">فشل التحليل: ${escapeHtml(res.error || "صيغة غير صالحة")}</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">فشل التحليل: ${escapeHtml(res.error || "صيغة غير صالحة")}</span></div>`;
       return;
     }
 
@@ -1584,7 +1699,7 @@ ${lecture.slice(0, 14000)}
 
     renderPracticalReviewList();
     document.getElementById("pracReviewBox").style.display = "block";
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✓ تم توليد الأسئلة! راجعها وعدّلها أدناه ثم اضغط "اعتماد ونشر".</span></div>`;
+    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم توليد الأسئلة! راجعها وعدّلها أدناه ثم اضغط "اعتماد ونشر".</span></div>`;
   };
 
   function renderPracticalReviewList() {
@@ -1647,7 +1762,7 @@ ${lecture.slice(0, 14000)}
     const msgEl = document.getElementById("pracStatusMsg");
 
     if (!state.draftPracticalQuestions.length) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">لا توجد أسئلة لاعتمادها.</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">لا توجد أسئلة لاعتمادها.</span></div>`;
       return;
     }
 
@@ -1670,7 +1785,7 @@ ${lecture.slice(0, 14000)}
     });
 
     document.getElementById("pracReviewBox").style.display = "none";
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✅ تم اعتماد ونشر الامتحان العملي لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}) فقط برمز (${escapeHtml(pin)}).</span></div>`;
+    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✅ تم اعتماد ونشر الامتحان العملي لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}) فقط برمز (${escapeHtml(pin)}).</span></div>`;
   };
 
   function renderPracticalReports() {
@@ -1782,7 +1897,7 @@ ${lecture.slice(0, 14000)}
 
     const validQs = state.dailyBuilderQuestions.filter((q) => q.question.trim() && q.correctAnswer.trim());
     if (!validQs.length) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">أضف سؤالاً واحداً على الأقل مع إجابته الصحيحة قبل النشر.</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">أضف سؤالاً واحداً على الأقل مع إجابته الصحيحة قبل النشر.</span></div>`;
       return;
     }
 
@@ -1805,7 +1920,7 @@ ${lecture.slice(0, 14000)}
       createdAt: new Date().toISOString()
     });
 
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">🚀 تم نشر التحضير اليومي لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}) فقط برمز (${escapeHtml(pin)}).</span></div>`;
+    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">🚀 تم نشر التحضير اليومي لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}) فقط برمز (${escapeHtml(pin)}).</span></div>`;
   };
 
   function renderDailyReportTable() {
@@ -1883,14 +1998,14 @@ ${lecture.slice(0, 14000)}
     const msgEl = document.getElementById("stuProfileMsg");
 
     if (!name || !studentCode) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">يرجى إدخال الاسم الثلاثي والرمز الخاص.</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى إدخال الاسم الثلاثي والرمز الخاص.</span></div>`;
       return;
     }
 
     const docId = encodeURIComponent(studentCode);
     const existing = await getDoc(doc(db, "students_master", docId));
     if (existing.exists() && existing.data().name && existing.data().name !== name) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">هذا الرمز الخاص مسجل مسبقاً باسم طالب آخر.</span></div>`;
+      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">هذا الرمز الخاص مسجل مسبقاً باسم طالب آخر.</span></div>`;
       return;
     }
 
@@ -1898,7 +2013,7 @@ ${lecture.slice(0, 14000)}
     await setDoc(doc(db, "students_master", docId), profile, { merge: true });
     localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(profile));
 
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✓ تم تسجيلك في (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}): ${escapeHtml(name)}.</span></div>`;
+    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم تسجيلك في (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}): ${escapeHtml(name)}.</span></div>`;
     loadAvailableExamsForStudent();
     renderStudentGradesView();
   };
@@ -1970,7 +2085,11 @@ ${lecture.slice(0, 14000)}
     box.innerHTML = `
       <div class="timer-bar">
         <span>📝 ${escapeHtml(exam.title)} (${escapeHtml(exam.subject)} • ${escapeHtml(prof.grade)} / ${escapeHtml(prof.branch)})</span>
-        <span id="examCountdown">⏳ ${exam.duration}:00</span>
+        <div class="header-controls">
+          <span id="examCountdown">⏳ ${exam.duration}:00</span>
+          <button type="button" class="mini-btn soft-btn" onclick="cancelActiveStudentExam()">↩️ رجوع</button>
+          <button type="button" class="mini-btn rose-btn" onclick="cancelActiveStudentExam()">↪️ خروج من الامتحان</button>
+        </div>
       </div>
       ${exam.questions.map((q, idx) => `
         <div class="q-item">
@@ -1986,7 +2105,10 @@ ${lecture.slice(0, 14000)}
           }
         </div>
       `).join("")}
-      <button type="button" class="cta-btn" id="stuSubmitExamBtn" onclick="submitActiveStudentExam()">✓ تسليم الإجابات وحساب الدرجة</button>
+      <div class="btn-row">
+        <button type="button" class="cta-btn" id="stuSubmitExamBtn" onclick="submitActiveStudentExam()">✓ تسليم الإجابات وحساب الدرجة</button>
+        <button type="button" class="soft-btn" onclick="cancelActiveStudentExam()">↩️ رجوع</button>
+      </div>
     `;
 
     state.examTimerInterval = setInterval(() => {
@@ -2065,7 +2187,7 @@ ${lecture.slice(0, 14000)}
 
     document.getElementById("stuActiveExamContainer").style.display = "none";
     document.getElementById("stuExamResultContainer").innerHTML = `
-      <div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7; margin-top:12px;">
+      <div class="notice" style="background:var(--emerald-100); border-color:#86efac; margin-top:12px;">
         🎉 أحسنت يا <strong>${escapeHtml(prof.name)}</strong>! تم تسليم الامتحان وحفظ درجتك:
         <strong>${finalScore} من ${exam.maxScore}</strong> في مادة <strong>${escapeHtml(exam.subject)}</strong>.
       </div>
@@ -2099,7 +2221,7 @@ ${lecture.slice(0, 14000)}
       <div class="student-report-card">
         <div class="report-card-header">
           <div>
-            <div style="font-size:16px; font-weight:900;">🎓 بطاقة تقييمات ومستويات الطالب الفردية — منصة التفوق الرقمية</div>
+            <div style="font-size:15.5px; font-weight:900;">🎓 بطاقة تقييمات ومستويات الطالب الفردية — منصة التفوق الرقمية</div>
             <div class="muted" style="margin-top:3px;">
               الاسم: <strong>${escapeHtml(prof.name)}</strong> • الرمز: <strong>${escapeHtml(prof.studentCode)}</strong> •
               الصف: <strong>${escapeHtml(prof.grade)}</strong> • الشعبة: <strong>${escapeHtml(prof.branch)}</strong> •
@@ -2107,10 +2229,10 @@ ${lecture.slice(0, 14000)}
             </div>
           </div>
           <div>
-            <span class="badge ${overallBadge.cls}" style="font-size:12.5px; padding:4px 12px;">
+            <span class="badge ${overallBadge.cls}" style="font-size:12px; padding:4px 10px;">
               المعدل العام: ${avgScore}% (${overallBadge.evalText})
             </span>
-            <span class="badge b-lvl" style="font-size:12.5px; padding:4px 12px;">${overallBadge.levelTitle}</span>
+            <span class="badge b-lvl" style="font-size:12px; padding:4px 10px;">${overallBadge.levelTitle}</span>
           </div>
         </div>
 
@@ -2218,7 +2340,7 @@ ${lecture.slice(0, 14000)}
     const statusEl = document.getElementById("bulkImportStatusMsg");
 
     if (!rawBlock) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">يرجى رفع ملف CSV أو لصق قائمة الطلاب أولاً.</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى رفع ملف CSV أو لصق قائمة الطلاب أولاً.</span></div>`;
       return;
     }
 
@@ -2230,7 +2352,7 @@ ${lecture.slice(0, 14000)}
     }
 
     if (!parsedStudents.length) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">لم يتم العثور على أسماء صالحة للاستيراد.</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">لم يتم العثور على أسماء صالحة للاستيراد.</span></div>`;
       return;
     }
 
@@ -2250,9 +2372,9 @@ ${lecture.slice(0, 14000)}
 
       document.getElementById("bulkStudentsPasteArea").value = "";
       document.getElementById("bulkStudentsFileInput").value = "";
-      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✅ تم استيراد وحفظ (${parsedStudents.length}) طالباً بنجاح في صفوفهم وشعبهم المستقلة.</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✅ تم استيراد وحفظ (${parsedStudents.length}) طالباً بنجاح في صفوفهم وشعبهم المستقلة.</span></div>`;
     } catch (err) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">تعذر الاستيراد: ${escapeHtml(err.message)}</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر الاستيراد: ${escapeHtml(err.message)}</span></div>`;
     }
   };
 
@@ -2270,9 +2392,9 @@ ${lecture.slice(0, 14000)}
         updatedAt: new Date().toISOString()
       }, { merge: true });
 
-      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">✓ تم نقل الطالب (${escapeHtml(studentName)}) إلى (الصف ${escapeHtml(targetGrade)} — شعبة ${escapeHtml(targetBranch)}).</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم نقل الطالب (${escapeHtml(studentName)}) إلى (الصف ${escapeHtml(targetGrade)} — شعبة ${escapeHtml(targetBranch)}).</span></div>`;
     } catch (err) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">تعذر النقل: ${escapeHtml(err.message)}</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر النقل: ${escapeHtml(err.message)}</span></div>`;
     }
   };
 
@@ -2282,7 +2404,7 @@ ${lecture.slice(0, 14000)}
     const statusEl = document.getElementById("adminTransferStatusMsg");
 
     if (fromGrade === toGrade) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">يرجى اختيار صف جديد مختلف عن الصف الحالي.</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى اختيار صف جديد مختلف عن الصف الحالي.</span></div>`;
       return;
     }
 
@@ -2300,9 +2422,9 @@ ${lecture.slice(0, 14000)}
           updatedAt: new Date().toISOString()
         }, { merge: true });
       }
-      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#6ee7b7;"><span class="ok">🎓 تمت ترقية (${targets.length}) طالباً من (الصف ${escapeHtml(fromGrade)}) إلى (الصف ${escapeHtml(toGrade)}) مع الإبقاء على شعبهم.</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">🎓 تمت ترقية (${targets.length}) طالباً من (الصف ${escapeHtml(fromGrade)}) إلى (الصف ${escapeHtml(toGrade)}) مع الإبقاء على شعبهم.</span></div>`;
     } catch (err) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fda4af;"><span class="bad">تعذر الترقية: ${escapeHtml(err.message)}</span></div>`;
+      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر الترقية: ${escapeHtml(err.message)}</span></div>`;
     }
   };
 
@@ -2321,7 +2443,7 @@ ${lecture.slice(0, 14000)}
     const box = document.getElementById("adminSubjectsList");
     if (!box) return;
     box.innerHTML = state.subjects.map((sub) => `
-      <span class="badge b-info" style="padding:6px 12px; font-size:13px;">📘 ${escapeHtml(sub)}</span>
+      <span class="badge b-info" style="padding:5px 11px; font-size:12.5px;">📘 ${escapeHtml(sub)}</span>
     `).join("");
   }
 
