@@ -60,6 +60,18 @@
       line-height: 1.55;
     }
 
+    body.locked-guest .sidebar,
+    body.locked-guest .topbar,
+    body.locked-guest .platform-main-content {
+      display: none !important;
+    }
+
+    body.locked-guest .shell {
+      grid-template-columns: 1fr;
+      align-items: center;
+      justify-content: center;
+    }
+
     .shell { display: grid; grid-template-columns: 245px 1fr; min-height: 100dvh; }
 
     .sidebar {
@@ -325,9 +337,9 @@
       padding: 8px 12px; margin: 8px 0; font-size: 12.5px; font-weight: 800; color: #1e3a8a;
     }
     .lock-box {
-      max-width: 450px; margin: 18px auto; background: var(--card-bg);
+      max-width: 450px; margin: 36px auto; background: var(--card-bg);
       border: 1.5px solid var(--border-strong); border-radius: var(--r-lg);
-      padding: 18px; text-align: center; box-shadow: var(--shadow);
+      padding: 20px; text-align: center; box-shadow: var(--shadow);
     }
     .q-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 11px; margin-bottom: 8px; }
     .opt-label { display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 9px; border-radius: var(--r-sm); background: var(--card-soft); border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
@@ -390,7 +402,7 @@
     }
   </style>
 </head>
-<body>
+<body class="locked-guest">
 <div class="shell">
   <aside class="sidebar no-print">
     <div>
@@ -451,7 +463,7 @@
     </header>
 
     <div class="content-wrap">
-      <div id="authGateBox" class="lock-box" style="display:none;">
+      <div id="authGateBox" class="lock-box">
         <div class="role-tabs">
           <button type="button" id="tabStudent" class="role-tab active" onclick="switchAuthRole('student')">🎓 طالب</button>
           <button type="button" id="tabTeacher" class="role-tab" onclick="switchAuthRole('teacher')">👨‍🏫 أستاذ</button>
@@ -460,8 +472,8 @@
 
         <div id="authStudentPanel">
           <div style="display:grid; gap:8px;">
-            <input type="text" id="authStuName" placeholder="👤" />
-            <input type="text" id="authStuCode" placeholder="#" />
+            <input type="text" id="authStuName" placeholder="👤 اسم الطالب" />
+            <input type="text" id="authStuCode" placeholder="# الرمز الخاص" />
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
               <select id="authStuGrade">
                 <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
@@ -471,575 +483,574 @@
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" class="emerald-btn" onclick="studentRegisterAndLogin()">+</button>
-            <button type="button" onclick="studentLoginOnly()">→</button>
+            <button type="button" class="emerald-btn" onclick="studentRegisterAndLogin()">+ تسجيل ودخول</button>
+            <button type="button" onclick="studentLoginOnly()">→ دخول</button>
           </div>
         </div>
 
         <div id="authTeacherPanel" style="display:none;">
           <div style="display:grid; gap:8px;">
-            <input type="text" id="authTeaName" placeholder="👨‍🏫" />
-            <input type="password" id="authTeaCode" placeholder="PIN" onkeydown="if(event.key==='Enter') loginTeacherRole()" />
+            <input type="text" id="authTeaName" placeholder="👨‍🏫 اسم الأستاذ" autocomplete="off" />
+            <input type="password" id="authTeaCode" placeholder="رمز الدخول الخاص بالأستاذ" autocomplete="off" onkeydown="if(event.key==='Enter') loginTeacherRole()" />
           </div>
           <div class="btn-row">
-            <button type="button" onclick="loginTeacherRole()">→</button>
+            <button type="button" onclick="loginTeacherRole()">→ دخول</button>
           </div>
         </div>
 
         <div id="authAdminPanel" style="display:none;">
           <div style="display:grid; gap:8px;">
-            <input type="text" id="authAdmName" placeholder="🛡️" />
-            <input type="password" id="authAdmCode" placeholder="PIN" onkeydown="if(event.key==='Enter') loginAdminRole()" />
+            <input type="text" id="authAdmName" placeholder="🛡️ اسم الأدمن" autocomplete="off" />
+            <input type="password" id="authAdmCode" placeholder="رمز الدخول الخاص بالأدمن" autocomplete="off" onkeydown="if(event.key==='Enter') loginAdminRole()" />
           </div>
           <div class="btn-row">
-            <button type="button" class="amber-btn" onclick="loginAdminRole()">→</button>
+            <button type="button" class="amber-btn" onclick="loginAdminRole()">→ دخول</button>
           </div>
         </div>
 
-        <div class="btn-row" style="margin-top:6px;">
-          <button type="button" class="soft-btn" onclick="closeAuthModal()">↩️ رجوع</button>
-        </div>
-        <div id="authGateMsg" class="bad" style="margin-top:6px;"></div>
+        <div id="authGateMsg" class="bad" style="margin-top:8px;"></div>
       </div>
 
-      <div id="pageHome">
-        <section class="hero-banner">
-          <div class="iraq-flag-box">
-            <div class="flag-stripe-red"></div>
-            <div class="flag-stripe-white"></div>
-            <div class="flag-stripe-black"></div>
-          </div>
-
-          <div class="hero-center">
-            <h1 class="hero-main-title">منصة <span class="gold">التفوق</span> الرقمية</h1>
-            <p class="hero-sub-title"></p>
-            <span class="hero-pill">∞</span>
-          </div>
-
-          <div class="hero-right-badge">
-            <div style="font-size:28px;">👦🏽👍🏽</div>
-            <div style="font-size:11px; font-weight:800; color:#fde047;">∞</div>
-          </div>
-        </section>
-
-        <div class="top-filter-bar no-print">
-          <button type="button" class="show-data-btn" onclick="showFilteredDataAction()">🔍 عرض البيانات</button>
-
-          <div class="filter-box">
-            <div class="filter-box-top"><span>📚</span><span>⌄</span></div>
-            <select id="ctxSubject" onchange="onGlobalContextChange()"></select>
-          </div>
-
-          <div class="filter-box">
-            <div class="filter-box-top"><span>👥</span><span>⌄</span></div>
-            <select id="ctxBranch" onchange="onGlobalContextChange()">
-              <option value="أ" selected>أ</option>
-              <option value="ب">ب</option>
-              <option value="ج">ج</option>
-            </select>
-          </div>
-
-          <div class="filter-box">
-            <div class="filter-box-top"><span>🎓</span><span>⌄</span></div>
-            <select id="ctxGrade" onchange="onGlobalContextChange()">
-              <option value="الأول">الأول</option>
-              <option value="الثاني">الثاني</option>
-              <option value="الثالث">الثالث</option>
-              <option value="الرابع">الرابع</option>
-              <option value="الخامس">الخامس</option>
-              <option value="السادس" selected>السادس</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="homeDataPreviewNotice"></div>
-
-        <section class="systems-grid">
-          <div class="sys-card green">
-            <div>
-              <h3>الامتحان اليومي</h3>
-              <div class="sys-card-sub"></div>
-              <ul class="sys-features">
-                <li>✓</li>
-                <li>✓</li>
-                <li>✓</li>
-              </ul>
+      <div class="platform-main-content">
+        <div id="pageHome">
+          <section class="hero-banner">
+            <div class="iraq-flag-box">
+              <div class="flag-stripe-red"></div>
+              <div class="flag-stripe-white"></div>
+              <div class="flag-stripe-black"></div>
             </div>
-            <button type="button" class="sys-start-btn" onclick="navigateTo('daily')">← ابدأ الآن</button>
-          </div>
 
-          <div class="sys-card purple">
-            <div>
-              <h3>الامتحان العملي</h3>
-              <div class="sys-card-sub"></div>
-              <ul class="sys-features">
-                <li>✓</li>
-                <li>✓</li>
-                <li>✓</li>
-              </ul>
+            <div class="hero-center">
+              <h1 class="hero-main-title">منصة <span class="gold">التفوق</span> الرقمية</h1>
+              <p class="hero-sub-title"></p>
+              <span class="hero-pill">∞</span>
             </div>
-            <button type="button" class="sys-start-btn" onclick="navigateTo('practical')">← ابدأ الآن</button>
-          </div>
 
-          <div class="sys-card blue">
-            <div>
-              <h3>الامتحان الشهري</h3>
-              <div class="sys-card-sub"></div>
-              <ul class="sys-features">
-                <li>✓</li>
-                <li>✓</li>
-                <li>✓</li>
-              </ul>
+            <div class="hero-right-badge">
+              <div style="font-size:28px;">👦🏽👍🏽</div>
+              <div style="font-size:11px; font-weight:800; color:#fde047;">∞</div>
             </div>
-            <button type="button" class="sys-start-btn" onclick="navigateTo('monthly')">← ابدأ الآن</button>
-          </div>
-        </section>
+          </section>
 
-        <section class="stats-row">
-          <div class="stat-banner lilac">
-            <div>
-              <div class="stat-num" id="kpiCompletion">100%</div>
-              <div class="stat-lbl">%</div>
-            </div>
-            <div class="stat-ico">🏆</div>
-          </div>
+          <div class="top-filter-bar no-print">
+            <button type="button" class="show-data-btn" onclick="showFilteredDataAction()">🔍 عرض البيانات</button>
 
-          <div class="stat-banner mint">
-            <div>
-              <div class="stat-num" id="kpiStudentsCount">0</div>
-              <div class="stat-lbl">👥</div>
+            <div class="filter-box">
+              <div class="filter-box-top"><span>📚</span><span>⌄</span></div>
+              <select id="ctxSubject" onchange="onGlobalContextChange()"></select>
             </div>
-            <div class="stat-ico">👥</div>
-          </div>
 
-          <div class="stat-banner sky">
-            <div>
-              <div class="stat-num" id="kpiSubjectsCount">18</div>
-              <div class="stat-lbl">📘</div>
-            </div>
-            <div class="stat-ico">📘</div>
-          </div>
-
-          <div class="stat-banner gold">
-            <div>
-              <div class="stat-num">6</div>
-              <div class="stat-lbl">🎓</div>
-              <div class="stat-sub">∞</div>
-            </div>
-            <div class="stat-ico">🎓</div>
-          </div>
-        </section>
-
-        <section class="bottom-widgets">
-          <div class="panel-box">
-            <h3 class="panel-title"><span>🕒</span><span class="muted" id="clockSmall"></span></h3>
-            <div class="activity-item">
-              <span class="badge b-ok">✓</span>
-              <span>🗓️</span>
-              <span class="ok">✓</span>
-            </div>
-            <div class="activity-item">
-              <span class="badge b-info">+</span>
-              <span>📋</span>
-              <span style="color:#2563eb;">+</span>
-            </div>
-            <div class="activity-item">
-              <span class="badge b-lvl">☁</span>
-              <span>🧪</span>
-              <span style="color:#7c3aed;">☁</span>
-            </div>
-          </div>
-
-          <div class="panel-box">
-            <h3 class="panel-title"><span>📊</span></h3>
-            <div class="rings-grid">
-              <div>
-                <div class="ring-circle" id="ringPerf" style="border: 5px solid #7c3aed; color:#5b21b6;">0%</div>
-                <div class="muted">📊</div>
-              </div>
-              <div>
-                <div class="ring-circle" id="ringPass" style="border: 5px solid #2563eb; color:#1d4ed8;">0%</div>
-                <div class="muted">✓</div>
-              </div>
-              <div>
-                <div class="ring-circle" id="ringAtt" style="border: 5px solid #16a34a; color:#15803d;">0%</div>
-                <div class="muted">👥</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="goal-card">
-            <div style="font-size:38px; line-height:1;">🏆</div>
-            <div style="font-size:13.5px; font-weight:900; margin-top:8px;">∞</div>
-            <div style="font-size:12.5px; font-weight:800; color:#fde047;"></div>
-          </div>
-        </section>
-      </div>
-
-      <div id="pageLibrary" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>📚 المكتبة الرقمية</h2>
-            <div class="head-actions no-print">
-              <span id="badge_library" class="badge b-ok"></span>
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-            <div>
-              <label>👨‍🏫</label>
-              <input type="text" id="libTeacherName" placeholder="👨‍🏫" />
-            </div>
-            <div>
-              <label>🎓</label>
-              <select id="libGradeSel" onchange="syncSelectorsFrom('libGradeSel', 'ctxGrade')"></select>
-            </div>
-            <div>
-              <label>📚</label>
-              <select id="libSubjectSel" onchange="syncSelectorsFrom('libSubjectSel', 'ctxSubject')"></select>
-            </div>
-            <div>
-              <label>📁</label>
-              <select id="libTypeSel">
-                <option value="كتاب كامل">كتاب كامل</option>
-                <option value="ملخص">ملخص</option>
-                <option value="صور">صور</option>
-                <option value="ملف">ملف</option>
+            <div class="filter-box">
+              <div class="filter-box-top"><span>👥</span><span>⌄</span></div>
+              <select id="ctxBranch" onchange="onGlobalContextChange()">
+                <option value="أ" selected>أ</option>
+                <option value="ب">ب</option>
+                <option value="ج">ج</option>
               </select>
             </div>
-            <div>
-              <label>🏷️</label>
-              <input type="text" id="libTitleInp" />
-            </div>
-          </div>
 
-          <div class="sub-card no-print">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:8px;">
-              <div>
-                <label>📖 / 🖼️ / 📄</label>
-                <input type="file" id="libFilesInp" accept="image/*,.pdf,.docx,.txt" multiple onchange="handleLibraryFiles(event)" />
-              </div>
-              <div>
-                <label>🔗</label>
-                <input type="text" id="libExternalUrlInp" placeholder="https://..." />
-              </div>
-            </div>
-            <div id="libUploadThumbs" class="img-thumbs"></div>
-            <div style="margin-top:8px;">
-              <textarea id="libContentText" style="min-height:110px;"></textarea>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="emerald-btn" onclick="publishLibraryItem()">+ 📚</button>
-            </div>
-            <div id="libStatusMsg"></div>
-          </div>
-
-          <div id="libStudentGateNotice" style="margin-top:10px;"></div>
-          <div id="libraryItemsGrid" class="lib-grid"></div>
-          <div id="libraryViewerBox" class="lib-viewer" style="display:none;"></div>
-        </section>
-      </div>
-
-      <div id="pagePrep" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>📖 التحضير اليومي</h2>
-            <div class="head-actions no-print">
-              <span id="badge_prep" class="badge b-ok"></span>
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-            <div>
-              <label>👨‍🏫</label>
-              <input type="text" id="prepTeacherName" placeholder="👨‍🏫" />
-            </div>
-            <div>
-              <label>🖼️ / 📄</label>
-              <input type="file" id="prepMediaFiles" accept="image/*,.pdf,.docx,.txt" multiple onchange="handlePrepAttachments(event)" />
-            </div>
-            <div>
-              <label>🎯</label>
-              <select id="prepStyle">
-                <option value="وزاري">وزاري</option>
-                <option value="سهل">سهل</option>
-                <option value="وسط" selected>وسط</option>
-                <option value="مرن">مرن</option>
+            <div class="filter-box">
+              <div class="filter-box-top"><span>🎓</span><span>⌄</span></div>
+              <select id="ctxGrade" onchange="onGlobalContextChange()">
+                <option value="الأول">الأول</option>
+                <option value="الثاني">الثاني</option>
+                <option value="الثالث">الثالث</option>
+                <option value="الرابع">الرابع</option>
+                <option value="الخامس">الخامس</option>
+                <option value="السادس" selected>السادس</option>
               </select>
             </div>
-            <div>
-              <label>#</label>
-              <input type="number" id="prepCount" value="6" min="1" max="30" />
+          </div>
+
+          <div id="homeDataPreviewNotice"></div>
+
+          <section class="systems-grid">
+            <div class="sys-card green">
+              <div>
+                <h3>الامتحان اليومي</h3>
+                <div class="sys-card-sub"></div>
+                <ul class="sys-features">
+                  <li>✓</li>
+                  <li>✓</li>
+                  <li>✓</li>
+                </ul>
+              </div>
+              <button type="button" class="sys-start-btn" onclick="navigateTo('daily')">← ابدأ الآن</button>
             </div>
-            <div>
-              <label>PIN</label>
-              <input type="text" id="prepPin" value="404" />
+
+            <div class="sys-card purple">
+              <div>
+                <h3>الامتحان العملي</h3>
+                <div class="sys-card-sub"></div>
+                <ul class="sys-features">
+                  <li>✓</li>
+                  <li>✓</li>
+                  <li>✓</li>
+                </ul>
+              </div>
+              <button type="button" class="sys-start-btn" onclick="navigateTo('practical')">← ابدأ الآن</button>
             </div>
-          </div>
 
-          <div id="prepImgThumbs" class="img-thumbs"></div>
-
-          <div style="margin-top:8px;">
-            <textarea id="prepSourceText" onchange="generatePrepQuestions()"></textarea>
-          </div>
-
-          <div class="btn-row">
-            <button type="button" onclick="generatePrepQuestions()">⚡</button>
-            <button type="button" class="emerald-btn" onclick="publishPrepSession()">🚀</button>
-          </div>
-          <div id="prepStatusMsg"></div>
-          <div id="prepDraftQuestionsBox" style="margin-top:8px;"></div>
-
-          <div class="sub-card">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-              <input type="text" id="prepStuName" placeholder="👤" />
-              <input type="text" id="prepStuCode" placeholder="#" />
-              <input type="text" id="prepStuPin" placeholder="PIN" />
-              <button type="button" class="emerald-btn" onclick="startPrepAttempt()">▶</button>
+            <div class="sys-card blue">
+              <div>
+                <h3>الامتحان الشهري</h3>
+                <div class="sys-card-sub"></div>
+                <ul class="sys-features">
+                  <li>✓</li>
+                  <li>✓</li>
+                  <li>✓</li>
+                </ul>
+              </div>
+              <button type="button" class="sys-start-btn" onclick="navigateTo('monthly')">← ابدأ الآن</button>
             </div>
-            <div id="prepAttemptBox" class="sub-card" style="display:none;"></div>
-            <div id="prepDiagnosticBox"></div>
-          </div>
+          </section>
 
-          <div class="sub-card">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>📚</th><th>👨‍🏫</th><th>🎯</th><th>#</th><th>✓/✗</th><th>⏱️</th></tr>
-                </thead>
-                <tbody id="prepResultsBody"></tbody>
-              </table>
+          <section class="stats-row">
+            <div class="stat-banner lilac">
+              <div>
+                <div class="stat-num" id="kpiCompletion">100%</div>
+                <div class="stat-lbl">%</div>
+              </div>
+              <div class="stat-ico">🏆</div>
             </div>
-          </div>
-        </section>
-      </div>
 
-      <div id="pageGrades" style="display:none;">
-        <div id="teacherLockBox" class="lock-box">
-          <h3 style="margin-top:0;">🔒 👨‍🏫 / 🛡️</h3>
-          <input type="password" id="teacherCodeInput" placeholder="PIN" onkeydown="if(event.key==='Enter') unlockTeacher()" />
-          <div class="btn-row">
-            <button type="button" onclick="unlockTeacher()">✓</button>
-            <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-          </div>
-          <div id="teacherLockErr" class="bad" style="margin-top:6px;"></div>
+            <div class="stat-banner mint">
+              <div>
+                <div class="stat-num" id="kpiStudentsCount">0</div>
+                <div class="stat-lbl">👥</div>
+              </div>
+              <div class="stat-ico">👥</div>
+            </div>
+
+            <div class="stat-banner sky">
+              <div>
+                <div class="stat-num" id="kpiSubjectsCount">18</div>
+                <div class="stat-lbl">📘</div>
+              </div>
+              <div class="stat-ico">📘</div>
+            </div>
+
+            <div class="stat-banner gold">
+              <div>
+                <div class="stat-num">6</div>
+                <div class="stat-lbl">🎓</div>
+                <div class="stat-sub">∞</div>
+              </div>
+              <div class="stat-ico">🎓</div>
+            </div>
+          </section>
+
+          <section class="bottom-widgets">
+            <div class="panel-box">
+              <h3 class="panel-title"><span>🕒</span><span class="muted" id="clockSmall"></span></h3>
+              <div class="activity-item">
+                <span class="badge b-ok">✓</span>
+                <span>🗓️</span>
+                <span class="ok">✓</span>
+              </div>
+              <div class="activity-item">
+                <span class="badge b-info">+</span>
+                <span>📋</span>
+                <span style="color:#2563eb;">+</span>
+              </div>
+              <div class="activity-item">
+                <span class="badge b-lvl">☁</span>
+                <span>🧪</span>
+                <span style="color:#7c3aed;">☁</span>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <h3 class="panel-title"><span>📊</span></h3>
+              <div class="rings-grid">
+                <div>
+                  <div class="ring-circle" id="ringPerf" style="border: 5px solid #7c3aed; color:#5b21b6;">0%</div>
+                  <div class="muted">📊</div>
+                </div>
+                <div>
+                  <div class="ring-circle" id="ringPass" style="border: 5px solid #2563eb; color:#1d4ed8;">0%</div>
+                  <div class="muted">✓</div>
+                </div>
+                <div>
+                  <div class="ring-circle" id="ringAtt" style="border: 5px solid #16a34a; color:#15803d;">0%</div>
+                  <div class="muted">👥</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="goal-card">
+              <div style="font-size:38px; line-height:1;">🏆</div>
+              <div style="font-size:13.5px; font-weight:900; margin-top:8px;">∞</div>
+              <div style="font-size:12.5px; font-weight:800; color:#fde047;"></div>
+            </div>
+          </section>
         </div>
 
-        <div id="teacherWorkspace" style="display:none;">
+        <div id="pageLibrary" style="display:none;">
           <section class="card">
             <div class="sec-head">
-              <h2>📊</h2>
+              <h2>📚 المكتبة الرقمية</h2>
               <div class="head-actions no-print">
-                <span id="gradesContextBadge" class="badge b-info"></span>
+                <span id="badge_library" class="badge b-ok"></span>
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+              <div>
+                <label>👨‍🏫</label>
+                <input type="text" id="libTeacherName" placeholder="👨‍🏫" />
+              </div>
+              <div>
+                <label>🎓</label>
+                <select id="libGradeSel" onchange="syncSelectorsFrom('libGradeSel', 'ctxGrade')"></select>
+              </div>
+              <div>
+                <label>📚</label>
+                <select id="libSubjectSel" onchange="syncSelectorsFrom('libSubjectSel', 'ctxSubject')"></select>
+              </div>
+              <div>
+                <label>📁</label>
+                <select id="libTypeSel">
+                  <option value="كتاب كامل">كتاب كامل</option>
+                  <option value="ملخص">ملخص</option>
+                  <option value="صور">صور</option>
+                  <option value="ملف">ملف</option>
+                </select>
+              </div>
+              <div>
+                <label>🏷️</label>
+                <input type="text" id="libTitleInp" />
+              </div>
+            </div>
+
+            <div class="sub-card no-print">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:8px;">
+                <div>
+                  <label>📖 / 🖼️ / 📄</label>
+                  <input type="file" id="libFilesInp" accept="image/*,.pdf,.docx,.txt" multiple onchange="handleLibraryFiles(event)" />
+                </div>
+                <div>
+                  <label>🔗</label>
+                  <input type="text" id="libExternalUrlInp" placeholder="https://..." />
+                </div>
+              </div>
+              <div id="libUploadThumbs" class="img-thumbs"></div>
+              <div style="margin-top:8px;">
+                <textarea id="libContentText" style="min-height:110px;"></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="emerald-btn" onclick="publishLibraryItem()">+ 📚</button>
+              </div>
+              <div id="libStatusMsg"></div>
+            </div>
+
+            <div id="libStudentGateNotice" style="margin-top:10px;"></div>
+            <div id="libraryItemsGrid" class="lib-grid"></div>
+            <div id="libraryViewerBox" class="lib-viewer" style="display:none;"></div>
+          </section>
+        </div>
+
+        <div id="pagePrep" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>📖 التحضير اليومي</h2>
+              <div class="head-actions no-print">
+                <span id="badge_prep" class="badge b-ok"></span>
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+              <div>
+                <label>👨‍🏫</label>
+                <input type="text" id="prepTeacherName" placeholder="👨‍🏫" />
+              </div>
+              <div>
+                <label>🖼️ / 📄</label>
+                <input type="file" id="prepMediaFiles" accept="image/*,.pdf,.docx,.txt" multiple onchange="handlePrepAttachments(event)" />
+              </div>
+              <div>
+                <label>🎯</label>
+                <select id="prepStyle">
+                  <option value="وزاري">وزاري</option>
+                  <option value="سهل">سهل</option>
+                  <option value="وسط" selected>وسط</option>
+                  <option value="مرن">مرن</option>
+                </select>
+              </div>
+              <div>
+                <label>#</label>
+                <input type="number" id="prepCount" value="6" min="1" max="30" />
+              </div>
+              <div>
+                <label>PIN</label>
+                <input type="password" id="prepPin" autocomplete="off" />
+              </div>
+            </div>
+
+            <div id="prepImgThumbs" class="img-thumbs"></div>
+
+            <div style="margin-top:8px;">
+              <textarea id="prepSourceText" onchange="generatePrepQuestions()"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" onclick="generatePrepQuestions()">⚡</button>
+              <button type="button" class="emerald-btn" onclick="publishPrepSession()">🚀</button>
+            </div>
+            <div id="prepStatusMsg"></div>
+            <div id="prepDraftQuestionsBox" style="margin-top:8px;"></div>
+
+            <div class="sub-card">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+                <input type="text" id="prepStuName" placeholder="👤" />
+                <input type="text" id="prepStuCode" placeholder="#" />
+                <input type="password" id="prepStuPin" placeholder="PIN" autocomplete="off" />
+                <button type="button" class="emerald-btn" onclick="startPrepAttempt()">▶</button>
+              </div>
+              <div id="prepAttemptBox" class="sub-card" style="display:none;"></div>
+              <div id="prepDiagnosticBox"></div>
+            </div>
+
+            <div class="sub-card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>📚</th><th>👨‍🏫</th><th>🎯</th><th>#</th><th>✓/✗</th><th>⏱️</th></tr>
+                  </thead>
+                  <tbody id="prepResultsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="pageGrades" style="display:none;">
+          <div id="teacherLockBox" class="lock-box">
+            <h3 style="margin-top:0;">🔒 👨‍🏫 / 🛡️</h3>
+            <input type="password" id="teacherCodeInput" placeholder="PIN" autocomplete="off" onkeydown="if(event.key==='Enter') unlockTeacher()" />
+            <div class="btn-row">
+              <button type="button" onclick="unlockTeacher()">✓</button>
+              <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+            </div>
+            <div id="teacherLockErr" class="bad" style="margin-top:6px;"></div>
+          </div>
+
+          <div id="teacherWorkspace" style="display:none;">
+            <section class="card">
+              <div class="sec-head">
+                <h2>📊</h2>
+                <div class="head-actions no-print">
+                  <span id="gradesContextBadge" class="badge b-info"></span>
+                  <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                  <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+                </div>
+              </div>
+
+              <div class="sub-card no-print" style="margin-top:0; margin-bottom:10px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap:8px;">
+                  <div><label>🎓</label><select id="gGradeSel" onchange="syncSelectorsFrom('gGradeSel', 'ctxGrade')"></select></div>
+                  <div><label>👥</label><select id="gBranchSel" onchange="syncSelectorsFrom('gBranchSel', 'ctxBranch')"></select></div>
+                  <div><label>📚</label><select id="gSubjectSel" onchange="syncSelectorsFrom('gSubjectSel', 'ctxSubject')"></select></div>
+                  <div><label>📅</label><input type="date" id="ctxDate" onchange="onGlobalContextChange()" /></div>
+                </div>
+              </div>
+
+              <div class="btn-row no-print" style="margin-bottom:10px;">
+                <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾</button>
+                <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤</button>
+                <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 CSV</button>
+                <button type="button" class="soft-btn" onclick="window.print()">🖨️</button>
+              </div>
+              <div id="gradesStatusMsg"></div>
+              <div id="subjectAssessmentSummaryBox"></div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th><th>#</th><th>👤</th>
+                      <th>ش1</th><th>ش2</th><th>ش3</th>
+                      <th>أعلى شهرين</th><th>معدل الشهور</th>
+                      <th>نهائي</th><th>100</th><th>%</th><th>★</th><th>▲</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gradesTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="pageDaily" style="display:none;"></div>
+        <div id="pagePractical" style="display:none;"></div>
+        <div id="pageMonthly" style="display:none;"></div>
+
+        <div id="pageStudents" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>👥</h2>
+              <div class="head-actions">
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+
+            <div class="sub-card" style="margin-top:0;">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
+                <input type="file" id="bulkStudentsFileInput" accept=".csv,.txt" onchange="handleBulkStudentsFile(event)" />
+                <select id="bulkDefaultGrade">
+                  <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                  <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+                </select>
+                <select id="bulkDefaultBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
+                <button type="button" class="soft-btn" onclick="downloadSampleStudentsCsv()">📄 CSV</button>
+              </div>
+              <textarea id="bulkStudentsPasteArea"></textarea>
+              <div class="btn-row"><button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡</button></div>
+              <div id="bulkImportStatusMsg"></div>
+            </div>
+
+            <div class="sub-card">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:10px;">
+                <input type="text" id="admStuName" placeholder="👤" />
+                <input type="text" id="admStuCode" placeholder="#" />
+                <select id="admStuGrade">
+                  <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                  <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+                </select>
+                <select id="admStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
+                <button type="button" onclick="adminAddStudent()">+</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>⇄</th><th>✗</th></tr></thead>
+                  <tbody id="adminStudentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="pageSubjects" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>📚</h2>
+              <div class="head-actions">
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <input type="text" id="newSubjectName" style="flex:2; min-width:200px;" />
+              <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:140px;">+</button>
+            </div>
+            <div id="adminSubjectsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+          </section>
+        </div>
+
+        <div id="pageSections" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>🏫</h2>
+              <div class="head-actions">
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+            <div id="sectionsOverviewGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;"></div>
+          </section>
+        </div>
+
+        <div id="pageReports" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>📊 التقارير الشاملة ومستوى الطلاب</h2>
+              <div class="head-actions no-print">
+                <button type="button" class="mini-btn emerald-btn" onclick="exportComprehensiveReportCsv()">📥 CSV</button>
+                <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️</button>
                 <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
 
             <div class="sub-card no-print" style="margin-top:0; margin-bottom:10px;">
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap:8px;">
-                <div><label>🎓</label><select id="gGradeSel" onchange="syncSelectorsFrom('gGradeSel', 'ctxGrade')"></select></div>
-                <div><label>👥</label><select id="gBranchSel" onchange="syncSelectorsFrom('gBranchSel', 'ctxBranch')"></select></div>
-                <div><label>📚</label><select id="gSubjectSel" onchange="syncSelectorsFrom('gSubjectSel', 'ctxSubject')"></select></div>
-                <div><label>📅</label><input type="date" id="ctxDate" onchange="onGlobalContextChange()" /></div>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+                <div>
+                  <label>🎓</label>
+                  <select id="repGradeFilter" onchange="renderReportsSummary()">
+                    <option value="ALL">الكل</option>
+                    <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                    <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+                  </select>
+                </div>
+                <div>
+                  <label>👥</label>
+                  <select id="repBranchFilter" onchange="renderReportsSummary()">
+                    <option value="ALL">الكل</option>
+                    <option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option>
+                  </select>
+                </div>
+                <div>
+                  <label>📚</label>
+                  <select id="repSubjectFilter" onchange="renderReportsSummary()"></select>
+                </div>
+                <div>
+                  <label>🔍</label>
+                  <input type="text" id="repSearchInput" oninput="renderReportsSummary()" placeholder="👤 / #" />
+                </div>
               </div>
             </div>
 
-            <div class="btn-row no-print" style="margin-bottom:10px;">
-              <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾</button>
-              <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤</button>
-              <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 CSV</button>
-              <button type="button" class="soft-btn" onclick="window.print()">🖨️</button>
-            </div>
-            <div id="gradesStatusMsg"></div>
-            <div id="subjectAssessmentSummaryBox"></div>
+            <div id="reportsSummaryArea"></div>
+            <div id="studentDetailedReportBox"></div>
+          </section>
+        </div>
 
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th><th>#</th><th>👤</th>
-                    <th>ش1</th><th>ش2</th><th>ش3</th>
-                    <th>أعلى شهرين</th><th>معدل الشهور</th>
-                    <th>نهائي</th><th>100</th><th>%</th><th>★</th><th>▲</th>
-                  </tr>
-                </thead>
-                <tbody id="gradesTableBody"></tbody>
-              </table>
+        <div id="pageSettings" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>⚙️</h2>
+              <div class="head-actions">
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+            <div class="sub-card" style="margin-top:0;">
+              <label>API</label>
+              <input type="password" id="geminiApiKey" autocomplete="off" onchange="saveGeminiKey()" />
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-top:10px;">
+                <div><label>👨‍🏫 رمز جديد للأستاذ (اتركه فارغاً للإبقاء على الحالي)</label><input type="password" id="cfgTeacherPin" placeholder="••••••••" autocomplete="off" /></div>
+                <div><label>🛡️ رمز جديد للأدمن (اتركه فارغاً للإبقاء على الحالي)</label><input type="password" id="cfgAdminPin" placeholder="••••••••" autocomplete="off" /></div>
+                <div><label>👤</label><input type="text" id="cfgUserName" /></div>
+                <div><label>•</label><input type="text" id="cfgUserRole" /></div>
+                <div><label>★</label><input type="text" id="cfgMotto" /></div>
+                <div><label>🎓</label><input type="text" id="cfgBrandDev" /></div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="emerald-btn" onclick="saveCustomBranding()">💾</button>
+                <button type="button" class="soft-btn" onclick="resetCustomBranding()">↺</button>
+              </div>
+              <div id="settingsStatusMsg"></div>
             </div>
           </section>
         </div>
-      </div>
 
-      <div id="pageDaily" style="display:none;"></div>
-      <div id="pagePractical" style="display:none;"></div>
-      <div id="pageMonthly" style="display:none;"></div>
-
-      <div id="pageStudents" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>👥</h2>
-            <div class="head-actions">
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-
-          <div class="sub-card" style="margin-top:0;">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
-              <input type="file" id="bulkStudentsFileInput" accept=".csv,.txt" onchange="handleBulkStudentsFile(event)" />
-              <select id="bulkDefaultGrade">
-                <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
-                <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
-              </select>
-              <select id="bulkDefaultBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
-              <button type="button" class="soft-btn" onclick="downloadSampleStudentsCsv()">📄 CSV</button>
-            </div>
-            <textarea id="bulkStudentsPasteArea"></textarea>
-            <div class="btn-row"><button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡</button></div>
-            <div id="bulkImportStatusMsg"></div>
-          </div>
-
-          <div class="sub-card">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:10px;">
-              <input type="text" id="admStuName" placeholder="👤" />
-              <input type="text" id="admStuCode" placeholder="#" />
-              <select id="admStuGrade">
-                <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
-                <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
-              </select>
-              <select id="admStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
-              <button type="button" onclick="adminAddStudent()">+</button>
-            </div>
-
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>⇄</th><th>✗</th></tr></thead>
-                <tbody id="adminStudentsTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div id="pageSubjects" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>📚</h2>
-            <div class="head-actions">
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <input type="text" id="newSubjectName" style="flex:2; min-width:200px;" />
-            <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:140px;">+</button>
-          </div>
-          <div id="adminSubjectsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-        </section>
-      </div>
-
-      <div id="pageSections" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>🏫</h2>
-            <div class="head-actions">
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-          <div id="sectionsOverviewGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;"></div>
-        </section>
-      </div>
-
-      <div id="pageReports" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>📊 التقارير الشاملة ومستوى الطلاب</h2>
-            <div class="head-actions no-print">
-              <button type="button" class="mini-btn emerald-btn" onclick="exportComprehensiveReportCsv()">📥 CSV</button>
-              <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️</button>
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-
-          <div class="sub-card no-print" style="margin-top:0; margin-bottom:10px;">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-              <div>
-                <label>🎓</label>
-                <select id="repGradeFilter" onchange="renderReportsSummary()">
-                  <option value="ALL">الكل</option>
-                  <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
-                  <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
-                </select>
-              </div>
-              <div>
-                <label>👥</label>
-                <select id="repBranchFilter" onchange="renderReportsSummary()">
-                  <option value="ALL">الكل</option>
-                  <option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option>
-                </select>
-              </div>
-              <div>
-                <label>📚</label>
-                <select id="repSubjectFilter" onchange="renderReportsSummary()"></select>
-              </div>
-              <div>
-                <label>🔍</label>
-                <input type="text" id="repSearchInput" oninput="renderReportsSummary()" placeholder="👤 / #" />
+        <div id="pageHelp" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>🎧</h2>
+              <div class="head-actions">
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
-          </div>
-
-          <div id="reportsSummaryArea"></div>
-          <div id="studentDetailedReportBox"></div>
-        </section>
-      </div>
-
-      <div id="pageSettings" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>⚙️</h2>
-            <div class="head-actions">
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-          <div class="sub-card" style="margin-top:0;">
-            <label>API</label>
-            <input type="password" id="geminiApiKey" onchange="saveGeminiKey()" />
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-top:10px;">
-              <div><label>👨‍🏫 PIN</label><input type="text" id="cfgTeacherPin" /></div>
-              <div><label>🛡️ PIN</label><input type="text" id="cfgAdminPin" /></div>
-              <div><label>👤</label><input type="text" id="cfgUserName" /></div>
-              <div><label>•</label><input type="text" id="cfgUserRole" /></div>
-              <div><label>★</label><input type="text" id="cfgMotto" /></div>
-              <div><label>🎓</label><input type="text" id="cfgBrandDev" /></div>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="emerald-btn" onclick="saveCustomBranding()">💾</button>
-              <button type="button" class="soft-btn" onclick="resetCustomBranding()">↺</button>
-            </div>
-            <div id="settingsStatusMsg"></div>
-          </div>
-        </section>
-      </div>
-
-      <div id="pageHelp" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>🎧</h2>
-            <div class="head-actions">
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </div>
   </div>
@@ -1074,9 +1085,9 @@
   };
 
   const EXAM_KINDS = {
-    daily: { key: "daily", pageId: "pageDaily", label: "الامتحان اليومي", defaultPin: "101", defaultMax: 20, defaultDur: 10 },
-    practical: { key: "practical", pageId: "pagePractical", label: "الامتحان العملي", defaultPin: "202", defaultMax: 30, defaultDur: 20 },
-    monthly: { key: "monthly", pageId: "pageMonthly", label: "الامتحان الشهري", defaultPin: "303", defaultMax: 40, defaultDur: 30 }
+    daily: { key: "daily", pageId: "pageDaily", label: "الامتحان اليومي", defaultMax: 20, defaultDur: 10 },
+    practical: { key: "practical", pageId: "pagePractical", label: "الامتحان العملي", defaultMax: 30, defaultDur: 20 },
+    monthly: { key: "monthly", pageId: "pageMonthly", label: "الامتحان الشهري", defaultMax: 40, defaultDur: 30 }
   };
 
   const GRADES_LIST = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
@@ -1180,9 +1191,20 @@
     try { return JSON.parse(sessionStorage.getItem(STORAGE_KEYS.sessionRole) || "null"); } catch (_) { return null; }
   }
 
+  function syncAccessLockState() {
+    const sess = getSession();
+    const isAuthenticated = Boolean(sess && sess.role);
+    document.body.classList.toggle("locked-guest", !isAuthenticated);
+    const gateBox = document.getElementById("authGateBox");
+    if (gateBox) {
+      gateBox.style.display = isAuthenticated ? "none" : "block";
+    }
+  }
+
   function setSession(sess) {
     if (sess) sessionStorage.setItem(STORAGE_KEYS.sessionRole, JSON.stringify(sess));
     else sessionStorage.removeItem(STORAGE_KEYS.sessionRole);
+    syncAccessLockState();
     syncSessionHeaderUI();
     syncTeacherAuthUI();
     renderLibraryView();
@@ -1190,12 +1212,18 @@
 
   window.openAuthModal = function () {
     document.getElementById("authGateMsg").textContent = "";
+    document.getElementById("authTeaCode").value = "";
+    document.getElementById("authAdmCode").value = "";
+    document.body.classList.add("locked-guest");
     document.getElementById("authGateBox").style.display = "block";
-    document.getElementById("authGateBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
   window.closeAuthModal = function () {
-    document.getElementById("authGateBox").style.display = "none";
+    const sess = getSession();
+    if (sess && sess.role) {
+      document.getElementById("authGateBox").style.display = "none";
+      document.body.classList.remove("locked-guest");
+    }
   };
 
   window.switchAuthRole = function (role) {
@@ -1213,12 +1241,12 @@
     const studentCode = document.getElementById("authStuCode").value.trim();
     const grade = normalizeGradeValue(document.getElementById("authStuGrade").value);
     const branch = normalizeBranchValue(document.getElementById("authStuBranch").value);
-    if (!name || !studentCode) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    if (!name || !studentCode) { document.getElementById("authGateMsg").textContent = "يرجى إدخال الاسم والرمز الخاص"; return; }
 
     const docId = encodeURIComponent(studentCode);
     const existing = await getDoc(doc(db, "students_master", docId));
     if (existing.exists() && existing.data().name && existing.data().name !== name) {
-      document.getElementById("authGateMsg").textContent = "✗";
+      document.getElementById("authGateMsg").textContent = "الرمز مرتبط باسم طالب آخر";
       return;
     }
 
@@ -1227,42 +1255,52 @@
     localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
     applyStudentProfileToInputs(prof);
     setSession({ role: "student", name, studentCode, grade, branch });
-    closeAuthModal();
+    applyPageView("home");
   };
 
   window.studentLoginOnly = async function () {
     const code = document.getElementById("authStuCode").value.trim();
     const nameInp = document.getElementById("authStuName").value.trim();
-    if (!code) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    if (!code) { document.getElementById("authGateMsg").textContent = "يرجى إدخال الرمز الخاص"; return; }
 
     const snap = await getDoc(doc(db, "students_master", encodeURIComponent(code)));
-    if (!snap.exists()) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    if (!snap.exists()) { document.getElementById("authGateMsg").textContent = "الرمز غير مسجل"; return; }
     const data = snap.data();
     const prof = { studentCode: code, name: nameInp || data.name || code, grade: normalizeGradeValue(data.grade), branch: normalizeBranchValue(data.branch) };
     localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
     applyStudentProfileToInputs(prof);
     setSession({ role: "student", ...prof });
-    closeAuthModal();
+    applyPageView("home");
   };
 
   window.loginTeacherRole = function () {
     const cfg = getBrandingConfig();
-    const pin = document.getElementById("authTeaCode").value.trim();
-    const name = document.getElementById("authTeaName").value.trim() || "👨‍🏫";
-    if (pin !== (cfg.teacherPin || DEFAULT_PINS.teacher)) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    const pinInput = document.getElementById("authTeaCode");
+    const pin = pinInput.value.trim();
+    const name = document.getElementById("authTeaName").value.trim() || "أستاذ";
+    pinInput.value = "";
+    if (!pin || pin !== (cfg.teacherPin || DEFAULT_PINS.teacher)) {
+      document.getElementById("authGateMsg").textContent = "رمز الدخول غير صحيح";
+      return;
+    }
     if (document.getElementById("libTeacherName")) document.getElementById("libTeacherName").value = name;
     if (document.getElementById("prepTeacherName")) document.getElementById("prepTeacherName").value = name;
     setSession({ role: "teacher", name });
-    closeAuthModal();
+    applyPageView("home");
   };
 
   window.loginAdminRole = function () {
     const cfg = getBrandingConfig();
-    const pin = document.getElementById("authAdmCode").value.trim();
-    const name = document.getElementById("authAdmName").value.trim() || "🛡️";
-    if (pin !== (cfg.adminPin || DEFAULT_PINS.admin)) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    const pinInput = document.getElementById("authAdmCode");
+    const pin = pinInput.value.trim();
+    const name = document.getElementById("authAdmName").value.trim() || "أدمن";
+    pinInput.value = "";
+    if (!pin || pin !== (cfg.adminPin || DEFAULT_PINS.admin)) {
+      document.getElementById("authGateMsg").textContent = "رمز الدخول غير صحيح";
+      return;
+    }
     setSession({ role: "admin", name });
-    closeAuthModal();
+    applyPageView("home");
   };
 
   function syncSessionHeaderUI() {
@@ -1350,7 +1388,7 @@
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:8px;">
             <div><label>👨‍🏫</label><input type="text" id="teacher_${k}" placeholder="👨‍🏫" /></div>
             <div><label>${escapeHtml(cfg.label)}</label><input type="text" id="title_${k}" /></div>
-            <div><label>PIN</label><input type="text" id="pin_${k}" value="${cfg.defaultPin}" /></div>
+            <div><label>PIN</label><input type="password" id="pin_${k}" autocomplete="off" /></div>
             <div><label>⏱️</label><input type="number" id="dur_${k}" value="${cfg.defaultDur}" min="1" max="180" /></div>
             <div><label>#</label><input type="number" id="max_${k}" value="${cfg.defaultMax}" min="1" max="100" /></div>
           </div>
@@ -1412,7 +1450,7 @@
               <select id="stuBranch_${k}" onchange="onStudentExamChoiceChange('${k}')">
                 <option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option>
               </select>
-              <input type="text" id="stuPin_${k}" placeholder="PIN" />
+              <input type="password" id="stuPin_${k}" placeholder="PIN" autocomplete="off" />
               <button type="button" class="emerald-btn" onclick="registerOrReenterStudent('${k}')">✓</button>
             </div>
             <div id="stuMsg_${k}"></div>
@@ -1447,6 +1485,10 @@
   }
 
   function applyPageView(pageName) {
+    if (!getSession()?.role) {
+      syncAccessLockState();
+      return;
+    }
     state.currentPage = PAGES.includes(pageName) ? pageName : "home";
     PAGES.forEach((p) => {
       const el = document.getElementById("page" + p.charAt(0).toUpperCase() + p.slice(1));
@@ -1493,7 +1535,7 @@
     cancelStudentExam();
     setSession(null);
     state.navHistory = ["home"];
-    applyPageView("home");
+    state.currentPage = "home";
   };
 
   window.toggleFullscreen = async function () {
@@ -1510,7 +1552,10 @@
 
   window.unlockTeacher = function () {
     const cfg = getBrandingConfig();
-    const val = document.getElementById("teacherCodeInput").value.trim();
+    const inp = document.getElementById("teacherCodeInput");
+    const val = inp.value.trim();
+    inp.value = "";
+    if (!val) { document.getElementById("teacherLockErr").textContent = "أدخل الرمز"; return; }
     if (val === (cfg.adminPin || DEFAULT_PINS.admin)) {
       setSession({ role: "admin", name: "🛡️" });
       document.getElementById("teacherLockErr").textContent = "";
@@ -1535,8 +1580,8 @@
     document.getElementById("sideBrandDev").textContent = cfg.brandDev;
     syncSessionHeaderUI();
 
-    if (document.getElementById("cfgTeacherPin")) document.getElementById("cfgTeacherPin").value = cfg.teacherPin || DEFAULT_PINS.teacher;
-    if (document.getElementById("cfgAdminPin")) document.getElementById("cfgAdminPin").value = cfg.adminPin || DEFAULT_PINS.admin;
+    if (document.getElementById("cfgTeacherPin")) document.getElementById("cfgTeacherPin").value = "";
+    if (document.getElementById("cfgAdminPin")) document.getElementById("cfgAdminPin").value = "";
     if (document.getElementById("cfgUserName")) document.getElementById("cfgUserName").value = cfg.userName;
     if (document.getElementById("cfgUserRole")) document.getElementById("cfgUserRole").value = cfg.userRole;
     if (document.getElementById("cfgMotto")) document.getElementById("cfgMotto").value = cfg.motto;
@@ -1544,9 +1589,12 @@
   }
 
   window.saveCustomBranding = function () {
+    const prev = getBrandingConfig();
+    const newTeacherPin = document.getElementById("cfgTeacherPin").value.trim();
+    const newAdminPin = document.getElementById("cfgAdminPin").value.trim();
     const cfg = {
-      teacherPin: document.getElementById("cfgTeacherPin").value.trim() || DEFAULT_PINS.teacher,
-      adminPin: document.getElementById("cfgAdminPin").value.trim() || DEFAULT_PINS.admin,
+      teacherPin: newTeacherPin || prev.teacherPin || DEFAULT_PINS.teacher,
+      adminPin: newAdminPin || prev.adminPin || DEFAULT_PINS.admin,
       userName: document.getElementById("cfgUserName").value.trim(),
       userRole: document.getElementById("cfgUserRole").value.trim(),
       motto: document.getElementById("cfgMotto").value.trim(),
@@ -1554,7 +1602,7 @@
     };
     localStorage.setItem(STORAGE_KEYS.customBranding, JSON.stringify(cfg));
     applyBranding();
-    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓</span></div>`;
+    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم الحفظ</span></div>`;
   };
 
   window.resetCustomBranding = function () {
@@ -2241,7 +2289,7 @@ ${text.slice(0, 14000)}`;
     const { grade, branch, subject, dateKey } = getCurrentContext();
     const teacherName = getActiveTeacherName("prepTeacherName");
     const style = document.getElementById("prepStyle").value;
-    const pin = document.getElementById("prepPin").value.trim() || "404";
+    const pin = document.getElementById("prepPin").value.trim();
     const text = document.getElementById("prepSourceText").value.trim();
     if (!state.prepDrafts.length) return;
 
@@ -2259,7 +2307,9 @@ ${text.slice(0, 14000)}`;
     const { grade, branch, subject, dateKey } = getCurrentContext();
     const stuName = document.getElementById("prepStuName").value.trim();
     const stuCode = document.getElementById("prepStuCode").value.trim();
-    const pin = document.getElementById("prepStuPin").value.trim();
+    const pinInp = document.getElementById("prepStuPin");
+    const pin = pinInp.value.trim();
+    pinInp.value = "";
     const prepId = encodeURIComponent(`prep__${dateKey}__${grade}__${branch}__${subject}`);
     const prepExam = state.exams.find((e) => e.id === prepId);
 
@@ -2494,7 +2544,7 @@ ${lectureText.slice(0, 14000)}`;
     const cfg = EXAM_KINDS[kind];
     const teacherName = getActiveTeacherName(`teacher_${kind}`);
     const title = document.getElementById(`title_${kind}`).value.trim() || `${cfg.label} • ${subject}`;
-    const pin = document.getElementById(`pin_${kind}`).value.trim() || cfg.defaultPin;
+    const pin = document.getElementById(`pin_${kind}`).value.trim();
     const duration = Math.max(1, Number(document.getElementById(`dur_${kind}`).value) || cfg.defaultDur);
     const maxScore = Math.max(1, Number(document.getElementById(`max_${kind}`).value) || cfg.defaultMax);
     const lectureText = document.getElementById(`src_${kind}`).value.trim();
@@ -2668,7 +2718,9 @@ ${lectureText.slice(0, 14000)}`;
   window.startExamForKind = function (kind, examId) {
     const prof = getSavedStudentProfile();
     const sel = getStudentExamSelection(kind);
-    const pin = document.getElementById(`stuPin_${kind}`).value.trim();
+    const pinInp = document.getElementById(`stuPin_${kind}`);
+    const pin = pinInp.value.trim();
+    pinInp.value = "";
     const exam = state.exams.find((e) => e.id === examId);
     const roomRec = prof && state.roomEntries.find((r) =>
       r.kind === kind &&
@@ -3023,7 +3075,6 @@ ${(active.exam.lectureText || "").slice(0, 4000)}
 
       const earnedSum = subs.reduce((a, x) => a + (Number(x.score) || 0), 0);
       const maxSum = subs.reduce((a, x) => a + (Number(x.maxScore) || 0), 0);
-      const pct = maxSum > 0 ? Math.min(100, Math.round((earnedSum / maxSum) * 100)) : 0;
       const ev = subs.length > 0 ? evaluateComponent(earnedSum, maxSum) : { levelTitle: "لا يوجد", evalText: "0%", cls: "b-bad" };
 
       rows.push({
@@ -3031,7 +3082,7 @@ ${(active.exam.lectureText || "").slice(0, 4000)}
         examsCount: subs.length,
         earnedSum: Math.round(earnedSum * 10) / 10,
         maxSum: Math.round(maxSum * 10) / 10,
-        pct,
+        evalText: ev.evalText,
         levelTitle: ev.levelTitle,
         cls: ev.cls,
         subs
@@ -3200,6 +3251,7 @@ ${(active.exam.lectureText || "").slice(0, 4000)}
       if (document.getElementById("authStuBranch")) document.getElementById("authStuBranch").value = savedStu.branch || "أ";
     }
 
+    syncAccessLockState();
     syncSessionHeaderUI();
     syncTeacherAuthUI();
     populateSubjectSelects();
