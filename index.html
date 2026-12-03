@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b2854" />
-  <title>منصة التفوق الرقمية — نظام كلاسيكي مرن</title>
+  <meta name="theme-color" content="#071936" />
+  <title>منصة التفوق الرقمية — تطوير الأستاذ وليد الشمري</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -12,27 +12,39 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <style>
     :root {
-      --bg-classic: #eef3f9;
-      --surface: #ffffff;
-      --surface-alt: #f7f9fc;
-      --navy-900: #0c274e;
-      --blue-700: #16498f;
-      --blue-600: #1d5eb8;
-      --border: #c8d6e8;
-      --border-strong: #8ba6c7;
-      --text-main: #0f223d;
-      --text-sub: #2c466b;
-      --text-muted: #5d7494;
-      --emerald-600: #0d7a55;
-      --emerald-100: #dcfce7;
-      --rose-600: #b91c1c;
-      --rose-100: #fee2e2;
-      --amber-800: #92400e;
-      --amber-100: #fef3c7;
-      --r-lg: 12px;
-      --r-md: 8px;
-      --r-sm: 6px;
-      --shadow-card: 0 4px 14px rgba(12, 39, 78, 0.08);
+      --bg-page: #dce7f5;
+      --sidebar-bg: linear-gradient(180deg, #071936 0%, #0b2754 55%, #081c3d 100%);
+      --topbar-bg: linear-gradient(90deg, #071936 0%, #0e3166 55%, #163e7a 100%);
+      --card-bg: #ffffff;
+      --card-soft: #f3f7fc;
+      --border: #c5d6ec;
+      --border-strong: #8ba8cf;
+      --text-main: #0b1f3a;
+      --text-sub: #29466e;
+      --text-muted: #5c7699;
+      --navy: #0b2856;
+      --blue: #1557c0;
+      --emerald: #0d7a55;
+      --emerald-soft: linear-gradient(135deg, #16a34a 0%, #065f46 100%);
+      --purple-soft: linear-gradient(135deg, #6d28d9 0%, #4338ca 100%);
+      --blue-card-soft: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      --shadow: 0 8px 24px rgba(7, 25, 54, 0.1);
+      --r-xl: 18px;
+      --r-lg: 14px;
+      --r-md: 10px;
+      --r-sm: 8px;
+    }
+
+    body.dark-mode {
+      --bg-page: #061224;
+      --card-bg: #0c1f3d;
+      --card-soft: #11284d;
+      --border: #1e3a66;
+      --border-strong: #2f548c;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -41,914 +53,920 @@
     body {
       font-family: "Cairo", Tahoma, Arial, sans-serif;
       margin: 0;
-      padding: 10px 10px 36px;
       min-height: 100dvh;
+      background: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
-      background-color: var(--bg-classic);
-      background-image: linear-gradient(180deg, #dde6f2 0%, #eef3f9 220px, #f5f8fc 100%);
+      line-height: 1.55;
     }
 
-    .app-container { max-width: 1320px; margin: 0 auto; }
+    .shell { display: grid; grid-template-columns: 245px 1fr; min-height: 100dvh; }
 
-    /* شريط علوي كلاسيكي مرن */
-    .topbar {
-      background: linear-gradient(180deg, #123566 0%, #0b2345 100%);
-      border: 1px solid #2b548c;
-      border-radius: var(--r-lg);
-      padding: 10px 14px;
+    .sidebar {
+      background: var(--sidebar-bg);
       color: #fff;
-      box-shadow: var(--shadow-card);
-      position: sticky;
-      top: 6px;
-      z-index: 50;
-    }
-
-    .topbar-row {
+      padding: 14px 10px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      z-index: 60;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 40px; height: 40px; border-radius: var(--r-md);
-      background: #f8fafc; color: var(--navy-900);
-      border: 2px solid #eab308;
+    .brand-box {
+      text-align: center;
+      padding: 6px 4px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+    }
+    .brand-crest {
+      width: 64px; height: 52px; margin: 0 auto 6px; border-radius: 12px;
+      background: linear-gradient(145deg, #fef08a, #eab308);
+      color: #071936; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 900; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+    }
+    .brand-name { margin: 0; font-size: 16px; font-weight: 900; color: #fff; }
+    .brand-dev { margin: 2px 0 0; font-size: 11px; color: #fde68a; font-weight: 700; }
+
+    .side-menu { display: flex; flex-direction: column; gap: 3px; }
+    .side-link {
+      width: 100%; background: transparent; color: #e2e8f0; border: 1px solid transparent;
+      border-radius: var(--r-md); padding: 8px 11px; font-size: 13px; font-weight: 800;
+      text-align: right; display: flex; align-items: center; gap: 9px; cursor: pointer;
+    }
+    .side-link:hover { background: rgba(255, 255, 255, 0.08); }
+    .side-link.active {
+      background: linear-gradient(90deg, #facc15 0%, #eab308 100%);
+      color: #071936; font-weight: 900; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28);
+    }
+    .side-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 6px 4px; }
+
+    .trophy-card {
+      margin-top: 10px;
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.18), rgba(15, 43, 89, 0.85));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: var(--r-lg); padding: 12px 10px; text-align: center;
+    }
+    .trophy-icon { font-size: 32px; line-height: 1.1; }
+    .trophy-title { font-size: 13px; font-weight: 900; color: #fde047; margin-top: 4px; }
+    .trophy-sub { font-size: 11.5px; font-weight: 700; color: #fff; }
+
+    .main-area { display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar {
+      background: var(--topbar-bg); color: #fff; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .user-profile-pill {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .user-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #1d4ed8);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 18px; flex-shrink: 0;
+      font-weight: 900; font-size: 14px; border: 1.5px solid #fde047;
     }
-    .brand-title { margin: 0; font-size: 16.5px; font-weight: 900; }
-    .brand-sub { margin: 0; font-size: 11.5px; color: #dbeafe; font-weight: 600; }
+    .user-name { font-size: 12.5px; font-weight: 900; line-height: 1.15; }
+    .user-role { font-size: 10.5px; color: #bae6fd; font-weight: 700; }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+    .top-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .icon-btn {
+      width: auto; background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: var(--r-sm);
+      padding: 5px 10px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .icon-btn.danger { background: rgba(225, 29, 72, 0.25); border-color: rgba(251, 113, 133, 0.5); }
+
+    .notif-wrap { position: relative; }
+    .notif-badge {
+      position: absolute; top: -5px; left: -5px; background: #ef4444; color: #fff;
+      font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    }
+    .top-motto { font-size: 15px; font-weight: 900; color: #fef08a; }
+
+    .content-wrap { padding: 12px 16px 36px; max-width: 1400px; width: 100%; margin: 0 auto; }
+
+    .hero-banner {
+      position: relative; border-radius: var(--r-xl); overflow: hidden; min-height: 170px;
+      background: linear-gradient(105deg, #061836 0%, #0d336b 42%, #1d5bb5 75%, #2b75dc 100%);
+      border: 1.5px solid #93c5fd; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 190px 1fr 180px; align-items: center;
+      padding: 14px 20px; gap: 14px; margin-bottom: 12px; color: #fff;
+    }
+    .iraq-flag-box {
+      background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--r-md); overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+    .flag-stripe-red { height: 24px; background: #ce1126; }
+    .flag-stripe-white {
+      height: 28px; background: #ffffff; color: #007a3d;
+      font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .flag-stripe-black { height: 24px; background: #000000; }
+
+    .hero-center { text-align: center; }
+    .hero-main-title { margin: 0; font-size: 28px; font-weight: 900; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+    .hero-main-title span.gold { color: #facc15; }
+    .hero-sub-title { margin: 2px 0 8px; font-size: 17px; font-weight: 800; color: #e0f2fe; }
+    .hero-pill {
+      display: inline-block; background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #071936; font-weight: 900; font-size: 12.5px; padding: 4px 18px; border-radius: 999px;
+    }
+    .hero-right-badge {
+      text-align: center; background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--r-lg); padding: 10px;
     }
 
-    .nav-action-btn {
-      width: auto;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      border-radius: var(--r-sm);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #f8fafc;
-      color: var(--navy-900);
-      border: 1px solid #94a3b8;
+    .top-filter-bar {
+      background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--r-lg);
+      padding: 9px 12px; margin-bottom: 12px; display: grid;
+      grid-template-columns: auto 1fr 1fr 1.2fr; gap: 10px; align-items: center; box-shadow: var(--shadow);
     }
-    .nav-action-btn.exit-btn {
-      background: #fee2e2;
-      color: #991b1b;
-      border-color: #f87171;
+    .filter-box {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 5px 10px; display: flex; flex-direction: column;
     }
-
-    .pill-chip {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff; padding: 5px 11px; border-radius: var(--r-sm);
-      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    .filter-box-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 800; color: var(--text-muted);
     }
-    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
-
-    /* شريط البوابات الكلاسيكي */
-    .role-nav {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0;
+    .filter-box select {
+      border: none; background: transparent; padding: 2px 0 0;
+      font-size: 13.5px; font-weight: 900; color: var(--text-main); outline: none; width: 100%;
     }
-    .role-btn {
-      margin: 0; padding: 10px 12px; border-radius: var(--r-md);
-      font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 7px;
-      background: #ffffff; color: var(--navy-900); border: 1.5px solid var(--border);
-      box-shadow: 0 2px 6px rgba(12, 39, 78, 0.05);
-    }
-    .role-btn.active {
-      background: var(--blue-700);
-      color: #ffffff;
-      border-color: var(--navy-900);
+    .show-data-btn {
+      width: auto; background: linear-gradient(180deg, #16498f 0%, #09234d 100%);
+      color: #fff; border: 1px solid #1e3a8a; border-radius: var(--r-md);
+      padding: 10px 18px; font-size: 13.5px; font-weight: 900; cursor: pointer;
     }
 
-    .module-nav {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    .systems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .sys-card {
+      border-radius: var(--r-xl); padding: 14px 16px; color: #fff; position: relative;
+      overflow: hidden; box-shadow: var(--shadow); border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 158px;
     }
-    .mod-btn {
-      margin: 0; padding: 9px 12px; border-radius: var(--r-md);
-      font-size: 13px; font-weight: 800;
-      background: #ffffff; color: var(--text-sub); border: 1.5px solid var(--border);
+    .sys-card.green { background: var(--emerald-soft); }
+    .sys-card.purple { background: var(--purple-soft); }
+    .sys-card.blue { background: var(--blue-card-soft); }
+    .sys-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
+    .sys-card-sub { font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.9); margin-bottom: 6px; }
+    .sys-features { list-style: none; padding: 0; margin: 0 0 10px; font-size: 12.5px; font-weight: 700; }
+    .sys-features li { margin-bottom: 2px; }
+    .sys-start-btn {
+      width: auto; align-self: flex-start; background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.7); color: #fff; border-radius: 999px;
+      padding: 5px 16px; font-size: 12.5px; font-weight: 900; cursor: pointer;
     }
-    .mod-btn.active {
-      background: var(--navy-900);
-      color: #fff; border-color: var(--navy-900);
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+    .stat-banner {
+      border-radius: var(--r-lg); padding: 10px 14px; display: flex;
+      align-items: center; justify-content: space-between; border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    }
+    .stat-banner.gold { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #451a03; }
+    .stat-banner.sky { background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0c4a6e; }
+    .stat-banner.mint { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #064e3b; }
+    .stat-banner.lilac { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #3b0764; }
+    .stat-num { font-size: 22px; font-weight: 900; line-height: 1.1; }
+    .stat-lbl { font-size: 12.5px; font-weight: 800; }
+    .stat-sub { font-size: 10.5px; font-weight: 700; opacity: 0.8; }
+    .stat-ico { font-size: 26px; }
+
+    .bottom-widgets { display: grid; grid-template-columns: 1.25fr 1fr 0.85fr; gap: 12px; margin-bottom: 14px; }
+    .panel-box {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: var(--r-lg); padding: 12px 14px; box-shadow: var(--shadow);
+    }
+    .panel-title {
+      margin: 0 0 8px; font-size: 14px; font-weight: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .activity-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 12px; font-weight: 800;
+    }
+    .activity-item:last-child { border-bottom: none; }
+
+    .rings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; padding-top: 4px; }
+    .ring-circle {
+      width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900; background: var(--card-bg);
+    }
+
+    .goal-card {
+      background: linear-gradient(145deg, #071936 0%, #0e3269 65%, #194d9c 100%);
+      color: #fff; border: 1.5px solid #93c5fd; border-radius: var(--r-lg);
+      padding: 14px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; box-shadow: var(--shadow);
     }
 
     .card {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: var(--r-lg); padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow-card);
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: var(--r-lg); padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
     .sub-card {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 13px; margin-top: 10px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 12px; margin-top: 10px;
     }
-    .card-header {
-      background: var(--navy-900);
-      color: #fff; border-radius: var(--r-md); padding: 9px 14px; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    .sec-head {
+      background: var(--navy); color: #fff; border-radius: var(--r-md);
+      padding: 8px 13px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
-    .card-header h2 { margin: 0; font-size: 15.5px; font-weight: 800; }
-    .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .section-isolated-banner {
-      background: #eef4fc;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-md);
-      padding: 8px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--navy-900);
-    }
-
-    .levels-legend {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 8px 11px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .filter-bar {
-      background: #ffffff; border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 10px; margin-bottom: 10px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; align-items: end;
-    }
-
-    .field-row {
-      background: #ffffff; border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 9px 12px; margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .field-label { font-size: 13px; font-weight: 800; color: var(--text-main); flex: 1 1 210px; }
-    .field-ctrl { flex: 1 1 270px; }
+    .sec-head h2 { margin: 0; font-size: 15px; font-weight: 900; }
+    .head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     label { display: block; margin: 3px 0; font-size: 12px; font-weight: 800; color: var(--text-main); }
-
-    input, textarea, select, button {
-      font-family: inherit; font-size: 13.5px; border-radius: var(--r-sm);
-      transition: background-color 0.12s ease, border-color 0.12s ease;
-    }
+    input, textarea, select, button { font-family: inherit; font-size: 13px; border-radius: var(--r-sm); }
     input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong);
-      background: #fff; color: var(--text-main); font-weight: 700;
+      width: 100%; padding: 7px 10px; border: 1px solid var(--border-strong);
+      background: var(--card-bg); color: var(--text-main); font-weight: 700;
     }
-    input:focus, textarea:focus, select:focus {
-      outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 2px rgba(29, 94, 184, 0.16);
-    }
-    textarea { min-height: 100px; resize: vertical; }
+    textarea { min-height: 95px; resize: vertical; }
 
     button {
-      width: 100%; padding: 9px 13px; border: 1px solid var(--navy-900);
-      font-weight: 800; cursor: pointer; color: #fff;
-      background: var(--blue-700);
+      width: 100%; padding: 8px 12px; border: 1px solid var(--navy);
+      background: var(--blue); color: #fff; font-weight: 800; cursor: pointer;
     }
-    button:hover:not(:disabled) { background: var(--blue-600); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    button.cta-btn { padding: 11px 16px; font-size: 14.5px; font-weight: 900; }
-    button.soft-btn { background: #ffffff; color: var(--navy-900); border: 1px solid var(--border-strong); }
-    button.soft-btn:hover:not(:disabled) { background: #eef4fc; }
-    button.emerald-btn { background: var(--emerald-600); color: #ffffff; border: 1px solid #065f46; }
-    button.rose-btn { background: var(--rose-600); color: #ffffff; border: 1px solid #7f1d1d; }
-    button.amber-btn { background: #b45309; color: #ffffff; border: 1px solid #78350f; }
-    button.mini-btn { width: auto; padding: 4px 9px; font-size: 12px; }
+    button:hover:not(:disabled) { filter: brightness(1.06); }
+    button.soft-btn { background: var(--card-soft); color: var(--text-main); border: 1px solid var(--border-strong); }
+    button.emerald-btn { background: var(--emerald); color: #fff; border-color: #065f46; }
+    button.rose-btn { background: #be123c; color: #fff; border-color: #881337; }
+    button.amber-btn { background: #b45309; color: #fff; border-color: #78350f; }
+    button.mini-btn { width: auto; padding: 4px 9px; font-size: 11.5px; }
 
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .btn-row button { flex: 1 1 155px; }
+    .btn-row button { flex: 1 1 150px; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 10px;
-    }
-    .kpi {
-      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-md); padding: 9px 12px;
-    }
-    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
-    .kpi-num { font-size: 18px; font-weight: 900; color: var(--text-main); margin-top: 2px; }
+    .table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--card-bg); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1080px; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    th { background: var(--navy); color: #fff; font-weight: 800; white-space: nowrap; }
 
-    .table-wrap {
-      overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: #fff;
-      -webkit-overflow-scrolling: touch;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1100px; }
-    th, td { padding: 7px 8px; border-bottom: 1px solid #dbe4f0; text-align: right; vertical-align: middle; }
-    th { background: var(--navy-900); color: #fff; font-weight: 800; white-space: nowrap; }
-    tr:nth-child(even) td { background: #f8fafd; }
-    tr:hover td { background: #edf3fc; }
+    .grade-cell-input { width: 60px !important; padding: 4px 5px !important; text-align: center; font-weight: 800 !important; }
+    .sub-eval-tag { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 800; color: var(--text-sub); }
+    .row-select { width: auto !important; padding: 4px 6px !important; font-size: 11.5px !important; }
 
-    .grade-cell-input {
-      width: 62px !important; padding: 4px 5px !important; text-align: center; font-weight: 800 !important; font-size: 12.5px !important;
-    }
-
-    .sub-eval-tag {
-      display: block;
-      margin-top: 2px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--text-sub);
-    }
-
-    .row-select {
-      width: auto !important; padding: 4px 7px !important; font-size: 12px !important;
-    }
-
-    .badge { display: inline-block; padding: 2px 8px; border-radius: var(--r-sm); font-size: 11px; font-weight: 800; }
-    .b-ok { background: var(--emerald-100); color: var(--emerald-600); border: 1px solid #86efac; }
-    .b-bad { background: var(--rose-100); color: var(--rose-600); border: 1px solid #fca5a5; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .b-ok { background: #dcfce7; color: #065f46; border: 1px solid #86efac; }
+    .b-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .b-info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
-    .b-warn { background: var(--amber-100); color: var(--amber-800); border: 1px solid #fcd34d; }
+    .b-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .b-lvl { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
 
     .notice {
-      background: #e8f1fc;
-      border: 1px solid #93c5fd; border-radius: var(--r-md);
-      padding: 9px 12px; margin: 8px 0; font-size: 12.5px; font-weight: 800; color: var(--text-sub);
+      background: #e8f1fc; border: 1px solid #93c5fd; border-radius: var(--r-md);
+      padding: 8px 12px; margin: 8px 0; font-size: 12.5px; font-weight: 800; color: #1e3a8a;
     }
-
-    .q-item {
-      background: #fff; border: 1px solid var(--border); border-radius: var(--r-md);
-      padding: 12px; margin-bottom: 9px;
+    .lock-box {
+      max-width: 430px; margin: 18px auto; background: var(--card-bg);
+      border: 1.5px solid var(--border-strong); border-radius: var(--r-lg);
+      padding: 18px; text-align: center; box-shadow: var(--shadow);
     }
-    .opt-label {
-      display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 7px 10px;
-      border-radius: var(--r-sm); background: #f4f7fb; border: 1px solid #cbd5e1; font-weight: 700; cursor: pointer;
-    }
+    .q-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 11px; margin-bottom: 8px; }
+    .opt-label { display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 9px; border-radius: var(--r-sm); background: var(--card-soft); border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
     .opt-label input[type="radio"] { width: auto; margin: 0; }
 
-    .lock-box {
-      max-width: 440px; margin: 16px auto; background: #fff; border: 1.5px solid var(--border-strong);
-      border-radius: var(--r-lg); padding: 18px; text-align: center; box-shadow: var(--shadow-card);
-    }
+    .ok { color: #059669; font-weight: 800; }
+    .bad { color: #e11d48; font-weight: 800; }
+    .muted { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
 
-    .timer-bar {
-      position: sticky; top: 64px; z-index: 35;
-      background: var(--navy-900);
-      color: #fff; padding: 9px 14px; border-radius: var(--r-md);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      font-weight: 800; margin-bottom: 10px;
-    }
-
-    .student-report-card {
-      border: 1.5px solid var(--navy-900);
-      border-radius: var(--r-md);
-      padding: 14px;
-      background: #ffffff;
-    }
-
-    .report-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 9px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ok { color: var(--emerald-600); font-weight: 800; }
-    .bad { color: var(--rose-600); font-weight: 800; }
-    .muted { font-size: 12px; color: var(--text-muted); font-weight: 700; }
-
-    .footer {
-      margin-top: 14px; text-align: center; padding: 10px;
-      border-radius: var(--r-md); background: var(--navy-900);
-      color: #fff; font-size: 12px; font-weight: 700;
-    }
-
-    @media (max-width: 780px) {
-      .role-nav, .module-nav { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .systems-grid, .stats-row, .bottom-widgets, .top-filter-bar, .hero-banner {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media print {
-      body { background: #fff !important; padding: 0 !important; }
-      .topbar, .role-nav, .footer, .no-print { display: none !important; }
-      .card, .sub-card, .student-report-card {
-        box-shadow: none !important;
-        border: 1px solid #999 !important;
-        margin: 0 !important;
-      }
+      .sidebar, .topbar, .top-filter-bar, .no-print { display: none !important; }
+      .shell { grid-template-columns: 1fr !important; }
+      body { background: #fff !important; }
     }
   </style>
 </head>
 <body>
-<div class="app-container">
-  <header class="topbar no-print">
-    <div class="topbar-row">
-      <div class="brand">
-        <div class="brand-icon">🎓</div>
+<div class="shell">
+  <aside class="sidebar no-print">
+    <div>
+      <div class="brand-box">
+        <div class="brand-crest" id="sideBrandCrest">🎓</div>
+        <h2 class="brand-name" id="sideBrandTitle">منصة التفوق الرقمية</h2>
+        <p class="brand-dev" id="sideBrandDev">تطوير الأستاذ وليد الشمري</p>
+      </div>
+
+      <nav class="side-menu">
+        <button type="button" class="side-link active" data-nav="home" onclick="navigateTo('home')">🏠 الرئيسية</button>
+        <button type="button" class="side-link" data-nav="grades" onclick="navigateTo('grades')">🧮 إدارة الدرجات</button>
+        <button type="button" class="side-link" data-nav="practical" onclick="navigateTo('practical')">🧠 الامتحان الذكي</button>
+        <button type="button" class="side-link" data-nav="daily" onclick="navigateTo('daily')">📋 التحضير اليومي</button>
+        <div class="side-divider"></div>
+        <button type="button" class="side-link" data-nav="students" onclick="navigateTo('students')">👥 إدارة الطلاب</button>
+        <button type="button" class="side-link" data-nav="subjects" onclick="navigateTo('subjects')">📚 المواد الدراسية</button>
+        <button type="button" class="side-link" data-nav="sections" onclick="navigateTo('sections')">🏫 الشعب والأقسام</button>
+        <button type="button" class="side-link" data-nav="reports" onclick="navigateTo('reports')">📊 التقارير والإحصائيات</button>
+        <button type="button" class="side-link" data-nav="settings" onclick="navigateTo('settings')">⚙️ الإعدادات</button>
+        <button type="button" class="side-link" data-nav="help" onclick="navigateTo('help')">🎧 المساعدة والدعم</button>
+      </nav>
+    </div>
+
+    <div class="trophy-card">
+      <div class="trophy-icon">🏆</div>
+      <div class="trophy-title">التفوق هدفنا ..</div>
+      <div class="trophy-sub">والنجاح طريقنا</div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar no-print">
+      <div class="user-profile-pill" onclick="navigateTo('settings')">
+        <div class="user-avatar" id="topUserAvatar">و</div>
         <div>
-          <h1 class="brand-title">منصة التفوق الرقمية</h1>
-          <p class="brand-sub">نظام كلاسيكي مرن • تقييمات كل مادة ومستوياتها • الصفوف (الأول — السادس) • الشعب (أ، ب، ج)</p>
+          <div class="user-name" id="topUserName">أ. وليد الشمري ⌄</div>
+          <div class="user-role" id="topUserRole">مدير المنصة • بوابة المدرس</div>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button type="button" class="nav-action-btn" onclick="goBackClassic()">
-          <span>↩️</span><span>رجوع</span>
-        </button>
-        <button type="button" class="nav-action-btn exit-btn" onclick="exitAppClassic()">
-          <span>↪️</span><span>خروج</span>
-        </button>
-        <button type="button" class="nav-action-btn" onclick="toggleFullscreen()">
-          <span id="fsIcon">⛶</span><span id="fsText">ملء الشاشة</span>
-        </button>
-        <div class="pill-chip">
-          <span class="dot-green"></span>
-          <span id="headerClock">جاري التحديث...</span>
+      <div class="top-tools">
+        <div class="notif-wrap">
+          <button type="button" class="icon-btn" onclick="navigateTo('reports')">🔔</button>
+          <span class="notif-badge" id="notifCountBadge">3</span>
         </div>
-      </div>
-    </div>
-  </header>
-
-  <nav class="role-nav no-print">
-    <button id="roleTeacherBtn" class="role-btn active" onclick="switchRole('teacher')">
-      <span>👨‍🏫</span><span>بوابة المعلم</span>
-    </button>
-    <button id="roleStudentBtn" class="role-btn" onclick="switchRole('student')">
-      <span>🧑‍🎓</span><span>بوابة الطالب</span>
-    </button>
-    <button id="roleAdminBtn" class="role-btn" onclick="switchRole('admin')">
-      <span>🏛️</span><span>لوحة المدير المركزي</span>
-    </button>
-  </nav>
-
-  <!-- ========================================================= -->
-  <!-- 1. بوابة المعلم -->
-  <!-- ========================================================= -->
-  <div id="viewTeacher">
-    <div id="teacherLockBox" class="lock-box">
-      <h3 style="margin-top:0;">🔒 دخول بوابة المعلم</h3>
-      <p class="muted">أدخل رمز المعلم للوصول إلى الأنظمة التعليمية الثلاثة.</p>
-      <input type="password" id="teacherCodeInput" placeholder="رمز المعلم (الافتراضي: A)" onkeydown="if(event.key==='Enter') unlockRole('teacher')" />
-      <div class="btn-row">
-        <button type="button" class="cta-btn" onclick="unlockRole('teacher')">دخول المعلم</button>
-        <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-      </div>
-      <div id="teacherLockErr" class="bad" style="margin-top:6px;"></div>
-    </div>
-
-    <div id="teacherWorkspace" style="display:none;">
-      <div class="module-nav no-print">
-        <button id="modGradesBtn" class="mod-btn active" onclick="switchTeacherModule('grades')">
-          📊 1. إدارة الدرجات والتقييمات
-        </button>
-        <button id="modPracticalBtn" class="mod-btn" onclick="switchTeacherModule('practical')">
-          🤖 2. الامتحان العملي (AI)
-        </button>
-        <button id="modDailyBtn" class="mod-btn" onclick="switchTeacherModule('daily')">
-          📝 3. التحضير اليومي
-        </button>
+        <button type="button" class="icon-btn" onclick="toggleFullscreen()" title="ملء الشاشة">⛶</button>
+        <button type="button" class="icon-btn" onclick="toggleDarkTheme()" title="الوضع الليلي / النهاري">☀️ ◐</button>
+        <button type="button" class="icon-btn" onclick="goBackScreen()">↩️ رجوع</button>
+        <button type="button" class="icon-btn danger" onclick="exitScreen()">↪️ خروج</button>
       </div>
 
-      <div class="card no-print" style="padding:12px 14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <strong style="font-size:13.5px;">🎯 السياق الدراسي المستقل (كل صف وشعبة ومادة مستقلة تماماً):</strong>
-          <div class="header-controls">
-            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج من المعلم</button>
+      <div class="top-motto" id="topMottoText">معاً .. نحو مستقبل تعليمي أفضل</div>
+    </header>
+
+    <div class="content-wrap">
+      <div id="pageHome">
+        <section class="hero-banner">
+          <div class="iraq-flag-box">
+            <div class="flag-stripe-red"></div>
+            <div class="flag-stripe-white">الله أكبر</div>
+            <div class="flag-stripe-black"></div>
           </div>
-        </div>
-        <div class="filter-bar" style="margin-bottom:0;">
-          <div>
-            <label>الصف الدراسي</label>
+
+          <div class="hero-center">
+            <h1 class="hero-main-title">منصة <span class="gold">التفوق</span> الرقمية</h1>
+            <p class="hero-sub-title">من المعرفة إلى الإنجاز</p>
+            <span class="hero-pill">تغطية جميع الصفوف من الأول إلى السادس</span>
+          </div>
+
+          <div class="hero-right-badge">
+            <div style="font-size:28px;">👦🏽👍🏽</div>
+            <div style="font-size:11px; font-weight:800; color:#fde047;">بوابة المدرس والطالب</div>
+          </div>
+        </section>
+
+        <div class="top-filter-bar no-print">
+          <button type="button" class="show-data-btn" onclick="showFilteredDataAction()">🔍 عرض البيانات</button>
+
+          <div class="filter-box">
+            <div class="filter-box-top"><span>📚 اختر المادة الدراسية</span><span>⌄</span></div>
+            <select id="ctxSubject" onchange="onGlobalContextChange()"></select>
+          </div>
+
+          <div class="filter-box">
+            <div class="filter-box-top"><span>👥 اختر الشعبة</span><span>⌄</span></div>
+            <select id="ctxBranch" onchange="onGlobalContextChange()">
+              <option value="أ" selected>أ</option>
+              <option value="ب">ب</option>
+              <option value="ج">ج</option>
+            </select>
+          </div>
+
+          <div class="filter-box">
+            <div class="filter-box-top"><span>🎓 اختر الصف الدراسي</span><span>⌄</span></div>
             <select id="ctxGrade" onchange="onGlobalContextChange()">
               <option value="الأول">الصف الأول</option>
               <option value="الثاني">الصف الثاني</option>
               <option value="الثالث">الصف الثالث</option>
-              <option value="الرابع" selected>الصف الرابع</option>
+              <option value="الرابع">الصف الرابع</option>
               <option value="الخامس">الصف الخامس</option>
-              <option value="السادس">الصف السادس</option>
-            </select>
-          </div>
-          <div>
-            <label>الشعبة</label>
-            <select id="ctxBranch" onchange="onGlobalContextChange()">
-              <option value="أ" selected>شعبة أ</option>
-              <option value="ب">شعبة ب</option>
-              <option value="ج">شعبة ج</option>
-            </select>
-          </div>
-          <div>
-            <label>المادة الدراسية</label>
-            <select id="ctxSubject" onchange="onGlobalContextChange()"></select>
-          </div>
-          <div>
-            <label>التاريخ المعتمد</label>
-            <input type="date" id="ctxDate" onchange="onGlobalContextChange()" />
-          </div>
-        </div>
-      </div>
-
-      <!-- الوحدة الأولى: إدارة الدرجات والتقييمات والمستويات -->
-      <section id="moduleGrades" class="card">
-        <div class="card-header">
-          <h2>📊 النظام الأول: استخراج وعرض وطباعة تقييمات المادة ومستوياتها</h2>
-          <div class="header-controls no-print">
-            <span id="gradesContextBadge" class="badge b-info">الصف الرابع — شعبة أ</span>
-            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج</button>
-          </div>
-        </div>
-
-        <div class="section-isolated-banner">
-          <span id="gradesIsolationLabel">📌 سجل تقييمات ومستويات مستقل لـ: الصف الرابع — شعبة أ (مادة الحاسوب)</span>
-          <span id="gradesSectionEvaluationBadge" class="badge b-ok">تقييم الشعبة: —</span>
-        </div>
-
-        <div class="levels-legend">
-          <strong style="font-size:12px;">مقياس المستويات:</strong>
-          <span class="badge b-ok">المستوى 1: متفوق (90–100%)</span>
-          <span class="badge b-ok">المستوى 2: متقدم (80–89%)</span>
-          <span class="badge b-info">المستوى 3: جيد (70–79%)</span>
-          <span class="badge b-info">المستوى 4: متوسط (60–69%)</span>
-          <span class="badge b-warn">المستوى 5: مقبول (50–59%)</span>
-          <span class="badge b-bad">المستوى 6: يحتاج دعم (&lt;50%)</span>
-        </div>
-
-        <div class="kpi-grid" id="gradesKpiStrip"></div>
-
-        <div class="btn-row no-print" style="margin-bottom:10px;">
-          <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾 حفظ درجات وتقييمات المادة</button>
-          <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤 استخراج ملخص التقييمات والمستويات</button>
-          <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 تصدير التقييمات والمستويات (.csv)</button>
-          <button type="button" class="soft-btn" onclick="window.print()">🖨️ طباعة تقرير التقييمات</button>
-        </div>
-        <div id="gradesStatusMsg"></div>
-        <div id="subjectAssessmentSummaryBox"></div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>الرمز الخاص</th>
-                <th>اسم الطالب</th>
-                <th>اليومي (20) + تقييمه</th>
-                <th>الشهري (20) + تقييمه</th>
-                <th>نصف السنة (30) + تقييمه</th>
-                <th>النهائي (30) + تقييمه</th>
-                <th>المجموع (100)</th>
-                <th>المعدل %</th>
-                <th>تقييم المادة</th>
-                <th>المستوى المعزز</th>
-              </tr>
-            </thead>
-            <tbody id="gradesTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- الوحدة الثانية: الامتحان العملي بالذكاء الاصطناعي -->
-      <section id="modulePractical" class="card" style="display:none;">
-        <div class="card-header">
-          <h2>🤖 النظام الثاني: الامتحان العملي بالذكاء الاصطناعي</h2>
-          <div class="header-controls">
-            <span id="pracContextBadge" class="badge b-warn">الصف الرابع — شعبة أ</span>
-            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-label">🔑 مفتاح Gemini API</div>
-          <div class="field-ctrl">
-            <input type="password" id="geminiApiKey" placeholder="أدخل مفتاح Gemini API (AIza...)" onchange="saveGeminiKey()" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-label">📌 عنوان الامتحان العملي ورمز الدخول (PIN)</div>
-          <div class="field-ctrl" style="display:flex; gap:8px;">
-            <input type="text" id="pracTitle" placeholder="مثال: الامتحان العملي الأول — أنظمة التشغيل" style="flex:2;" />
-            <input type="text" id="pracPin" value="202" placeholder="الرمز PIN" style="flex:1;" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-label">⚙️ عدد الأسئلة ونوعها ومستوى الصعوبة والمدة (بالدقائق)</div>
-          <div class="field-ctrl" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
-            <input type="number" id="pracCount" value="5" min="1" max="25" />
-            <select id="pracType">
-              <option value="mixed">مختلط (اختيارات + صح/خطأ + مقالي)</option>
-              <option value="mcq">اختيارات من متعدد</option>
-              <option value="tf">صح أو خطأ</option>
-              <option value="short">أسئلة عملية / شرح</option>
-            </select>
-            <select id="pracDifficulty">
-              <option value="متوسط">صعوبة: متوسط</option>
-              <option value="سهل">صعوبة: سهل</option>
-              <option value="متقدم">صعوبة: متقدم</option>
-            </select>
-            <input type="number" id="pracDuration" value="15" min="2" max="120" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-label">📄 رفع ملف المحاضرة (PDF أو Word .docx أو TXT)</div>
-          <div class="field-ctrl">
-            <input type="file" id="pracFileInput" accept=".pdf,.docx,.txt" onchange="handleLectureUpload(event)" />
-          </div>
-        </div>
-
-        <label>محتوى المحاضرة المستخرج</label>
-        <textarea id="pracLectureText" placeholder="ارفع ملف المحاضرة بصيغة PDF أو Word أو الصق النص العلمي هنا..."></textarea>
-
-        <div class="btn-row">
-          <button type="button" class="cta-btn" id="analyzeLectureBtn" onclick="analyzeLectureWithAI()">
-            ✨ 1. تحليل المحاضرة وتوليد الأسئلة للمراجعة
-          </button>
-          <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-        </div>
-        <div id="pracStatusMsg"></div>
-
-        <div id="pracReviewBox" style="display:none;" class="sub-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0;">🧐 مراجعة الأسئلة وتعديلها قبل الاعتماد والنشر</h3>
-            <button type="button" class="mini-btn soft-btn" onclick="addBlankPracticalQuestion()">+ إضافة سؤال يدوي</button>
-          </div>
-          <div id="pracReviewList"></div>
-          <div class="btn-row">
-            <button type="button" class="emerald-btn" onclick="approveAndPublishPracticalExam()">
-              ✅ 2. اعتماد الأسئلة ونشر الامتحان الإلكتروني لهذه الشعبة فقط
-            </button>
-          </div>
-        </div>
-
-        <div class="sub-card">
-          <h3 style="margin-top:0;">📈 نتائج وتقييم الامتحان العملي لهذه الشعبة فقط</h3>
-          <div id="pracReportsArea"></div>
-        </div>
-      </section>
-
-      <!-- الوحدة الثالثة: امتحانات التحضير اليومي -->
-      <section id="moduleDaily" class="card" style="display:none;">
-        <div class="card-header">
-          <h2>📝 النظام الثالث: امتحانات التحضير اليومي</h2>
-          <div class="header-controls">
-            <span id="dailyContextBadge" class="badge b-ok">الصف الرابع — شعبة أ</span>
-            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('teacher')">↪️ خروج</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-label">🏷️ عنوان امتحان التحضير اليومي ورمز الدخول (PIN)</div>
-          <div class="field-ctrl" style="display:flex; gap:8px;">
-            <input type="text" id="dailyTitle" placeholder="مثال: تحضير يومي — الدرس الثاني" style="flex:2;" />
-            <input type="text" id="dailyPin" value="101" placeholder="PIN" style="flex:1;" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-label">⏱️ المدة (دقائق) والدرجة الكلية ونوع الأسئلة</div>
-          <div class="field-ctrl" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
-            <input type="number" id="dailyDuration" value="10" min="1" max="60" />
-            <input type="number" id="dailyMaxScore" value="20" min="1" max="100" />
-            <select id="dailyType">
-              <option value="mcq">اختيارات من متعدد</option>
-              <option value="tf">صح أو خطأ</option>
-              <option value="short">إجابات قصيرة</option>
+              <option value="السادس" selected>الصف السادس</option>
             </select>
           </div>
         </div>
 
-        <div class="sub-card" style="margin-top:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <strong>📋 أسئلة التحضير اليومي (تُنشر لطلاب الشعبة المحددة فقط)</strong>
-            <button type="button" class="mini-btn soft-btn" onclick="addDailyQuestionRow()">+ إضافة سؤال جديد</button>
-          </div>
-          <div id="dailyQuestionsBuilder"></div>
-          <div class="btn-row">
-            <button type="button" class="cta-btn" onclick="publishDailyExam()">🚀 نشر امتحان التحضير اليومي لهذه الشعبة فقط</button>
-            <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-          </div>
-          <div id="dailyStatusMsg"></div>
-        </div>
+        <div id="homeDataPreviewNotice"></div>
 
-        <div class="sub-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0;">📊 تقرير المشاركين والمتغيبين وتقييم هذه الشعبة فقط</h3>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="mini-btn emerald-btn" onclick="exportDailyReportCsv()">تصدير CSV</button>
-              <button type="button" class="mini-btn soft-btn" onclick="window.print()">طباعة</button>
+        <section class="systems-grid">
+          <div class="sys-card green">
+            <div>
+              <h3>نظام امتحانات التحضير اليومي</h3>
+              <div class="sys-card-sub">اختبارات يومية لكل الصفوف والمواد</div>
+              <ul class="sys-features">
+                <li>✓ إنشاء امتحانات سريعة</li>
+                <li>✓ تصحيح تلقائي</li>
+                <li>✓ تقارير مفصلة</li>
+              </ul>
+            </div>
+            <button type="button" class="sys-start-btn" onclick="navigateTo('daily')">← ابدأ الآن</button>
+          </div>
+
+          <div class="sys-card purple">
+            <div>
+              <h3>نظام الامتحان العملي بالذكاء الاصطناعي</h3>
+              <div class="sys-card-sub">أسئلة ذكية من محاضراتك</div>
+              <ul class="sys-features">
+                <li>✓ رفع المحاضرة</li>
+                <li>✓ تحليل المحتوى</li>
+                <li>✓ إنشاء الأسئلة</li>
+              </ul>
+            </div>
+            <button type="button" class="sys-start-btn" onclick="navigateTo('practical')">← ابدأ الآن</button>
+          </div>
+
+          <div class="sys-card blue">
+            <div>
+              <h3>نظام إدارة الدرجات</h3>
+              <div class="sys-card-sub">إدارة شاملة لدرجات الطلاب</div>
+              <ul class="sys-features">
+                <li>✓ إدخال الدرجات</li>
+                <li>✓ حساب المجاميع</li>
+                <li>✓ تقارير ونتائج</li>
+              </ul>
+            </div>
+            <button type="button" class="sys-start-btn" onclick="navigateTo('grades')">← ابدأ الآن</button>
+          </div>
+        </section>
+
+        <section class="stats-row">
+          <div class="stat-banner lilac">
+            <div>
+              <div class="stat-num" id="kpiCompletion">100%</div>
+              <div class="stat-lbl">معدل الإنجاز العام</div>
+            </div>
+            <div class="stat-ico">🏆</div>
+          </div>
+
+          <div class="stat-banner mint">
+            <div>
+              <div class="stat-num" id="kpiStudentsCount">2,485</div>
+              <div class="stat-lbl">إجمالي الطلاب</div>
+            </div>
+            <div class="stat-ico">👥</div>
+          </div>
+
+          <div class="stat-banner sky">
+            <div>
+              <div class="stat-num" id="kpiSubjectsCount">18</div>
+              <div class="stat-lbl">المواد الدراسية</div>
+            </div>
+            <div class="stat-ico">📘</div>
+          </div>
+
+          <div class="stat-banner gold">
+            <div>
+              <div class="stat-num">6</div>
+              <div class="stat-lbl">الصفوف الدراسية</div>
+              <div class="stat-sub">من الأول إلى السادس</div>
+            </div>
+            <div class="stat-ico">🎓</div>
+          </div>
+        </section>
+
+        <section class="bottom-widgets">
+          <div class="panel-box">
+            <h3 class="panel-title"><span>🕒 آخر النشاطات</span><span class="muted" id="clockSmall"></span></h3>
+            <div class="activity-item">
+              <span class="badge b-ok">تم الانتهاء</span>
+              <span>تم تصحيح امتحان اللغة العربية - الصف السادس</span>
+              <span class="ok">✓</span>
+            </div>
+            <div class="activity-item">
+              <span class="badge b-info">جديد</span>
+              <span>تم إنشاء امتحان يومي في الرياضيات - الصف الرابع</span>
+              <span style="color:#2563eb;">+</span>
+            </div>
+            <div class="activity-item">
+              <span class="badge b-lvl">مكتمل</span>
+              <span>تم رفع محاضرة العلوم - الصف الخامس</span>
+              <span style="color:#7c3aed;">☁</span>
             </div>
           </div>
-          <div class="kpi-grid" id="dailyKpiStrip"></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>الرمز</th>
-                  <th>اسم الطالب</th>
-                  <th>الصف</th>
-                  <th>الشعبة</th>
-                  <th>المادة</th>
-                  <th>الحالة</th>
-                  <th>الدرجة</th>
-                  <th>تقييم التحضير</th>
-                  <th>وقت التسليم</th>
-                </tr>
-              </thead>
-              <tbody id="dailyReportTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
 
-  <!-- ========================================================= -->
-  <!-- 2. بوابة الطالب الموحدة -->
-  <!-- ========================================================= -->
-  <div id="viewStudent" style="display:none;">
-    <section class="card">
-      <div class="card-header no-print">
-        <h2>🧑‍🎓 بوابة الطالب الموحدة</h2>
-        <div class="header-controls">
-          <span class="badge b-info">امتحانات الشعبة • بطاقة التقييمات والمستويات</span>
-          <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-          <button type="button" class="mini-btn rose-btn" onclick="exitStudentSession()">↪️ خروج</button>
+          <div class="panel-box">
+            <h3 class="panel-title"><span>📊 إحصائيات سريعة</span></h3>
+            <div class="rings-grid">
+              <div>
+                <div class="ring-circle" id="ringPerf" style="border: 5px solid #7c3aed; color:#5b21b6;">87%</div>
+                <div class="muted">معدل الأداء</div>
+              </div>
+              <div>
+                <div class="ring-circle" id="ringPass" style="border: 5px solid #2563eb; color:#1d4ed8;">92%</div>
+                <div class="muted">معدل النجاح</div>
+              </div>
+              <div>
+                <div class="ring-circle" id="ringAtt" style="border: 5px solid #16a34a; color:#15803d;">95%</div>
+                <div class="muted">معدل الحضور</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="goal-card">
+            <div style="font-size:38px; line-height:1;">🏆</div>
+            <div style="font-size:13.5px; font-weight:900; margin-top:8px;">مع منصة التفوق الرقمية</div>
+            <div style="font-size:12.5px; font-weight:800; color:#fde047;">نحقق أعلى المستويات</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- بوابة المدرس: إدارة الدرجات -->
+      <div id="pageGrades" style="display:none;">
+        <div id="teacherLockBox" class="lock-box">
+          <h3 style="margin-top:0;">🔒 دخول بوابة المدرس</h3>
+          <p class="muted">أدخل رمز المدرس للوصول إلى الأنظمة التعليمية (الافتراضي: A).</p>
+          <input type="password" id="teacherCodeInput" placeholder="رمز المدرس" onkeydown="if(event.key==='Enter') unlockTeacher()" />
+          <div class="btn-row">
+            <button type="button" onclick="unlockTeacher()">دخول بوابة المدرس</button>
+            <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+          </div>
+          <div id="teacherLockErr" class="bad" style="margin-top:6px;"></div>
+        </div>
+
+        <div id="teacherWorkspace" style="display:none;">
+          <section class="card">
+            <div class="sec-head">
+              <h2>📊 بوابة المدرس — نظام إدارة الدرجات واستخراج التقييمات والمستويات</h2>
+              <div class="head-actions no-print">
+                <span id="gradesContextBadge" class="badge b-info">الصف السادس — شعبة أ</span>
+                <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+                <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+              </div>
+            </div>
+
+            <div class="sub-card no-print" style="margin-top:0; margin-bottom:10px;">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap:8px;">
+                <div>
+                  <label>الصف الدراسي</label>
+                  <select id="gGradeSel" onchange="syncSelectorsFrom('gGradeSel', 'ctxGrade')"></select>
+                </div>
+                <div>
+                  <label>الشعبة</label>
+                  <select id="gBranchSel" onchange="syncSelectorsFrom('gBranchSel', 'ctxBranch')"></select>
+                </div>
+                <div>
+                  <label>المادة الدراسية</label>
+                  <select id="gSubjectSel" onchange="syncSelectorsFrom('gSubjectSel', 'ctxSubject')"></select>
+                </div>
+                <div>
+                  <label>التاريخ</label>
+                  <input type="date" id="ctxDate" onchange="onGlobalContextChange()" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+              <span class="badge b-ok">المستوى 1: متفوق (90–100%)</span>
+              <span class="badge b-ok">المستوى 2: متقدم (80–89%)</span>
+              <span class="badge b-info">المستوى 3: جيد (70–79%)</span>
+              <span class="badge b-info">المستوى 4: متوسط (60–69%)</span>
+              <span class="badge b-warn">المستوى 5: مقبول (50–59%)</span>
+              <span class="badge b-bad">المستوى 6: يحتاج دعم (&lt;50%)</span>
+            </div>
+
+            <div class="btn-row no-print" style="margin-bottom:10px;">
+              <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾 حفظ درجات وتقييمات المادة</button>
+              <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤 استخراج ملخص التقييمات والمستويات</button>
+              <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 تصدير CSV</button>
+              <button type="button" class="soft-btn" onclick="window.print()">🖨️ طباعة التقييمات</button>
+            </div>
+            <div id="gradesStatusMsg"></div>
+            <div id="subjectAssessmentSummaryBox"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th><th>الرمز</th><th>اسم الطالب</th>
+                    <th>اليومي (20) + تقييمه</th><th>الشهري (20) + تقييمه</th>
+                    <th>نصف السنة (30) + تقييمه</th><th>النهائي (30) + تقييمه</th>
+                    <th>المجموع</th><th>المعدل %</th><th>تقييم المادة</th><th>المستوى المعزز</th>
+                  </tr>
+                </thead>
+                <tbody id="gradesTableBody"></tbody>
+              </table>
+            </div>
+          </section>
         </div>
       </div>
 
-      <div class="sub-card no-print" style="margin-top:0;">
-        <h3 style="margin-top:0;">1️⃣ بيانات الطالب (تُحفظ مرة واحدة وترتبط بصفك وشعبتك)</h3>
-        <div class="filter-bar" style="margin-bottom:8px;">
-          <div>
-            <label>الاسم الثلاثي للطالب</label>
-            <input type="text" id="stuName" placeholder="اكتب اسمك الكامل" />
+      <!-- الامتحان العملي بالذكاء الاصطناعي -->
+      <div id="pagePractical" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>🤖 بوابة المدرس — نظام الامتحان العملي بالذكاء الاصطناعي</h2>
+            <div class="head-actions no-print">
+              <span id="pracContextBadge" class="badge b-warn">الصف السادس — شعبة أ</span>
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
           </div>
-          <div>
-            <label>الرمز الخاص (ID)</label>
-            <input type="text" id="stuCode" placeholder="مثال: ST-101" />
+
+          <label>مفتاح Gemini API</label>
+          <input type="password" id="geminiApiKey" placeholder="أدخل مفتاح Gemini API (AIza...)" onchange="saveGeminiKey()" />
+
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:8px;">
+            <div><label>عنوان الامتحان العملي</label><input type="text" id="pracTitle" placeholder="مثال: الامتحان العملي الأول" /></div>
+            <div><label>رمز الدخول (PIN)</label><input type="text" id="pracPin" value="202" /></div>
           </div>
-          <div>
-            <label>الصف الدراسي</label>
-            <select id="stuGrade">
-              <option value="الأول">الصف الأول</option>
-              <option value="الثاني">الصف الثاني</option>
-              <option value="الثالث">الصف الثالث</option>
-              <option value="الرابع" selected>الصف الرابع</option>
-              <option value="الخامس">الصف الخامس</option>
-              <option value="السادس">الصف السادس</option>
-            </select>
-          </div>
-          <div>
-            <label>الشعبة</label>
-            <select id="stuBranch">
-              <option value="أ" selected>شعبة أ</option>
-              <option value="ب">شعبة ب</option>
-              <option value="ج">شعبة ج</option>
-            </select>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="emerald-btn" onclick="registerUnifiedStudent()">💾 حفظ وتأكيد بيانات الطالب</button>
-          <button type="button" class="soft-btn" onclick="loadAvailableExamsForStudent()">🔄 تحديث الامتحانات المتاحة لشعبتي</button>
-          <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-        </div>
-        <div id="stuProfileMsg"></div>
-      </div>
 
-      <div class="sub-card no-print">
-        <h3 style="margin-top:0;">2️⃣ الامتحانات المتاحة لصفك وشعبتك اليوم</h3>
-        <div class="field-row">
-          <div class="field-label">🔐 رمز الدخول للامتحان (PIN)</div>
-          <div class="field-ctrl">
-            <input type="text" id="stuExamPinInput" placeholder="أدخل رمز الامتحان الذي أعطاه المعلم" />
-          </div>
-        </div>
-        <div id="stuAvailableExamsList"></div>
-      </div>
-
-      <div id="stuActiveExamContainer" style="display:none;" class="sub-card no-print"></div>
-      <div id="stuExamResultContainer" class="no-print"></div>
-
-      <!-- بطاقة الدرجات والتقييمات والمستويات الفردية القابلة للطباعة -->
-      <div class="sub-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h3 style="margin:0;">3️⃣ بطاقة تقييماتي ومستوياتي الفردية في المواد الدراسية</h3>
-          <div class="header-controls no-print">
-            <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️ طباعة بطاقة التقييمات</button>
-            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-          </div>
-        </div>
-        <div id="stuMyGradesArea"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 3. لوحة تحكم المدير المركزي -->
-  <!-- ========================================================= -->
-  <div id="viewAdmin" style="display:none;">
-    <div id="adminLockBox" class="lock-box">
-      <h3 style="margin-top:0;">🏛️ دخول لوحة تحكم المدير المركزي</h3>
-      <p class="muted">أدخل رمز الإدارة المركزي للتحكم الكامل بالطلاب والمواد والنقل والترقية والتقارير.</p>
-      <input type="password" id="adminCodeInput" placeholder="رمز المدير (الافتراضي: ADMIN)" onkeydown="if(event.key==='Enter') unlockRole('admin')" />
-      <div class="btn-row">
-        <button type="button" class="cta-btn" onclick="unlockRole('admin')">فتح لوحة المدير</button>
-        <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-      </div>
-      <div id="adminLockErr" class="bad" style="margin-top:6px;"></div>
-    </div>
-
-    <div id="adminWorkspace" style="display:none;">
-      <section class="card">
-        <div class="card-header">
-          <h2>🏛️ لوحة التحكم المركزية للإدارة</h2>
-          <div class="header-controls">
-            <button type="button" class="mini-btn soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-            <button type="button" class="mini-btn rose-btn" onclick="exitRoleSession('admin')">↪️ خروج من الإدارة</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid" id="adminKpiGrid"></div>
-
-        <div class="sub-card">
-          <h3 style="margin-top:0;">📚 إدارة المواد الدراسية</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <input type="text" id="newSubjectName" placeholder="اسم المادة الجديدة (مثال: الفيزياء، الذكاء الاصطناعي، الأحياء...)" style="flex:2; min-width:220px;" />
-            <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:150px;">+ إضافة مادة دراسية</button>
-          </div>
-          <div id="adminSubjectsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-        </div>
-
-        <div class="sub-card">
-          <h3 style="margin-top:0;">🎓 ترقية صف كامل إلى الصف التالي</h3>
-          <p class="muted">ينقل جميع الطلاب المسجلين في الصف المختار إلى الصف التالي مع الإبقاء على شعبتهم (أ، ب، ج).</p>
-          <div class="filter-bar" style="margin-bottom:0;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-top:8px;">
+            <div><label>عدد الأسئلة</label><input type="number" id="pracCount" value="5" min="1" max="25" /></div>
             <div>
-              <label>الصف الحالي</label>
+              <label>نوع الأسئلة</label>
+              <select id="pracType">
+                <option value="mixed">مختلط</option><option value="mcq">اختيارات من متعدد</option>
+                <option value="tf">صح أو خطأ</option><option value="short">مقالي / شرح</option>
+              </select>
+            </div>
+            <div>
+              <label>الصعوبة</label>
+              <select id="pracDifficulty"><option value="متوسط">متوسط</option><option value="سهل">سهل</option><option value="متقدم">متقدم</option></select>
+            </div>
+            <div><label>المدة (دقائق)</label><input type="number" id="pracDuration" value="15" min="2" max="120" /></div>
+          </div>
+
+          <div style="margin-top:8px;"><label>رفع ملف المحاضرة (PDF / DOCX / TXT)</label><input type="file" id="pracFileInput" accept=".pdf,.docx,.txt" onchange="handleLectureUpload(event)" /></div>
+          <div style="margin-top:8px;"><label>نص المحاضرة</label><textarea id="pracLectureText" placeholder="ارفع ملف المحاضرة أو الصق النص هنا..."></textarea></div>
+
+          <div class="btn-row">
+            <button type="button" onclick="analyzeLectureWithAI()">✨ 1. تحليل المحاضرة وتوليد الأسئلة</button>
+            <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+          </div>
+          <div id="pracStatusMsg"></div>
+
+          <div id="pracReviewBox" style="display:none;" class="sub-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>🧐 مراجعة الأسئلة قبل النشر</strong>
+              <button type="button" class="mini-btn soft-btn" onclick="addBlankPracticalQuestion()">+ إضافة سؤال</button>
+            </div>
+            <div id="pracReviewList"></div>
+            <div class="btn-row">
+              <button type="button" class="emerald-btn" onclick="approveAndPublishPracticalExam()">✅ 2. اعتماد ونشر الامتحان لهذه الشعبة</button>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <h3 style="margin-top:0;">📈 نتائج الامتحان العملي لهذه الشعبة</h3>
+            <div id="pracReportsArea"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- التحضير اليومي واختبار الطالب -->
+      <div id="pageDaily" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>📝 بوابة المدرس — امتحانات التحضير اليومي واختبار الطالب</h2>
+            <div class="head-actions no-print">
+              <span id="dailyContextBadge" class="badge b-ok">الصف السادس — شعبة أ</span>
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:8px;">
+            <div><label>عنوان التحضير اليومي</label><input type="text" id="dailyTitle" placeholder="مثال: تحضير اليوم" /></div>
+            <div><label>الرمز PIN</label><input type="text" id="dailyPin" value="101" /></div>
+            <div><label>المدة (دقائق)</label><input type="number" id="dailyDuration" value="10" min="1" max="60" /></div>
+            <div><label>الدرجة الكلية</label><input type="number" id="dailyMaxScore" value="20" min="1" max="100" /></div>
+          </div>
+
+          <div class="sub-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>📋 بناء أسئلة التحضير اليومي</strong>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select id="dailyType" style="width:auto;">
+                  <option value="mcq">اختيارات من متعدد</option><option value="tf">صح أو خطأ</option><option value="short">إجابات قصيرة</option>
+                </select>
+                <button type="button" class="mini-btn soft-btn" onclick="addDailyQuestionRow()">+ إضافة سؤال</button>
+              </div>
+            </div>
+            <div id="dailyQuestionsBuilder"></div>
+            <div class="btn-row">
+              <button type="button" class="emerald-btn" onclick="publishDailyExam()">🚀 نشر التحضير اليومي لهذه الشعبة</button>
+              <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+            </div>
+            <div id="dailyStatusMsg"></div>
+          </div>
+
+          <div class="sub-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <strong>🧑‍🎓 أداء الطالب والامتحانات المتاحة لشعبته</strong>
+              <button type="button" class="mini-btn emerald-btn" onclick="exportDailyReportCsv()">📥 تصدير تقرير التحضير CSV</button>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
+              <input type="text" id="stuName" placeholder="اسم الطالب الثلاثي" />
+              <input type="text" id="stuCode" placeholder="الرمز الخاص (مثال: ST-101)" />
+              <select id="stuGrade">
+                <option value="الأول">الصف الأول</option><option value="الثاني">الصف الثاني</option><option value="الثالث">الصف الثالث</option>
+                <option value="الرابع">الصف الرابع</option><option value="الخامس">الصف الخامس</option><option value="السادس" selected>الصف السادس</option>
+              </select>
+              <select id="stuBranch"><option value="أ" selected>شعبة أ</option><option value="ب">شعبة ب</option><option value="ج">شعبة ج</option></select>
+              <input type="text" id="stuExamPinInput" placeholder="رمز الامتحان PIN" />
+              <button type="button" class="emerald-btn" onclick="registerUnifiedStudent()">💾 تسجيل الطالب</button>
+            </div>
+            <div id="stuProfileMsg"></div>
+            <div id="stuAvailableExamsList"></div>
+            <div id="stuActiveExamContainer" style="display:none;" class="sub-card"></div>
+            <div id="stuExamResultContainer"></div>
+          </div>
+
+          <div class="sub-card">
+            <h3 style="margin-top:0;">📊 تقرير المشاركين والمتغيبين</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>الرمز</th><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>المادة</th><th>الحالة</th><th>الدرجة</th><th>التقييم والمستوى</th><th>الوقت</th></tr>
+                </thead>
+                <tbody id="dailyReportTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- إدارة الطلاب -->
+      <div id="pageStudents" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>👥 إدارة الطلاب والترقية والنقل والاستيراد الجماعي</h2>
+            <div class="head-actions">
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+
+          <div class="sub-card" style="margin-top:0;">
+            <h3 style="margin-top:0;">📥 استيراد قائمة طلاب دفعة واحدة (CSV)</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
+              <input type="file" id="bulkStudentsFileInput" accept=".csv,.txt" onchange="handleBulkStudentsFile(event)" />
+              <select id="bulkDefaultGrade">
+                <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+              </select>
+              <select id="bulkDefaultBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
+              <button type="button" class="soft-btn" onclick="downloadSampleStudentsCsv()">📄 تحميل نموذج CSV</button>
+            </div>
+            <textarea id="bulkStudentsPasteArea" placeholder="ST-601, أحمد محمود علي, السادس, أ&#10;ST-602, مصطفى كريم جاسم, السادس, ب"></textarea>
+            <div class="btn-row"><button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡ استيراد وحفظ الطلاب</button></div>
+            <div id="bulkImportStatusMsg"></div>
+          </div>
+
+          <div class="sub-card">
+            <h3 style="margin-top:0;">🎓 ترقية صف كامل</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
               <select id="promoteFromGrade">
-                <option value="الأول">الصف الأول</option>
-                <option value="الثاني">الصف الثاني</option>
-                <option value="الثالث">الصف الثالث</option>
-                <option value="الرابع" selected>الصف الرابع</option>
-                <option value="الخامس">الصف الخامس</option>
+                <option value="الأول">الصف الأول</option><option value="الثاني">الصف الثاني</option><option value="الثالث">الصف الثالث</option>
+                <option value="الرابع">الصف الرابع</option><option value="الخامس" selected>الصف الخامس</option>
               </select>
-            </div>
-            <div>
-              <label>الصف الجديد</label>
               <select id="promoteToGrade">
-                <option value="الثاني">الصف الثاني</option>
-                <option value="الثالث">الصف الثالث</option>
-                <option value="الرابع">الصف الرابع</option>
-                <option value="الخامس" selected>الصف الخامس</option>
-                <option value="السادس">الصف السادس</option>
+                <option value="الثاني">الصف الثاني</option><option value="الثالث">الصف الثالث</option><option value="الرابع">الصف الرابع</option>
+                <option value="الخامس">الصف الخامس</option><option value="السادس" selected>الصف السادس</option>
               </select>
-            </div>
-            <div>
               <button type="button" class="amber-btn" onclick="promoteEntireGrade()">⬆️ ترقية الصف بالكامل</button>
             </div>
-          </div>
-          <div id="adminTransferStatusMsg"></div>
-        </div>
-
-        <div class="sub-card">
-          <h3 style="margin-top:0;">📥 استيراد قائمة أسماء الطلاب دفعة واحدة (CSV / Excel)</h3>
-          <p class="muted">
-            الصيغة المدعومة لكل سطر: <code>الرمز الخاص, الاسم الثلاثي, الصف, الشعبة</code> — مثال: <code>ST-401, علي محمد حسن, الرابع, أ</code>
-          </p>
-          <div class="filter-bar">
-            <div>
-              <label>ملف CSV / Excel (.csv, .txt)</label>
-              <input type="file" id="bulkStudentsFileInput" accept=".csv,.txt" onchange="handleBulkStudentsFile(event)" />
-            </div>
-            <div>
-              <label>الصف الافتراضي عند عدم ذكره</label>
-              <select id="bulkDefaultGrade">
-                <option value="الأول">الأول</option>
-                <option value="الثاني">الثاني</option>
-                <option value="الثالث">الثالث</option>
-                <option value="الرابع" selected>الرابع</option>
-                <option value="الخامس">الخامس</option>
-                <option value="السادس">السادس</option>
-              </select>
-            </div>
-            <div>
-              <label>الشعبة الافتراضية عند عدم ذكرها</label>
-              <select id="bulkDefaultBranch">
-                <option value="أ" selected>أ</option>
-                <option value="ب">ب</option>
-                <option value="ج">ج</option>
-              </select>
-            </div>
-            <div>
-              <button type="button" class="soft-btn" onclick="downloadSampleStudentsCsv()">📄 تحميل نموذج CSV جاهز</button>
-            </div>
+            <div id="adminTransferStatusMsg"></div>
           </div>
 
-          <textarea id="bulkStudentsPasteArea" placeholder="أو الصق قائمة الطلاب هنا سطراً تلو الآخر:&#10;ST-401, أحمد محمود علي, الرابع, أ&#10;ST-402, مصطفى كريم جاسم, الرابع, ب&#10;ST-501, يوسف سالم حسين, الخامس, ج"></textarea>
-          <div class="btn-row">
-            <button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡ استيراد وحفظ جميع الطلاب في شعبهم</button>
-            <button type="button" class="soft-btn" onclick="goBackClassic()">↩️ رجوع</button>
-          </div>
-          <div id="bulkImportStatusMsg"></div>
-        </div>
-
-        <div class="sub-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <h3 style="margin:0;">👥 السجل الموحد للطلاب (إضافة، نقل شعبة أو ترقية صف، وحذف)</h3>
-            <div style="display:flex; gap:8px;">
-              <select id="adminFilterGrade" onchange="renderAdminStudentsTable()" style="width:auto;">
-                <option value="ALL">كل الصفوف</option>
-                <option value="الأول">الأول</option>
-                <option value="الثاني">الثاني</option>
-                <option value="الثالث">الثالث</option>
-                <option value="الرابع">الرابع</option>
-                <option value="الخامس">الخامس</option>
-                <option value="السادس">السادس</option>
-              </select>
-              <select id="adminFilterBranch" onchange="renderAdminStudentsTable()" style="width:auto;">
-                <option value="ALL">كل الشعب</option>
-                <option value="أ">شعبة أ</option>
-                <option value="ب">شعبة ب</option>
-                <option value="ج">شعبة ج</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="filter-bar">
-            <div>
-              <label>الاسم الثلاثي</label>
-              <input type="text" id="admStuName" placeholder="اسم الطالب" />
-            </div>
-            <div>
-              <label>الرمز الخاص</label>
-              <input type="text" id="admStuCode" placeholder="ST-205" />
-            </div>
-            <div>
-              <label>الصف</label>
+          <div class="sub-card">
+            <h3 style="margin-top:0;">➕ إضافة طالب جديد والسجل الموحد</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:10px;">
+              <input type="text" id="admStuName" placeholder="الاسم الثلاثي" />
+              <input type="text" id="admStuCode" placeholder="الرمز الخاص" />
               <select id="admStuGrade">
-                <option value="الأول">الأول</option>
-                <option value="الثاني">الثاني</option>
-                <option value="الثالث">الثالث</option>
-                <option value="الرابع">الرابع</option>
-                <option value="الخامس">الخامس</option>
-                <option value="السادس">السادس</option>
+                <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
               </select>
+              <select id="admStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
+              <button type="button" onclick="adminAddStudent()">+ تسجيل الطالب</button>
             </div>
-            <div>
-              <label>الشعبة</label>
-              <select id="admStuBranch">
-                <option value="أ">أ</option>
-                <option value="ب">ب</option>
-                <option value="ج">ج</option>
-              </select>
-            </div>
-            <div>
-              <button type="button" class="cta-btn" onclick="adminAddStudent()">+ تسجيل الطالب</button>
-            </div>
-          </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>الرمز الخاص</th>
-                  <th>اسم الطالب</th>
-                  <th>الصف الحالي</th>
-                  <th>الشعبة الحالية</th>
-                  <th>نقل إلى صف / شعبة</th>
-                  <th>إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="adminStudentsTableBody"></tbody>
-            </table>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>الرمز</th><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>نقل / ترقية</th><th>حذف</th></tr></thead>
+                <tbody id="adminStudentsTableBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <!-- المواد الدراسية والشعب والتقارير والإعدادات -->
+      <div id="pageSubjects" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>📚 إدارة المواد الدراسية</h2>
+            <div class="head-actions">
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="text" id="newSubjectName" placeholder="اسم مادة دراسية جديدة..." style="flex:2; min-width:200px;" />
+            <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:140px;">+ إضافة مادة</button>
+          </div>
+          <div id="adminSubjectsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+        </section>
+      </div>
+
+      <div id="pageSections" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>🏫 الشعب والأقسام المستقلة (الأول — السادس • أ، ب، ج)</h2>
+            <div class="head-actions">
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+          <div id="sectionsOverviewGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;"></div>
+        </section>
+      </div>
+
+      <div id="pageReports" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>📊 التقارير والإحصائيات الشاملة</h2>
+            <div class="head-actions">
+              <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️ طباعة</button>
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+          <div id="reportsSummaryArea"></div>
+        </section>
+      </div>
+
+      <div id="pageSettings" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>⚙️ إعدادات المنصة وتخصيص الواجهة</h2>
+            <div class="head-actions">
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+          <div class="sub-card" style="margin-top:0;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+              <div>
+                <label>اسم المشرف / المدرس في الشريط العلوي</label>
+                <input type="text" id="cfgUserName" value="أ. وليد الشمري" />
+              </div>
+              <div>
+                <label>الوصف الوظيفي</label>
+                <input type="text" id="cfgUserRole" value="مدير المنصة • بوابة المدرس" />
+              </div>
+              <div>
+                <label>العبارة التحفيزية العلوية</label>
+                <input type="text" id="cfgMotto" value="معاً .. نحو مستقبل تعليمي أفضل" />
+              </div>
+              <div>
+                <label>عنوان القائمة الجانبية</label>
+                <input type="text" id="cfgBrandDev" value="تطوير الأستاذ وليد الشمري" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="emerald-btn" onclick="saveCustomBranding()">💾 حفظ التخصيص</button>
+              <button type="button" class="soft-btn" onclick="resetCustomBranding()">↺ استعادة الافتراضي</button>
+            </div>
+            <div id="settingsStatusMsg"></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="pageHelp" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>🎧 المساعدة والدعم الفني</h2>
+            <div class="head-actions">
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+          <p class="muted">تتحدث أرقام الإحصائيات تلقائياً عند وجود بيانات حقيقية للطلاب والدرجات والتسليمات، ويمكنك تخصيص النصوص من صفحة الإعدادات.</p>
+        </section>
+      </div>
     </div>
   </div>
-
-  <footer class="footer no-print">
-    منصة التفوق الرقمية — نظام كلاسيكي مرن • تقييمات كل مادة ومستوياتها • الصفوف (الأول — السادس) • الشعب (أ، ب، ج)
-  </footer>
 </div>
 
 <script type="module">
@@ -970,22 +988,27 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  const CODES = { teacher: "A", admin: "ADMIN" };
+  const CODES = { teacher: "A" };
   const STORAGE_KEYS = {
-    teacherAuth: "tafawoq_teacher_auth_v2",
-    adminAuth: "tafawoq_admin_auth_v2",
-    studentProfile: "tafawoq_student_profile_v2",
-    geminiKey: "tafawoq_gemini_key_v2"
+    teacherAuth: "tafawoq_teacher_auth_v4",
+    studentProfile: "tafawoq_student_profile_v4",
+    geminiKey: "tafawoq_gemini_key_v4",
+    darkTheme: "tafawoq_dark_theme_v4",
+    customBranding: "tafawoq_custom_branding_v4"
   };
   const GRADES_LIST = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
   const BRANCHES_LIST = ["أ", "ب", "ج"];
-  const DEFAULT_SUBJECTS = ["الحاسوب", "الرياضيات", "اللغة العربية", "اللغة الإنكليزية", "العلوم", "الفيزياء", "الكيمياء", "الأحياء"];
+  const DEFAULT_SUBJECTS = [
+    "اللغة العربية", "الرياضيات", "اللغة الإنكليزية", "الحاسوب", "العلوم",
+    "الفيزياء", "الكيمياء", "الأحياء", "الاجتماعيات", "التربية الإسلامية",
+    "التاريخ", "الجغرافية", "الوطنية", "الفنية", "الرياضة", "الاقتصاد", "المنطق", "الفلسفة"
+  ];
   const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const PAGES = ["home", "grades", "practical", "daily", "students", "subjects", "sections", "reports", "settings", "help"];
 
   let state = {
-    currentRole: "teacher",
-    currentTeacherModule: "grades",
-    navHistory: [{ role: "teacher", mod: "grades" }],
+    currentPage: "home",
+    navHistory: ["home"],
     students: [],
     subjects: [...DEFAULT_SUBJECTS],
     grades: {},
@@ -997,94 +1020,6 @@
     examTimerInterval: null
   };
 
-  function recordNavState(role, mod = state.currentTeacherModule) {
-    const last = state.navHistory[state.navHistory.length - 1];
-    if (!last || last.role !== role || last.mod !== mod) {
-      state.navHistory.push({ role, mod });
-      if (state.navHistory.length > 40) state.navHistory.shift();
-    }
-  }
-
-  window.goBackClassic = function () {
-    // إذا كان هناك امتحان نشط للطالب، نعود من الامتحان أولاً
-    if (state.activeStudentExam) {
-      cancelActiveStudentExam();
-      return;
-    }
-
-    if (state.navHistory.length > 1) {
-      state.navHistory.pop();
-      const prev = state.navHistory[state.navHistory.length - 1];
-      applyRoleAndModule(prev.role, prev.mod);
-    } else {
-      applyRoleAndModule("teacher", "grades");
-    }
-  };
-
-  window.exitRoleSession = function (role) {
-    if (role === "teacher") {
-      sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
-      syncAuthUI();
-    } else if (role === "admin") {
-      sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
-      syncAuthUI();
-    }
-    applyRoleAndModule("teacher", "grades");
-  };
-
-  window.exitStudentSession = function () {
-    cancelActiveStudentExam();
-    applyRoleAndModule("teacher", "grades");
-  };
-
-  window.exitAppClassic = function () {
-    cancelActiveStudentExam();
-    sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
-    sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
-    syncAuthUI();
-    applyRoleAndModule("teacher", "grades");
-    try { window.close(); } catch (_) {}
-  };
-
-  function cancelActiveStudentExam() {
-    if (state.examTimerInterval) {
-      clearInterval(state.examTimerInterval);
-      state.examTimerInterval = null;
-    }
-    state.activeStudentExam = null;
-    const box = document.getElementById("stuActiveExamContainer");
-    if (box) {
-      box.style.display = "none";
-      box.innerHTML = "";
-    }
-  }
-
-  function applyRoleAndModule(role, mod = "grades") {
-    state.currentRole = role;
-    state.currentTeacherModule = mod;
-
-    document.getElementById("viewTeacher").style.display = role === "teacher" ? "block" : "none";
-    document.getElementById("viewStudent").style.display = role === "student" ? "block" : "none";
-    document.getElementById("viewAdmin").style.display = role === "admin" ? "block" : "none";
-
-    document.getElementById("roleTeacherBtn").classList.toggle("active", role === "teacher");
-    document.getElementById("roleStudentBtn").classList.toggle("active", role === "student");
-    document.getElementById("roleAdminBtn").classList.toggle("active", role === "admin");
-
-    document.getElementById("moduleGrades").style.display = mod === "grades" ? "block" : "none";
-    document.getElementById("modulePractical").style.display = mod === "practical" ? "block" : "none";
-    document.getElementById("moduleDaily").style.display = mod === "daily" ? "block" : "none";
-
-    document.getElementById("modGradesBtn").classList.toggle("active", mod === "grades");
-    document.getElementById("modPracticalBtn").classList.toggle("active", mod === "practical");
-    document.getElementById("modDailyBtn").classList.toggle("active", mod === "daily");
-
-    if (role === "student") {
-      loadAvailableExamsForStudent();
-      renderStudentGradesView();
-    }
-  }
-
   function getTodayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1093,23 +1028,13 @@
   function escapeHtml(s) {
     return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-
-  function escapeAttr(s) {
-    return escapeHtml(s).replace(/'/g, "&#39;");
-  }
+  function escapeAttr(s) { return escapeHtml(s).replace(/'/g, "&#39;"); }
 
   function normalizeText(s) {
-    return String(s ?? "")
-      .replace(/[\u064B-\u065F\u0670]/g, "")
-      .replace(/[أإآ]/g, "ا")
-      .replace(/ى/g, "ي")
-      .replace(/ة/g, "ه")
-      .replace(/\s+/g, " ")
-      .trim()
-      .toLowerCase();
+    return String(s ?? "").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
   }
 
-  function normalizeGradeValue(raw, fallback = "الرابع") {
+  function normalizeGradeValue(raw, fallback = "السادس") {
     const t = String(raw || "").trim();
     if (GRADES_LIST.includes(t)) return t;
     if (t.includes("اول") || t.includes("أول") || t === "1" || t === "١") return "الأول";
@@ -1141,102 +1066,171 @@
     return { levelNum: 6, levelTitle: "المستوى 6", evalText: "يحتاج دعم", cls: "b-bad" };
   }
 
-  function getGradeLabel(total) {
-    return evaluateComponent(total, 100);
+  function applyPageView(pageName) {
+    state.currentPage = PAGES.includes(pageName) ? pageName : "home";
+    PAGES.forEach((p) => {
+      const el = document.getElementById("page" + p.charAt(0).toUpperCase() + p.slice(1));
+      if (el) el.style.display = p === state.currentPage ? "block" : "none";
+    });
+    document.querySelectorAll(".side-link").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.nav === state.currentPage);
+    });
+    if (state.currentPage === "sections") renderSectionsOverview();
+    if (state.currentPage === "reports") renderReportsSummary();
   }
 
-  function getSectionEvaluationLabel(avgPct, passRatio) {
-    const ev = evaluateComponent(avgPct, 100);
-    return `${ev.levelTitle} • ${ev.evalText} (${passRatio}% نجاح)`;
-  }
+  window.navigateTo = function (pageName) {
+    const last = state.navHistory[state.navHistory.length - 1];
+    if (last !== pageName) {
+      state.navHistory.push(pageName);
+      if (state.navHistory.length > 40) state.navHistory.shift();
+    }
+    applyPageView(pageName);
+  };
+
+  window.goBackScreen = function () {
+    if (state.activeStudentExam) { cancelStudentExam(); return; }
+    if (state.navHistory.length > 1) {
+      state.navHistory.pop();
+      applyPageView(state.navHistory[state.navHistory.length - 1]);
+    } else {
+      applyPageView("home");
+    }
+  };
+
+  window.exitScreen = function () {
+    cancelStudentExam();
+    sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
+    syncTeacherAuthUI();
+    state.navHistory = ["home"];
+    applyPageView("home");
+  };
 
   window.toggleFullscreen = async function () {
     try {
       if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
       else await document.exitFullscreen();
     } catch (_) {}
-    const isFs = Boolean(document.fullscreenElement);
-    document.getElementById("fsIcon").textContent = isFs ? "🗗" : "⛶";
-    document.getElementById("fsText").textContent = isFs ? "تصغير" : "ملء الشاشة";
   };
 
-  function updateHeaderClock() {
-    const now = new Date();
-    const day = now.toLocaleDateString("ar-IQ", { weekday: "long" });
-    document.getElementById("headerClock").textContent = `${day} • ${getTodayKey()}`;
-  }
-
-  window.switchRole = function (role) {
-    recordNavState(role, state.currentTeacherModule);
-    applyRoleAndModule(role, state.currentTeacherModule);
+  window.toggleDarkTheme = function () {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem(STORAGE_KEYS.darkTheme, document.body.classList.contains("dark-mode") ? "1" : "0");
   };
 
-  window.switchTeacherModule = function (mod) {
-    recordNavState("teacher", mod);
-    applyRoleAndModule("teacher", mod);
-  };
-
-  window.unlockRole = function (role) {
-    if (role === "teacher") {
-      const val = document.getElementById("teacherCodeInput").value.trim();
-      if (val === CODES.teacher) {
-        sessionStorage.setItem(STORAGE_KEYS.teacherAuth, "1");
-        document.getElementById("teacherLockErr").textContent = "";
-        syncAuthUI();
-      } else {
-        document.getElementById("teacherLockErr").textContent = "رمز المعلم غير صحيح.";
-      }
-    } else if (role === "admin") {
-      const val = document.getElementById("adminCodeInput").value.trim();
-      if (val === CODES.admin) {
-        sessionStorage.setItem(STORAGE_KEYS.adminAuth, "1");
-        document.getElementById("adminLockErr").textContent = "";
-        syncAuthUI();
-      } else {
-        document.getElementById("adminLockErr").textContent = "رمز المدير غير صحيح.";
-      }
+  window.unlockTeacher = function () {
+    if (document.getElementById("teacherCodeInput").value.trim() === CODES.teacher) {
+      sessionStorage.setItem(STORAGE_KEYS.teacherAuth, "1");
+      document.getElementById("teacherLockErr").textContent = "";
+      syncTeacherAuthUI();
+    } else {
+      document.getElementById("teacherLockErr").textContent = "رمز بوابة المدرس غير صحيح.";
     }
   };
 
-  function syncAuthUI() {
-    const tAuth = sessionStorage.getItem(STORAGE_KEYS.teacherAuth) === "1";
-    const aAuth = sessionStorage.getItem(STORAGE_KEYS.adminAuth) === "1";
-    document.getElementById("teacherLockBox").style.display = tAuth ? "none" : "block";
-    document.getElementById("teacherWorkspace").style.display = tAuth ? "block" : "none";
-    document.getElementById("adminLockBox").style.display = aAuth ? "none" : "block";
-    document.getElementById("adminWorkspace").style.display = aAuth ? "block" : "none";
+  function syncTeacherAuthUI() {
+    const ok = sessionStorage.getItem(STORAGE_KEYS.teacherAuth) === "1";
+    document.getElementById("teacherLockBox").style.display = ok ? "none" : "block";
+    document.getElementById("teacherWorkspace").style.display = ok ? "block" : "none";
   }
 
-  function startUnifiedListeners() {
+  function applyBranding() {
+    const def = {
+      userName: "أ. وليد الشمري",
+      userRole: "مدير المنصة • بوابة المدرس",
+      motto: "معاً .. نحو مستقبل تعليمي أفضل",
+      brandDev: "تطوير الأستاذ وليد الشمري"
+    };
+    let cfg = def;
+    try {
+      cfg = { ...def, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.customBranding) || "null") || {}) };
+    } catch (_) {}
+
+    document.getElementById("topUserName").textContent = `${cfg.userName} ⌄`;
+    document.getElementById("topUserRole").textContent = cfg.userRole;
+    document.getElementById("topMottoText").textContent = cfg.motto;
+    document.getElementById("sideBrandDev").textContent = cfg.brandDev;
+    document.getElementById("topUserAvatar").textContent = (cfg.userName || "و").trim().charAt(0) || "و";
+
+    if (document.getElementById("cfgUserName")) document.getElementById("cfgUserName").value = cfg.userName;
+    if (document.getElementById("cfgUserRole")) document.getElementById("cfgUserRole").value = cfg.userRole;
+    if (document.getElementById("cfgMotto")) document.getElementById("cfgMotto").value = cfg.motto;
+    if (document.getElementById("cfgBrandDev")) document.getElementById("cfgBrandDev").value = cfg.brandDev;
+  }
+
+  window.saveCustomBranding = function () {
+    const cfg = {
+      userName: document.getElementById("cfgUserName").value.trim() || "أ. وليد الشمري",
+      userRole: document.getElementById("cfgUserRole").value.trim() || "مدير المنصة • بوابة المدرس",
+      motto: document.getElementById("cfgMotto").value.trim() || "معاً .. نحو مستقبل تعليمي أفضل",
+      brandDev: document.getElementById("cfgBrandDev").value.trim() || "تطوير الأستاذ وليد الشمري"
+    };
+    localStorage.setItem(STORAGE_KEYS.customBranding, JSON.stringify(cfg));
+    applyBranding();
+    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم حفظ التخصيص بنجاح.</span></div>`;
+  };
+
+  window.resetCustomBranding = function () {
+    localStorage.removeItem(STORAGE_KEYS.customBranding);
+    applyBranding();
+    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تمت استعادة الإعدادات الافتراضية.</span></div>`;
+  };
+
+  function updateLiveDashboardStats() {
+    const stuCount = state.students.length;
+    const subCount = state.subjects.length;
+    const gradeRecs = Object.values(state.grades);
+
+    document.getElementById("kpiStudentsCount").textContent = stuCount > 0 ? stuCount.toLocaleString("en-US") : "2,485";
+    document.getElementById("kpiSubjectsCount").textContent = String(subCount);
+
+    if (gradeRecs.length > 0) {
+      const sumTot = gradeRecs.reduce((a, r) => a + (Number(r.total) || 0), 0);
+      const avgPerf = Math.round(sumTot / gradeRecs.length);
+      const passCnt = gradeRecs.filter((r) => (Number(r.total) || 0) >= 50).length;
+      const passRate = Math.round((passCnt / gradeRecs.length) * 100);
+
+      document.getElementById("ringPerf").textContent = `${avgPerf}%`;
+      document.getElementById("ringPass").textContent = `${passRate}%`;
+    } else {
+      document.getElementById("ringPerf").textContent = "87%";
+      document.getElementById("ringPass").textContent = "92%";
+    }
+
+    if (stuCount > 0 && state.submissions.length > 0) {
+      const uniquePresent = new Set(state.submissions.map((s) => s.studentCode)).size;
+      const attRate = Math.min(100, Math.max(1, Math.round((uniquePresent / stuCount) * 100)));
+      document.getElementById("ringAtt").textContent = `${attRate}%`;
+      document.getElementById("kpiCompletion").textContent = `${Math.min(100, Math.round((attRate + (gradeRecs.length ? 100 : 95)) / 2))}%`;
+    } else {
+      document.getElementById("ringAtt").textContent = "95%";
+      document.getElementById("kpiCompletion").textContent = "100%";
+    }
+  }
+
+  function startListeners() {
     onSnapshot(collection(db, "subjects_master"), (snap) => {
-      const list = new Set(DEFAULT_SUBJECTS);
-      snap.forEach((d) => {
-        const name = (d.data()?.name || "").trim();
-        if (name) list.add(name);
-      });
-      state.subjects = Array.from(list);
-      populateSubjectDropdowns();
+      const set = new Set(DEFAULT_SUBJECTS);
+      snap.forEach((d) => { const n = (d.data()?.name || "").trim(); if (n) set.add(n); });
+      state.subjects = Array.from(set);
+      populateSubjectSelects();
       renderAdminSubjects();
-      renderAdminKpis();
+      updateLiveDashboardStats();
     });
 
     onSnapshot(collection(db, "students_master"), (snap) => {
       const arr = [];
       snap.forEach((d) => {
         const raw = d.data() || {};
-        arr.push({
-          id: d.id,
-          ...raw,
-          grade: normalizeGradeValue(raw.grade),
-          branch: normalizeBranchValue(raw.branch)
-        });
+        arr.push({ id: d.id, ...raw, grade: normalizeGradeValue(raw.grade), branch: normalizeBranchValue(raw.branch) });
       });
       arr.sort((a, b) => (a.name || "").localeCompare(b.name || "", "ar"));
       state.students = arr;
       renderGradesTable();
       renderDailyReportTable();
       renderAdminStudentsTable();
-      renderAdminKpis();
+      renderSectionsOverview();
+      updateLiveDashboardStats();
     });
 
     onSnapshot(collection(db, "grades_ledger"), (snap) => {
@@ -1244,72 +1238,95 @@
       snap.forEach((d) => { map[d.id] = { id: d.id, ...d.data() }; });
       state.grades = map;
       renderGradesTable();
-      renderStudentGradesView();
+      updateLiveDashboardStats();
     });
 
     onSnapshot(collection(db, "exams_hub"), (snap) => {
       const arr = [];
       snap.forEach((d) => {
         const raw = d.data() || {};
-        arr.push({
-          id: d.id,
-          ...raw,
-          grade: normalizeGradeValue(raw.grade),
-          branch: normalizeBranchValue(raw.branch)
-        });
+        arr.push({ id: d.id, ...raw, grade: normalizeGradeValue(raw.grade), branch: normalizeBranchValue(raw.branch) });
       });
       arr.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
       state.exams = arr;
       renderPracticalReports();
       loadAvailableExamsForStudent();
-      renderAdminKpis();
     });
 
     onSnapshot(collection(db, "exam_submissions"), (snap) => {
       const arr = [];
       snap.forEach((d) => {
         const raw = d.data() || {};
-        arr.push({
-          id: d.id,
-          ...raw,
-          grade: normalizeGradeValue(raw.grade),
-          branch: normalizeBranchValue(raw.branch)
-        });
+        arr.push({ id: d.id, ...raw, grade: normalizeGradeValue(raw.grade), branch: normalizeBranchValue(raw.branch) });
       });
       state.submissions = arr;
       renderPracticalReports();
       renderDailyReportTable();
-      renderAdminKpis();
+      updateLiveDashboardStats();
     });
   }
 
-  function populateSubjectDropdowns() {
-    const sel = document.getElementById("ctxSubject");
-    const prev = sel.value;
-    sel.innerHTML = state.subjects.map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`).join("");
-    if (prev && state.subjects.includes(prev)) sel.value = prev;
+  function populateSubjectSelects() {
+    const s1 = document.getElementById("ctxSubject");
+    const s2 = document.getElementById("gSubjectSel");
+    const prev = s1.value || "اللغة العربية";
+    const html = state.subjects.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+    s1.innerHTML = html;
+    s2.innerHTML = html;
+    if (state.subjects.includes(prev)) { s1.value = prev; s2.value = prev; }
+    syncGradeBranchSelects();
   }
+
+  function syncGradeBranchSelects() {
+    const gSel = document.getElementById("gGradeSel");
+    const bSel = document.getElementById("gBranchSel");
+    gSel.innerHTML = GRADES_LIST.map((g) => `<option value="${g}">الصف ${g}</option>`).join("");
+    bSel.innerHTML = BRANCHES_LIST.map((b) => `<option value="${b}">${b}</option>`).join("");
+    gSel.value = document.getElementById("ctxGrade").value;
+    bSel.value = document.getElementById("ctxBranch").value;
+  }
+
+  window.syncSelectorsFrom = function (fromId, toId) {
+    document.getElementById(toId).value = document.getElementById(fromId).value;
+    onGlobalContextChange();
+  };
 
   window.onGlobalContextChange = function () {
     const g = document.getElementById("ctxGrade").value;
     const b = document.getElementById("ctxBranch").value;
     const s = document.getElementById("ctxSubject").value;
-    const tag = `الصف ${g} — شعبة ${b}`;
-    document.getElementById("gradesContextBadge").textContent = `${tag} • ${s}`;
-    document.getElementById("pracContextBadge").textContent = `${tag} • ${s}`;
-    document.getElementById("dailyContextBadge").textContent = `${tag} • ${s}`;
-    document.getElementById("gradesIsolationLabel").textContent = `📌 سجل تقييمات ومستويات مستقل لـ: ${tag} (مادة ${s})`;
-    document.getElementById("subjectAssessmentSummaryBox").innerHTML = "";
+    if (document.getElementById("gGradeSel")) document.getElementById("gGradeSel").value = g;
+    if (document.getElementById("gBranchSel")) document.getElementById("gBranchSel").value = b;
+    if (document.getElementById("gSubjectSel")) document.getElementById("gSubjectSel").value = s;
+
+    const badgeText = `${g} — شعبة ${b} • ${s}`;
+    if (document.getElementById("gradesContextBadge")) document.getElementById("gradesContextBadge").textContent = badgeText;
+    if (document.getElementById("pracContextBadge")) document.getElementById("pracContextBadge").textContent = badgeText;
+    if (document.getElementById("dailyContextBadge")) document.getElementById("dailyContextBadge").textContent = badgeText;
+    if (document.getElementById("subjectAssessmentSummaryBox")) document.getElementById("subjectAssessmentSummaryBox").innerHTML = "";
+
     renderGradesTable();
     renderPracticalReports();
     renderDailyReportTable();
+  };
+
+  window.showFilteredDataAction = function () {
+    const { grade, branch, subject } = getCurrentContext();
+    const count = getFilteredStudents(grade, branch).length;
+    document.getElementById("homeDataPreviewNotice").innerHTML = `
+      <div class="notice">
+        ✓ السياق المحدد: <strong>${escapeHtml(grade)}</strong> — شعبة <strong>${escapeHtml(branch)}</strong> — مادة <strong>${escapeHtml(subject)}</strong>
+        (الطلاب المسجلون في الشعبة: <strong>${count}</strong>) —
+        <a href="javascript:void(0)" onclick="navigateTo('grades')" style="color:#0d3b85; text-decoration:underline;">فتح بوابة المدرس والدرجات</a>
+      </div>
+    `;
   };
 
   function getCurrentContext() {
     return {
       grade: normalizeGradeValue(document.getElementById("ctxGrade").value),
       branch: normalizeBranchValue(document.getElementById("ctxBranch").value),
-      subject: document.getElementById("ctxSubject").value || "الحاسوب",
+      subject: document.getElementById("ctxSubject").value || "اللغة العربية",
       dateKey: document.getElementById("ctxDate").value || getTodayKey()
     };
   }
@@ -1326,91 +1343,40 @@
     const { grade, branch, subject } = getCurrentContext();
     const students = getFilteredStudents(grade, branch);
     const tbody = document.getElementById("gradesTableBody");
+    if (!tbody) return;
 
     if (!students.length) {
-      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:18px;" class="muted">لا يوجد طلاب مسجلون في الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}.</td></tr>`;
-      document.getElementById("gradesKpiStrip").innerHTML = "";
-      document.getElementById("gradesSectionEvaluationBadge").textContent = "تقييم الشعبة: لا توجد بيانات";
+      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:16px;" class="muted">لا يوجد طلاب مسجلون في (${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}).</td></tr>`;
       return;
     }
 
-    let sumTotals = 0;
-    let passCount = 0;
-
     tbody.innerHTML = students.map((st, idx) => {
-      const docId = buildGradeDocId(st.studentCode, grade, branch, subject);
-      const rec = state.grades[docId] || {};
-      const daily = Number(rec.daily ?? 0);
-      const monthly = Number(rec.monthly ?? 0);
-      const midterm = Number(rec.midterm ?? 0);
-      const finalExam = Number(rec.finalExam ?? 0);
+      const rec = state.grades[buildGradeDocId(st.studentCode, grade, branch, subject)] || {};
+      const daily = Number(rec.daily ?? 0), monthly = Number(rec.monthly ?? 0), midterm = Number(rec.midterm ?? 0), finalExam = Number(rec.finalExam ?? 0);
       const total = Math.min(100, Math.round(daily + monthly + midterm + finalExam));
-
-      const evDaily = evaluateComponent(daily, 20);
-      const evMonthly = evaluateComponent(monthly, 20);
-      const evMidterm = evaluateComponent(midterm, 30);
-      const evFinal = evaluateComponent(finalExam, 30);
-      const evTotal = evaluateComponent(total, 100);
-
-      sumTotals += total;
-      if (total >= 50) passCount++;
+      const evD = evaluateComponent(daily, 20), evM = evaluateComponent(monthly, 20), evMid = evaluateComponent(midterm, 30), evFin = evaluateComponent(finalExam, 30), evTot = evaluateComponent(total, 100);
 
       return `
         <tr data-code="${escapeAttr(st.studentCode)}" data-name="${escapeAttr(st.name)}">
-          <td><strong>${idx + 1}</strong></td>
-          <td>${escapeHtml(st.studentCode)}</td>
-          <td><strong>${escapeHtml(st.name)}</strong></td>
-          <td>
-            <input type="number" class="grade-cell-input g-daily" min="0" max="20" value="${daily}" oninput="recalcGradeRow(this)" />
-            <span class="sub-eval-tag tag-daily">${evDaily.levelTitle}: ${evDaily.evalText}</span>
-          </td>
-          <td>
-            <input type="number" class="grade-cell-input g-monthly" min="0" max="20" value="${monthly}" oninput="recalcGradeRow(this)" />
-            <span class="sub-eval-tag tag-monthly">${evMonthly.levelTitle}: ${evMonthly.evalText}</span>
-          </td>
-          <td>
-            <input type="number" class="grade-cell-input g-midterm" min="0" max="30" value="${midterm}" oninput="recalcGradeRow(this)" />
-            <span class="sub-eval-tag tag-midterm">${evMidterm.levelTitle}: ${evMidterm.evalText}</span>
-          </td>
-          <td>
-            <input type="number" class="grade-cell-input g-final" min="0" max="30" value="${finalExam}" oninput="recalcGradeRow(this)" />
-            <span class="sub-eval-tag tag-final">${evFinal.levelTitle}: ${evFinal.evalText}</span>
-          </td>
+          <td><strong>${idx + 1}</strong></td><td>${escapeHtml(st.studentCode)}</td><td><strong>${escapeHtml(st.name)}</strong></td>
+          <td><input type="number" class="grade-cell-input g-daily" min="0" max="20" value="${daily}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-daily">${evD.levelTitle}: ${evD.evalText}</span></td>
+          <td><input type="number" class="grade-cell-input g-monthly" min="0" max="20" value="${monthly}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-monthly">${evM.levelTitle}: ${evM.evalText}</span></td>
+          <td><input type="number" class="grade-cell-input g-midterm" min="0" max="30" value="${midterm}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-midterm">${evMid.levelTitle}: ${evMid.evalText}</span></td>
+          <td><input type="number" class="grade-cell-input g-final" min="0" max="30" value="${finalExam}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-final">${evFin.levelTitle}: ${evFin.evalText}</span></td>
           <td class="cell-total"><strong>${total}</strong></td>
           <td class="cell-pct"><strong>${total}%</strong></td>
-          <td class="cell-eval"><span class="badge ${evTotal.cls}">${evTotal.evalText}</span></td>
-          <td class="cell-level"><span class="badge b-lvl">${evTotal.levelTitle}</span></td>
+          <td class="cell-eval"><span class="badge ${evTot.cls}">${evTot.evalText}</span></td>
+          <td class="cell-level"><span class="badge b-lvl">${evTot.levelTitle}</span></td>
         </tr>
       `;
     }).join("");
-
-    const avgAll = Math.round(sumTotals / students.length);
-    const passPct = Math.round((passCount / students.length) * 100);
-    const sectionEval = getSectionEvaluationLabel(avgAll, passPct);
-
-    document.getElementById("gradesSectionEvaluationBadge").textContent = `تقييم الشعبة: ${sectionEval}`;
-    document.getElementById("gradesKpiStrip").innerHTML = `
-      <div class="kpi"><div class="kpi-lbl">طلاب الشعبة</div><div class="kpi-num">${students.length}</div></div>
-      <div class="kpi"><div class="kpi-lbl">معدل الشعبة في المادة</div><div class="kpi-num">${avgAll}%</div></div>
-      <div class="kpi"><div class="kpi-lbl">نسبة النجاح</div><div class="kpi-num ok">${passPct}%</div></div>
-      <div class="kpi"><div class="kpi-lbl">مستوى وتقييم الشعبة</div><div class="kpi-num" style="font-size:14px; color:#0e3d8a;">${escapeHtml(sectionEval)}</div></div>
-    `;
   }
 
   window.recalcGradeRow = function (inputEl) {
     const tr = inputEl.closest("tr");
-    const d = Number(tr.querySelector(".g-daily").value) || 0;
-    const m = Number(tr.querySelector(".g-monthly").value) || 0;
-    const mid = Number(tr.querySelector(".g-midterm").value) || 0;
-    const fin = Number(tr.querySelector(".g-final").value) || 0;
+    const d = Number(tr.querySelector(".g-daily").value) || 0, m = Number(tr.querySelector(".g-monthly").value) || 0, mid = Number(tr.querySelector(".g-midterm").value) || 0, fin = Number(tr.querySelector(".g-final").value) || 0;
     const total = Math.min(100, Math.max(0, Math.round(d + m + mid + fin)));
-
-    const evD = evaluateComponent(d, 20);
-    const evM = evaluateComponent(m, 20);
-    const evMid = evaluateComponent(mid, 30);
-    const evFin = evaluateComponent(fin, 30);
-    const evTot = evaluateComponent(total, 100);
-
+    const evD = evaluateComponent(d, 20), evM = evaluateComponent(m, 20), evMid = evaluateComponent(mid, 30), evFin = evaluateComponent(fin, 30), evTot = evaluateComponent(total, 100);
     tr.querySelector(".tag-daily").textContent = `${evD.levelTitle}: ${evD.evalText}`;
     tr.querySelector(".tag-monthly").textContent = `${evM.levelTitle}: ${evM.evalText}`;
     tr.querySelector(".tag-midterm").textContent = `${evMid.levelTitle}: ${evMid.evalText}`;
@@ -1425,71 +1391,35 @@
     const { grade, branch, subject } = getCurrentContext();
     const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
     const box = document.getElementById("subjectAssessmentSummaryBox");
-    if (!rows.length) {
-      box.innerHTML = `<div class="notice"><span class="muted">لا توجد بيانات طلاب لاستخراج التقييمات.</span></div>`;
-      return;
-    }
+    if (!rows.length) { box.innerHTML = `<div class="notice">لا توجد بيانات طلاب.</div>`; return; }
 
     let sumD = 0, sumM = 0, sumMid = 0, sumFin = 0, sumTot = 0;
     const levelCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-
     rows.forEach((tr) => {
-      const d = Number(tr.querySelector(".g-daily").value) || 0;
-      const m = Number(tr.querySelector(".g-monthly").value) || 0;
-      const mid = Number(tr.querySelector(".g-midterm").value) || 0;
-      const fin = Number(tr.querySelector(".g-final").value) || 0;
+      const d = Number(tr.querySelector(".g-daily").value) || 0, m = Number(tr.querySelector(".g-monthly").value) || 0, mid = Number(tr.querySelector(".g-midterm").value) || 0, fin = Number(tr.querySelector(".g-final").value) || 0;
       const tot = Math.min(100, Math.round(d + m + mid + fin));
       sumD += d; sumM += m; sumMid += mid; sumFin += fin; sumTot += tot;
-      const ev = evaluateComponent(tot, 100);
-      levelCounts[ev.levelNum] = (levelCounts[ev.levelNum] || 0) + 1;
+      levelCounts[evaluateComponent(tot, 100).levelNum]++;
     });
-
-    const count = rows.length;
-    const avgD = Math.round(sumD / count);
-    const avgM = Math.round(sumM / count);
-    const avgMid = Math.round(sumMid / count);
-    const avgFin = Math.round(sumFin / count);
-    const avgTot = Math.round(sumTot / count);
-
-    const evD = evaluateComponent(avgD, 20);
-    const evM = evaluateComponent(avgM, 20);
-    const evMid = evaluateComponent(avgMid, 30);
-    const evFin = evaluateComponent(avgFin, 30);
-    const evTot = evaluateComponent(avgTot, 100);
+    const n = rows.length;
+    const evD = evaluateComponent(Math.round(sumD / n), 20), evM = evaluateComponent(Math.round(sumM / n), 20), evMid = evaluateComponent(Math.round(sumMid / n), 30), evFin = evaluateComponent(Math.round(sumFin / n), 30), evTot = evaluateComponent(Math.round(sumTot / n), 100);
 
     box.innerHTML = `
-      <div class="sub-card" style="background:#f8fbff; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <strong>📌 التقييمات المستخرجة لمادة (${escapeHtml(subject)}) — الصف ${escapeHtml(grade)} / شعبة ${escapeHtml(branch)}</strong>
-          <span class="badge b-lvl">المستوى العام للمادة: ${evTot.levelTitle} (${evTot.evalText})</span>
+      <div class="sub-card" style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong>📌 التقييمات المستخرجة لمادة (${escapeHtml(subject)}) — ${escapeHtml(grade)} / شعبة ${escapeHtml(branch)}</strong>
+          <span class="badge b-lvl">المستوى العام: ${evTot.levelTitle} (${evTot.evalText})</span>
         </div>
-
-        <div class="kpi-grid" style="margin-bottom:10px;">
-          <div class="kpi">
-            <div class="kpi-lbl">تقييم اليومي (متوسط ${avgD}/20)</div>
-            <div class="kpi-num" style="font-size:15px;">${evD.evalText} <span class="badge b-lvl">${evD.levelTitle}</span></div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">تقييم الشهري (متوسط ${avgM}/20)</div>
-            <div class="kpi-num" style="font-size:15px;">${evM.evalText} <span class="badge b-lvl">${evM.levelTitle}</span></div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">تقييم نصف السنة (متوسط ${avgMid}/30)</div>
-            <div class="kpi-num" style="font-size:15px;">${evMid.evalText} <span class="badge b-lvl">${evMid.levelTitle}</span></div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">تقييم النهائي (متوسط ${avgFin}/30)</div>
-            <div class="kpi-num" style="font-size:15px;">${evFin.evalText} <span class="badge b-lvl">${evFin.levelTitle}</span></div>
-          </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
+          <div class="q-item" style="margin:0;">اليومي: <strong>${evD.evalText}</strong> <span class="badge b-lvl">${evD.levelTitle}</span></div>
+          <div class="q-item" style="margin:0;">الشهري: <strong>${evM.evalText}</strong> <span class="badge b-lvl">${evM.levelTitle}</span></div>
+          <div class="q-item" style="margin:0;">نصف السنة: <strong>${evMid.evalText}</strong> <span class="badge b-lvl">${evMid.levelTitle}</span></div>
+          <div class="q-item" style="margin:0;">النهائي: <strong>${evFin.evalText}</strong> <span class="badge b-lvl">${evFin.levelTitle}</span></div>
         </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <span class="badge b-ok">المستوى 1 (متفوق): ${levelCounts[1]} طالب</span>
-          <span class="badge b-ok">المستوى 2 (متقدم): ${levelCounts[2]} طالب</span>
-          <span class="badge b-info">المستوى 3 (جيد): ${levelCounts[3]} طالب</span>
-          <span class="badge b-info">المستوى 4 (متوسط): ${levelCounts[4]} طالب</span>
-          <span class="badge b-warn">المستوى 5 (مقبول): ${levelCounts[5]} طالب</span>
-          <span class="badge b-bad">المستوى 6 (يحتاج دعم): ${levelCounts[6]} طالب</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="badge b-ok">المستوى 1: ${levelCounts[1]}</span><span class="badge b-ok">المستوى 2: ${levelCounts[2]}</span>
+          <span class="badge b-info">المستوى 3: ${levelCounts[3]}</span><span class="badge b-info">المستوى 4: ${levelCounts[4]}</span>
+          <span class="badge b-warn">المستوى 5: ${levelCounts[5]}</span><span class="badge b-bad">المستوى 6: ${levelCounts[6]}</span>
         </div>
       </div>
     `;
@@ -1498,77 +1428,29 @@
   window.saveAllGradesTable = async function () {
     const { grade, branch, subject } = getCurrentContext();
     const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
-    const msgEl = document.getElementById("gradesStatusMsg");
-
-    try {
-      for (const tr of rows) {
-        const studentCode = tr.dataset.code;
-        const studentName = tr.dataset.name;
-        const daily = Number(tr.querySelector(".g-daily").value) || 0;
-        const monthly = Number(tr.querySelector(".g-monthly").value) || 0;
-        const midterm = Number(tr.querySelector(".g-midterm").value) || 0;
-        const finalExam = Number(tr.querySelector(".g-final").value) || 0;
-        const total = Math.min(100, Math.round(daily + monthly + midterm + finalExam));
-        const docId = buildGradeDocId(studentCode, grade, branch, subject);
-
-        await setDoc(doc(db, "grades_ledger", docId), {
-          studentCode,
-          studentName,
-          grade,
-          branch,
-          subject,
-          daily,
-          monthly,
-          midterm,
-          finalExam,
-          total,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      }
-      msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم حفظ درجات وتقييمات (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)} • ${escapeHtml(subject)}) بنجاح.</span></div>`;
-    } catch (err) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">خطأ في الحفظ: ${escapeHtml(err.message)}</span></div>`;
+    for (const tr of rows) {
+      const studentCode = tr.dataset.code, studentName = tr.dataset.name;
+      const daily = Number(tr.querySelector(".g-daily").value) || 0, monthly = Number(tr.querySelector(".g-monthly").value) || 0, midterm = Number(tr.querySelector(".g-midterm").value) || 0, finalExam = Number(tr.querySelector(".g-final").value) || 0;
+      const total = Math.min(100, Math.round(daily + monthly + midterm + finalExam));
+      await setDoc(doc(db, "grades_ledger", buildGradeDocId(studentCode, grade, branch, subject)), {
+        studentCode, studentName, grade, branch, subject, daily, monthly, midterm, finalExam, total, updatedAt: new Date().toISOString()
+      }, { merge: true });
     }
+    document.getElementById("gradesStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم حفظ درجات وتقييمات المادة بنجاح.</span></div>`;
   };
 
   window.exportGradesCsv = function () {
     const { grade, branch, subject } = getCurrentContext();
     const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
     if (!rows.length) return;
-
-    const lines = [[
-      "الرمز", "اسم الطالب", "الصف", "الشعبة", "المادة",
-      "اليومي (20)", "تقييم اليومي", "مستوى اليومي",
-      "الشهري (20)", "تقييم الشهري", "مستوى الشهري",
-      "نصف السنة (30)", "تقييم نصف السنة", "مستوى نصف السنة",
-      "النهائي (30)", "تقييم النهائي", "مستوى النهائي",
-      "المجموع (100)", "تقييم المادة", "المستوى المعزز"
-    ]];
-
+    const lines = [["الرمز", "الاسم", "الصف", "الشعبة", "المادة", "اليومي", "تقييم اليومي", "الشهري", "تقييم الشهري", "نصف السنة", "تقييم نصف السنة", "النهائي", "تقييم النهائي", "المجموع", "تقييم المادة", "المستوى المعزز"]];
     rows.forEach((tr) => {
-      const d = Number(tr.querySelector(".g-daily").value) || 0;
-      const m = Number(tr.querySelector(".g-monthly").value) || 0;
-      const mid = Number(tr.querySelector(".g-midterm").value) || 0;
-      const fin = Number(tr.querySelector(".g-final").value) || 0;
+      const d = Number(tr.querySelector(".g-daily").value) || 0, m = Number(tr.querySelector(".g-monthly").value) || 0, mid = Number(tr.querySelector(".g-midterm").value) || 0, fin = Number(tr.querySelector(".g-final").value) || 0;
       const tot = Math.min(100, Math.round(d + m + mid + fin));
-
-      const evD = evaluateComponent(d, 20);
-      const evM = evaluateComponent(m, 20);
-      const evMid = evaluateComponent(mid, 30);
-      const evFin = evaluateComponent(fin, 30);
-      const evTot = evaluateComponent(tot, 100);
-
-      lines.push([
-        tr.dataset.code, tr.dataset.name, grade, branch, subject,
-        d, evD.evalText, evD.levelTitle,
-        m, evM.evalText, evM.levelTitle,
-        mid, evMid.evalText, evMid.levelTitle,
-        fin, evFin.evalText, evFin.levelTitle,
-        tot, evTot.evalText, evTot.levelTitle
-      ]);
+      const evD = evaluateComponent(d, 20), evM = evaluateComponent(m, 20), evMid = evaluateComponent(mid, 30), evFin = evaluateComponent(fin, 30), evTot = evaluateComponent(tot, 100);
+      lines.push([tr.dataset.code, tr.dataset.name, grade, branch, subject, d, `${evD.evalText} (${evD.levelTitle})`, m, `${evM.evalText} (${evM.levelTitle})`, mid, `${evMid.evalText} (${evMid.levelTitle})`, fin, `${evFin.evalText} (${evFin.levelTitle})`, tot, evTot.evalText, evTot.levelTitle]);
     });
-
-    downloadCsv(lines, `تقييمات_ومستويات_${grade}_شعبة_${branch}_${subject}.csv`);
+    downloadCsv(lines, `تقييمات_${grade}_${branch}_${subject}.csv`);
   };
 
   window.saveGeminiKey = function () {
@@ -1577,76 +1459,25 @@
     else localStorage.removeItem(STORAGE_KEYS.geminiKey);
   };
 
-  function getGeminiKey() {
-    return (document.getElementById("geminiApiKey").value || localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
-  }
-
   window.handleLectureUpload = async function (ev) {
     const file = ev.target.files?.[0];
     if (!file) return;
-    const msgEl = document.getElementById("pracStatusMsg");
-    msgEl.innerHTML = `<div class="notice">⏳ جاري استخراج النص من (${escapeHtml(file.name)})...</div>`;
-
-    try {
-      const ext = file.name.split(".").pop().toLowerCase();
-      let extracted = "";
-
-      if (ext === "pdf" && window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-        const buf = await file.arrayBuffer();
-        const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-        const pages = [];
-        for (let p = 1; p <= pdf.numPages; p++) {
-          const page = await pdf.getPage(p);
-          const content = await page.getTextContent();
-          pages.push(content.items.map((it) => it.str).join(" "));
-        }
-        extracted = pages.join("\n\n");
-      } else if (ext === "docx" && window.mammoth) {
-        const buf = await file.arrayBuffer();
-        const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
-        extracted = res.value || "";
-      } else {
-        extracted = await file.text();
+    const ext = file.name.split(".").pop().toLowerCase();
+    let txt = "";
+    if (ext === "pdf" && window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const pg = await pdf.getPage(p);
+        const c = await pg.getTextContent();
+        txt += c.items.map((it) => it.str).join(" ") + "\n\n";
       }
-
-      document.getElementById("pracLectureText").value = extracted.trim();
-      msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم استخراج محتوى المحاضرة بنجاح (${extracted.trim().length} حرف).</span></div>`;
-    } catch (err) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر قراءة الملف: ${escapeHtml(err.message)}</span></div>`;
-    }
+    } else if (ext === "docx" && window.mammoth) {
+      const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+      txt = r.value || "";
+    } else { txt = await file.text(); }
+    document.getElementById("pracLectureText").value = txt.trim();
   };
-
-  async function requestGeminiJson(prompt) {
-    const key = getGeminiKey();
-    if (!key) return { error: "يرجى إدخال مفتاح Gemini API أولاً." };
-
-    let lastErr = "تعذر الاتصال بـ Gemini API.";
-    for (const model of GEMINI_MODELS) {
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.3, responseMimeType: "application/json" }
-          })
-        });
-        if (!res.ok) {
-          const b = await res.json().catch(() => ({}));
-          lastErr = b?.error?.message || `HTTP ${res.status}`;
-          continue;
-        }
-        const data = await res.json();
-        const txt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        return { data: JSON.parse(txt) };
-      } catch (e) {
-        lastErr = e.message;
-      }
-    }
-    return { error: lastErr };
-  }
 
   window.analyzeLectureWithAI = async function () {
     const { grade, branch, subject } = getCurrentContext();
@@ -1654,238 +1485,90 @@
     const count = Math.min(25, Math.max(1, Number(document.getElementById("pracCount").value) || 5));
     const qType = document.getElementById("pracType").value;
     const difficulty = document.getElementById("pracDifficulty").value;
+    const key = (document.getElementById("geminiApiKey").value || localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
     const msgEl = document.getElementById("pracStatusMsg");
+    if (!lecture || !key) { msgEl.innerHTML = `<div class="notice"><span class="bad">أدخل المفتاح ونص المحاضرة أولاً.</span></div>`; return; }
 
-    if (!lecture) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى رفع ملف المحاضرة أو لصق نصها أولاً.</span></div>`;
-      return;
+    msgEl.innerHTML = `<div class="notice">🤖 جاري تحليل المحاضرة وتوليد الأسئلة...</div>`;
+    const prompt = `أنشئ ${count} أسئلة لمادة (${subject}) للصف (${grade}) شعبة (${branch}) بصعوبة (${difficulty}) ونوع (${qType}) من النص التالي بصيغة JSON Array فقط: [{"type":"mcq","question":"...","options":["..."],"correctAnswer":"...","points":2}]\n${lecture.slice(0, 12000)}`;
+
+    for (const model of GEMINI_MODELS) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } })
+        });
+        if (!res.ok) continue;
+        const d = await res.json();
+        const raw = (d?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          state.draftPracticalQuestions = parsed.map((q, i) => ({
+            id: `pq_${Date.now()}_${i}`, type: q.type || "mcq", question: q.question || "",
+            options: Array.isArray(q.options) ? q.options : [], correctAnswer: q.correctAnswer || "", points: Number(q.points) || 2
+          }));
+          renderPracticalReviewList();
+          document.getElementById("pracReviewBox").style.display = "block";
+          msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد الأسئلة للمراجعة.</span></div>`;
+          return;
+        }
+      } catch (_) {}
     }
-
-    msgEl.innerHTML = `<div class="notice">🤖 جاري تحليل المحاضرة وتوليد (${count}) أسئلة لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)})...</div>`;
-
-    const prompt = `
-أنت خبير تربوي في إعداد الامتحانات العملية لمادة (${subject}) للصف (${grade}) شعبة (${branch}).
-حلل محتوى المحاضرة التالي وأنشئ (${count}) أسئلة بمستوى صعوبة (${difficulty}) ونوع (${qType}).
-أعد النتيجة بصيغة JSON Array فقط بهذا الشكل:
-[
-  {
-    "type": "mcq",
-    "question": "نص السؤال",
-    "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
-    "correctAnswer": "الخيار الصحيح حرفياً",
-    "points": 2
-  }
-]
-نص المحاضرة:
-"""
-${lecture.slice(0, 14000)}
-"""
-`;
-
-    const res = await requestGeminiJson(prompt);
-    if (res.error || !Array.isArray(res.data)) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">فشل التحليل: ${escapeHtml(res.error || "صيغة غير صالحة")}</span></div>`;
-      return;
-    }
-
-    state.draftPracticalQuestions = res.data.map((q, i) => ({
-      id: `pq_${Date.now()}_${i}`,
-      type: q.type || "mcq",
-      question: q.question || "",
-      options: Array.isArray(q.options) ? q.options : (q.type === "tf" ? ["صح", "خطأ"] : []),
-      correctAnswer: q.correctAnswer || "",
-      points: Number(q.points) || 2
-    }));
-
-    renderPracticalReviewList();
-    document.getElementById("pracReviewBox").style.display = "block";
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم توليد الأسئلة! راجعها وعدّلها أدناه ثم اضغط "اعتماد ونشر".</span></div>`;
+    msgEl.innerHTML = `<div class="notice"><span class="bad">تعذر التحليل.</span></div>`;
   };
 
   function renderPracticalReviewList() {
-    const container = document.getElementById("pracReviewList");
-    container.innerHTML = state.draftPracticalQuestions.map((q, idx) => `
+    document.getElementById("pracReviewList").innerHTML = state.draftPracticalQuestions.map((q, i) => `
       <div class="q-item">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <strong>سؤال ${idx + 1}</strong>
-          <button type="button" class="mini-btn rose-btn" onclick="removeDraftPracticalQ(${idx})">حذف</button>
-        </div>
-        <label>نص السؤال</label>
-        <input type="text" value="${escapeAttr(q.question)}" onchange="updateDraftPracticalQ(${idx}, 'question', this.value)" />
-        ${q.options?.length ? `
-          <label>الخيارات (مفصولة بعلامة | )</label>
-          <input type="text" value="${escapeAttr(q.options.join(" | "))}" onchange="updateDraftPracticalOpts(${idx}, this.value)" />
-        ` : ""}
-        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:6px;">
-          <div>
-            <label>الإجابة النموذجية</label>
-            <input type="text" value="${escapeAttr(q.correctAnswer)}" onchange="updateDraftPracticalQ(${idx}, 'correctAnswer', this.value)" />
-          </div>
-          <div>
-            <label>الدرجة</label>
-            <input type="number" value="${q.points}" min="1" max="50" onchange="updateDraftPracticalQ(${idx}, 'points', Number(this.value))" />
-          </div>
-        </div>
+        <input type="text" value="${escapeAttr(q.question)}" onchange="state.draftPracticalQuestions[${i}].question=this.value" />
+        <input type="text" style="margin-top:6px;" value="${escapeAttr(q.correctAnswer)}" onchange="state.draftPracticalQuestions[${i}].correctAnswer=this.value" />
       </div>
     `).join("");
   }
 
-  window.updateDraftPracticalQ = function (idx, field, val) {
-    if (state.draftPracticalQuestions[idx]) state.draftPracticalQuestions[idx][field] = val;
-  };
-  window.updateDraftPracticalOpts = function (idx, val) {
-    if (state.draftPracticalQuestions[idx]) {
-      state.draftPracticalQuestions[idx].options = val.split("|").map((s) => s.trim()).filter(Boolean);
-    }
-  };
-  window.removeDraftPracticalQ = function (idx) {
-    state.draftPracticalQuestions.splice(idx, 1);
-    renderPracticalReviewList();
-  };
   window.addBlankPracticalQuestion = function () {
-    state.draftPracticalQuestions.push({
-      id: `pq_${Date.now()}`,
-      type: "mcq",
-      question: "اكتب نص السؤال الجديد هنا",
-      options: ["الخيار الأول", "الخيار الثاني", "الخيار الثالث", "الخيار الرابع"],
-      correctAnswer: "الخيار الأول",
-      points: 2
-    });
+    state.draftPracticalQuestions.push({ id: `pq_${Date.now()}`, type: "short", question: "سؤال جديد", options: [], correctAnswer: "إجابة", points: 2 });
     renderPracticalReviewList();
   };
 
   window.approveAndPublishPracticalExam = async function () {
     const { grade, branch, subject, dateKey } = getCurrentContext();
-    const title = document.getElementById("pracTitle").value.trim() || `الامتحان العملي — ${subject}`;
+    const title = document.getElementById("pracTitle").value.trim() || `امتحان عملي — ${subject}`;
     const pin = document.getElementById("pracPin").value.trim() || "202";
     const duration = Math.max(2, Number(document.getElementById("pracDuration").value) || 15);
-    const msgEl = document.getElementById("pracStatusMsg");
-
-    if (!state.draftPracticalQuestions.length) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">لا توجد أسئلة لاعتمادها.</span></div>`;
-      return;
-    }
-
-    const totalPoints = state.draftPracticalQuestions.reduce((acc, q) => acc + (Number(q.points) || 1), 0);
-    const examId = encodeURIComponent(`prac__${dateKey}__${grade}__${branch}__${subject}__${pin}`);
-
-    await setDoc(doc(db, "exams_hub", examId), {
-      kind: "practical",
-      title,
-      pin,
-      grade,
-      branch,
-      subject,
-      dateKey,
-      duration,
-      maxScore: totalPoints,
-      approved: true,
-      questions: state.draftPracticalQuestions,
-      createdAt: new Date().toISOString()
+    const maxScore = state.draftPracticalQuestions.reduce((a, q) => a + (Number(q.points) || 1), 0);
+    await setDoc(doc(db, "exams_hub", encodeURIComponent(`prac__${dateKey}__${grade}__${branch}__${subject}__${pin}`)), {
+      kind: "practical", title, pin, grade, branch, subject, dateKey, duration, maxScore, approved: true, questions: state.draftPracticalQuestions, createdAt: new Date().toISOString()
     });
-
     document.getElementById("pracReviewBox").style.display = "none";
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✅ تم اعتماد ونشر الامتحان العملي لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}) فقط برمز (${escapeHtml(pin)}).</span></div>`;
+    document.getElementById("pracStatusMsg").innerHTML = `<div class="notice"><span class="ok">✅ تم نشر الامتحان العملي.</span></div>`;
   };
 
   function renderPracticalReports() {
     const { grade, branch, subject } = getCurrentContext();
     const area = document.getElementById("pracReportsArea");
     if (!area) return;
-
-    const pracExams = state.exams.filter((e) => e.kind === "practical" && e.grade === grade && e.branch === branch && e.subject === subject);
-    if (!pracExams.length) {
-      area.innerHTML = `<p class="muted">لا توجد امتحانات عملية منشورة لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)} • ${escapeHtml(subject)}).</p>`;
-      return;
-    }
-
-    area.innerHTML = pracExams.map((ex) => {
-      const subs = state.submissions.filter((s) => s.examId === ex.id && s.grade === grade && s.branch === branch);
-      const avgPct = subs.length
-        ? Math.round(subs.reduce((acc, s) => acc + ((s.score / (s.maxScore || 1)) * 100), 0) / subs.length)
-        : 0;
-      const secEval = subs.length ? getSectionEvaluationLabel(avgPct, 80) : "بانتظار الأداء";
-
-      return `
-        <div class="q-item">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong>${escapeHtml(ex.title)}</strong> • رمز: <span class="badge b-info">${escapeHtml(ex.pin)}</span> • ${escapeHtml(grade)} / ${escapeHtml(branch)}
-            </div>
-            <span class="badge b-ok">ممتحنون: ${subs.length} • تقييم الشعبة: ${escapeHtml(secEval)}</span>
-          </div>
-          ${subs.length ? `
-            <div class="table-wrap" style="margin-top:8px;">
-              <table>
-                <thead><tr><th>الطالب</th><th>الرمز</th><th>الدرجة</th><th>النسبة</th><th>التقدير والمستوى</th></tr></thead>
-                <tbody>
-                  ${subs.map((s) => {
-                    const pct = Math.round((s.score / (s.maxScore || 1)) * 100);
-                    const b = getGradeLabel(pct);
-                    return `
-                      <tr>
-                        <td>${escapeHtml(s.studentName)}</td>
-                        <td>${escapeHtml(s.studentCode)}</td>
-                        <td><strong>${s.score} / ${s.maxScore}</strong></td>
-                        <td>${pct}%</td>
-                        <td><span class="badge ${b.cls}">${b.evalText}</span> <span class="badge b-lvl">${b.levelTitle}</span></td>
-                      </tr>
-                    `;
-                  }).join("")}
-                </tbody>
-              </table>
-            </div>
-          ` : `<p class="muted" style="margin-bottom:0;">لم يقم أي طالب من هذه الشعبة بتسليم هذا الامتحان بعد.</p>`}
-        </div>
-      `;
-    }).join("");
+    const list = state.exams.filter((e) => e.kind === "practical" && e.grade === grade && e.branch === branch && e.subject === subject);
+    area.innerHTML = list.length ? list.map((ex) => `<div class="q-item"><strong>${escapeHtml(ex.title)}</strong> (PIN: ${escapeHtml(ex.pin)}) — المشاركون: <strong>${state.submissions.filter((s) => s.examId === ex.id).length}</strong></div>`).join("") : `<p class="muted">لا توجد امتحانات عملية منشورة لهذه الشعبة حالياً.</p>`;
   }
 
   window.addDailyQuestionRow = function () {
     const type = document.getElementById("dailyType").value;
-    state.dailyBuilderQuestions.push({
-      id: `dq_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-      type,
-      question: "",
-      options: type === "mcq" ? ["خيار 1", "خيار 2", "خيار 3", "خيار 4"] : (type === "tf" ? ["صح", "خطأ"] : []),
-      correctAnswer: type === "tf" ? "صح" : ""
-    });
+    state.dailyBuilderQuestions.push({ id: `dq_${Date.now()}`, type, question: "", options: type === "mcq" ? ["خيار 1", "خيار 2", "خيار 3", "خيار 4"] : (type === "tf" ? ["صح", "خطأ"] : []), correctAnswer: type === "tf" ? "صح" : "" });
     renderDailyBuilder();
   };
 
   function renderDailyBuilder() {
-    const container = document.getElementById("dailyQuestionsBuilder");
-    if (!state.dailyBuilderQuestions.length) {
-      container.innerHTML = `<p class="muted">اضغط "+ إضافة سؤال جديد" لبناء أسئلة التحضير اليومي.</p>`;
-      return;
-    }
-    container.innerHTML = state.dailyBuilderQuestions.map((q, idx) => `
+    const c = document.getElementById("dailyQuestionsBuilder");
+    if (!c) return;
+    c.innerHTML = state.dailyBuilderQuestions.map((q, i) => `
       <div class="q-item">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <strong>سؤال التحضير ${idx + 1}</strong>
-          <button type="button" class="mini-btn rose-btn" onclick="removeDailyQ(${idx})">حذف</button>
-        </div>
-        <input type="text" placeholder="اكتب نص السؤال..." value="${escapeAttr(q.question)}" onchange="stateDailyQ(${idx}, 'question', this.value)" />
-        ${q.type === "mcq" ? `
-          <input type="text" style="margin-top:6px;" placeholder="الخيارات مفصولة بـ |" value="${escapeAttr(q.options.join(" | "))}" onchange="stateDailyOpts(${idx}, this.value)" />
-        ` : ""}
-        <input type="text" style="margin-top:6px;" placeholder="الإجابة الصحيحة" value="${escapeAttr(q.correctAnswer)}" onchange="stateDailyQ(${idx}, 'correctAnswer', this.value)" />
+        <input type="text" placeholder="نص السؤال..." value="${escapeAttr(q.question)}" onchange="state.dailyBuilderQuestions[${i}].question=this.value" />
+        ${q.type === "mcq" ? `<input type="text" style="margin-top:6px;" value="${escapeAttr(q.options.join(" | "))}" onchange="state.dailyBuilderQuestions[${i}].options=this.value.split('|').map(x=>x.trim()).filter(Boolean)" />` : ""}
+        <input type="text" style="margin-top:6px;" placeholder="الإجابة الصحيحة" value="${escapeAttr(q.correctAnswer)}" onchange="state.dailyBuilderQuestions[${i}].correctAnswer=this.value" />
       </div>
-    `).join("");
+    `).join("") || `<p class="muted">اضغط "+ إضافة سؤال" لإضافة أسئلة التحضير اليومي.</p>`;
   }
-
-  window.stateDailyQ = function (idx, f, v) {
-    if (state.dailyBuilderQuestions[idx]) state.dailyBuilderQuestions[idx][f] = v;
-  };
-  window.stateDailyOpts = function (idx, v) {
-    if (state.dailyBuilderQuestions[idx]) {
-      state.dailyBuilderQuestions[idx].options = v.split("|").map((s) => s.trim()).filter(Boolean);
-    }
-  };
-  window.removeDailyQ = function (idx) {
-    state.dailyBuilderQuestions.splice(idx, 1);
-    renderDailyBuilder();
-  };
 
   window.publishDailyExam = async function () {
     const { grade, branch, subject, dateKey } = getCurrentContext();
@@ -1893,660 +1576,235 @@ ${lecture.slice(0, 14000)}
     const pin = document.getElementById("dailyPin").value.trim() || "101";
     const duration = Math.max(1, Number(document.getElementById("dailyDuration").value) || 10);
     const maxScore = Math.max(1, Number(document.getElementById("dailyMaxScore").value) || 20);
-    const msgEl = document.getElementById("dailyStatusMsg");
-
-    const validQs = state.dailyBuilderQuestions.filter((q) => q.question.trim() && q.correctAnswer.trim());
-    if (!validQs.length) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">أضف سؤالاً واحداً على الأقل مع إجابته الصحيحة قبل النشر.</span></div>`;
-      return;
-    }
-
-    const perPoint = Number((maxScore / validQs.length).toFixed(2));
-    const prepared = validQs.map((q) => ({ ...q, points: perPoint }));
-    const examId = encodeURIComponent(`daily__${dateKey}__${grade}__${branch}__${subject}__${pin}`);
-
-    await setDoc(doc(db, "exams_hub", examId), {
-      kind: "daily",
-      title,
-      pin,
-      grade,
-      branch,
-      subject,
-      dateKey,
-      duration,
-      maxScore,
-      approved: true,
-      questions: prepared,
-      createdAt: new Date().toISOString()
+    const valid = state.dailyBuilderQuestions.filter((q) => q.question.trim() && q.correctAnswer.trim());
+    if (!valid.length) return;
+    const per = Number((maxScore / valid.length).toFixed(2));
+    await setDoc(doc(db, "exams_hub", encodeURIComponent(`daily__${dateKey}__${grade}__${branch}__${subject}__${pin}`)), {
+      kind: "daily", title, pin, grade, branch, subject, dateKey, duration, maxScore, approved: true, questions: valid.map((q) => ({ ...q, points: per })), createdAt: new Date().toISOString()
     });
-
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">🚀 تم نشر التحضير اليومي لـ (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}) فقط برمز (${escapeHtml(pin)}).</span></div>`;
-  };
-
-  function renderDailyReportTable() {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const tbody = document.getElementById("dailyReportTableBody");
-    if (!tbody) return;
-
-    const students = getFilteredStudents(grade, branch);
-    const daySubs = state.submissions.filter(
-      (s) => s.kind === "daily" && s.grade === grade && s.branch === branch && s.subject === subject && s.dateKey === dateKey
-    );
-
-    const subMap = new Map();
-    daySubs.forEach((s) => subMap.set(s.studentCode, s));
-
-    let presentCount = 0;
-    tbody.innerHTML = students.map((st, idx) => {
-      const sub = subMap.get(st.studentCode);
-      if (sub) presentCount++;
-      const evBadge = sub ? evaluateComponent(sub.score, sub.maxScore || 20) : null;
-
-      return `
-        <tr>
-          <td><strong>${idx + 1}</strong></td>
-          <td>${escapeHtml(st.studentCode)}</td>
-          <td><strong>${escapeHtml(st.name)}</strong></td>
-          <td>${escapeHtml(grade)}</td>
-          <td>${escapeHtml(branch)}</td>
-          <td>${escapeHtml(subject)}</td>
-          <td>${sub ? `<span class="badge b-ok">مشارك</span>` : `<span class="badge b-bad">متغيب</span>`}</td>
-          <td><strong>${sub ? `${sub.score} / ${sub.maxScore}` : "—"}</strong></td>
-          <td>${evBadge ? `<span class="badge ${evBadge.cls}">${evBadge.evalText}</span> <span class="badge b-lvl">${evBadge.levelTitle}</span>` : `<span class="muted">—</span>`}</td>
-          <td class="muted">${sub ? new Date(sub.submittedAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "—"}</td>
-        </tr>
-      `;
-    }).join("") || `<tr><td colspan="10" style="text-align:center; padding:16px;" class="muted">لا يوجد طلاب في الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}.</td></tr>`;
-
-    document.getElementById("dailyKpiStrip").innerHTML = `
-      <div class="kpi"><div class="kpi-lbl">طلاب الشعبة</div><div class="kpi-num">${students.length}</div></div>
-      <div class="kpi"><div class="kpi-lbl">المشاركون</div><div class="kpi-num ok">${presentCount}</div></div>
-      <div class="kpi"><div class="kpi-lbl">المتغيبون</div><div class="kpi-num bad">${Math.max(0, students.length - presentCount)}</div></div>
-    `;
-  }
-
-  window.exportDailyReportCsv = function () {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const rows = document.querySelectorAll("#dailyReportTableBody tr");
-    const lines = [["#", "الرمز", "اسم الطالب", "الصف", "الشعبة", "المادة", "الحالة", "الدرجة", "التقييم والمستوى", "الوقت"]];
-    rows.forEach((tr) => {
-      const cells = Array.from(tr.querySelectorAll("td")).map((td) => td.innerText.trim());
-      if (cells.length === 10) lines.push(cells);
-    });
-    downloadCsv(lines, `تقرير_التحضير_${grade}_شعبة_${branch}_${subject}_${dateKey}.csv`);
+    document.getElementById("dailyStatusMsg").innerHTML = `<div class="notice"><span class="ok">🚀 تم نشر التحضير اليومي.</span></div>`;
   };
 
   function getSavedStudentProfile() {
     try {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.studentProfile) || "null");
       if (!p) return null;
-      return {
-        ...p,
-        grade: normalizeGradeValue(p.grade),
-        branch: normalizeBranchValue(p.branch)
-      };
-    } catch (_) {
-      return null;
-    }
+      return { ...p, grade: normalizeGradeValue(p.grade), branch: normalizeBranchValue(p.branch) };
+    } catch (_) { return null; }
   }
 
   window.registerUnifiedStudent = async function () {
-    const name = document.getElementById("stuName").value.trim();
-    const studentCode = document.getElementById("stuCode").value.trim();
-    const grade = normalizeGradeValue(document.getElementById("stuGrade").value);
-    const branch = normalizeBranchValue(document.getElementById("stuBranch").value);
-    const msgEl = document.getElementById("stuProfileMsg");
-
-    if (!name || !studentCode) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى إدخال الاسم الثلاثي والرمز الخاص.</span></div>`;
-      return;
-    }
-
+    const name = document.getElementById("stuName").value.trim(), studentCode = document.getElementById("stuCode").value.trim();
+    const grade = normalizeGradeValue(document.getElementById("stuGrade").value), branch = normalizeBranchValue(document.getElementById("stuBranch").value);
+    if (!name || !studentCode) return;
     const docId = encodeURIComponent(studentCode);
-    const existing = await getDoc(doc(db, "students_master", docId));
-    if (existing.exists() && existing.data().name && existing.data().name !== name) {
-      msgEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">هذا الرمز الخاص مسجل مسبقاً باسم طالب آخر.</span></div>`;
-      return;
-    }
-
-    const profile = { studentCode, name, grade, branch, updatedAt: new Date().toISOString() };
-    await setDoc(doc(db, "students_master", docId), profile, { merge: true });
-    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(profile));
-
-    msgEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم تسجيلك في (الصف ${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}): ${escapeHtml(name)}.</span></div>`;
+    const ex = await getDoc(doc(db, "students_master", docId));
+    if (ex.exists() && ex.data().name && ex.data().name !== name) return;
+    const prof = { studentCode, name, grade, branch, updatedAt: new Date().toISOString() };
+    await setDoc(doc(db, "students_master", docId), prof, { merge: true });
+    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
+    document.getElementById("stuProfileMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم تسجيل الطالب (${escapeHtml(name)}).</span></div>`;
     loadAvailableExamsForStudent();
-    renderStudentGradesView();
   };
 
   window.loadAvailableExamsForStudent = function () {
-    const prof = getSavedStudentProfile();
-    const container = document.getElementById("stuAvailableExamsList");
-    if (!container) return;
-
-    if (!prof) {
-      container.innerHTML = `<p class="muted">احفظ بياناتك في الخطوة 1 لعرض الامتحانات المخصصة لصفك وشعبتك.</p>`;
-      return;
-    }
-
-    const today = getTodayKey();
-    const myExams = state.exams.filter(
-      (ex) => ex.approved && ex.grade === prof.grade && ex.branch === prof.branch && ex.dateKey === today
-    );
-
-    if (!myExams.length) {
-      container.innerHTML = `<p class="muted">لا توجد امتحانات منشورة لـ (الصف ${escapeHtml(prof.grade)} — شعبة ${escapeHtml(prof.branch)}) اليوم.</p>`;
-      return;
-    }
-
-    container.innerHTML = myExams.map((ex) => {
-      const alreadySubmitted = state.submissions.some((s) => s.examId === ex.id && s.studentCode === prof.studentCode);
-      return `
-        <div class="q-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <span class="badge ${ex.kind === "practical" ? "b-warn" : "b-info"}">${ex.kind === "practical" ? "امتحان عملي AI" : "تحضير يومي"}</span>
-            <strong style="margin-right:6px;">${escapeHtml(ex.title)}</strong>
-            <div class="muted">المادة: ${escapeHtml(ex.subject)} • المدة: ${ex.duration} دقيقة • الدرجة: ${ex.maxScore}</div>
-          </div>
-          <div>
-            ${alreadySubmitted
-              ? `<span class="badge b-ok">✓ تم التسليم مسبقاً</span>`
-              : `<button type="button" class="mini-btn" onclick="startStudentExam('${escapeAttr(ex.id)}')">▶ ابدأ الامتحان الآن</button>`
-            }
-          </div>
-        </div>
-      `;
-    }).join("");
+    const prof = getSavedStudentProfile(), box = document.getElementById("stuAvailableExamsList");
+    if (!box) return;
+    if (!prof) { box.innerHTML = `<p class="muted">سجّل بيانات الطالب لعرض الامتحانات المتاحة.</p>`; return; }
+    const list = state.exams.filter((e) => e.approved && e.grade === prof.grade && e.branch === prof.branch && e.dateKey === getTodayKey());
+    box.innerHTML = list.length ? list.map((ex) => `<div class="q-item" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${escapeHtml(ex.title)}</strong> <span class="muted">(${escapeHtml(ex.subject)} • ${ex.maxScore} درجة)</span></div><button type="button" class="mini-btn" onclick="startStudentExam('${escapeAttr(ex.id)}')">▶ ابدأ</button></div>`).join("") : `<p class="muted">لا توجد امتحانات منشورة لهذه الشعبة اليوم.</p>`;
   };
 
+  function cancelStudentExam() {
+    if (state.examTimerInterval) clearInterval(state.examTimerInterval);
+    state.activeStudentExam = null;
+    const box = document.getElementById("stuActiveExamContainer");
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+  }
+
   window.startStudentExam = function (examId) {
-    const prof = getSavedStudentProfile();
-    const enteredPin = document.getElementById("stuExamPinInput").value.trim();
-    const exam = state.exams.find((e) => e.id === examId);
+    const prof = getSavedStudentProfile(), pin = document.getElementById("stuExamPinInput").value.trim(), exam = state.exams.find((e) => e.id === examId);
     if (!prof || !exam) return;
-
-    if (exam.grade !== prof.grade || exam.branch !== prof.branch) {
-      alert("هذا الامتحان مخصص لصف أو شعبة مختلفة عن صفك وشعبتك.");
-      return;
-    }
-
-    if (exam.pin && enteredPin !== String(exam.pin).trim()) {
-      alert("يرجى إدخال رمز الدخول (PIN) الصحيح للامتحان قبل البدء.");
-      return;
-    }
-
+    if (exam.pin && pin !== String(exam.pin).trim()) { alert("رمز الدخول PIN غير صحيح."); return; }
     state.activeStudentExam = exam;
     const box = document.getElementById("stuActiveExamContainer");
     box.style.display = "block";
-    document.getElementById("stuExamResultContainer").innerHTML = "";
-
-    let remainingSeconds = (Number(exam.duration) || 10) * 60;
-    if (state.examTimerInterval) clearInterval(state.examTimerInterval);
-
     box.innerHTML = `
-      <div class="timer-bar">
-        <span>📝 ${escapeHtml(exam.title)} (${escapeHtml(exam.subject)} • ${escapeHtml(prof.grade)} / ${escapeHtml(prof.branch)})</span>
-        <div class="header-controls">
-          <span id="examCountdown">⏳ ${exam.duration}:00</span>
-          <button type="button" class="mini-btn soft-btn" onclick="cancelActiveStudentExam()">↩️ رجوع</button>
-          <button type="button" class="mini-btn rose-btn" onclick="cancelActiveStudentExam()">↪️ خروج من الامتحان</button>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>📝 ${escapeHtml(exam.title)}</strong>
+        <button type="button" class="mini-btn rose-btn" onclick="cancelStudentExam()">↩️ رجوع / خروج</button>
       </div>
-      ${exam.questions.map((q, idx) => `
-        <div class="q-item">
-          <div><strong>س${idx + 1} (${q.points} درجة):</strong> ${escapeHtml(q.question)}</div>
-          ${Array.isArray(q.options) && q.options.length
-            ? q.options.map((opt) => `
-              <label class="opt-label">
-                <input type="radio" name="stu_q_${idx}" value="${escapeAttr(opt)}" />
-                <span>${escapeHtml(opt)}</span>
-              </label>
-            `).join("")
-            : `<textarea id="stu_txt_${idx}" style="min-height:80px; margin-top:8px;" placeholder="اكتب إجابتك هنا..."></textarea>`
-          }
-        </div>
-      `).join("")}
-      <div class="btn-row">
-        <button type="button" class="cta-btn" id="stuSubmitExamBtn" onclick="submitActiveStudentExam()">✓ تسليم الإجابات وحساب الدرجة</button>
-        <button type="button" class="soft-btn" onclick="cancelActiveStudentExam()">↩️ رجوع</button>
-      </div>
+      ${exam.questions.map((q, idx) => `<div class="q-item"><div><strong>س${idx + 1}:</strong> ${escapeHtml(q.question)}</div>${Array.isArray(q.options) && q.options.length ? q.options.map((o) => `<label class="opt-label"><input type="radio" name="sq_${idx}" value="${escapeAttr(o)}" /><span>${escapeHtml(o)}</span></label>`).join("") : `<textarea id="stxt_${idx}" style="margin-top:6px;"></textarea>`}</div>`).join("")}
+      <button type="button" class="emerald-btn" onclick="submitStudentExam()">✓ تسليم الإجابات</button>
     `;
-
-    state.examTimerInterval = setInterval(() => {
-      remainingSeconds--;
-      const m = Math.floor(Math.max(0, remainingSeconds) / 60);
-      const s = Math.max(0, remainingSeconds) % 60;
-      const el = document.getElementById("examCountdown");
-      if (el) el.textContent = `⏳ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      if (remainingSeconds <= 0) {
-        clearInterval(state.examTimerInterval);
-        submitActiveStudentExam();
-      }
-    }, 1000);
   };
 
-  window.submitActiveStudentExam = async function () {
-    if (state.examTimerInterval) clearInterval(state.examTimerInterval);
-    const exam = state.activeStudentExam;
-    const prof = getSavedStudentProfile();
+  window.submitStudentExam = async function () {
+    const exam = state.activeStudentExam, prof = getSavedStudentProfile();
     if (!exam || !prof) return;
-
-    const btn = document.getElementById("stuSubmitExamBtn");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري التصحيح وحفظ الدرجة..."; }
-
-    let totalEarned = 0;
-    for (let i = 0; i < exam.questions.length; i++) {
-      const q = exam.questions[i];
-      let ans = "";
-      if (Array.isArray(q.options) && q.options.length) {
-        const checked = document.querySelector(`input[name="stu_q_${i}"]:checked`);
-        ans = checked ? checked.value : "";
-      } else {
-        ans = (document.getElementById(`stu_txt_${i}`)?.value || "").trim();
-      }
-
-      const normAns = normalizeText(ans);
-      const normExp = normalizeText(q.correctAnswer);
-      const isOk = Boolean(normAns && normExp && (normAns === normExp || normExp.includes(normAns) || normAns.includes(normExp)));
-      if (isOk) totalEarned += Number(q.points) || 1;
-    }
-
-    const finalScore = Math.min(exam.maxScore, Math.round(totalEarned * 10) / 10);
-    const subId = encodeURIComponent(`${exam.id}__${prof.studentCode}`);
-
-    await setDoc(doc(db, "exam_submissions", subId), {
-      examId: exam.id,
-      kind: exam.kind,
-      title: exam.title,
-      grade: prof.grade,
-      branch: prof.branch,
-      subject: exam.subject,
-      dateKey: exam.dateKey,
-      studentCode: prof.studentCode,
-      studentName: prof.name,
-      score: finalScore,
-      maxScore: exam.maxScore,
-      submittedAt: new Date().toISOString()
+    let earned = 0;
+    exam.questions.forEach((q, i) => {
+      const ans = (Array.isArray(q.options) && q.options.length) ? (document.querySelector(`input[name="sq_${i}"]:checked`)?.value || "") : (document.getElementById(`stxt_${i}`)?.value.trim() || "");
+      const a = normalizeText(ans), b = normalizeText(q.correctAnswer);
+      if (a && b && (a === b || b.includes(a) || a.includes(b))) earned += Number(q.points) || 1;
     });
-
-    if (exam.kind === "daily") {
-      const gradeDocId = buildGradeDocId(prof.studentCode, prof.grade, prof.branch, exam.subject);
-      const existingG = state.grades[gradeDocId] || {};
-      const newDaily = Math.min(20, Math.round(finalScore));
-      const newTotal = Math.min(100, newDaily + (Number(existingG.monthly) || 0) + (Number(existingG.midterm) || 0) + (Number(existingG.finalExam) || 0));
-      await setDoc(doc(db, "grades_ledger", gradeDocId), {
-        studentCode: prof.studentCode,
-        studentName: prof.name,
-        grade: prof.grade,
-        branch: prof.branch,
-        subject: exam.subject,
-        daily: newDaily,
-        total: newTotal,
-        updatedAt: new Date().toISOString()
-      }, { merge: true });
-    }
-
-    document.getElementById("stuActiveExamContainer").style.display = "none";
-    document.getElementById("stuExamResultContainer").innerHTML = `
-      <div class="notice" style="background:var(--emerald-100); border-color:#86efac; margin-top:12px;">
-        🎉 أحسنت يا <strong>${escapeHtml(prof.name)}</strong>! تم تسليم الامتحان وحفظ درجتك:
-        <strong>${finalScore} من ${exam.maxScore}</strong> في مادة <strong>${escapeHtml(exam.subject)}</strong>.
-      </div>
-    `;
-    state.activeStudentExam = null;
+    const score = Math.min(exam.maxScore, Math.round(earned * 10) / 10);
+    await setDoc(doc(db, "exam_submissions", encodeURIComponent(`${exam.id}__${prof.studentCode}`)), {
+      examId: exam.id, kind: exam.kind, title: exam.title, grade: prof.grade, branch: prof.branch, subject: exam.subject, dateKey: exam.dateKey, studentCode: prof.studentCode, studentName: prof.name, score, maxScore: exam.maxScore, submittedAt: new Date().toISOString()
+    });
+    cancelStudentExam();
+    document.getElementById("stuExamResultContainer").innerHTML = `<div class="notice"><span class="ok">✓ تم تسليم الامتحان ودرجتك: ${score} / ${exam.maxScore}</span></div>`;
   };
 
-  function renderStudentGradesView() {
-    const prof = getSavedStudentProfile();
-    const area = document.getElementById("stuMyGradesArea");
-    if (!area) return;
-    if (!prof) {
-      area.innerHTML = `<p class="muted">سجّل بياناتك لعرض بطاقة تقييماتك ومستوياتك الفردية في المواد.</p>`;
-      return;
-    }
-
-    const myRecords = Object.values(state.grades).filter(
-      (g) => g.studentCode === prof.studentCode && g.grade === prof.grade && g.branch === prof.branch
-    );
-
-    if (!myRecords.length) {
-      area.innerHTML = `<p class="muted">لا توجد درجات مرصودة لك بعد في (الصف ${escapeHtml(prof.grade)} — شعبة ${escapeHtml(prof.branch)}).</p>`;
-      return;
-    }
-
-    const totalSum = myRecords.reduce((acc, r) => acc + (Number(r.total) || 0), 0);
-    const avgScore = Math.round(totalSum / myRecords.length);
-    const overallBadge = getGradeLabel(avgScore);
-
-    area.innerHTML = `
-      <div class="student-report-card">
-        <div class="report-card-header">
-          <div>
-            <div style="font-size:15.5px; font-weight:900;">🎓 بطاقة تقييمات ومستويات الطالب الفردية — منصة التفوق الرقمية</div>
-            <div class="muted" style="margin-top:3px;">
-              الاسم: <strong>${escapeHtml(prof.name)}</strong> • الرمز: <strong>${escapeHtml(prof.studentCode)}</strong> •
-              الصف: <strong>${escapeHtml(prof.grade)}</strong> • الشعبة: <strong>${escapeHtml(prof.branch)}</strong> •
-              التاريخ: <strong>${getTodayKey()}</strong>
-            </div>
-          </div>
-          <div>
-            <span class="badge ${overallBadge.cls}" style="font-size:12px; padding:4px 10px;">
-              المعدل العام: ${avgScore}% (${overallBadge.evalText})
-            </span>
-            <span class="badge b-lvl" style="font-size:12px; padding:4px 10px;">${overallBadge.levelTitle}</span>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>المادة</th>
-                <th>اليومي (20) + تقييمه</th>
-                <th>الشهري (20) + تقييمه</th>
-                <th>نصف السنة (30) + تقييمه</th>
-                <th>النهائي (30) + تقييمه</th>
-                <th>المجموع (100)</th>
-                <th>تقييم المادة</th>
-                <th>المستوى</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${myRecords.map((r) => {
-                const d = Number(r.daily ?? 0);
-                const m = Number(r.monthly ?? 0);
-                const mid = Number(r.midterm ?? 0);
-                const fin = Number(r.finalExam ?? 0);
-                const tot = Number(r.total ?? (d + m + mid + fin));
-
-                const evD = evaluateComponent(d, 20);
-                const evM = evaluateComponent(m, 20);
-                const evMid = evaluateComponent(mid, 30);
-                const evFin = evaluateComponent(fin, 30);
-                const evTot = evaluateComponent(tot, 100);
-
-                return `
-                  <tr>
-                    <td><strong>${escapeHtml(r.subject)}</strong></td>
-                    <td><strong>${d}</strong> <span class="sub-eval-tag">${evD.evalText} (${evD.levelTitle})</span></td>
-                    <td><strong>${m}</strong> <span class="sub-eval-tag">${evM.evalText} (${evM.levelTitle})</span></td>
-                    <td><strong>${mid}</strong> <span class="sub-eval-tag">${evMid.evalText} (${evMid.levelTitle})</span></td>
-                    <td><strong>${fin}</strong> <span class="sub-eval-tag">${evFin.evalText} (${evFin.levelTitle})</span></td>
-                    <td><strong>${tot} / 100</strong></td>
-                    <td><span class="badge ${evTot.cls}">${evTot.evalText}</span></td>
-                    <td><span class="badge b-lvl">${evTot.levelTitle}</span></td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
+  function renderDailyReportTable() {
+    const { grade, branch, subject, dateKey } = getCurrentContext();
+    const tbody = document.getElementById("dailyReportTableBody");
+    if (!tbody) return;
+    const students = getFilteredStudents(grade, branch);
+    const map = new Map();
+    state.submissions.filter((s) => s.kind === "daily" && s.grade === grade && s.branch === branch && s.subject === subject && s.dateKey === dateKey).forEach((s) => map.set(s.studentCode, s));
+    tbody.innerHTML = students.map((st, i) => {
+      const sub = map.get(st.studentCode);
+      const ev = sub ? evaluateComponent(sub.score, sub.maxScore || 20) : null;
+      return `<tr><td>${i + 1}</td><td>${escapeHtml(st.studentCode)}</td><td><strong>${escapeHtml(st.name)}</strong></td><td>${escapeHtml(grade)}</td><td>${escapeHtml(branch)}</td><td>${escapeHtml(subject)}</td><td>${sub ? `<span class="badge b-ok">مشارك</span>` : `<span class="badge b-bad">متغيب</span>`}</td><td><strong>${sub ? `${sub.score}/${sub.maxScore}` : "—"}</strong></td><td>${ev ? `<span class="badge ${ev.cls}">${ev.evalText}</span> <span class="badge b-lvl">${ev.levelTitle}</span>` : "—"}</td><td class="muted">${sub ? new Date(sub.submittedAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "—"}</td></tr>`;
+    }).join("") || `<tr><td colspan="10" style="text-align:center;" class="muted">لا يوجد طلاب في هذه الشعبة.</td></tr>`;
   }
 
+  window.exportDailyReportCsv = function () {
+    const { grade, branch, subject, dateKey } = getCurrentContext();
+    const lines = [["#", "الرمز", "الاسم", "الصف", "الشعبة", "المادة", "الحالة", "الدرجة", "التقييم والمستوى", "الوقت"]];
+    document.querySelectorAll("#dailyReportTableBody tr").forEach((tr) => {
+      const c = Array.from(tr.querySelectorAll("td")).map((td) => td.innerText.trim());
+      if (c.length === 10) lines.push(c);
+    });
+    downloadCsv(lines, `تحضير_${grade}_${branch}_${subject}_${dateKey}.csv`);
+  };
+
   window.downloadSampleStudentsCsv = function () {
-    const sample = [
-      ["الرمز الخاص", "الاسم الثلاثي", "الصف", "الشعبة"],
-      ["ST-401", "علي محمد حسن", "الرابع", "أ"],
-      ["ST-402", "مصطفى كريم جاسم", "الرابع", "أ"],
-      ["ST-403", "يوسف سالم حسين", "الرابع", "ب"],
-      ["ST-501", "حيدر قاسم علي", "الخامس", "ج"]
-    ];
-    downloadCsv(sample, "نموذج_استيراد_الطلاب.csv");
+    downloadCsv([["الرمز الخاص", "الاسم الثلاثي", "الصف", "الشعبة"], ["ST-601", "أحمد محمود علي", "السادس", "أ"], ["ST-602", "مصطفى كريم جاسم", "السادس", "ب"]], "نموذج_الطلاب.csv");
   };
 
   window.handleBulkStudentsFile = async function (ev) {
-    const file = ev.target.files?.[0];
-    if (!file) return;
-    const text = await file.text();
-    document.getElementById("bulkStudentsPasteArea").value = text.trim();
-    document.getElementById("bulkImportStatusMsg").innerHTML =
-      `<div class="notice">✓ تم تحميل محتوى الملف (${escapeHtml(file.name)}). اضغط "استيراد وحفظ جميع الطلاب" لإضافتهم.</div>`;
+    const f = ev.target.files?.[0];
+    if (f) document.getElementById("bulkStudentsPasteArea").value = (await f.text()).trim();
   };
-
-  function parseStudentLine(line, fallbackGrade, fallbackBranch) {
-    const clean = String(line || "").replace(/^\uFEFF/, "").trim();
-    if (!clean) return null;
-
-    const parts = clean.split(/[,;\t|]/).map((p) => p.replace(/^"|"$/g, "").trim());
-    const firstLower = normalizeText(parts[0] || "");
-    if (firstLower === "الرمز الخاص" || firstLower === "الرمز" || firstLower === "code" || firstLower === "id") {
-      return null;
-    }
-
-    let studentCode = "";
-    let name = "";
-    let grade = fallbackGrade;
-    let branch = fallbackBranch;
-
-    if (parts.length >= 2) {
-      studentCode = parts[0] || `ST-${Math.floor(1000 + Math.random() * 9000)}`;
-      name = parts[1] || "";
-      if (parts[2]) grade = normalizeGradeValue(parts[2], fallbackGrade);
-      if (parts[3]) branch = normalizeBranchValue(parts[3], fallbackBranch);
-    } else if (parts.length === 1) {
-      name = parts[0];
-      studentCode = `ST-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
-
-    if (!name) return null;
-    return { studentCode, name, grade, branch };
-  }
 
   window.importBulkStudents = async function () {
-    const rawBlock = document.getElementById("bulkStudentsPasteArea").value.trim();
-    const fallbackGrade = normalizeGradeValue(document.getElementById("bulkDefaultGrade").value);
-    const fallbackBranch = normalizeBranchValue(document.getElementById("bulkDefaultBranch").value);
-    const statusEl = document.getElementById("bulkImportStatusMsg");
-
-    if (!rawBlock) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى رفع ملف CSV أو لصق قائمة الطلاب أولاً.</span></div>`;
-      return;
+    const raw = document.getElementById("bulkStudentsPasteArea").value.trim(), defG = normalizeGradeValue(document.getElementById("bulkDefaultGrade").value), defB = normalizeBranchValue(document.getElementById("bulkDefaultBranch").value);
+    if (!raw) return;
+    let count = 0;
+    for (const ln of raw.split(/\r?\n/)) {
+      const clean = ln.replace(/^\uFEFF/, "").trim();
+      if (!clean) continue;
+      const parts = clean.split(/[,;\t|]/).map((x) => x.replace(/^"|"$/g, "").trim());
+      if (["الرمز الخاص", "الرمز", "code"].includes(normalizeText(parts[0] || ""))) continue;
+      const code = parts[0] || `ST-${Math.floor(1000 + Math.random() * 9000)}`, name = parts[1] || parts[0];
+      const grade = parts[2] ? normalizeGradeValue(parts[2], defG) : defG, branch = parts[3] ? normalizeBranchValue(parts[3], defB) : defB;
+      if (!name) continue;
+      await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, updatedAt: new Date().toISOString() }, { merge: true });
+      count++;
     }
-
-    const lines = rawBlock.split(/\r?\n/);
-    const parsedStudents = [];
-    for (const ln of lines) {
-      const item = parseStudentLine(ln, fallbackGrade, fallbackBranch);
-      if (item) parsedStudents.push(item);
-    }
-
-    if (!parsedStudents.length) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">لم يتم العثور على أسماء صالحة للاستيراد.</span></div>`;
-      return;
-    }
-
-    statusEl.innerHTML = `<div class="notice">⏳ جاري استيراد (${parsedStudents.length}) طالباً وحفظ كل طالب في صفه وشعبته...</div>`;
-
-    try {
-      for (const st of parsedStudents) {
-        const docId = encodeURIComponent(st.studentCode);
-        await setDoc(doc(db, "students_master", docId), {
-          studentCode: st.studentCode,
-          name: st.name,
-          grade: st.grade,
-          branch: st.branch,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      }
-
-      document.getElementById("bulkStudentsPasteArea").value = "";
-      document.getElementById("bulkStudentsFileInput").value = "";
-      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✅ تم استيراد وحفظ (${parsedStudents.length}) طالباً بنجاح في صفوفهم وشعبهم المستقلة.</span></div>`;
-    } catch (err) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر الاستيراد: ${escapeHtml(err.message)}</span></div>`;
-    }
-  };
-
-  window.transferSingleStudent = async function (docId, studentCode, studentName) {
-    const targetGrade = normalizeGradeValue(document.getElementById(`tr_grade_${docId}`)?.value);
-    const targetBranch = normalizeBranchValue(document.getElementById(`tr_branch_${docId}`)?.value);
-    const statusEl = document.getElementById("adminTransferStatusMsg");
-
-    try {
-      await setDoc(doc(db, "students_master", docId), {
-        studentCode,
-        name: studentName,
-        grade: targetGrade,
-        branch: targetBranch,
-        updatedAt: new Date().toISOString()
-      }, { merge: true });
-
-      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">✓ تم نقل الطالب (${escapeHtml(studentName)}) إلى (الصف ${escapeHtml(targetGrade)} — شعبة ${escapeHtml(targetBranch)}).</span></div>`;
-    } catch (err) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر النقل: ${escapeHtml(err.message)}</span></div>`;
-    }
+    document.getElementById("bulkStudentsPasteArea").value = "";
+    document.getElementById("bulkImportStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم استيراد (${count}) طالباً.</span></div>`;
   };
 
   window.promoteEntireGrade = async function () {
-    const fromGrade = normalizeGradeValue(document.getElementById("promoteFromGrade").value);
-    const toGrade = normalizeGradeValue(document.getElementById("promoteToGrade").value);
-    const statusEl = document.getElementById("adminTransferStatusMsg");
-
-    if (fromGrade === toGrade) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">يرجى اختيار صف جديد مختلف عن الصف الحالي.</span></div>`;
-      return;
-    }
-
-    const targets = state.students.filter((st) => st.grade === fromGrade);
-    if (!targets.length) {
-      statusEl.innerHTML = `<div class="notice"><span class="muted">لا يوجد طلاب مسجلون في (الصف ${escapeHtml(fromGrade)}) لترقيتهم.</span></div>`;
-      return;
-    }
-
-    try {
-      for (const st of targets) {
-        await setDoc(doc(db, "students_master", st.id), {
-          grade: toGrade,
-          branch: st.branch,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      }
-      statusEl.innerHTML = `<div class="notice" style="background:var(--emerald-100); border-color:#86efac;"><span class="ok">🎓 تمت ترقية (${targets.length}) طالباً من (الصف ${escapeHtml(fromGrade)}) إلى (الصف ${escapeHtml(toGrade)}) مع الإبقاء على شعبهم.</span></div>`;
-    } catch (err) {
-      statusEl.innerHTML = `<div class="notice" style="background:var(--rose-100); border-color:#fca5a5;"><span class="bad">تعذر الترقية: ${escapeHtml(err.message)}</span></div>`;
-    }
-  };
-
-  function renderAdminKpis() {
-    const grid = document.getElementById("adminKpiGrid");
-    if (!grid) return;
-    grid.innerHTML = `
-      <div class="kpi"><div class="kpi-lbl">إجمالي الطلاب المسجلين</div><div class="kpi-num">${state.students.length}</div></div>
-      <div class="kpi"><div class="kpi-lbl">المواد الدراسية المعتمدة</div><div class="kpi-num">${state.subjects.length}</div></div>
-      <div class="kpi"><div class="kpi-lbl">الامتحانات المنشورة</div><div class="kpi-num">${state.exams.length}</div></div>
-      <div class="kpi"><div class="kpi-lbl">إجمالي الاختبارات المنجزة</div><div class="kpi-num ok">${state.submissions.length}</div></div>
-    `;
-  }
-
-  function renderAdminSubjects() {
-    const box = document.getElementById("adminSubjectsList");
-    if (!box) return;
-    box.innerHTML = state.subjects.map((sub) => `
-      <span class="badge b-info" style="padding:5px 11px; font-size:12.5px;">📘 ${escapeHtml(sub)}</span>
-    `).join("");
-  }
-
-  window.adminAddSubject = async function () {
-    const input = document.getElementById("newSubjectName");
-    const name = input.value.trim();
-    if (!name) return;
-    await setDoc(doc(db, "subjects_master", encodeURIComponent(name)), { name, createdAt: new Date().toISOString() });
-    input.value = "";
+    const fromG = normalizeGradeValue(document.getElementById("promoteFromGrade").value), toG = normalizeGradeValue(document.getElementById("promoteToGrade").value);
+    if (fromG === toG) return;
+    const targets = state.students.filter((s) => s.grade === fromG);
+    for (const s of targets) await setDoc(doc(db, "students_master", s.id), { grade: toG, branch: s.branch, updatedAt: new Date().toISOString() }, { merge: true });
+    document.getElementById("adminTransferStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تمت ترقية (${targets.length}) طالباً إلى ${escapeHtml(toG)}.</span></div>`;
   };
 
   window.adminAddStudent = async function () {
-    const name = document.getElementById("admStuName").value.trim();
-    const studentCode = document.getElementById("admStuCode").value.trim();
-    const grade = normalizeGradeValue(document.getElementById("admStuGrade").value);
-    const branch = normalizeBranchValue(document.getElementById("admStuBranch").value);
-    if (!name || !studentCode) return;
-
-    await setDoc(doc(db, "students_master", encodeURIComponent(studentCode)), {
-      studentCode,
-      name,
-      grade,
-      branch,
-      updatedAt: new Date().toISOString()
-    }, { merge: true });
-
-    document.getElementById("admStuName").value = "";
-    document.getElementById("admStuCode").value = "";
+    const name = document.getElementById("admStuName").value.trim(), code = document.getElementById("admStuCode").value.trim(), grade = normalizeGradeValue(document.getElementById("admStuGrade").value), branch = normalizeBranchValue(document.getElementById("admStuBranch").value);
+    if (!name || !code) return;
+    await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, updatedAt: new Date().toISOString() }, { merge: true });
+    document.getElementById("admStuName").value = ""; document.getElementById("admStuCode").value = "";
   };
 
-  window.renderAdminStudentsTable = function () {
+  window.transferSingleStudent = async function (docId, code, name) {
+    await setDoc(doc(db, "students_master", docId), { studentCode: code, name, grade: normalizeGradeValue(document.getElementById(`tr_g_${docId}`)?.value), branch: normalizeBranchValue(document.getElementById(`tr_b_${docId}`)?.value), updatedAt: new Date().toISOString() }, { merge: true });
+  };
+
+  window.adminDeleteStudent = async function (docId) { await deleteDoc(doc(db, "students_master", docId)); };
+
+  function renderAdminStudentsTable() {
     const tbody = document.getElementById("adminStudentsTableBody");
     if (!tbody) return;
+    tbody.innerHTML = state.students.map((st, i) => `
+      <tr>
+        <td>${i + 1}</td><td>${escapeHtml(st.studentCode)}</td><td><strong>${escapeHtml(st.name)}</strong></td>
+        <td><span class="badge b-info">${escapeHtml(st.grade)}</span></td><td><span class="badge b-ok">${escapeHtml(st.branch)}</span></td>
+        <td>
+          <select id="tr_g_${escapeAttr(st.id)}" class="row-select">${GRADES_LIST.map((g) => `<option value="${g}" ${st.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
+          <select id="tr_b_${escapeAttr(st.id)}" class="row-select">${BRANCHES_LIST.map((b) => `<option value="${b}" ${st.branch === b ? "selected" : ""}>${b}</option>`).join("")}</select>
+          <button type="button" class="mini-btn amber-btn" onclick="transferSingleStudent('${escapeAttr(st.id)}', '${escapeAttr(st.studentCode)}', '${escapeAttr(st.name)}')">نقل</button>
+        </td>
+        <td><button type="button" class="mini-btn rose-btn" onclick="adminDeleteStudent('${escapeAttr(st.id)}')">حذف</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="7" style="text-align:center;" class="muted">لا يوجد طلاب مسجلون بعد.</td></tr>`;
+  }
 
-    const fGrade = document.getElementById("adminFilterGrade")?.value || "ALL";
-    const fBranch = document.getElementById("adminFilterBranch")?.value || "ALL";
-
-    const filtered = state.students.filter((st) => {
-      const okG = fGrade === "ALL" || st.grade === fGrade;
-      const okB = fBranch === "ALL" || st.branch === fBranch;
-      return okG && okB;
-    });
-
-    tbody.innerHTML = filtered.map((st, i) => {
-      const gradeOpts = GRADES_LIST.map((g) => `<option value="${g}" ${st.grade === g ? "selected" : ""}>${g}</option>`).join("");
-      const branchOpts = BRANCHES_LIST.map((b) => `<option value="${b}" ${st.branch === b ? "selected" : ""}>شعبة ${b}</option>`).join("");
-
-      return `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${escapeHtml(st.studentCode)}</strong></td>
-          <td>${escapeHtml(st.name)}</td>
-          <td><span class="badge b-info">${escapeHtml(st.grade)}</span></td>
-          <td><span class="badge b-ok">شعبة ${escapeHtml(st.branch)}</span></td>
-          <td style="white-space:nowrap;">
-            <select id="tr_grade_${escapeAttr(st.id)}" class="row-select">${gradeOpts}</select>
-            <select id="tr_branch_${escapeAttr(st.id)}" class="row-select">${branchOpts}</select>
-            <button type="button" class="mini-btn amber-btn" onclick="transferSingleStudent('${escapeAttr(st.id)}', '${escapeAttr(st.studentCode)}', '${escapeAttr(st.name)}')">نقل / ترقية</button>
-          </td>
-          <td>
-            <button type="button" class="mini-btn rose-btn" onclick="adminDeleteStudent('${escapeAttr(st.id)}')">حذف</button>
-          </td>
-        </tr>
-      `;
-    }).join("") || `<tr><td colspan="7" style="text-align:center;" class="muted">لا يوجد طلاب مطابقون للتصفية المحددة.</td></tr>`;
+  window.adminAddSubject = async function () {
+    const inp = document.getElementById("newSubjectName"), name = inp.value.trim();
+    if (!name) return;
+    await setDoc(doc(db, "subjects_master", encodeURIComponent(name)), { name, createdAt: new Date().toISOString() });
+    inp.value = "";
   };
 
-  window.adminDeleteStudent = async function (docId) {
-    await deleteDoc(doc(db, "students_master", docId));
-  };
+  function renderAdminSubjects() {
+    const box = document.getElementById("adminSubjectsList");
+    if (box) box.innerHTML = state.subjects.map((s) => `<span class="badge b-info" style="padding:5px 11px; font-size:12.5px;">📘 ${escapeHtml(s)}</span>`).join("");
+  }
 
-  function downloadCsv(rowsArray, filename) {
-    const csv = rowsArray.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  function renderSectionsOverview() {
+    const grid = document.getElementById("sectionsOverviewGrid");
+    if (!grid) return;
+    const out = [];
+    GRADES_LIST.forEach((g) => BRANCHES_LIST.forEach((b) => out.push(`<div class="q-item" style="margin:0;"><strong>${escapeHtml(g)} — شعبة ${escapeHtml(b)}</strong><div class="muted">عدد الطلاب: <strong>${getFilteredStudents(g, b).length}</strong></div></div>`)));
+    grid.innerHTML = out.join("");
+  }
+
+  function renderReportsSummary() {
+    const box = document.getElementById("reportsSummaryArea");
+    if (box) box.innerHTML = `<div class="q-item"><div>إجمالي الطلاب المسجلين: <strong>${state.students.length}</strong></div><div>إجمالي المواد الدراسية: <strong>${state.subjects.length}</strong></div><div>إجمالي الامتحانات المنشورة: <strong>${state.exams.length}</strong></div><div>إجمالي التسليمات: <strong>${state.submissions.length}</strong></div></div>`;
+  }
+
+  function downloadCsv(rows, filename) {
+    const csv = rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
 
+  function updateClock() {
+    const el = document.getElementById("clockSmall");
+    if (el) el.textContent = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+  }
+
   function bootstrap() {
-    updateHeaderClock();
-    setInterval(updateHeaderClock, 60000);
+    if (localStorage.getItem(STORAGE_KEYS.darkTheme) === "1") document.body.classList.add("dark-mode");
+    applyBranding();
+    updateClock();
+    setInterval(updateClock, 30000);
     document.getElementById("ctxDate").value = getTodayKey();
     document.getElementById("geminiApiKey").value = localStorage.getItem(STORAGE_KEYS.geminiKey) || "";
-
     const savedStu = getSavedStudentProfile();
     if (savedStu) {
       document.getElementById("stuName").value = savedStu.name || "";
       document.getElementById("stuCode").value = savedStu.studentCode || "";
-      document.getElementById("stuGrade").value = savedStu.grade || "الرابع";
+      document.getElementById("stuGrade").value = savedStu.grade || "السادس";
       document.getElementById("stuBranch").value = savedStu.branch || "أ";
     }
-
-    syncAuthUI();
-    populateSubjectDropdowns();
+    syncTeacherAuthUI();
+    populateSubjectSelects();
     onGlobalContextChange();
     renderDailyBuilder();
-    startUnifiedListeners();
+    updateLiveDashboardStats();
+    startListeners();
   }
 
   bootstrap();
