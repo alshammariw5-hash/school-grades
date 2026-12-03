@@ -60,7 +60,6 @@
       font-size: 13px;
     }
 
-    /* إخفاء المنصة بالكامل قبل تسجيل الدخول */
     body.locked-guest .sidebar,
     body.locked-guest .topbar,
     body.locked-guest .platform-main-content {
@@ -72,7 +71,6 @@
       justify-content: center;
     }
 
-    /* عزل واجهة الطالب: لا تظهر واجهة الأستاذ ولا النتائج ولا الأدوات الإدارية للطالب */
     body.student-session .teacher-only-panel,
     body.student-session .teacher-results-panel,
     body.student-session [data-nav="home"],
@@ -85,7 +83,6 @@
       display: none !important;
     }
 
-    /* عزل واجهة الأستاذ/الأدمن: لا تظهر واجهة حل الامتحان الخاصة بالطالب أمام الأستاذ */
     body.teacher-session .student-only-panel,
     body.admin-session .student-only-panel {
       display: none !important;
@@ -333,9 +330,13 @@
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .btn-row button { flex: 1 1 120px; }
 
-    .role-tabs { display: flex; gap: 5px; margin-bottom: 10px; }
-    .role-tab { flex: 1; background: var(--card-soft); color: var(--text-main); border: 1px solid var(--border-strong); padding: 6px 8px; font-size: 11.5px; font-weight: 900; }
+    .role-tabs, .sub-mode-tabs { display: flex; gap: 5px; margin-bottom: 10px; }
+    .role-tab, .sub-mode-tab {
+      flex: 1; background: var(--card-soft); color: var(--text-main);
+      border: 1px solid var(--border-strong); padding: 6px 8px; font-size: 11.5px; font-weight: 900;
+    }
     .role-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sub-mode-tab.active { background: var(--emerald); color: #fff; border-color: #065f46; }
 
     .table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--card-bg); max-width: 100%; }
     table { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 680px; }
@@ -366,7 +367,7 @@
       padding: 6px 10px; margin: 6px 0; font-size: 11.5px; font-weight: 800; color: #1e3a8a;
     }
     .lock-box {
-      max-width: 420px; margin: 24px auto; background: var(--card-bg);
+      max-width: 430px; margin: 24px auto; background: var(--card-bg);
       border: 1.5px solid var(--border-strong); border-radius: var(--r-lg);
       padding: 15px; text-align: center; box-shadow: var(--shadow);
     }
@@ -498,40 +499,65 @@
     </header>
 
     <div class="content-wrap">
-      <!-- بوابة دخول منفصلة: دخول الطالب برمزه الخاص ودخول الأستاذ برمزه الخاص -->
+      <!-- بوابة دخول المنصة: الطالب ينشئ حساباً ثم يسجّل دخول للمنصة، والأستاذ يدخل برمزه -->
       <div id="authGateBox" class="lock-box">
         <div class="role-tabs">
-          <button type="button" id="tabStudent" class="role-tab active" onclick="switchAuthRole('student')">🎓 دخول الطالب (بالرمز)</button>
-          <button type="button" id="tabTeacher" class="role-tab" onclick="switchAuthRole('teacher')">👨‍🏫 دخول الأستاذ (بالرمز)</button>
+          <button type="button" id="tabStudent" class="role-tab active" onclick="switchAuthRole('student')">🎓 حساب الطالب ودخول المنصة</button>
+          <button type="button" id="tabTeacher" class="role-tab" onclick="switchAuthRole('teacher')">👨‍🏫 دخول الأستاذ</button>
           <button type="button" id="tabAdmin" class="role-tab" onclick="switchAuthRole('admin')">🛡️ أدمن</button>
         </div>
 
         <div id="authStudentPanel">
-          <div style="display:grid; gap:7px; text-align:right;">
+          <div class="sub-mode-tabs">
+            <button type="button" id="subTabStuLogin" class="sub-mode-tab active" onclick="switchStudentAuthMode('login')">🔑 تسجيل دخول المنصة</button>
+            <button type="button" id="subTabStuRegister" class="sub-mode-tab" onclick="switchStudentAuthMode('register')">📝 إنشاء حساب طالب جديد</button>
+          </div>
+
+          <!-- 1. تسجيل دخول الطالب إلى المنصة -->
+          <div id="stuLoginForm" style="display:grid; gap:7px; text-align:right;">
             <div>
-              <label>الرمز الخاص بالطالب (إجباري للدخول إلى الامتحان)</label>
-              <input type="text" id="authStuCode" placeholder="مثال: ST-601" autocomplete="off" onkeydown="if(event.key==='Enter') studentQuickEnter()" />
+              <label>رمز الطالب / اسم الحساب</label>
+              <input type="text" id="loginStuCode" placeholder="مثال: ST-601" autocomplete="off" onkeydown="if(event.key==='Enter') studentPlatformLogin()" />
             </div>
             <div>
-              <label>اسم الطالب</label>
-              <input type="text" id="authStuName" placeholder="اكتب اسمك الكامل" />
+              <label>كلمة مرور حساب المنصة</label>
+              <input type="password" id="loginStuPass" placeholder="أدخل كلمة مرور حسابك" autocomplete="off" onkeydown="if(event.key==='Enter') studentPlatformLogin()" />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="emerald-btn" onclick="studentPlatformLogin()">▶ دخول إلى المنصة</button>
+            </div>
+          </div>
+
+          <!-- 2. إنشاء حساب طالب جديد ثم تسجيل دخوله إلى المنصة -->
+          <div id="stuRegisterForm" style="display:none; gap:7px; text-align:right;">
+            <div>
+              <label>رمز الطالب الخاص بالحساب</label>
+              <input type="text" id="regStuCode" placeholder="مثال: ST-601" autocomplete="off" />
+            </div>
+            <div>
+              <label>الاسم الكامل للطالب</label>
+              <input type="text" id="regStuName" placeholder="اكتب اسمك الكامل" />
+            </div>
+            <div>
+              <label>تعيين كلمة مرور لحساب المنصة</label>
+              <input type="password" id="regStuPass" placeholder="اختر كلمة مرور لحسابك" autocomplete="off" />
             </div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:7px;">
               <div>
                 <label>الصف الدراسي</label>
-                <select id="authStuGrade">
+                <select id="regStuGrade">
                   <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
                   <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
                 </select>
               </div>
               <div>
                 <label>الشعبة</label>
-                <select id="authStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
+                <select id="regStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
               </div>
             </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="emerald-btn" onclick="studentQuickEnter()">▶ دخول الطالب بالرمز</button>
+            <div class="btn-row">
+              <button type="button" class="emerald-btn" onclick="studentPlatformRegister()">✓ إنشاء الحساب ودخول المنصة</button>
+            </div>
           </div>
         </div>
 
@@ -631,7 +657,7 @@
                 <div class="sys-card-sub">توليد وإرسال فوري للطلاب</div>
                 <ul class="sys-features">
                   <li>✓ أسئلة مختلفة لكل طالب عبر Gemini</li>
-                  <li>✓ استبعاد الغلاف والزوائد تلقائياً</li>
+                  <li>✓ دخول الامتحان برمز خاص بين المدرس والطالب</li>
                 </ul>
               </div>
               <button type="button" class="sys-start-btn" onclick="navigateTo('daily')">← ابدأ الآن</button>
@@ -640,7 +666,7 @@
             <div class="sys-card purple">
               <div>
                 <h3>الامتحان العملي</h3>
-                <div class="sys-card-sub">تطبيق عملي بأسئلة فردية لكل طالب</div>
+                <div class="sys-card-sub">تطبيق عملي برمز امتحان خاص</div>
                 <ul class="sys-features">
                   <li>✓ صياغة ذكية حسب النمط المختار</li>
                   <li>✓ ظهور النتائج للأستاذ فقط</li>
@@ -652,10 +678,10 @@
             <div class="sys-card blue">
               <div>
                 <h3>الامتحان الشهري</h3>
-                <div class="sys-card-sub">اختبار شامل بأسئلة مخصصة لكل طالب</div>
+                <div class="sys-card-sub">اختبار شامل برمز امتحان خاص</div>
                 <ul class="sys-features">
                   <li>✓ تحديد المادة والصف والشعبة</li>
-                  <li>✓ فصل كامل لواجهة الأستاذ والطالب</li>
+                  <li>✓ فصل كامل لدخول المنصة عن دخول الامتحان</li>
                 </ul>
               </div>
               <button type="button" class="sys-start-btn" onclick="navigateTo('monthly')">← ابدأ الآن</button>
@@ -865,8 +891,8 @@
                   <input type="number" id="prepCount" value="5" min="1" max="30" />
                 </div>
                 <div>
-                  <label>رمز الجلسة (PIN للطلاب)</label>
-                  <input type="password" id="prepPin" placeholder="مثال: 101" autocomplete="off" />
+                  <label>رمز التحضير الخاص (بين المدرس والطالب)</label>
+                  <input type="text" id="prepPin" placeholder="مثال: PREP-101" autocomplete="off" />
                 </div>
               </div>
 
@@ -884,24 +910,16 @@
               <div id="prepDraftQuestionsBox" style="margin-top:6px;"></div>
             </div>
 
-            <!-- واجهة الطالب فقط في التحضير اليومي -->
+            <!-- واجهة الطالب فقط في التحضير اليومي (الطالب مسجل دخول في المنصة ويدخل التحضير برمز التحضير المحدد من المدرس) -->
             <div class="sub-card student-only-panel">
-              <div style="font-weight:900; font-size:12px; margin-bottom:6px;">دخول الطالب للتحضير اليومي (بالرمز الخاص بك):</div>
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px;">
+              <div style="font-weight:900; font-size:12px; margin-bottom:6px;">دخول التحضير اليومي (أدخل رمز التحضير الخاص الذي زوّدك به المدرس):</div>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:7px;">
                 <div>
-                  <label>الرمز الخاص بالطالب (إجباري)</label>
-                  <input type="text" id="prepStuCode" placeholder="مثال: ST-601" autocomplete="off" />
-                </div>
-                <div>
-                  <label>اسم الطالب</label>
-                  <input type="text" id="prepStuName" placeholder="اسم الطالب" />
-                </div>
-                <div>
-                  <label>رمز الجلسة (PIN)</label>
-                  <input type="password" id="prepStuPin" placeholder="رمز الجلسة إن وُجد" autocomplete="off" />
+                  <label>رمز التحضير الخاص (من المدرس)</label>
+                  <input type="text" id="prepStuPin" placeholder="أدخل رمز التحضير" autocomplete="off" />
                 </div>
                 <div style="display:flex; align-items:flex-end;">
-                  <button type="button" class="emerald-btn" onclick="startPrepAttempt()">▶ بدء التحضير</button>
+                  <button type="button" class="emerald-btn" onclick="startPrepAttempt()">▶ فتح أسئلة التحضير</button>
                 </div>
               </div>
               <div id="prepAttemptBox" class="sub-card" style="display:none;"></div>
@@ -1035,6 +1053,7 @@
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px; margin-bottom:8px;">
                 <div><label>اسم الطالب</label><input type="text" id="admStuName" placeholder="اسم الطالب" /></div>
                 <div><label>الرمز الخاص</label><input type="text" id="admStuCode" placeholder="الرمز الخاص" /></div>
+                <div><label>كلمة مرور الحساب (اختياري)</label><input type="password" id="admStuPass" placeholder="كلمة مرور" autocomplete="off" /></div>
                 <div>
                   <label>الصف الدراسي</label>
                   <select id="admStuGrade">
@@ -1180,7 +1199,7 @@
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
-            <div class="notice">دخول الطالب بالرمز الخاص به يفتح له واجهة الامتحان والتحضير فقط، ودخول الأستاذ بالرمز يفتح له لوحة التوليد والنتائج فقط، وعند رفع الملف يُستبعد الغلاف والزوائد وتُرسل أسئلة مختلفة لكل طالب عبر Gemini API.</div>
+            <div class="notice">يسجّل الطالب حسابه ثم يسجّل دخول إلى المنصة، وعند فتح أي امتحان يُدخل رمز الامتحان الخاص المتفق عليه بين المدرس والطالب، بينما تظهر النتائج للأستاذ فقط.</div>
           </section>
         </div>
       </div>
@@ -1209,11 +1228,12 @@
 
   const DEFAULT_PINS = { teacher: "A", admin: "ADMIN" };
   const STORAGE_KEYS = {
-    sessionRole: "tafawoq_session_role_v12",
-    studentProfile: "tafawoq_student_profile_v12",
-    geminiKey: "tafawoq_gemini_key_v12",
-    darkTheme: "tafawoq_dark_theme_v12",
-    customBranding: "tafawoq_custom_branding_v12"
+    sessionRole: "tafawoq_session_role_v13",
+    studentProfile: "tafawoq_student_profile_v13",
+    studentAccounts: "tafawoq_student_accounts_v13",
+    geminiKey: "tafawoq_gemini_key_v13",
+    darkTheme: "tafawoq_dark_theme_v13",
+    customBranding: "tafawoq_custom_branding_v13"
   };
 
   const EXAM_KINDS = {
@@ -1461,6 +1481,16 @@
     try { return { ...def, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.customBranding) || "null") || {}) }; } catch (_) { return def; }
   }
 
+  function getStudentAccountsMap() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.studentAccounts) || "{}") || {}; } catch (_) { return {}; }
+  }
+
+  function saveStudentAccountRecord(acc) {
+    const map = getStudentAccountsMap();
+    map[acc.studentCode] = acc;
+    localStorage.setItem(STORAGE_KEYS.studentAccounts, JSON.stringify(map));
+  }
+
   function getSession() {
     try { return JSON.parse(sessionStorage.getItem(STORAGE_KEYS.sessionRole) || "null"); } catch (_) { return null; }
   }
@@ -1499,6 +1529,7 @@
     document.getElementById("authGateMsg").textContent = "";
     document.getElementById("authTeaCode").value = "";
     document.getElementById("authAdmCode").value = "";
+    document.getElementById("loginStuPass").value = "";
     document.body.classList.add("locked-guest");
     document.getElementById("authGateBox").style.display = "block";
   };
@@ -1513,34 +1544,89 @@
     document.getElementById("authGateMsg").textContent = "";
   };
 
-  // دخول الطالب بالرمز الخاص به (واجهة الطالب فقط، دون أي أدوات أو نتائج للأستاذ)
-  window.studentQuickEnter = async function () {
-    const rawCode = document.getElementById("authStuCode").value.trim();
-    if (!rawCode) {
-      document.getElementById("authGateMsg").textContent = "يرجى إدخال الرمز الخاص بالطالب للدخول إلى الامتحان";
+  window.switchStudentAuthMode = function (mode) {
+    document.getElementById("subTabStuLogin").classList.toggle("active", mode === "login");
+    document.getElementById("subTabStuRegister").classList.toggle("active", mode === "register");
+    document.getElementById("stuLoginForm").style.display = mode === "login" ? "grid" : "none";
+    document.getElementById("stuRegisterForm").style.display = mode === "register" ? "grid" : "none";
+    document.getElementById("authGateMsg").textContent = "";
+  };
+
+  // 1. إنشاء حساب طالب جديد في المنصة ثم تسجيل دخوله
+  window.studentPlatformRegister = async function () {
+    const code = document.getElementById("regStuCode").value.trim();
+    const name = document.getElementById("regStuName").value.trim();
+    const pass = document.getElementById("regStuPass").value.trim();
+    const grade = normalizeGradeValue(document.getElementById("regStuGrade").value);
+    const branch = normalizeBranchValue(document.getElementById("regStuBranch").value);
+
+    if (!code || !name || !pass) {
+      document.getElementById("authGateMsg").textContent = "يرجى إدخال رمز الطالب والاسم الكامل وكلمة مرور الحساب";
       return;
     }
-    const matchedStudent = state.students.find((s) => String(s.studentCode || "").trim() === rawCode);
-    const rawName = document.getElementById("authStuName").value.trim() || matchedStudent?.name || rawCode;
-    const grade = normalizeGradeValue(document.getElementById("authStuGrade").value || matchedStudent?.grade);
-    const branch = normalizeBranchValue(document.getElementById("authStuBranch").value || matchedStudent?.branch);
 
-    const prof = { studentCode: rawCode, name: rawName, grade, branch, updatedAt: new Date().toISOString() };
-    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
-    applyStudentProfileToInputs(prof);
+    const acc = { studentCode: code, name, password: pass, grade, branch, updatedAt: new Date().toISOString() };
+    saveStudentAccountRecord(acc);
+    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: code, name, grade, branch }));
+
+    try {
+      await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, updatedAt: acc.updatedAt }, { merge: true });
+    } catch (_) {}
 
     if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = grade;
     if (document.getElementById("ctxBranch")) document.getElementById("ctxBranch").value = branch;
 
-    try {
-      await setDoc(doc(db, "students_master", encodeURIComponent(rawCode)), prof, { merge: true });
-    } catch (_) {}
-
-    setSession({ role: "student", ...prof });
+    document.getElementById("regStuPass").value = "";
+    setSession({ role: "student", studentCode: code, name, grade, branch });
     applyPageView("daily");
   };
 
-  // دخول الأستاذ بالرمز الخاص به (واجهة الأستاذ والنتائج فقط، دون واجهة حل الطالب)
+  // 2. تسجيل دخول الطالب بحسابه إلى المنصة (مختلف عن رمز دخول الامتحان)
+  window.studentPlatformLogin = async function () {
+    const code = document.getElementById("loginStuCode").value.trim();
+    const pass = document.getElementById("loginStuPass").value.trim();
+    if (!code || !pass) {
+      document.getElementById("authGateMsg").textContent = "يرجى إدخال رمز الحساب وكلمة المرور لدخول المنصة";
+      return;
+    }
+
+    const accounts = getStudentAccountsMap();
+    const localAcc = accounts[code];
+    const firestoreStu = state.students.find((s) => String(s.studentCode || "").trim() === code);
+
+    if (localAcc) {
+      if (localAcc.password !== pass) {
+        document.getElementById("authGateMsg").textContent = "كلمة مرور حساب الطالب غير صحيحة";
+        return;
+      }
+      const grade = normalizeGradeValue(localAcc.grade);
+      const branch = normalizeBranchValue(localAcc.branch);
+      localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: code, name: localAcc.name, grade, branch }));
+      if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = grade;
+      if (document.getElementById("ctxBranch")) document.getElementById("ctxBranch").value = branch;
+      document.getElementById("loginStuPass").value = "";
+      setSession({ role: "student", studentCode: code, name: localAcc.name, grade, branch });
+      applyPageView("daily");
+      return;
+    }
+
+    if (firestoreStu) {
+      const grade = normalizeGradeValue(firestoreStu.grade);
+      const branch = normalizeBranchValue(firestoreStu.branch);
+      const acc = { studentCode: code, name: firestoreStu.name || code, password: pass, grade, branch };
+      saveStudentAccountRecord(acc);
+      localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: code, name: acc.name, grade, branch }));
+      if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = grade;
+      if (document.getElementById("ctxBranch")) document.getElementById("ctxBranch").value = branch;
+      document.getElementById("loginStuPass").value = "";
+      setSession({ role: "student", studentCode: code, name: acc.name, grade, branch });
+      applyPageView("daily");
+      return;
+    }
+
+    document.getElementById("authGateMsg").textContent = "الحساب غير موجود؛ انتقل إلى (إنشاء حساب طالب جديد) لتسجيل حسابك أولاً";
+  };
+
   window.loginTeacherRole = function () {
     const cfg = getBrandingConfig();
     const pinInput = document.getElementById("authTeaCode");
@@ -1587,7 +1673,7 @@
       document.getElementById("topUserAvatar").textContent = "👨‍🏫";
     } else if (sess?.role === "student") {
       document.getElementById("topUserName").textContent = `${sess.name} ⌄`;
-      document.getElementById("topUserRole").textContent = `طالب • رمز: ${sess.studentCode} • ${sess.grade}/${sess.branch}`;
+      document.getElementById("topUserRole").textContent = `طالب • حساب: ${sess.studentCode} • ${sess.grade}/${sess.branch}`;
       document.getElementById("topUserAvatar").textContent = "🎓";
     } else {
       document.getElementById("topUserName").textContent = cfg.userName ? `${cfg.userName} ⌄` : "⌄";
@@ -1599,13 +1685,9 @@
   function applyStudentProfileToInputs(savedStu) {
     if (!savedStu) return;
     Object.keys(EXAM_KINDS).forEach((k) => {
-      if (document.getElementById(`stuName_${k}`)) document.getElementById(`stuName_${k}`).value = savedStu.name || "";
-      if (document.getElementById(`stuCode_${k}`)) document.getElementById(`stuCode_${k}`).value = savedStu.studentCode || "";
       if (document.getElementById(`stuGrade_${k}`)) document.getElementById(`stuGrade_${k}`).value = savedStu.grade || "السادس";
       if (document.getElementById(`stuBranch_${k}`)) document.getElementById(`stuBranch_${k}`).value = savedStu.branch || "أ";
     });
-    if (document.getElementById("prepStuName")) document.getElementById("prepStuName").value = savedStu.name || "";
-    if (document.getElementById("prepStuCode")) document.getElementById("prepStuCode").value = savedStu.studentCode || "";
   }
 
   function getScopedKey(kind, customCtx = null) {
@@ -1681,21 +1763,13 @@
             </div>
           </div>
 
-          <!-- واجهة الطالب فقط: دخول بالرمز الخاص وحل الأسئلة الخاصة بالطالب -->
+          <!-- واجهة الطالب فقط: دخول المنصة تم مسبقاً، وهنا يدخل رمز الامتحان الخاص بين المدرس والطالب -->
           <div class="sub-card student-only-panel">
-            <div style="font-weight:900; font-size:12px; margin-bottom:5px;">دخول الطالب إلى الامتحان (بالرمز الخاص بك — تظهر لك أسئلتك المخصصة فقط):</div>
+            <div style="font-weight:900; font-size:12px; margin-bottom:5px;">دخول الامتحان (أدخل رمز الامتحان الخاص الذي يزوّدك به المدرس):</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px; margin-bottom:7px;">
               <div>
-                <label>الرمز الخاص بالطالب (إجباري)</label>
-                <input type="text" id="stuCode_${k}" placeholder="مثال: ST-601" autocomplete="off" />
-              </div>
-              <div>
-                <label>اسم الطالب</label>
-                <input type="text" id="stuName_${k}" placeholder="اسم الطالب" />
-              </div>
-              <div>
-                <label>رمز الجلسة / الامتحان (PIN)</label>
-                <input type="password" id="stuPin_${k}" placeholder="رمز الامتحان إن وُجد" autocomplete="off" />
+                <label>رمز الامتحان الخاص (بين المدرس والطالب)</label>
+                <input type="text" id="stuPin_${k}" placeholder="أدخل رمز الامتحان" autocomplete="off" />
               </div>
               <div>
                 <label>المادة</label>
@@ -1715,7 +1789,7 @@
                 </select>
               </div>
               <div style="display:flex; align-items:flex-end;">
-                <button type="button" class="emerald-btn" onclick="quickStartStudentExam('${k}')">▶ دخول وبدء الامتحان</button>
+                <button type="button" class="emerald-btn" onclick="quickStartStudentExam('${k}')">▶ دخول الامتحان بالرمز</button>
               </div>
             </div>
             <div id="stuMsg_${k}"></div>
@@ -1769,8 +1843,8 @@
                 <input type="text" id="teacher_${k}" placeholder="اسم الأستاذ" />
               </div>
               <div>
-                <label>رمز الجلسة / الامتحان (PIN)</label>
-                <input type="password" id="pin_${k}" placeholder="مثال: 101" autocomplete="off" />
+                <label>رمز الامتحان الخاص (بين المدرس والطالب)</label>
+                <input type="text" id="pin_${k}" placeholder="مثال: EX-101" autocomplete="off" />
               </div>
               <div>
                 <label>المدة (دقيقة)</label>
@@ -2576,8 +2650,7 @@ ${lectureText.slice(0, 14000)}`;
 
   function hasStudentLoggedIn() {
     const sess = getSession();
-    const prof = getSavedStudentProfile();
-    return Boolean((sess?.role === "student" && sess.studentCode) || (prof && prof.studentCode));
+    return Boolean(sess?.role === "student" && sess.studentCode);
   }
 
   function renderLibraryView() {
@@ -2591,8 +2664,8 @@ ${lectureText.slice(0, 14000)}`;
     if (!loggedIn) {
       noticeBox.innerHTML = `
         <div class="notice" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <span class="bad">🔒 يلزم تسجيل دخول الطالب بالرمز لفتح وتحميل المواد</span>
-          <button type="button" class="mini-btn emerald-btn" onclick="openAuthModal()">🔑 دخول الطالب</button>
+          <span class="bad">🔒 يلزم تسجيل دخول الطالب إلى المنصة لفتح وتحميل المواد</span>
+          <button type="button" class="mini-btn emerald-btn" onclick="openAuthModal()">🔑 دخول المنصة</button>
         </div>
       `;
     } else {
@@ -2796,17 +2869,13 @@ ${lectureText.slice(0, 14000)}`;
   }
 
   window.startPrepAttempt = function () {
+    const sess = getSession();
+    if (!sess || sess.role !== "student") { openAuthModal(); return; }
     const { grade, branch, subject, dateKey } = getCurrentContext();
-    const saved = getSavedStudentProfile();
-    const stuCode = document.getElementById("prepStuCode").value.trim() || saved?.studentCode || "";
-    if (!stuCode) {
-      alert("يرجى إدخال الرمز الخاص بالطالب");
-      return;
-    }
-    const stuName = document.getElementById("prepStuName").value.trim() || saved?.name || stuCode;
+    const stuCode = sess.studentCode;
+    const stuName = sess.name;
     const pinInp = document.getElementById("prepStuPin");
     const pin = pinInp.value.trim();
-    pinInp.value = "";
 
     const prepId = encodeURIComponent(`prep__${dateKey}__${grade}__${branch}__${subject}`);
     let prepExam = state.exams.find((e) => e.id === prepId);
@@ -2819,9 +2888,10 @@ ${lectureText.slice(0, 14000)}`;
       return;
     }
     if (prepExam.pin && pin !== String(prepExam.pin).trim()) {
-      alert("رمز الجلسة (PIN) غير صحيح");
+      alert("رمز التحضير الخاص غير صحيح");
       return;
     }
+    pinInp.value = "";
 
     const assignedQs = getStudentSpecificQuestions(prepExam, stuCode);
     if (!assignedQs.length) {
@@ -3008,7 +3078,6 @@ ${lectureText.slice(0, 14000)}`;
     if (state.currentPage === "reports") renderReportsSummary();
   };
 
-  // عند رفع الملف في أي امتحان: يُستبعد الغلاف والزوائد وتُولد أسئلة مختلفة لكل طالب فوراً عبر Gemini API
   window.handleExamFileUploadAndGenerate = async function (ev, kind) {
     const file = ev.target.files?.[0];
     if (!file) return;
@@ -3095,7 +3164,7 @@ ${lectureText.slice(0, 14000)}`;
     });
 
     msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد (${count}) أسئلة لكل طالب عبر Gemini API</span></div>`;
-    pubEl.innerHTML = `<div class="notice"><span class="ok">🚀 تم إرسال ونشر الامتحان (${escapeHtml(title)}) مباشرة للطلاب بأسئلة مختلفة لكل طالب</span></div>`;
+    pubEl.innerHTML = `<div class="notice"><span class="ok">🚀 تم إرسال ونشر الامتحان (${escapeHtml(title)}) برمز امتحان خاص: (${escapeHtml(pin || "بدون رمز")})</span></div>`;
     loadAvailableExamsForKind(kind);
   };
 
@@ -3136,6 +3205,10 @@ ${lectureText.slice(0, 14000)}`;
   }
 
   function getSavedStudentProfile() {
+    const sess = getSession();
+    if (sess?.role === "student") {
+      return { studentCode: sess.studentCode, name: sess.name, grade: normalizeGradeValue(sess.grade), branch: normalizeBranchValue(sess.branch) };
+    }
     try {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.studentProfile) || "null");
       if (!p) return null;
@@ -3170,25 +3243,21 @@ ${lectureText.slice(0, 14000)}`;
     box.innerHTML = `
       <div class="q-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <div><strong>${escapeHtml(ex.title)}</strong> • <span class="badge b-lvl">${escapeHtml(ex.subject)} • ${escapeHtml(ex.grade)}/${escapeHtml(ex.branch)}</span> • <span class="badge b-info">${escapeHtml(ex.teacherName || "—")}</span> <span class="muted">(الدرجة: ${ex.maxScore})</span></div>
-        <button type="button" class="mini-btn emerald-btn" onclick="startExamForKind('${kind}', '${escapeAttr(ex.id)}')">▶ فتح الأسئلة</button>
+        <button type="button" class="mini-btn emerald-btn" onclick="startExamForKind('${kind}', '${escapeAttr(ex.id)}')">▶ دخول الامتحان</button>
       </div>
     `;
   }
 
+  // دخول الامتحان برمز الامتحان الخاص بين المدرس والطالب (بعد تسجيل دخول الطالب في المنصة)
   window.quickStartStudentExam = async function (kind) {
-    const sel = getStudentExamSelection(kind);
-    const saved = getSavedStudentProfile();
-    const stuCode = document.getElementById(`stuCode_${kind}`).value.trim() || saved?.studentCode || "";
-    if (!stuCode) {
-      document.getElementById(`stuMsg_${kind}`).innerHTML = `<div class="notice"><span class="bad">يرجى إدخال الرمز الخاص بالطالب للدخول إلى الامتحان</span></div>`;
+    const sess = getSession();
+    if (!sess || sess.role !== "student") {
+      openAuthModal();
       return;
     }
-    const matched = state.students.find((s) => String(s.studentCode || "").trim() === stuCode);
-    const stuName = document.getElementById(`stuName_${kind}`).value.trim() || saved?.name || matched?.name || stuCode;
-    const pinVal = document.getElementById(`stuPin_${kind}`).value.trim();
-
-    const prof = { studentCode: stuCode, name: stuName, grade: sel.grade, branch: sel.branch, subject: sel.subject, updatedAt: new Date().toISOString() };
-    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
+    const sel = getStudentExamSelection(kind);
+    const pinInp = document.getElementById(`stuPin_${kind}`);
+    const pinVal = pinInp.value.trim();
 
     const ex = findMatchingExamForStudent(kind, sel);
     if (!ex) {
@@ -3196,12 +3265,12 @@ ${lectureText.slice(0, 14000)}`;
       return;
     }
     if (ex.pin && pinVal !== String(ex.pin).trim()) {
-      document.getElementById(`stuMsg_${kind}`).innerHTML = `<div class="notice"><span class="bad">رمز الجلسة / الامتحان (PIN) غير صحيح</span></div>`;
+      document.getElementById(`stuMsg_${kind}`).innerHTML = `<div class="notice"><span class="bad">رمز الامتحان الخاص غير صحيح — راجع المدرس للحصول على رمز هذا الامتحان</span></div>`;
       return;
     }
-    document.getElementById(`stuPin_${kind}`).value = "";
+    pinInp.value = "";
     document.getElementById(`stuMsg_${kind}`).innerHTML = "";
-    startExamForKind(kind, ex.id);
+    openExamQuestionsBox(kind, ex, sess);
   };
 
   function getStudentSpecificQuestions(exam, studentCode) {
@@ -3228,21 +3297,8 @@ ${lectureText.slice(0, 14000)}`;
     });
   }
 
-  window.startExamForKind = function (kind, examId) {
-    const saved = getSavedStudentProfile();
+  function openExamQuestionsBox(kind, exam, prof) {
     const sel = getStudentExamSelection(kind);
-    const stuCode = document.getElementById(`stuCode_${kind}`)?.value.trim() || saved?.studentCode || "";
-    if (!stuCode) {
-      openAuthModal();
-      return;
-    }
-    const stuName = document.getElementById(`stuName_${kind}`)?.value.trim() || saved?.name || stuCode;
-    const prof = { name: stuName, studentCode: stuCode, grade: sel.grade, branch: sel.branch };
-    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
-
-    const exam = state.exams.find((e) => e.id === examId);
-    if (!exam) return;
-
     const assignedQuestions = getStudentSpecificQuestions(exam, prof.studentCode);
     state.activeStudentExam = { kind, exam, assignedQuestions, selection: { ...sel, studentName: prof.name, studentCode: prof.studentCode } };
 
@@ -3273,6 +3329,25 @@ ${lectureText.slice(0, 14000)}`;
       </div>
     `;
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  window.startExamForKind = function (kind, examId) {
+    const prof = getSavedStudentProfile();
+    if (!prof || !prof.studentCode) {
+      openAuthModal();
+      return;
+    }
+    const exam = state.exams.find((e) => e.id === examId);
+    if (!exam) return;
+    if (exam.pin) {
+      const enteredPin = (document.getElementById(`stuPin_${kind}`)?.value || "").trim();
+      if (enteredPin !== String(exam.pin).trim()) {
+        document.getElementById(`stuMsg_${kind}`).innerHTML = `<div class="notice"><span class="bad">أدخل رمز الامتحان الخاص الذي يزوّدك به المدرس أولاً</span></div>`;
+        return;
+      }
+      document.getElementById(`stuPin_${kind}`).value = "";
+    }
+    openExamQuestionsBox(kind, exam, prof);
   };
 
   window.askExamInquiry = async function (kind) {
@@ -3495,10 +3570,12 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
   };
 
   window.adminAddStudent = async function () {
-    const name = document.getElementById("admStuName").value.trim(), code = document.getElementById("admStuCode").value.trim(), grade = normalizeGradeValue(document.getElementById("admStuGrade").value), branch = normalizeBranchValue(document.getElementById("admStuBranch").value);
+    const name = document.getElementById("admStuName").value.trim(), code = document.getElementById("admStuCode").value.trim(), pass = document.getElementById("admStuPass")?.value.trim() || "", grade = normalizeGradeValue(document.getElementById("admStuGrade").value), branch = normalizeBranchValue(document.getElementById("admStuBranch").value);
     if (!name || !code) return;
+    if (pass) saveStudentAccountRecord({ studentCode: code, name, password: pass, grade, branch });
     await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, updatedAt: new Date().toISOString() }, { merge: true });
     document.getElementById("admStuName").value = ""; document.getElementById("admStuCode").value = "";
+    if (document.getElementById("admStuPass")) document.getElementById("admStuPass").value = "";
   };
 
   window.transferSingleStudent = async function (docId, code, name) {
@@ -3720,10 +3797,9 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
     const savedStu = getSavedStudentProfile();
     if (savedStu) {
       applyStudentProfileToInputs(savedStu);
-      if (document.getElementById("authStuName")) document.getElementById("authStuName").value = savedStu.name || "";
-      if (document.getElementById("authStuCode")) document.getElementById("authStuCode").value = savedStu.studentCode || "";
-      if (document.getElementById("authStuGrade")) document.getElementById("authStuGrade").value = savedStu.grade || "السادس";
-      if (document.getElementById("authStuBranch")) document.getElementById("authStuBranch").value = savedStu.branch || "أ";
+      if (document.getElementById("loginStuCode")) document.getElementById("loginStuCode").value = savedStu.studentCode || "";
+      if (document.getElementById("regStuGrade")) document.getElementById("regStuGrade").value = savedStu.grade || "السادس";
+      if (document.getElementById("regStuBranch")) document.getElementById("regStuBranch").value = savedStu.branch || "أ";
     }
 
     syncAccessLockState();
