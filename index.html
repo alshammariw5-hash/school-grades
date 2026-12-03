@@ -72,6 +72,10 @@
       justify-content: center;
     }
 
+    body.student-session .teacher-only-panel {
+      display: none !important;
+    }
+
     .shell { display: grid; grid-template-columns: 225px 1fr; min-height: 100dvh; }
 
     .sidebar {
@@ -442,19 +446,19 @@
       </div>
 
       <nav class="side-menu">
-        <button type="button" class="side-link active" data-nav="home" onclick="navigateTo('home')">🏠 الرئيسية</button>
+        <button type="button" class="side-link active teacher-only-panel" data-nav="home" onclick="navigateTo('home')">🏠 الرئيسية</button>
         <button type="button" class="side-link" data-nav="library" onclick="navigateTo('library')">📚 المكتبة الرقمية</button>
         <button type="button" class="side-link" data-nav="prep" onclick="navigateTo('prep')">📖 التحضير اليومي</button>
-        <button type="button" class="side-link" data-nav="grades" onclick="navigateTo('grades')">🧮 إدارة الدرجات</button>
+        <button type="button" class="side-link teacher-only-panel" data-nav="grades" onclick="navigateTo('grades')">🧮 إدارة الدرجات</button>
         <button type="button" class="side-link" data-nav="daily" onclick="navigateTo('daily')">📋 الامتحان اليومي</button>
         <button type="button" class="side-link" data-nav="practical" onclick="navigateTo('practical')">🧪 الامتحان العملي</button>
         <button type="button" class="side-link" data-nav="monthly" onclick="navigateTo('monthly')">🗓️ الامتحان الشهري</button>
-        <div class="side-divider"></div>
-        <button type="button" class="side-link" data-nav="students" onclick="navigateTo('students')">👥 إدارة الطلاب</button>
-        <button type="button" class="side-link" data-nav="subjects" onclick="navigateTo('subjects')">📘 المواد الدراسية</button>
-        <button type="button" class="side-link" data-nav="sections" onclick="navigateTo('sections')">🏫 الشعب والأقسام</button>
-        <button type="button" class="side-link" data-nav="reports" onclick="navigateTo('reports')">📊 التقارير والإحصائيات</button>
-        <button type="button" class="side-link" data-nav="settings" onclick="navigateTo('settings')">⚙️ الإعدادات</button>
+        <div class="side-divider teacher-only-panel"></div>
+        <button type="button" class="side-link teacher-only-panel" data-nav="students" onclick="navigateTo('students')">👥 إدارة الطلاب</button>
+        <button type="button" class="side-link teacher-only-panel" data-nav="subjects" onclick="navigateTo('subjects')">📘 المواد الدراسية</button>
+        <button type="button" class="side-link teacher-only-panel" data-nav="sections" onclick="navigateTo('sections')">🏫 الشعب والأقسام</button>
+        <button type="button" class="side-link teacher-only-panel" data-nav="reports" onclick="navigateTo('reports')">📊 التقارير والإحصائيات</button>
+        <button type="button" class="side-link teacher-only-panel" data-nav="settings" onclick="navigateTo('settings')">⚙️ الإعدادات</button>
         <button type="button" class="side-link" data-nav="help" onclick="navigateTo('help')">🎧 المساعدة والدعم</button>
       </nav>
     </div>
@@ -477,7 +481,7 @@
       </div>
 
       <div class="top-tools">
-        <div class="notif-wrap">
+        <div class="notif-wrap teacher-only-panel">
           <button type="button" class="icon-btn" onclick="navigateTo('reports')">🔔</button>
           <span class="notif-badge">3</span>
         </div>
@@ -494,19 +498,19 @@
     <div class="content-wrap">
       <div id="authGateBox" class="lock-box">
         <div class="role-tabs">
-          <button type="button" id="tabStudent" class="role-tab active" onclick="switchAuthRole('student')">🎓 طالب</button>
-          <button type="button" id="tabTeacher" class="role-tab" onclick="switchAuthRole('teacher')">👨‍🏫 أستاذ</button>
+          <button type="button" id="tabStudent" class="role-tab active" onclick="switchAuthRole('student')">🎓 دخول الطالب</button>
+          <button type="button" id="tabTeacher" class="role-tab" onclick="switchAuthRole('teacher')">👨‍🏫 دخول المدرس</button>
           <button type="button" id="tabAdmin" class="role-tab" onclick="switchAuthRole('admin')">🛡️ أدمن</button>
         </div>
 
         <div id="authStudentPanel">
           <div style="display:grid; gap:7px; text-align:right;">
             <div>
-              <label>رمز الامتحان أو رمز الطالب (اختياري الاسم)</label>
+              <label>رمز الامتحان أو رمز الطالب</label>
               <input type="text" id="authStuCode" placeholder="مثال: رمز الامتحان أو ST-601" />
             </div>
             <div>
-              <label>اسم الطالب (اختياري)</label>
+              <label>اسم الطالب</label>
               <input type="text" id="authStuName" placeholder="مثال: أحمد محمد" />
             </div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:7px;">
@@ -524,23 +528,23 @@
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" class="emerald-btn" onclick="studentQuickEnter()">▶ دخول سريع للأسئلة</button>
+            <button type="button" class="emerald-btn" onclick="studentQuickEnter()">▶ دخول الطالب للامتحان</button>
           </div>
         </div>
 
         <div id="authTeacherPanel" style="display:none;">
           <div style="display:grid; gap:7px; text-align:right;">
             <div>
-              <label>اسم الأستاذ</label>
-              <input type="text" id="authTeaName" placeholder="أدخل اسم الأستاذ" autocomplete="off" />
+              <label>اسم المدرس / الأستاذ</label>
+              <input type="text" id="authTeaName" placeholder="أدخل اسم المدرس" autocomplete="off" />
             </div>
             <div>
-              <label>رمز الدخول الخاص بالأستاذ</label>
+              <label>رمز الدخول الخاص بالمدرس</label>
               <input type="password" id="authTeaCode" placeholder="أدخل رمز الدخول السري" autocomplete="off" onkeydown="if(event.key==='Enter') loginTeacherRole()" />
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" onclick="loginTeacherRole()">→ دخول الأستاذ</button>
+            <button type="button" onclick="loginTeacherRole()">→ دخول المدرس</button>
           </div>
         </div>
 
@@ -564,7 +568,7 @@
       </div>
 
       <div class="platform-main-content">
-        <div id="pageHome">
+        <div id="pageHome" class="teacher-only-panel">
           <section class="hero-banner">
             <div class="iraq-flag-box">
               <div class="flag-stripe-red"></div>
@@ -746,54 +750,56 @@
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:7px;">
-              <div>
-                <label>اسم الأستاذ</label>
-                <input type="text" id="libTeacherName" placeholder="اسم الأستاذ" />
+            <div class="teacher-only-panel">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:7px;">
+                <div>
+                  <label>اسم الأستاذ</label>
+                  <input type="text" id="libTeacherName" placeholder="اسم الأستاذ" />
+                </div>
+                <div>
+                  <label>الصف الدراسي</label>
+                  <select id="libGradeSel" onchange="syncSelectorsFrom('libGradeSel', 'ctxGrade')"></select>
+                </div>
+                <div>
+                  <label>المادة الدراسية</label>
+                  <select id="libSubjectSel" onchange="syncSelectorsFrom('libSubjectSel', 'ctxSubject')"></select>
+                </div>
+                <div>
+                  <label>نوع المحتوى</label>
+                  <select id="libTypeSel">
+                    <option value="كتاب كامل">كتاب كامل</option>
+                    <option value="ملخص">ملخص</option>
+                    <option value="صور">صور</option>
+                    <option value="ملف">ملف</option>
+                  </select>
+                </div>
+                <div>
+                  <label>عنوان المادة أو الملف</label>
+                  <input type="text" id="libTitleInp" placeholder="مثال: ملخص الفصل الأول" />
+                </div>
               </div>
-              <div>
-                <label>الصف الدراسي</label>
-                <select id="libGradeSel" onchange="syncSelectorsFrom('libGradeSel', 'ctxGrade')"></select>
-              </div>
-              <div>
-                <label>المادة الدراسية</label>
-                <select id="libSubjectSel" onchange="syncSelectorsFrom('libSubjectSel', 'ctxSubject')"></select>
-              </div>
-              <div>
-                <label>نوع المحتوى</label>
-                <select id="libTypeSel">
-                  <option value="كتاب كامل">كتاب كامل</option>
-                  <option value="ملخص">ملخص</option>
-                  <option value="صور">صور</option>
-                  <option value="ملف">ملف</option>
-                </select>
-              </div>
-              <div>
-                <label>عنوان المادة أو الملف</label>
-                <input type="text" id="libTitleInp" placeholder="مثال: ملخص الفصل الأول" />
-              </div>
-            </div>
 
-            <div class="sub-card no-print">
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:7px; margin-bottom:7px;">
-                <div>
-                  <label>إرفاق صور أو ملفات (PDF / DOCX / TXT)</label>
-                  <input type="file" id="libFilesInp" accept="image/*,.pdf,.docx,.txt" multiple onchange="handleLibraryFiles(event)" />
+              <div class="sub-card no-print">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:7px; margin-bottom:7px;">
+                  <div>
+                    <label>إرفاق صور أو ملفات (PDF / DOCX / TXT)</label>
+                    <input type="file" id="libFilesInp" accept="image/*,.pdf,.docx,.txt" multiple onchange="handleLibraryFiles(event)" />
+                  </div>
+                  <div>
+                    <label>رابط خارجي (اختياري)</label>
+                    <input type="text" id="libExternalUrlInp" placeholder="https://..." />
+                  </div>
                 </div>
-                <div>
-                  <label>رابط خارجي (اختياري)</label>
-                  <input type="text" id="libExternalUrlInp" placeholder="https://..." />
+                <div id="libUploadThumbs" class="img-thumbs"></div>
+                <div style="margin-top:7px;">
+                  <label>النص التعليمي أو الملخص</label>
+                  <textarea id="libContentText" placeholder="اكتب أو الصق النص التعليمي هنا..." style="min-height:85px;"></textarea>
                 </div>
+                <div class="btn-row">
+                  <button type="button" class="emerald-btn" onclick="publishLibraryItem()">+ نشر في المكتبة</button>
+                </div>
+                <div id="libStatusMsg"></div>
               </div>
-              <div id="libUploadThumbs" class="img-thumbs"></div>
-              <div style="margin-top:7px;">
-                <label>النص التعليمي أو الملخص</label>
-                <textarea id="libContentText" placeholder="اكتب أو الصق النص التعليمي هنا..." style="min-height:85px;"></textarea>
-              </div>
-              <div class="btn-row">
-                <button type="button" class="emerald-btn" onclick="publishLibraryItem()">+ نشر في المكتبة</button>
-              </div>
-              <div id="libStatusMsg"></div>
             </div>
 
             <div id="libStudentGateNotice" style="margin-top:8px;"></div>
@@ -813,61 +819,63 @@
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:7px;">
-              <div>
-                <label>المادة الدراسية</label>
-                <select id="prepSubjectSel" onchange="syncSelectorsFrom('prepSubjectSel', 'ctxSubject')"></select>
+            <div class="teacher-only-panel">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:7px;">
+                <div>
+                  <label>المادة الدراسية</label>
+                  <select id="prepSubjectSel" onchange="syncSelectorsFrom('prepSubjectSel', 'ctxSubject')"></select>
+                </div>
+                <div>
+                  <label>الصف الدراسي</label>
+                  <select id="prepGradeSel" onchange="syncSelectorsFrom('prepGradeSel', 'ctxGrade')"></select>
+                </div>
+                <div>
+                  <label>الشعبة</label>
+                  <select id="prepBranchSel" onchange="syncSelectorsFrom('prepBranchSel', 'ctxBranch')"></select>
+                </div>
+                <div>
+                  <label>اسم الأستاذ</label>
+                  <input type="text" id="prepTeacherName" placeholder="اسم الأستاذ" />
+                </div>
+                <div>
+                  <label>إرفاق صور أو ملفات الدرس</label>
+                  <input type="file" id="prepMediaFiles" accept="image/*,.pdf,.docx,.txt" multiple onchange="handlePrepAttachments(event)" />
+                </div>
+                <div>
+                  <label>نمط / نوع الأسئلة</label>
+                  <select id="prepStyle">
+                    <option value="سهل">سهل</option>
+                    <option value="مرن">مرن</option>
+                    <option value="وسط" selected>وسط</option>
+                    <option value="وزاري">وزاري</option>
+                    <option value="اختيارات">اختيارات</option>
+                    <option value="صح وخطأ">صح وخطأ</option>
+                  </select>
+                </div>
+                <div>
+                  <label>عدد الأسئلة</label>
+                  <input type="number" id="prepCount" value="6" min="1" max="30" />
+                </div>
+                <div>
+                  <label>رمز دخول التحضير (PIN)</label>
+                  <input type="password" id="prepPin" placeholder="رمز سري للتحضير" autocomplete="off" />
+                </div>
               </div>
-              <div>
-                <label>الصف الدراسي</label>
-                <select id="prepGradeSel" onchange="syncSelectorsFrom('prepGradeSel', 'ctxGrade')"></select>
-              </div>
-              <div>
-                <label>الشعبة</label>
-                <select id="prepBranchSel" onchange="syncSelectorsFrom('prepBranchSel', 'ctxBranch')"></select>
-              </div>
-              <div>
-                <label>اسم الأستاذ</label>
-                <input type="text" id="prepTeacherName" placeholder="اسم الأستاذ" />
-              </div>
-              <div>
-                <label>إرفاق صور أو ملفات الدرس</label>
-                <input type="file" id="prepMediaFiles" accept="image/*,.pdf,.docx,.txt" multiple onchange="handlePrepAttachments(event)" />
-              </div>
-              <div>
-                <label>نمط / نوع الأسئلة</label>
-                <select id="prepStyle">
-                  <option value="سهل">سهل</option>
-                  <option value="مرن">مرن</option>
-                  <option value="وسط" selected>وسط</option>
-                  <option value="وزاري">وزاري</option>
-                  <option value="اختيارات">اختيارات</option>
-                  <option value="صح وخطأ">صح وخطأ</option>
-                </select>
-              </div>
-              <div>
-                <label>عدد الأسئلة</label>
-                <input type="number" id="prepCount" value="6" min="1" max="30" />
-              </div>
-              <div>
-                <label>رمز دخول التحضير (PIN)</label>
-                <input type="password" id="prepPin" placeholder="رمز سري للتحضير" autocomplete="off" />
-              </div>
-            </div>
 
-            <div id="prepImgThumbs" class="img-thumbs"></div>
+              <div id="prepImgThumbs" class="img-thumbs"></div>
 
-            <div style="margin-top:7px;">
-              <label>نص التحضير أو المحاضرة (يُستبعد الغلاف والزوائد تلقائياً)</label>
-              <textarea id="prepSourceText" placeholder="اكتب أو الصق نص التحضير اليومي هنا ليتم توليد الأسئلة منه..." onchange="generatePrepQuestions()"></textarea>
-            </div>
+              <div style="margin-top:7px;">
+                <label>نص التحضير أو المحاضرة (يُستبعد الغلاف والزوائد وتُصحح الحروف تلقائياً)</label>
+                <textarea id="prepSourceText" placeholder="اكتب أو الصق نص التحضير اليومي هنا ليتم توليد الأسئلة منه..." onchange="generatePrepQuestions()"></textarea>
+              </div>
 
-            <div class="btn-row">
-              <button type="button" onclick="generatePrepQuestions()">⚡ توليد أسئلة التحضير</button>
-              <button type="button" class="emerald-btn" onclick="publishPrepSession()">🚀 نشر التحضير للطلاب</button>
+              <div class="btn-row">
+                <button type="button" onclick="generatePrepQuestions()">⚡ توليد أسئلة التحضير</button>
+                <button type="button" class="emerald-btn" onclick="publishPrepSession()">🚀 نشر التحضير للطلاب</button>
+              </div>
+              <div id="prepStatusMsg"></div>
+              <div id="prepDraftQuestionsBox" style="margin-top:6px;"></div>
             </div>
-            <div id="prepStatusMsg"></div>
-            <div id="prepDraftQuestionsBox" style="margin-top:6px;"></div>
 
             <div class="sub-card">
               <div style="font-weight:800; font-size:11.5px; margin-bottom:6px;">دخول الطالب لحل التحضير اليومي (أدخل الرمز والاسم أو ابدأ مباشرة):</div>
@@ -892,7 +900,7 @@
               <div id="prepDiagnosticBox"></div>
             </div>
 
-            <div class="sub-card">
+            <div class="sub-card teacher-only-panel">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
                 <span style="font-weight:800; font-size:11.5px;">سجل إجابات وتصحيح الطلاب في التحضير اليومي (اضغط على الدرجة لتعديلها وحفظها، أو على الصف لعرض التفاصيل):</span>
                 <button type="button" class="mini-btn emerald-btn" onclick="saveAllEditedSubmissionScores('prep')">💾 حفظ جميع الدرجات</button>
@@ -910,7 +918,7 @@
           </section>
         </div>
 
-        <div id="pageGrades" style="display:none;">
+        <div id="pageGrades" style="display:none;" class="teacher-only-panel">
           <div id="teacherLockBox" class="lock-box">
             <h3 style="margin-top:0; font-size:14px;">🔒 التحقق من صلاحية الأستاذ أو الأدمن</h3>
             <label>أدخل رمز الدخول السري</label>
@@ -972,7 +980,7 @@
         <div id="pagePractical" style="display:none;"></div>
         <div id="pageMonthly" style="display:none;"></div>
 
-        <div id="pageStudents" style="display:none;">
+        <div id="pageStudents" style="display:none;" class="teacher-only-panel">
           <section class="card">
             <div class="sec-head">
               <h2>👥 إدارة الطلاب</h2>
@@ -1039,7 +1047,7 @@
           </section>
         </div>
 
-        <div id="pageSubjects" style="display:none;">
+        <div id="pageSubjects" style="display:none;" class="teacher-only-panel">
           <section class="card">
             <div class="sec-head">
               <h2>📘 المواد الدراسية</h2>
@@ -1059,7 +1067,7 @@
           </section>
         </div>
 
-        <div id="pageSections" style="display:none;">
+        <div id="pageSections" style="display:none;" class="teacher-only-panel">
           <section class="card">
             <div class="sec-head">
               <h2>🏫 الشعب والأقسام</h2>
@@ -1072,7 +1080,7 @@
           </section>
         </div>
 
-        <div id="pageReports" style="display:none;">
+        <div id="pageReports" style="display:none;" class="teacher-only-panel">
           <section class="card">
             <div class="sec-head">
               <h2>📊 التقارير الشاملة ومستوى الطلاب</h2>
@@ -1117,7 +1125,7 @@
           </section>
         </div>
 
-        <div id="pageSettings" style="display:none;">
+        <div id="pageSettings" style="display:none;" class="teacher-only-panel">
           <section class="card">
             <div class="sec-head">
               <h2>⚙️ الإعدادات</h2>
@@ -1155,7 +1163,7 @@
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
-            <div class="notice">يستبعد النظام الغلاف والزوائد تلقائياً، ويصيغ الأسئلة حسب النوع والمستوى المختار، ويتيح لك تعديل درجة الطالب مباشرة بالضغط عليها وحفظها.</div>
+            <div class="notice">يصحح النظام الحروف العربية المتقطعة والمقلوبة ويستبعد الزوائد تلقائياً، ويفصل دخول الطالب عن دخول المدرس، ويوفر خيارات لعنوان ونوع الامتحان.</div>
           </section>
         </div>
       </div>
@@ -1197,6 +1205,15 @@
     monthly: { key: "monthly", pageId: "pageMonthly", label: "الامتحان الشهري", defaultMax: 40, defaultDur: 30 }
   };
 
+  const EXAM_TITLE_OPTIONS = [
+    "اختبار الفصل الأول",
+    "اختبار الفصل الثاني",
+    "اختبار نصف السنة",
+    "اختبار شامل للموضوع",
+    "تطبيق عملي ومختبري",
+    "اختبار تقويمي سريع"
+  ];
+
   const GRADES_LIST = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
   const BRANCHES_LIST = ["أ", "ب", "ج"];
   const DEFAULT_SUBJECTS = [
@@ -1206,6 +1223,35 @@
   ];
   const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   const PAGES = ["home", "library", "prep", "grades", "daily", "practical", "monthly", "students", "subjects", "sections", "reports", "settings", "help"];
+
+  // خريطة ربط أشكال الحروف العربية المتقطعة/المقلوبة (Presentation Forms + حروف أساسية) إلى الحرف العربي القياسي
+  const ARABIC_GLYPH_MAP = {
+    "\uFE80": "ء", "\uFE81": "آ", "\uFE82": "آ", "\uFE83": "أ", "\uFE84": "أ",
+    "\uFE85": "ؤ", "\uFE86": "ؤ", "\uFE87": "إ", "\uFE88": "إ", "\uFE89": "ئ",
+    "\uFE8A": "ئ", "\uFE8B": "ئ", "\uFE8C": "ئ", "\uFE8D": "ا", "\uFE8E": "ا",
+    "\uFE8F": "ب", "\uFE90": "ب", "\uFE91": "ب", "\uFE92": "ب", "\uFE93": "ة",
+    "\uFE94": "ة", "\uFE95": "ت", "\uFE96": "ت", "\uFE97": "ت", "\uFE98": "ت",
+    "\uFE99": "ث", "\uFE9A": "ث", "\uFE9B": "ث", "\uFE9C": "ث", "\uFE9D": "ج",
+    "\uFE9E": "ج", "\uFE9F": "ج", "\uFEA0": "ج", "\uFEA1": "ح", "\uFEA2": "ح",
+    "\uFEA3": "ح", "\uFEA4": "ح", "\uFEA5": "خ", "\uFEA6": "خ", "\uFEA7": "خ",
+    "\uFEA8": "خ", "\uFEA9": "د", "\uFEAA": "د", "\uFEAB": "ذ", "\uFEAC": "ذ",
+    "\uFEAD": "ر", "\uFEAE": "ر", "\uFEAF": "ز", "\uFEB0": "ز", "\uFEB1": "س",
+    "\uFEB2": "س", "\uFEB3": "س", "\uFEB4": "س", "\uFEB5": "ش", "\uFEB6": "ش",
+    "\uFEB7": "ش", "\uFEB8": "ش", "\uFEB9": "ص", "\uFEBA": "ص", "\uFEBB": "ص",
+    "\uFEBC": "ص", "\uFEBD": "ض", "\uFEBE": "ض", "\uFEBF": "ض", "\uFEC0": "ض",
+    "\uFEC1": "ط", "\uFEC2": "ط", "\uFEC3": "ط", "\uFEC4": "ط", "\uFEC5": "ظ",
+    "\uFEC6": "ظ", "\uFEC7": "ظ", "\uFEC8": "ظ", "\uFEC9": "ع", "\uFECA": "ع",
+    "\uFECB": "ع", "\uFECC": "ع", "\uFECD": "غ", "\uFECE": "غ", "\uFECF": "غ",
+    "\uFED0": "غ", "\uFED1": "ف", "\uFED2": "ف", "\uFED3": "ف", "\uFED4": "ف",
+    "\uFED5": "ق", "\uFED6": "ق", "\uFED7": "ق", "\uFED8": "ق", "\uFED9": "ك",
+    "\uFEDA": "ك", "\uFEDB": "ك", "\uFEDC": "ك", "\uFEDD": "ل", "\uFEDE": "ل",
+    "\uFEDF": "ل", "\uFEE0": "ل", "\uFEE1": "م", "\uFEE2": "م", "\uFEE3": "م",
+    "\uFEE4": "م", "\uFEE5": "ن", "\uFEE6": "ن", "\uFEE7": "ن", "\uFEE8": "ن",
+    "\uFEE9": "ه", "\uFEEA": "ه", "\uFEEB": "ه", "\uFEEC": "ه", "\uFEED": "و",
+    "\uFEEE": "و", "\uFEEF": "ى", "\uFEF0": "ى", "\uFEF1": "ي", "\uFEF2": "ي",
+    "\uFEF3": "ي", "\uFEF4": "ي", "\uFEFB": "لا", "\uFEFC": "لا", "\uFEF7": "لأ",
+    "\uFEF8": "لأ", "\uFEF9": "لإ", "\uFEFA": "لإ", "\uFEF5": "لآ", "\uFEF6": "لآ"
+  };
 
   let state = {
     currentPage: "home",
@@ -1240,49 +1286,91 @@
     return String(s ?? "").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
   }
 
-  function repairArabicPdfText(raw) {
-    if (!raw) return "";
-    const lines = String(raw).split(/\r?\n/);
-    const fixedLines = lines.map((line) => {
-      let s = line.trim();
-      if (!s) return "";
-      const spacedCharsMatch = s.match(/(?:[\u0600-\u06FF]\s+){3,}[\u0600-\u06FF]/g);
-      if (spacedCharsMatch) {
-        spacedCharsMatch.forEach((chunk) => {
-          const compact = chunk.replace(/\s+/g, "");
-          s = s.replace(chunk, compact);
-        });
-      }
-      const arabicCount = (s.match(/[\u0600-\u06FF]/g) || []).length;
-      const tokens = s.split(/\s+/);
-      if (arabicCount >= 6 && tokens.length >= 3) {
-        const reversedTokens = [...tokens].reverse().map((tok) => {
-          const onlyAr = tok.replace(/[^\u0600-\u06FF]/g, "");
-          if (onlyAr.length >= 2 && /^[\u0600-\u06FF]+$/.test(tok)) {
-            return tok.split("").reverse().join("");
-          }
-          return tok;
-        });
-        const origScore = scoreArabicReadability(s);
-        const revCandidate2 = reversedTokens.join(" ");
-        if (scoreArabicReadability(revCandidate2) > origScore) return revCandidate2;
-      }
-      return s;
-    });
-    return fixedLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  function mapArabicPresentationForms(str) {
+    let out = "";
+    for (const ch of String(str || "")) {
+      out += ARABIC_GLYPH_MAP[ch] || ch;
+    }
+    return out;
   }
 
   function scoreArabicReadability(str) {
     let score = 0;
-    const commonWords = ["في", "من", "الى", "إلى", "على", "عن", "مع", "هو", "هي", "ما", "هذا", "هذه", "التي", "الذي", "كان", "كانت", "تعريف", "أهمية", "أنواع", "خصائص", "الدرس", "الفصل", "الموضوع"];
-    const words = str.split(/\s+/);
+    const commonWords = [
+      "في", "من", "الى", "إلى", "على", "عن", "مع", "هو", "هي", "ما", "هذا", "هذه",
+      "التي", "الذي", "كان", "كانت", "تعريف", "أهمية", "أنواع", "خصائص", "الدرس",
+      "الفصل", "الموضوع", "الحاسوب", "النظام", "التشغيل", "البيانات", "البرمجيات"
+    ];
+    const words = String(str || "").split(/\s+/);
     words.forEach((w) => {
-      const clean = w.replace(/[^\u0600-\u06FF]/g, "");
-      if (commonWords.includes(clean)) score += 3;
-      if (clean.startsWith("ال") && clean.length > 3) score += 2;
+      const clean = normalizeText(w).replace(/[^\u0600-\u06FF]/g, "");
+      if (!clean) return;
+      if (commonWords.includes(normalizeText(w))) score += 4;
+      if (clean.startsWith("ال") && clean.length >= 4) score += 3;
       if (clean.length >= 3 && clean.length <= 10) score += 1;
     });
     return score;
+  }
+
+  function joinSpacedArabicLetters(str) {
+    let s = String(str || "");
+    // ربط الحروف العربية المنفصلة بمسافات مثل: (ة ي ب ر ت ل ا) أو (ي ل ا و)
+    for (let pass = 0; pass < 4; pass++) {
+      s = s.replace(/(^|[^\u0600-\u06FF])([\u0600-\u06FF])(?:\s+([\u0600-\u06FF]))+/g, (match) => {
+        const prefixMatch = match.match(/^[^\u0600-\u06FF]/);
+        const prefix = prefixMatch ? prefixMatch[0] : "";
+        const lettersOnly = match.replace(/[^\u0600-\u06FF]/g, "");
+        return prefix + lettersOnly;
+      });
+    }
+    return s;
+  }
+
+  function shapeAndFixArabicText(raw) {
+    if (!raw) return "";
+    let base = mapArabicPresentationForms(String(raw));
+    const lines = base.split(/\r?\n/);
+
+    const fixedLines = lines.map((line) => {
+      let s = line.trim();
+      if (!s) return "";
+
+      s = joinSpacedArabicLetters(s);
+
+      const arabicCharsCount = (s.match(/[\u0600-\u06FF]/g) || []).length;
+      if (arabicCharsCount >= 5) {
+        const tokens = s.split(/\s+/);
+        // تجربة عكس الكلمات وحروف الكلمات العربية المقلوبة
+        const reversedCharsPerWord = tokens.map((tok) => {
+          if (/^[\u0600-\u06FF]+$/.test(tok) && tok.length >= 2) {
+            return tok.split("").reverse().join("");
+          }
+          return tok;
+        });
+
+        const candA = tokens.slice().reverse().join(" ");
+        const candB = reversedCharsPerWord.slice().reverse().join(" ");
+        const candC = reversedCharsPerWord.join(" ");
+
+        const baseScore = scoreArabicReadability(s);
+        const bestPair = [
+          { txt: s, sc: baseScore },
+          { txt: candA, sc: scoreArabicReadability(candA) },
+          { txt: candB, sc: scoreArabicReadability(candB) },
+          { txt: candC, sc: scoreArabicReadability(candC) }
+        ].sort((a, b) => b.sc - a.sc)[0];
+
+        if (bestPair.sc > baseScore) {
+          s = bestPair.txt;
+        }
+      }
+
+      // إصلاح أخطاء شائعة ناتجة عن عكس الكلمات مثل (لا ← ال) إذا ظهرت في بداية كلمة ملتصقة
+      s = s.replace(/\bلا([بتثجحخدذرزسشصضطظعغفقكلمنهوي])\b/g, "ال$1");
+      return s;
+    });
+
+    return fixedLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
 
   function isNoiseOrCoverLine(line) {
@@ -1312,7 +1400,7 @@
   }
 
   function filterEducationalCoreContent(rawText) {
-    const repaired = repairArabicPdfText(rawText || "");
+    const repaired = shapeAndFixArabicText(rawText || "");
     if (!repaired) return "";
 
     const blocks = repaired
@@ -1399,10 +1487,15 @@
     try { return JSON.parse(sessionStorage.getItem(STORAGE_KEYS.sessionRole) || "null"); } catch (_) { return null; }
   }
 
+  function isStudentSession() {
+    return getSession()?.role === "student";
+  }
+
   function syncAccessLockState() {
     const sess = getSession();
     const isAuthenticated = Boolean(sess && sess.role);
     document.body.classList.toggle("locked-guest", !isAuthenticated);
+    document.body.classList.toggle("student-session", sess?.role === "student");
     const gateBox = document.getElementById("authGateBox");
     if (gateBox) {
       gateBox.style.display = isAuthenticated ? "none" : "block";
@@ -1563,6 +1656,21 @@
     onExamContextSelect(kind, "stu");
   };
 
+  window.onExamKindTypeSwitch = function (currentKind, targetPage) {
+    if (targetPage === "prep") {
+      navigateTo("prep");
+      return;
+    }
+    const curSubj = document.getElementById(`exSubj_${currentKind}`)?.value;
+    const curGrade = document.getElementById(`exGrade_${currentKind}`)?.value;
+    const curBranch = document.getElementById(`exBranch_${currentKind}`)?.value;
+    if (curSubj) document.getElementById("ctxSubject").value = curSubj;
+    if (curGrade) document.getElementById("ctxGrade").value = curGrade;
+    if (curBranch) document.getElementById("ctxBranch").value = curBranch;
+    onGlobalContextChange();
+    navigateTo(targetPage);
+  };
+
   function renderExamPagesShells() {
     Object.values(EXAM_KINDS).forEach((cfg) => {
       const k = cfg.key;
@@ -1580,7 +1688,7 @@
           </div>
 
           <div class="sub-card">
-            <div style="font-weight:900; font-size:12px; margin-bottom:5px;">دخول الطالب المباشر لحل الأسئلة (أدخل رمز الامتحان وابدأ مباشرة):</div>
+            <div style="font-weight:900; font-size:12px; margin-bottom:5px;">دخول الطالب للامتحان (أدخل رمز الامتحان وابدأ مباشرة):</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px; margin-bottom:7px;">
               <div>
                 <label>رمز الامتحان (PIN)</label>
@@ -1588,11 +1696,11 @@
               </div>
               <div>
                 <label>اسم الطالب</label>
-                <input type="text" id="stuName_${k}" placeholder="اسم الطالب (اختياري)" />
+                <input type="text" id="stuName_${k}" placeholder="اسم الطالب" />
               </div>
               <div>
                 <label>الرمز الخاص</label>
-                <input type="text" id="stuCode_${k}" placeholder="رمز الطالب (اختياري)" />
+                <input type="text" id="stuCode_${k}" placeholder="رمز الطالب" />
               </div>
               <div>
                 <label>المادة</label>
@@ -1621,9 +1729,28 @@
             <div id="resultBox_${k}"></div>
           </div>
 
-          <div class="sub-card">
-            <div style="font-weight:800; font-size:11.5px; margin-bottom:5px;">إعداد وتوليد الأسئلة من ملف أو نص المحاضرة (لـ ${escapeHtml(cfg.label)}):</div>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px;">
+          <div class="sub-card teacher-only-panel">
+            <div style="font-weight:800; font-size:11.5px; margin-bottom:5px;">لوحة المدرس: اختيار نوع الامتحان وعنوانه وتوليد الأسئلة من الملف أو النص</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:7px;">
+              <div>
+                <label>نوع الامتحان</label>
+                <select id="examTypeSwitch_${k}" onchange="onExamKindTypeSwitch('${k}', this.value)">
+                  <option value="daily" ${k === "daily" ? "selected" : ""}>الامتحان اليومي</option>
+                  <option value="practical" ${k === "practical" ? "selected" : ""}>الامتحان العملي</option>
+                  <option value="monthly" ${k === "monthly" ? "selected" : ""}>الامتحان الشهري</option>
+                  <option value="prep">التحضير اليومي</option>
+                </select>
+              </div>
+              <div>
+                <label>خيارات عنوان الامتحان</label>
+                <select id="titlePreset_${k}" onchange="document.getElementById('title_${k}').value = this.value">
+                  ${EXAM_TITLE_OPTIONS.map((opt) => `<option value="${escapeAttr(opt)}">${escapeHtml(opt)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label>عنوان ${escapeHtml(cfg.label)} (قابل للتعديل)</label>
+                <input type="text" id="title_${k}" value="${escapeAttr(EXAM_TITLE_OPTIONS[0])}" placeholder="اختر أو اكتب عنوان الامتحان" />
+              </div>
               <div>
                 <label>المادة الدراسية</label>
                 <select id="exSubj_${k}" onchange="onExamContextSelect('${k}', 'ex')"></select>
@@ -1644,10 +1771,6 @@
               <div>
                 <label>اسم الأستاذ</label>
                 <input type="text" id="teacher_${k}" placeholder="اسم الأستاذ" />
-              </div>
-              <div>
-                <label>عنوان ${escapeHtml(cfg.label)}</label>
-                <input type="text" id="title_${k}" placeholder="مثال: اختبار الفصل الأول" />
               </div>
               <div>
                 <label>رمز دخول الامتحان (PIN)</label>
@@ -1690,7 +1813,7 @@
               </div>
             </div>
             <div style="margin-top:7px;">
-              <label>نص المحاضرة أو المادة المطلوبة للامتحان (يُستبعد الغلاف والزوائد تلقائياً)</label>
+              <label>نص المحاضرة أو المادة المطلوبة للامتحان (يُستبعد الغلاف والزوائد وتُربط الحروف تلقائياً)</label>
               <textarea id="src_${k}" placeholder="اكتب أو الصق نص المحاضرة هنا..." onchange="generateQuestionsFromLecture('${k}')"></textarea>
             </div>
             <div class="btn-row">
@@ -1702,7 +1825,7 @@
             <div id="qList_${k}" style="margin-top:6px;"></div>
           </div>
 
-          <div class="sub-card">
+          <div class="sub-card teacher-only-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
               <strong style="font-size:12px;">نتائج وإجابات الطلاب في ${escapeHtml(cfg.label)} (اضغط على الدرجة لتعديلها وحفظها، أو على الصف لعرض التفاصيل):</strong>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -1730,7 +1853,12 @@
       syncAccessLockState();
       return;
     }
-    state.currentPage = PAGES.includes(pageName) ? pageName : "home";
+    const allowedForStudent = ["library", "prep", "daily", "practical", "monthly", "help"];
+    let target = PAGES.includes(pageName) ? pageName : "home";
+    if (isStudentSession() && !allowedForStudent.includes(target)) {
+      target = "daily";
+    }
+    state.currentPage = target;
     PAGES.forEach((p) => {
       const el = document.getElementById("page" + p.charAt(0).toUpperCase() + p.slice(1));
       if (el) el.style.display = p === state.currentPage ? "block" : "none";
@@ -1767,7 +1895,7 @@
       state.navHistory.pop();
       applyPageView(state.navHistory[state.navHistory.length - 1]);
     } else {
-      applyPageView("home");
+      applyPageView(isStudentSession() ? "daily" : "home");
     }
   };
 
@@ -2296,7 +2424,7 @@
     const cleaned = filterEducationalCoreContent(text).replace(/\s+/g, " ").trim();
     const sentences = cleaned
       .split(/[.!؟\n؛]+/)
-      .map((s) => s.trim())
+      .map((s) => shapeAndFixArabicText(s).trim())
       .filter((s) => s.length >= 12 && !isNoiseOrCoverLine(s));
 
     const pool = sentences.length ? sentences : [cleaned || `موضوع ${subject}`];
@@ -2312,11 +2440,11 @@
       if (currentKind === "tf") {
         const isTrue = i % 2 === 0;
         const stmt = isTrue
-          ? `بحسب الموضوع الدراسي، يرتبط مفهوم (${subject}) بما ورد في: "${seg.slice(0, 95)}"`
-          : `بحسب الموضوع الدراسي، يُعد عكس هذا المفهوم صحيحاً: "${seg.slice(0, 95)}"`;
+          ? `يرتبط مفهوم (${subject}) بما ورد في: "${seg.slice(0, 95)}"`
+          : `لا يرتبط هذا المفهوم مطلقاً بمادة (${subject}): "${seg.slice(0, 95)}"`;
         out.push({
           type: "tf",
-          question: `هل العبارة التالية (${labelTag}): ${stmt}؟`,
+          question: `[${labelTag}] هل العبارة التالية صحيحة بحسب الموضوع: ${stmt}؟`,
           options: ["صح", "خطأ"],
           correctAnswer: isTrue ? "صح" : "خطأ",
           style: labelTag
@@ -2329,7 +2457,7 @@
         const options = [ansShort, alt1, alt2, alt3];
         out.push({
           type: "mcq",
-          question: `[${labelTag}] اختر العبارة الصحيحة المطابقة للموضوع في (${subject}):`,
+          question: `[${labelTag}] اختر الإجابة الصحيحة المطابقة للموضوع في (${subject}):`,
           options,
           correctAnswer: ansShort,
           style: labelTag
@@ -2341,7 +2469,7 @@
             ? `وضّح بأسلوبك وبمعنى واضح حسب الموضوع: `
             : labelTag === "وزاري"
               ? `سؤال وزاري: وضّح بدقة علمية في (${subject}): `
-              : `وضّح المفهوم الأساسي الوارد في الموضوع حول: `;
+              : `وضّح الفكرة الأساسية الواردة في الموضوع حول: `;
         out.push({
           type: "short",
           question: `${promptPrefix}"${seg.slice(0, 95)}"؟`,
@@ -2357,7 +2485,7 @@
   window.handleLibraryFiles = async function (ev) {
     const files = Array.from(ev.target.files || []);
     if (!files.length) return;
-    document.getElementById("libStatusMsg").innerHTML = `<div class="notice">⏳ جاري معالجة الملفات واستبعاد الزوائد...</div>`;
+    document.getElementById("libStatusMsg").innerHTML = `<div class="notice">⏳ جاري معالجة الملفات وتصحيح الحروف واستبعاد الزوائد...</div>`;
     let textAcc = filterEducationalCoreContent(document.getElementById("libContentText").value.trim());
 
     for (const f of files) {
@@ -2459,7 +2587,7 @@
                <button type="button" class="mini-btn emerald-btn" onclick="downloadLibraryItem('${escapeAttr(it.id)}')">💾 حفظ</button>
                <button type="button" class="mini-btn soft-btn" onclick="printLibraryItem('${escapeAttr(it.id)}')">🖨️ طباعة</button>`
             : `<button type="button" class="mini-btn" onclick="openAuthModal()">🔒 دخول</button>`}
-          <button type="button" class="mini-btn rose-btn" onclick="deleteLibraryItem('${escapeAttr(it.id)}')">حذف</button>
+          ${!isStudentSession() ? `<button type="button" class="mini-btn rose-btn" onclick="deleteLibraryItem('${escapeAttr(it.id)}')">حذف</button>` : ""}
         </div>
       </div>
     `).join("") || `<div class="muted">لا توجد مواد منشورة لهذه المادة والصف</div>`;
@@ -2523,7 +2651,7 @@
   window.handlePrepAttachments = async function (ev) {
     const files = Array.from(ev.target.files || []);
     if (!files.length) return;
-    document.getElementById("prepStatusMsg").innerHTML = `<div class="notice">⏳ جاري استخراج النص واستبعاد الغلاف والزوائد...</div>`;
+    document.getElementById("prepStatusMsg").innerHTML = `<div class="notice">⏳ جاري استخراج النص وتصحيح الحروف واستبعاد الغلاف والزوائد...</div>`;
     let combinedText = filterEducationalCoreContent(document.getElementById("prepSourceText").value.trim());
     const thumbsBox = document.getElementById("prepImgThumbs");
 
@@ -2562,10 +2690,11 @@
     }
     msgEl.innerHTML = `<div class="notice">⏳ جاري صياغة وتوليد الأسئلة حسب الاختيار (${escapeHtml(style)})...</div>`;
 
-    const promptText = `صغ ${count} أسئلة واضحة لتحضير يومي للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنمط/نوع (${style}).
+    const promptText = `صغ ${count} أسئلة واضحة ومرتبة بلغة عربية فصيحة سليمة لتحضير يومي للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنمط/نوع (${style}).
 تعليمات صارمة:
 1. تجاهل تماماً أي غلاف أو فهرس أو رقم صفحة أو اسم كتاب أو روابط أو مقدمات زائدة؛ ركّز على صلب الموضوع العلمي/الدراسي فقط.
-2. التزم بنوع ونمط الأسئلة المطلوب (${style}): إذا كان "اختيارات" ضع خيارات، وإذا كان "صح وخطأ" ضع خيارين ["صح","خطأ"]، وإذا كان "سهل" فاجعل الصياغة مباشرة ومبسطة، وإذا كان "مرن" فاجعل الأسئلة تفهم المعنى بمرونة، وإذا كان "وزاري" فاجعلها بصياغة وزارية واضحة.
+2. اكتب جميع الكلمات متصلة ومربوطة بشكل صحيح غير مقلوبة الحروف.
+3. التزم بنوع ونمط الأسئلة المطلوب (${style}): إذا كان "اختيارات" ضع خيارات، وإذا كان "صح وخطأ" ضع خيارين ["صح","خطأ"]، وإذا كان "سهل" فاجعل الصياغة مباشرة ومبسطة، وإذا كان "مرن" فاجعل الأسئلة تفهم المعنى بمرونة، وإذا كان "وزاري" فاجعلها بصياغة وزارية واضحة.
 أعد JSON Array فقط بالشكل: [{"type":"short","question":"...","options":[],"correctAnswer":"..."}]
 
 النص المرفق بعد التنقية:
@@ -2584,9 +2713,9 @@ ${text.slice(0, 14000)}`;
           state.prepDrafts = arr.map((q, idx) => ({
             id: `prep_q_${Date.now()}_${idx}`,
             type: q.type || resolveQuestionFormatFromSelection("short", style),
-            question: repairArabicPdfText(q.question || ""),
-            options: Array.isArray(q.options) ? q.options.map((o) => repairArabicPdfText(o)) : [],
-            correctAnswer: repairArabicPdfText(q.correctAnswer || ""),
+            question: shapeAndFixArabicText(q.question || ""),
+            options: Array.isArray(q.options) ? q.options.map((o) => shapeAndFixArabicText(o)) : [],
+            correctAnswer: shapeAndFixArabicText(q.correctAnswer || ""),
             style,
             teacherName
           }));
@@ -2877,7 +3006,7 @@ ${text.slice(0, 14000)}`;
     const file = ev.target.files?.[0];
     if (!file) return;
     const msgEl = document.getElementById(`genMsg_${kind}`);
-    msgEl.innerHTML = `<div class="notice">⏳ جاري استخراج النص واستبعاد الغلاف والزوائد وصياغة الأسئلة...</div>`;
+    msgEl.innerHTML = `<div class="notice">⏳ جاري استخراج النص وتصحيح الحروف واستبعاد الغلاف والزوائد وصياغة الأسئلة...</div>`;
     const extracted = await extractFileContent(file);
     document.getElementById(`src_${kind}`).value = extracted;
     if (!extracted) { msgEl.innerHTML = `<div class="notice"><span class="bad">تعذر استخراج نص من الملف</span></div>`; return; }
@@ -2887,6 +3016,7 @@ ${text.slice(0, 14000)}`;
   window.generateQuestionsFromLecture = async function (kind) {
     const { grade, branch, subject } = getCurrentContext();
     const teacherName = getActiveTeacherName(`teacher_${kind}`);
+    const title = document.getElementById(`title_${kind}`)?.value.trim() || EXAM_KINDS[kind].label;
     const lectureText = filterEducationalCoreContent(document.getElementById(`src_${kind}`).value.trim());
     document.getElementById(`src_${kind}`).value = lectureText;
     const count = Math.min(30, Math.max(1, Number(document.getElementById(`cnt_${kind}`).value) || 6));
@@ -2900,11 +3030,12 @@ ${text.slice(0, 14000)}`;
     }
     msgEl.innerHTML = `<div class="notice">⏳ جاري صياغة الأسئلة (${escapeHtml(qType)} • ${escapeHtml(diff)}) من صلب الموضوع...</div>`;
 
-    const strictPrompt = `صغ ${count} أسئلة واضحة ومفهومة لـ (${EXAM_KINDS[kind].label}) للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنوع (${qType}) ومستوى/نمط (${diff}).
+    const strictPrompt = `صغ ${count} أسئلة واضحة ومفهومة بلغة عربية سليمة متصلة الحروف لـ (${title} - ${EXAM_KINDS[kind].label}) للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنوع (${qType}) ومستوى/نمط (${diff}).
 تعليمات صارمة:
 1. استبعد تماماً أي غلاف أو فهرس أو أرقام صفحات أو أسماء كتب أو روابط أو مقدمات زائدة؛ ركّز على صلب الموضوع العلمي فقط.
-2. التزم بدقة بنوع السؤال (${qType}) ومستوى/نمط (${diff}) الذي اختاره الأستاذ:
-   - إذا كان qType = "mcq" اجعل type = "mcq" وأعطِ 4 خيارات في options والإجابة الصحيحة في correctAnswer.
+2. اكتب كل الكلمات بشكل طبيعي ومرتبط الحروف وباتجاه صحيح، ولا تفصل الحروف أبداً.
+3. التزم بدقة بنوع السؤال (${qType}) ومستوى/نمط (${diff}) الذي اختاره الأستاذ:
+   - إذا كان qType = "mcq" اجعل type = "mcq" وأعطِ 4 خيارات واضحة في options والإجابة الصحيحة في correctAnswer.
    - إذا كان qType = "tf" اجعل type = "tf" وأعطِ options = ["صح","خطأ"] والإجابة الصحيحة في correctAnswer.
    - إذا كان qType = "short" اجعل type = "short" و options = [] مع إجابة نموذجية واضحة في correctAnswer.
    - إذا كان qType = "mixed" نوّع بين mcq و tf و short.
@@ -2923,9 +3054,9 @@ ${lectureText.slice(0, 14000)}`;
           state.drafts[kind] = arr.map((q, i) => ({
             id: `${kind}_q_${Date.now()}_${i}`,
             type: q.type || (qType === "mixed" ? "short" : qType),
-            question: repairArabicPdfText(q.question || ""),
-            options: Array.isArray(q.options) ? q.options.map((o) => repairArabicPdfText(o)) : [],
-            correctAnswer: repairArabicPdfText(q.correctAnswer || ""),
+            question: shapeAndFixArabicText(q.question || ""),
+            options: Array.isArray(q.options) ? q.options.map((o) => shapeAndFixArabicText(o)) : [],
+            correctAnswer: shapeAndFixArabicText(q.correctAnswer || ""),
             teacherName
           }));
           renderDraftQuestions(kind);
@@ -2985,7 +3116,7 @@ ${lectureText.slice(0, 14000)}`;
       questions: valid.map((q) => ({ ...q, points: per })),
       createdAt: new Date().toISOString()
     });
-    document.getElementById(`pubMsg_${kind}`).innerHTML = `<div class="notice"><span class="ok">🚀 تم نشر الامتحان لمادة ${escapeHtml(subject)} • ${escapeHtml(grade)}/${escapeHtml(branch)}</span></div>`;
+    document.getElementById(`pubMsg_${kind}`).innerHTML = `<div class="notice"><span class="ok">🚀 تم نشر الامتحان (${escapeHtml(title)}) لمادة ${escapeHtml(subject)} • ${escapeHtml(grade)}/${escapeHtml(branch)}</span></div>`;
     loadAvailableExamsForKind(kind);
   };
 
@@ -3026,7 +3157,7 @@ ${lectureText.slice(0, 14000)}`;
 
     const ex = findMatchingExamForStudent(kind, sel);
     if (!ex) {
-      box.innerHTML = `<div class="notice"><span class="muted">لا يوجد امتحان منشور لـ ${escapeHtml(sel.subject)} (${escapeHtml(sel.grade)}/${escapeHtml(sel.branch)}) بعد — يمكنك توليد ونشر الامتحان بالأعلى</span></div>`;
+      box.innerHTML = `<div class="notice"><span class="muted">لا يوجد امتحان منشور لـ ${escapeHtml(sel.subject)} (${escapeHtml(sel.grade)}/${escapeHtml(sel.branch)}) حالياً</span></div>`;
       return;
     }
 
