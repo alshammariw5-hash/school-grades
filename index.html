@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#071936" />
-  <title>منصة التفوق الرقمية — تطوير الأستاذ وليد الشمري</title>
+  <title>منصة التفوق الرقمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -62,25 +62,15 @@
     .shell { display: grid; grid-template-columns: 245px 1fr; min-height: 100dvh; }
 
     .sidebar {
-      background: var(--sidebar-bg);
-      color: #fff;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--sidebar-bg); color: #fff; padding: 14px 10px;
+      display: flex; flex-direction: column; justify-content: space-between;
       border-left: 1px solid rgba(255, 255, 255, 0.12);
-      position: sticky;
-      top: 0;
-      height: 100dvh;
-      overflow-y: auto;
-      z-index: 60;
+      position: sticky; top: 0; height: 100dvh; overflow-y: auto; z-index: 60;
     }
 
     .brand-box {
-      text-align: center;
-      padding: 6px 4px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 10px;
+      text-align: center; padding: 6px 4px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 10px;
     }
     .brand-crest {
       width: 64px; height: 52px; margin: 0 auto 6px; border-radius: 12px;
@@ -294,7 +284,7 @@
       width: 100%; padding: 7px 10px; border: 1px solid var(--border-strong);
       background: var(--card-bg); color: var(--text-main); font-weight: 700;
     }
-    textarea { min-height: 95px; resize: vertical; }
+    textarea { min-height: 85px; resize: vertical; }
 
     button {
       width: 100%; padding: 8px 12px; border: 1px solid var(--navy);
@@ -310,13 +300,16 @@
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .btn-row button { flex: 1 1 150px; }
 
+    .role-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .role-tab { flex: 1; background: var(--card-soft); color: var(--text-main); border: 1px solid var(--border-strong); padding: 7px 10px; font-size: 12.5px; font-weight: 900; }
+    .role-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
     .table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--card-bg); }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1080px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1160px; }
     th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     th { background: var(--navy); color: #fff; font-weight: 800; white-space: nowrap; }
 
-    .grade-cell-input { width: 60px !important; padding: 4px 5px !important; text-align: center; font-weight: 800 !important; }
-    .sub-eval-tag { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 800; color: var(--text-sub); }
+    .grade-cell-input { width: 58px !important; padding: 4px 5px !important; text-align: center; font-weight: 800 !important; }
     .row-select { width: auto !important; padding: 4px 6px !important; font-size: 11.5px !important; }
 
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
@@ -331,13 +324,51 @@
       padding: 8px 12px; margin: 8px 0; font-size: 12.5px; font-weight: 800; color: #1e3a8a;
     }
     .lock-box {
-      max-width: 430px; margin: 18px auto; background: var(--card-bg);
+      max-width: 450px; margin: 18px auto; background: var(--card-bg);
       border: 1.5px solid var(--border-strong); border-radius: var(--r-lg);
       padding: 18px; text-align: center; box-shadow: var(--shadow);
     }
     .q-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 11px; margin-bottom: 8px; }
     .opt-label { display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 9px; border-radius: var(--r-sm); background: var(--card-soft); border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
     .opt-label input[type="radio"] { width: auto; margin: 0; }
+
+    .img-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .img-thumbs img { width: 76px; height: 76px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--border-strong); }
+
+    .diag-card { border-radius: var(--r-md); padding: 10px; margin-bottom: 8px; border: 1px solid var(--border-strong); background: var(--card-bg); }
+    .diag-row { font-size: 12px; font-weight: 800; margin-top: 4px; }
+
+    .inquiry-box {
+      background: #f0f9ff; border: 1.5px solid #7dd3fc; border-radius: var(--r-md);
+      padding: 12px; margin-top: 12px;
+    }
+    .inquiry-log {
+      max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: 8px 0;
+    }
+    .inq-msg-stu {
+      align-self: flex-start; background: #e0f2fe; color: #0c4a6e;
+      padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; max-width: 85%;
+    }
+    .inq-msg-ans {
+      align-self: flex-end; background: #ffffff; color: #0b1f3a; border: 1px solid #bae6fd;
+      padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; max-width: 90%;
+    }
+
+    .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+    .lib-card {
+      background: var(--card-bg); border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-md); padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .lib-viewer {
+      background: var(--card-bg); border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-lg); padding: 14px; margin-top: 12px;
+    }
+    .lib-viewer-body {
+      max-height: 520px; overflow-y: auto; white-space: pre-wrap;
+      background: var(--card-soft); padding: 12px; border-radius: var(--r-md); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700;
+    }
+    .lib-viewer-body img { max-width: 100%; border-radius: var(--r-md); display: block; margin: 8px auto; }
 
     .ok { color: #059669; font-weight: 800; }
     .bad { color: #e11d48; font-weight: 800; }
@@ -363,19 +394,22 @@
   <aside class="sidebar no-print">
     <div>
       <div class="brand-box">
-        <div class="brand-crest" id="sideBrandCrest">🎓</div>
-        <h2 class="brand-name" id="sideBrandTitle">منصة التفوق الرقمية</h2>
-        <p class="brand-dev" id="sideBrandDev">تطوير الأستاذ وليد الشمري</p>
+        <div class="brand-crest">🎓</div>
+        <h2 class="brand-name">منصة التفوق الرقمية</h2>
+        <p class="brand-dev" id="sideBrandDev"></p>
       </div>
 
       <nav class="side-menu">
         <button type="button" class="side-link active" data-nav="home" onclick="navigateTo('home')">🏠 الرئيسية</button>
+        <button type="button" class="side-link" data-nav="library" onclick="navigateTo('library')">📚 المكتبة الرقمية</button>
+        <button type="button" class="side-link" data-nav="prep" onclick="navigateTo('prep')">📖 التحضير اليومي</button>
         <button type="button" class="side-link" data-nav="grades" onclick="navigateTo('grades')">🧮 إدارة الدرجات</button>
-        <button type="button" class="side-link" data-nav="practical" onclick="navigateTo('practical')">🧠 الامتحان الذكي</button>
-        <button type="button" class="side-link" data-nav="daily" onclick="navigateTo('daily')">📋 التحضير اليومي</button>
+        <button type="button" class="side-link" data-nav="daily" onclick="navigateTo('daily')">📋 الامتحان اليومي</button>
+        <button type="button" class="side-link" data-nav="practical" onclick="navigateTo('practical')">🧪 الامتحان العملي</button>
+        <button type="button" class="side-link" data-nav="monthly" onclick="navigateTo('monthly')">🗓️ الامتحان الشهري</button>
         <div class="side-divider"></div>
         <button type="button" class="side-link" data-nav="students" onclick="navigateTo('students')">👥 إدارة الطلاب</button>
-        <button type="button" class="side-link" data-nav="subjects" onclick="navigateTo('subjects')">📚 المواد الدراسية</button>
+        <button type="button" class="side-link" data-nav="subjects" onclick="navigateTo('subjects')">📘 المواد الدراسية</button>
         <button type="button" class="side-link" data-nav="sections" onclick="navigateTo('sections')">🏫 الشعب والأقسام</button>
         <button type="button" class="side-link" data-nav="reports" onclick="navigateTo('reports')">📊 التقارير والإحصائيات</button>
         <button type="button" class="side-link" data-nav="settings" onclick="navigateTo('settings')">⚙️ الإعدادات</button>
@@ -385,53 +419,105 @@
 
     <div class="trophy-card">
       <div class="trophy-icon">🏆</div>
-      <div class="trophy-title">التفوق هدفنا ..</div>
-      <div class="trophy-sub">والنجاح طريقنا</div>
+      <div class="trophy-title">∞</div>
+      <div class="trophy-sub"></div>
     </div>
   </aside>
 
   <div class="main-area">
     <header class="topbar no-print">
-      <div class="user-profile-pill" onclick="navigateTo('settings')">
-        <div class="user-avatar" id="topUserAvatar">و</div>
+      <div class="user-profile-pill" onclick="openAuthModal()">
+        <div class="user-avatar" id="topUserAvatar"></div>
         <div>
-          <div class="user-name" id="topUserName">أ. وليد الشمري ⌄</div>
-          <div class="user-role" id="topUserRole">مدير المنصة • بوابة المدرس</div>
+          <div class="user-name" id="topUserName"></div>
+          <div class="user-role" id="topUserRole"></div>
         </div>
       </div>
 
       <div class="top-tools">
         <div class="notif-wrap">
           <button type="button" class="icon-btn" onclick="navigateTo('reports')">🔔</button>
-          <span class="notif-badge" id="notifCountBadge">3</span>
+          <span class="notif-badge">3</span>
         </div>
-        <button type="button" class="icon-btn" onclick="toggleFullscreen()" title="ملء الشاشة">⛶</button>
-        <button type="button" class="icon-btn" onclick="toggleDarkTheme()" title="الوضع الليلي / النهاري">☀️ ◐</button>
+        <button type="button" class="icon-btn" onclick="openAuthModal()">🔑</button>
+        <button type="button" class="icon-btn" onclick="toggleFullscreen()">⛶</button>
+        <button type="button" class="icon-btn" onclick="toggleDarkTheme()">☀️ ◐</button>
         <button type="button" class="icon-btn" onclick="goBackScreen()">↩️ رجوع</button>
         <button type="button" class="icon-btn danger" onclick="exitScreen()">↪️ خروج</button>
       </div>
 
-      <div class="top-motto" id="topMottoText">معاً .. نحو مستقبل تعليمي أفضل</div>
+      <div class="top-motto" id="topMottoText"></div>
     </header>
 
     <div class="content-wrap">
+      <div id="authGateBox" class="lock-box" style="display:none;">
+        <div class="role-tabs">
+          <button type="button" id="tabStudent" class="role-tab active" onclick="switchAuthRole('student')">🎓 طالب</button>
+          <button type="button" id="tabTeacher" class="role-tab" onclick="switchAuthRole('teacher')">👨‍🏫 أستاذ</button>
+          <button type="button" id="tabAdmin" class="role-tab" onclick="switchAuthRole('admin')">🛡️ أدمن</button>
+        </div>
+
+        <div id="authStudentPanel">
+          <div style="display:grid; gap:8px;">
+            <input type="text" id="authStuName" placeholder="👤" />
+            <input type="text" id="authStuCode" placeholder="#" />
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+              <select id="authStuGrade">
+                <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+              </select>
+              <select id="authStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="emerald-btn" onclick="studentRegisterAndLogin()">+</button>
+            <button type="button" onclick="studentLoginOnly()">→</button>
+          </div>
+        </div>
+
+        <div id="authTeacherPanel" style="display:none;">
+          <div style="display:grid; gap:8px;">
+            <input type="text" id="authTeaName" placeholder="👨‍🏫" />
+            <input type="password" id="authTeaCode" placeholder="PIN" onkeydown="if(event.key==='Enter') loginTeacherRole()" />
+          </div>
+          <div class="btn-row">
+            <button type="button" onclick="loginTeacherRole()">→</button>
+          </div>
+        </div>
+
+        <div id="authAdminPanel" style="display:none;">
+          <div style="display:grid; gap:8px;">
+            <input type="text" id="authAdmName" placeholder="🛡️" />
+            <input type="password" id="authAdmCode" placeholder="PIN" onkeydown="if(event.key==='Enter') loginAdminRole()" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="amber-btn" onclick="loginAdminRole()">→</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:6px;">
+          <button type="button" class="soft-btn" onclick="closeAuthModal()">↩️ رجوع</button>
+        </div>
+        <div id="authGateMsg" class="bad" style="margin-top:6px;"></div>
+      </div>
+
       <div id="pageHome">
         <section class="hero-banner">
           <div class="iraq-flag-box">
             <div class="flag-stripe-red"></div>
-            <div class="flag-stripe-white">الله أكبر</div>
+            <div class="flag-stripe-white"></div>
             <div class="flag-stripe-black"></div>
           </div>
 
           <div class="hero-center">
             <h1 class="hero-main-title">منصة <span class="gold">التفوق</span> الرقمية</h1>
-            <p class="hero-sub-title">من المعرفة إلى الإنجاز</p>
-            <span class="hero-pill">تغطية جميع الصفوف من الأول إلى السادس</span>
+            <p class="hero-sub-title"></p>
+            <span class="hero-pill">∞</span>
           </div>
 
           <div class="hero-right-badge">
             <div style="font-size:28px;">👦🏽👍🏽</div>
-            <div style="font-size:11px; font-weight:800; color:#fde047;">بوابة المدرس والطالب</div>
+            <div style="font-size:11px; font-weight:800; color:#fde047;">∞</div>
           </div>
         </section>
 
@@ -439,12 +525,12 @@
           <button type="button" class="show-data-btn" onclick="showFilteredDataAction()">🔍 عرض البيانات</button>
 
           <div class="filter-box">
-            <div class="filter-box-top"><span>📚 اختر المادة الدراسية</span><span>⌄</span></div>
+            <div class="filter-box-top"><span>📚</span><span>⌄</span></div>
             <select id="ctxSubject" onchange="onGlobalContextChange()"></select>
           </div>
 
           <div class="filter-box">
-            <div class="filter-box-top"><span>👥 اختر الشعبة</span><span>⌄</span></div>
+            <div class="filter-box-top"><span>👥</span><span>⌄</span></div>
             <select id="ctxBranch" onchange="onGlobalContextChange()">
               <option value="أ" selected>أ</option>
               <option value="ب">ب</option>
@@ -453,14 +539,14 @@
           </div>
 
           <div class="filter-box">
-            <div class="filter-box-top"><span>🎓 اختر الصف الدراسي</span><span>⌄</span></div>
+            <div class="filter-box-top"><span>🎓</span><span>⌄</span></div>
             <select id="ctxGrade" onchange="onGlobalContextChange()">
-              <option value="الأول">الصف الأول</option>
-              <option value="الثاني">الصف الثاني</option>
-              <option value="الثالث">الصف الثالث</option>
-              <option value="الرابع">الصف الرابع</option>
-              <option value="الخامس">الصف الخامس</option>
-              <option value="السادس" selected>الصف السادس</option>
+              <option value="الأول">الأول</option>
+              <option value="الثاني">الثاني</option>
+              <option value="الثالث">الثالث</option>
+              <option value="الرابع">الرابع</option>
+              <option value="الخامس">الخامس</option>
+              <option value="السادس" selected>السادس</option>
             </select>
           </div>
         </div>
@@ -470,12 +556,12 @@
         <section class="systems-grid">
           <div class="sys-card green">
             <div>
-              <h3>نظام امتحانات التحضير اليومي</h3>
-              <div class="sys-card-sub">اختبارات يومية لكل الصفوف والمواد</div>
+              <h3>الامتحان اليومي</h3>
+              <div class="sys-card-sub"></div>
               <ul class="sys-features">
-                <li>✓ إنشاء امتحانات سريعة</li>
-                <li>✓ تصحيح تلقائي</li>
-                <li>✓ تقارير مفصلة</li>
+                <li>✓</li>
+                <li>✓</li>
+                <li>✓</li>
               </ul>
             </div>
             <button type="button" class="sys-start-btn" onclick="navigateTo('daily')">← ابدأ الآن</button>
@@ -483,12 +569,12 @@
 
           <div class="sys-card purple">
             <div>
-              <h3>نظام الامتحان العملي بالذكاء الاصطناعي</h3>
-              <div class="sys-card-sub">أسئلة ذكية من محاضراتك</div>
+              <h3>الامتحان العملي</h3>
+              <div class="sys-card-sub"></div>
               <ul class="sys-features">
-                <li>✓ رفع المحاضرة</li>
-                <li>✓ تحليل المحتوى</li>
-                <li>✓ إنشاء الأسئلة</li>
+                <li>✓</li>
+                <li>✓</li>
+                <li>✓</li>
               </ul>
             </div>
             <button type="button" class="sys-start-btn" onclick="navigateTo('practical')">← ابدأ الآن</button>
@@ -496,15 +582,15 @@
 
           <div class="sys-card blue">
             <div>
-              <h3>نظام إدارة الدرجات</h3>
-              <div class="sys-card-sub">إدارة شاملة لدرجات الطلاب</div>
+              <h3>الامتحان الشهري</h3>
+              <div class="sys-card-sub"></div>
               <ul class="sys-features">
-                <li>✓ إدخال الدرجات</li>
-                <li>✓ حساب المجاميع</li>
-                <li>✓ تقارير ونتائج</li>
+                <li>✓</li>
+                <li>✓</li>
+                <li>✓</li>
               </ul>
             </div>
-            <button type="button" class="sys-start-btn" onclick="navigateTo('grades')">← ابدأ الآن</button>
+            <button type="button" class="sys-start-btn" onclick="navigateTo('monthly')">← ابدأ الآن</button>
           </div>
         </section>
 
@@ -512,15 +598,15 @@
           <div class="stat-banner lilac">
             <div>
               <div class="stat-num" id="kpiCompletion">100%</div>
-              <div class="stat-lbl">معدل الإنجاز العام</div>
+              <div class="stat-lbl">%</div>
             </div>
             <div class="stat-ico">🏆</div>
           </div>
 
           <div class="stat-banner mint">
             <div>
-              <div class="stat-num" id="kpiStudentsCount">2,485</div>
-              <div class="stat-lbl">إجمالي الطلاب</div>
+              <div class="stat-num" id="kpiStudentsCount">0</div>
+              <div class="stat-lbl">👥</div>
             </div>
             <div class="stat-ico">👥</div>
           </div>
@@ -528,7 +614,7 @@
           <div class="stat-banner sky">
             <div>
               <div class="stat-num" id="kpiSubjectsCount">18</div>
-              <div class="stat-lbl">المواد الدراسية</div>
+              <div class="stat-lbl">📘</div>
             </div>
             <div class="stat-ico">📘</div>
           </div>
@@ -536,8 +622,8 @@
           <div class="stat-banner gold">
             <div>
               <div class="stat-num">6</div>
-              <div class="stat-lbl">الصفوف الدراسية</div>
-              <div class="stat-sub">من الأول إلى السادس</div>
+              <div class="stat-lbl">🎓</div>
+              <div class="stat-sub">∞</div>
             </div>
             <div class="stat-ico">🎓</div>
           </div>
@@ -545,58 +631,198 @@
 
         <section class="bottom-widgets">
           <div class="panel-box">
-            <h3 class="panel-title"><span>🕒 آخر النشاطات</span><span class="muted" id="clockSmall"></span></h3>
+            <h3 class="panel-title"><span>🕒</span><span class="muted" id="clockSmall"></span></h3>
             <div class="activity-item">
-              <span class="badge b-ok">تم الانتهاء</span>
-              <span>تم تصحيح امتحان اللغة العربية - الصف السادس</span>
+              <span class="badge b-ok">✓</span>
+              <span>🗓️</span>
               <span class="ok">✓</span>
             </div>
             <div class="activity-item">
-              <span class="badge b-info">جديد</span>
-              <span>تم إنشاء امتحان يومي في الرياضيات - الصف الرابع</span>
+              <span class="badge b-info">+</span>
+              <span>📋</span>
               <span style="color:#2563eb;">+</span>
             </div>
             <div class="activity-item">
-              <span class="badge b-lvl">مكتمل</span>
-              <span>تم رفع محاضرة العلوم - الصف الخامس</span>
+              <span class="badge b-lvl">☁</span>
+              <span>🧪</span>
               <span style="color:#7c3aed;">☁</span>
             </div>
           </div>
 
           <div class="panel-box">
-            <h3 class="panel-title"><span>📊 إحصائيات سريعة</span></h3>
+            <h3 class="panel-title"><span>📊</span></h3>
             <div class="rings-grid">
               <div>
-                <div class="ring-circle" id="ringPerf" style="border: 5px solid #7c3aed; color:#5b21b6;">87%</div>
-                <div class="muted">معدل الأداء</div>
+                <div class="ring-circle" id="ringPerf" style="border: 5px solid #7c3aed; color:#5b21b6;">0%</div>
+                <div class="muted">📊</div>
               </div>
               <div>
-                <div class="ring-circle" id="ringPass" style="border: 5px solid #2563eb; color:#1d4ed8;">92%</div>
-                <div class="muted">معدل النجاح</div>
+                <div class="ring-circle" id="ringPass" style="border: 5px solid #2563eb; color:#1d4ed8;">0%</div>
+                <div class="muted">✓</div>
               </div>
               <div>
-                <div class="ring-circle" id="ringAtt" style="border: 5px solid #16a34a; color:#15803d;">95%</div>
-                <div class="muted">معدل الحضور</div>
+                <div class="ring-circle" id="ringAtt" style="border: 5px solid #16a34a; color:#15803d;">0%</div>
+                <div class="muted">👥</div>
               </div>
             </div>
           </div>
 
           <div class="goal-card">
             <div style="font-size:38px; line-height:1;">🏆</div>
-            <div style="font-size:13.5px; font-weight:900; margin-top:8px;">مع منصة التفوق الرقمية</div>
-            <div style="font-size:12.5px; font-weight:800; color:#fde047;">نحقق أعلى المستويات</div>
+            <div style="font-size:13.5px; font-weight:900; margin-top:8px;">∞</div>
+            <div style="font-size:12.5px; font-weight:800; color:#fde047;"></div>
           </div>
         </section>
       </div>
 
-      <!-- بوابة المدرس: إدارة الدرجات -->
+      <div id="pageLibrary" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>📚 المكتبة الرقمية</h2>
+            <div class="head-actions no-print">
+              <span id="badge_library" class="badge b-ok"></span>
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+            <div>
+              <label>👨‍🏫</label>
+              <input type="text" id="libTeacherName" placeholder="👨‍🏫" />
+            </div>
+            <div>
+              <label>🎓</label>
+              <select id="libGradeSel" onchange="syncSelectorsFrom('libGradeSel', 'ctxGrade')"></select>
+            </div>
+            <div>
+              <label>📚</label>
+              <select id="libSubjectSel" onchange="syncSelectorsFrom('libSubjectSel', 'ctxSubject')"></select>
+            </div>
+            <div>
+              <label>📁</label>
+              <select id="libTypeSel">
+                <option value="كتاب كامل">كتاب كامل</option>
+                <option value="ملخص">ملخص</option>
+                <option value="صور">صور</option>
+                <option value="ملف">ملف</option>
+              </select>
+            </div>
+            <div>
+              <label>🏷️</label>
+              <input type="text" id="libTitleInp" />
+            </div>
+          </div>
+
+          <div class="sub-card no-print">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:8px;">
+              <div>
+                <label>📖 / 🖼️ / 📄</label>
+                <input type="file" id="libFilesInp" accept="image/*,.pdf,.docx,.txt" multiple onchange="handleLibraryFiles(event)" />
+              </div>
+              <div>
+                <label>🔗</label>
+                <input type="text" id="libExternalUrlInp" placeholder="https://..." />
+              </div>
+            </div>
+            <div id="libUploadThumbs" class="img-thumbs"></div>
+            <div style="margin-top:8px;">
+              <textarea id="libContentText" style="min-height:110px;"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="emerald-btn" onclick="publishLibraryItem()">+ 📚</button>
+            </div>
+            <div id="libStatusMsg"></div>
+          </div>
+
+          <div id="libStudentGateNotice" style="margin-top:10px;"></div>
+          <div id="libraryItemsGrid" class="lib-grid"></div>
+          <div id="libraryViewerBox" class="lib-viewer" style="display:none;"></div>
+        </section>
+      </div>
+
+      <div id="pagePrep" style="display:none;">
+        <section class="card">
+          <div class="sec-head">
+            <h2>📖 التحضير اليومي</h2>
+            <div class="head-actions no-print">
+              <span id="badge_prep" class="badge b-ok"></span>
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+            <div>
+              <label>👨‍🏫</label>
+              <input type="text" id="prepTeacherName" placeholder="👨‍🏫" />
+            </div>
+            <div>
+              <label>🖼️ / 📄</label>
+              <input type="file" id="prepMediaFiles" accept="image/*,.pdf,.docx,.txt" multiple onchange="handlePrepAttachments(event)" />
+            </div>
+            <div>
+              <label>🎯</label>
+              <select id="prepStyle">
+                <option value="وزاري">وزاري</option>
+                <option value="سهل">سهل</option>
+                <option value="وسط" selected>وسط</option>
+                <option value="مرن">مرن</option>
+              </select>
+            </div>
+            <div>
+              <label>#</label>
+              <input type="number" id="prepCount" value="6" min="1" max="30" />
+            </div>
+            <div>
+              <label>PIN</label>
+              <input type="text" id="prepPin" value="404" />
+            </div>
+          </div>
+
+          <div id="prepImgThumbs" class="img-thumbs"></div>
+
+          <div style="margin-top:8px;">
+            <textarea id="prepSourceText" onchange="generatePrepQuestions()"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" onclick="generatePrepQuestions()">⚡</button>
+            <button type="button" class="emerald-btn" onclick="publishPrepSession()">🚀</button>
+          </div>
+          <div id="prepStatusMsg"></div>
+          <div id="prepDraftQuestionsBox" style="margin-top:8px;"></div>
+
+          <div class="sub-card">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+              <input type="text" id="prepStuName" placeholder="👤" />
+              <input type="text" id="prepStuCode" placeholder="#" />
+              <input type="text" id="prepStuPin" placeholder="PIN" />
+              <button type="button" class="emerald-btn" onclick="startPrepAttempt()">▶</button>
+            </div>
+            <div id="prepAttemptBox" class="sub-card" style="display:none;"></div>
+            <div id="prepDiagnosticBox"></div>
+          </div>
+
+          <div class="sub-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>📚</th><th>👨‍🏫</th><th>🎯</th><th>#</th><th>✓/✗</th><th>⏱️</th></tr>
+                </thead>
+                <tbody id="prepResultsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
       <div id="pageGrades" style="display:none;">
         <div id="teacherLockBox" class="lock-box">
-          <h3 style="margin-top:0;">🔒 دخول بوابة المدرس</h3>
-          <p class="muted">أدخل رمز المدرس للوصول إلى الأنظمة التعليمية (الافتراضي: A).</p>
-          <input type="password" id="teacherCodeInput" placeholder="رمز المدرس" onkeydown="if(event.key==='Enter') unlockTeacher()" />
+          <h3 style="margin-top:0;">🔒 👨‍🏫 / 🛡️</h3>
+          <input type="password" id="teacherCodeInput" placeholder="PIN" onkeydown="if(event.key==='Enter') unlockTeacher()" />
           <div class="btn-row">
-            <button type="button" onclick="unlockTeacher()">دخول بوابة المدرس</button>
+            <button type="button" onclick="unlockTeacher()">✓</button>
             <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
           </div>
           <div id="teacherLockErr" class="bad" style="margin-top:6px;"></div>
@@ -605,9 +831,9 @@
         <div id="teacherWorkspace" style="display:none;">
           <section class="card">
             <div class="sec-head">
-              <h2>📊 بوابة المدرس — نظام إدارة الدرجات واستخراج التقييمات والمستويات</h2>
+              <h2>📊</h2>
               <div class="head-actions no-print">
-                <span id="gradesContextBadge" class="badge b-info">الصف السادس — شعبة أ</span>
+                <span id="gradesContextBadge" class="badge b-info"></span>
                 <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
@@ -615,39 +841,18 @@
 
             <div class="sub-card no-print" style="margin-top:0; margin-bottom:10px;">
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap:8px;">
-                <div>
-                  <label>الصف الدراسي</label>
-                  <select id="gGradeSel" onchange="syncSelectorsFrom('gGradeSel', 'ctxGrade')"></select>
-                </div>
-                <div>
-                  <label>الشعبة</label>
-                  <select id="gBranchSel" onchange="syncSelectorsFrom('gBranchSel', 'ctxBranch')"></select>
-                </div>
-                <div>
-                  <label>المادة الدراسية</label>
-                  <select id="gSubjectSel" onchange="syncSelectorsFrom('gSubjectSel', 'ctxSubject')"></select>
-                </div>
-                <div>
-                  <label>التاريخ</label>
-                  <input type="date" id="ctxDate" onchange="onGlobalContextChange()" />
-                </div>
+                <div><label>🎓</label><select id="gGradeSel" onchange="syncSelectorsFrom('gGradeSel', 'ctxGrade')"></select></div>
+                <div><label>👥</label><select id="gBranchSel" onchange="syncSelectorsFrom('gBranchSel', 'ctxBranch')"></select></div>
+                <div><label>📚</label><select id="gSubjectSel" onchange="syncSelectorsFrom('gSubjectSel', 'ctxSubject')"></select></div>
+                <div><label>📅</label><input type="date" id="ctxDate" onchange="onGlobalContextChange()" /></div>
               </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-              <span class="badge b-ok">المستوى 1: متفوق (90–100%)</span>
-              <span class="badge b-ok">المستوى 2: متقدم (80–89%)</span>
-              <span class="badge b-info">المستوى 3: جيد (70–79%)</span>
-              <span class="badge b-info">المستوى 4: متوسط (60–69%)</span>
-              <span class="badge b-warn">المستوى 5: مقبول (50–59%)</span>
-              <span class="badge b-bad">المستوى 6: يحتاج دعم (&lt;50%)</span>
-            </div>
-
             <div class="btn-row no-print" style="margin-bottom:10px;">
-              <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾 حفظ درجات وتقييمات المادة</button>
-              <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤 استخراج ملخص التقييمات والمستويات</button>
-              <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 تصدير CSV</button>
-              <button type="button" class="soft-btn" onclick="window.print()">🖨️ طباعة التقييمات</button>
+              <button type="button" class="emerald-btn" onclick="saveAllGradesTable()">💾</button>
+              <button type="button" class="amber-btn" onclick="extractSubjectAssessmentsSummary()">📤</button>
+              <button type="button" class="soft-btn" onclick="exportGradesCsv()">📥 CSV</button>
+              <button type="button" class="soft-btn" onclick="window.print()">🖨️</button>
             </div>
             <div id="gradesStatusMsg"></div>
             <div id="subjectAssessmentSummaryBox"></div>
@@ -656,10 +861,10 @@
               <table>
                 <thead>
                   <tr>
-                    <th>#</th><th>الرمز</th><th>اسم الطالب</th>
-                    <th>اليومي (20) + تقييمه</th><th>الشهري (20) + تقييمه</th>
-                    <th>نصف السنة (30) + تقييمه</th><th>النهائي (30) + تقييمه</th>
-                    <th>المجموع</th><th>المعدل %</th><th>تقييم المادة</th><th>المستوى المعزز</th>
+                    <th>#</th><th>#</th><th>👤</th>
+                    <th>ش1</th><th>ش2</th><th>ش3</th>
+                    <th>أعلى شهرين</th><th>معدل الشهور</th>
+                    <th>نهائي</th><th>100</th><th>%</th><th>★</th><th>▲</th>
                   </tr>
                 </thead>
                 <tbody id="gradesTableBody"></tbody>
@@ -669,147 +874,14 @@
         </div>
       </div>
 
-      <!-- الامتحان العملي بالذكاء الاصطناعي -->
-      <div id="pagePractical" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>🤖 بوابة المدرس — نظام الامتحان العملي بالذكاء الاصطناعي</h2>
-            <div class="head-actions no-print">
-              <span id="pracContextBadge" class="badge b-warn">الصف السادس — شعبة أ</span>
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
+      <div id="pageDaily" style="display:none;"></div>
+      <div id="pagePractical" style="display:none;"></div>
+      <div id="pageMonthly" style="display:none;"></div>
 
-          <label>مفتاح Gemini API</label>
-          <input type="password" id="geminiApiKey" placeholder="أدخل مفتاح Gemini API (AIza...)" onchange="saveGeminiKey()" />
-
-          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; margin-top:8px;">
-            <div><label>عنوان الامتحان العملي</label><input type="text" id="pracTitle" placeholder="مثال: الامتحان العملي الأول" /></div>
-            <div><label>رمز الدخول (PIN)</label><input type="text" id="pracPin" value="202" /></div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-top:8px;">
-            <div><label>عدد الأسئلة</label><input type="number" id="pracCount" value="5" min="1" max="25" /></div>
-            <div>
-              <label>نوع الأسئلة</label>
-              <select id="pracType">
-                <option value="mixed">مختلط</option><option value="mcq">اختيارات من متعدد</option>
-                <option value="tf">صح أو خطأ</option><option value="short">مقالي / شرح</option>
-              </select>
-            </div>
-            <div>
-              <label>الصعوبة</label>
-              <select id="pracDifficulty"><option value="متوسط">متوسط</option><option value="سهل">سهل</option><option value="متقدم">متقدم</option></select>
-            </div>
-            <div><label>المدة (دقائق)</label><input type="number" id="pracDuration" value="15" min="2" max="120" /></div>
-          </div>
-
-          <div style="margin-top:8px;"><label>رفع ملف المحاضرة (PDF / DOCX / TXT)</label><input type="file" id="pracFileInput" accept=".pdf,.docx,.txt" onchange="handleLectureUpload(event)" /></div>
-          <div style="margin-top:8px;"><label>نص المحاضرة</label><textarea id="pracLectureText" placeholder="ارفع ملف المحاضرة أو الصق النص هنا..."></textarea></div>
-
-          <div class="btn-row">
-            <button type="button" onclick="analyzeLectureWithAI()">✨ 1. تحليل المحاضرة وتوليد الأسئلة</button>
-            <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-          </div>
-          <div id="pracStatusMsg"></div>
-
-          <div id="pracReviewBox" style="display:none;" class="sub-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong>🧐 مراجعة الأسئلة قبل النشر</strong>
-              <button type="button" class="mini-btn soft-btn" onclick="addBlankPracticalQuestion()">+ إضافة سؤال</button>
-            </div>
-            <div id="pracReviewList"></div>
-            <div class="btn-row">
-              <button type="button" class="emerald-btn" onclick="approveAndPublishPracticalExam()">✅ 2. اعتماد ونشر الامتحان لهذه الشعبة</button>
-            </div>
-          </div>
-
-          <div class="sub-card">
-            <h3 style="margin-top:0;">📈 نتائج الامتحان العملي لهذه الشعبة</h3>
-            <div id="pracReportsArea"></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- التحضير اليومي واختبار الطالب -->
-      <div id="pageDaily" style="display:none;">
-        <section class="card">
-          <div class="sec-head">
-            <h2>📝 بوابة المدرس — امتحانات التحضير اليومي واختبار الطالب</h2>
-            <div class="head-actions no-print">
-              <span id="dailyContextBadge" class="badge b-ok">الصف السادس — شعبة أ</span>
-              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:8px;">
-            <div><label>عنوان التحضير اليومي</label><input type="text" id="dailyTitle" placeholder="مثال: تحضير اليوم" /></div>
-            <div><label>الرمز PIN</label><input type="text" id="dailyPin" value="101" /></div>
-            <div><label>المدة (دقائق)</label><input type="number" id="dailyDuration" value="10" min="1" max="60" /></div>
-            <div><label>الدرجة الكلية</label><input type="number" id="dailyMaxScore" value="20" min="1" max="100" /></div>
-          </div>
-
-          <div class="sub-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong>📋 بناء أسئلة التحضير اليومي</strong>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <select id="dailyType" style="width:auto;">
-                  <option value="mcq">اختيارات من متعدد</option><option value="tf">صح أو خطأ</option><option value="short">إجابات قصيرة</option>
-                </select>
-                <button type="button" class="mini-btn soft-btn" onclick="addDailyQuestionRow()">+ إضافة سؤال</button>
-              </div>
-            </div>
-            <div id="dailyQuestionsBuilder"></div>
-            <div class="btn-row">
-              <button type="button" class="emerald-btn" onclick="publishDailyExam()">🚀 نشر التحضير اليومي لهذه الشعبة</button>
-              <button type="button" class="soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
-            </div>
-            <div id="dailyStatusMsg"></div>
-          </div>
-
-          <div class="sub-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-              <strong>🧑‍🎓 أداء الطالب والامتحانات المتاحة لشعبته</strong>
-              <button type="button" class="mini-btn emerald-btn" onclick="exportDailyReportCsv()">📥 تصدير تقرير التحضير CSV</button>
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
-              <input type="text" id="stuName" placeholder="اسم الطالب الثلاثي" />
-              <input type="text" id="stuCode" placeholder="الرمز الخاص (مثال: ST-101)" />
-              <select id="stuGrade">
-                <option value="الأول">الصف الأول</option><option value="الثاني">الصف الثاني</option><option value="الثالث">الصف الثالث</option>
-                <option value="الرابع">الصف الرابع</option><option value="الخامس">الصف الخامس</option><option value="السادس" selected>الصف السادس</option>
-              </select>
-              <select id="stuBranch"><option value="أ" selected>شعبة أ</option><option value="ب">شعبة ب</option><option value="ج">شعبة ج</option></select>
-              <input type="text" id="stuExamPinInput" placeholder="رمز الامتحان PIN" />
-              <button type="button" class="emerald-btn" onclick="registerUnifiedStudent()">💾 تسجيل الطالب</button>
-            </div>
-            <div id="stuProfileMsg"></div>
-            <div id="stuAvailableExamsList"></div>
-            <div id="stuActiveExamContainer" style="display:none;" class="sub-card"></div>
-            <div id="stuExamResultContainer"></div>
-          </div>
-
-          <div class="sub-card">
-            <h3 style="margin-top:0;">📊 تقرير المشاركين والمتغيبين</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>#</th><th>الرمز</th><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>المادة</th><th>الحالة</th><th>الدرجة</th><th>التقييم والمستوى</th><th>الوقت</th></tr>
-                </thead>
-                <tbody id="dailyReportTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- إدارة الطلاب -->
       <div id="pageStudents" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>👥 إدارة الطلاب والترقية والنقل والاستيراد الجماعي</h2>
+            <h2>👥</h2>
             <div class="head-actions">
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
@@ -817,7 +889,6 @@
           </div>
 
           <div class="sub-card" style="margin-top:0;">
-            <h3 style="margin-top:0;">📥 استيراد قائمة طلاب دفعة واحدة (CSV)</h3>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
               <input type="file" id="bulkStudentsFileInput" accept=".csv,.txt" onchange="handleBulkStudentsFile(event)" />
               <select id="bulkDefaultGrade">
@@ -825,45 +896,28 @@
                 <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
               </select>
               <select id="bulkDefaultBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
-              <button type="button" class="soft-btn" onclick="downloadSampleStudentsCsv()">📄 تحميل نموذج CSV</button>
+              <button type="button" class="soft-btn" onclick="downloadSampleStudentsCsv()">📄 CSV</button>
             </div>
-            <textarea id="bulkStudentsPasteArea" placeholder="ST-601, أحمد محمود علي, السادس, أ&#10;ST-602, مصطفى كريم جاسم, السادس, ب"></textarea>
-            <div class="btn-row"><button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡ استيراد وحفظ الطلاب</button></div>
+            <textarea id="bulkStudentsPasteArea"></textarea>
+            <div class="btn-row"><button type="button" class="emerald-btn" onclick="importBulkStudents()">⚡</button></div>
             <div id="bulkImportStatusMsg"></div>
           </div>
 
           <div class="sub-card">
-            <h3 style="margin-top:0;">🎓 ترقية صف كامل</h3>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-              <select id="promoteFromGrade">
-                <option value="الأول">الصف الأول</option><option value="الثاني">الصف الثاني</option><option value="الثالث">الصف الثالث</option>
-                <option value="الرابع">الصف الرابع</option><option value="الخامس" selected>الصف الخامس</option>
-              </select>
-              <select id="promoteToGrade">
-                <option value="الثاني">الصف الثاني</option><option value="الثالث">الصف الثالث</option><option value="الرابع">الصف الرابع</option>
-                <option value="الخامس">الصف الخامس</option><option value="السادس" selected>الصف السادس</option>
-              </select>
-              <button type="button" class="amber-btn" onclick="promoteEntireGrade()">⬆️ ترقية الصف بالكامل</button>
-            </div>
-            <div id="adminTransferStatusMsg"></div>
-          </div>
-
-          <div class="sub-card">
-            <h3 style="margin-top:0;">➕ إضافة طالب جديد والسجل الموحد</h3>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:10px;">
-              <input type="text" id="admStuName" placeholder="الاسم الثلاثي" />
-              <input type="text" id="admStuCode" placeholder="الرمز الخاص" />
+              <input type="text" id="admStuName" placeholder="👤" />
+              <input type="text" id="admStuCode" placeholder="#" />
               <select id="admStuGrade">
                 <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
                 <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
               </select>
               <select id="admStuBranch"><option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option></select>
-              <button type="button" onclick="adminAddStudent()">+ تسجيل الطالب</button>
+              <button type="button" onclick="adminAddStudent()">+</button>
             </div>
 
             <div class="table-wrap">
               <table>
-                <thead><tr><th>#</th><th>الرمز</th><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>نقل / ترقية</th><th>حذف</th></tr></thead>
+                <thead><tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>⇄</th><th>✗</th></tr></thead>
                 <tbody id="adminStudentsTableBody"></tbody>
               </table>
             </div>
@@ -871,19 +925,18 @@
         </section>
       </div>
 
-      <!-- المواد الدراسية والشعب والتقارير والإعدادات -->
       <div id="pageSubjects" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>📚 إدارة المواد الدراسية</h2>
+            <h2>📚</h2>
             <div class="head-actions">
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <input type="text" id="newSubjectName" placeholder="اسم مادة دراسية جديدة..." style="flex:2; min-width:200px;" />
-            <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:140px;">+ إضافة مادة</button>
+            <input type="text" id="newSubjectName" style="flex:2; min-width:200px;" />
+            <button type="button" class="emerald-btn" onclick="adminAddSubject()" style="flex:1; min-width:140px;">+</button>
           </div>
           <div id="adminSubjectsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
         </section>
@@ -892,7 +945,7 @@
       <div id="pageSections" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>🏫 الشعب والأقسام المستقلة (الأول — السادس • أ، ب، ج)</h2>
+            <h2>🏫</h2>
             <div class="head-actions">
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
@@ -905,9 +958,9 @@
       <div id="pageReports" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>📊 التقارير والإحصائيات الشاملة</h2>
+            <h2>📊</h2>
             <div class="head-actions">
-              <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️ طباعة</button>
+              <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️</button>
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
             </div>
@@ -919,34 +972,26 @@
       <div id="pageSettings" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>⚙️ إعدادات المنصة وتخصيص الواجهة</h2>
+            <h2>⚙️</h2>
             <div class="head-actions">
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
             </div>
           </div>
           <div class="sub-card" style="margin-top:0;">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
-              <div>
-                <label>اسم المشرف / المدرس في الشريط العلوي</label>
-                <input type="text" id="cfgUserName" value="أ. وليد الشمري" />
-              </div>
-              <div>
-                <label>الوصف الوظيفي</label>
-                <input type="text" id="cfgUserRole" value="مدير المنصة • بوابة المدرس" />
-              </div>
-              <div>
-                <label>العبارة التحفيزية العلوية</label>
-                <input type="text" id="cfgMotto" value="معاً .. نحو مستقبل تعليمي أفضل" />
-              </div>
-              <div>
-                <label>عنوان القائمة الجانبية</label>
-                <input type="text" id="cfgBrandDev" value="تطوير الأستاذ وليد الشمري" />
-              </div>
+            <label>API</label>
+            <input type="password" id="geminiApiKey" onchange="saveGeminiKey()" />
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-top:10px;">
+              <div><label>👨‍🏫 PIN</label><input type="text" id="cfgTeacherPin" /></div>
+              <div><label>🛡️ PIN</label><input type="text" id="cfgAdminPin" /></div>
+              <div><label>👤</label><input type="text" id="cfgUserName" /></div>
+              <div><label>•</label><input type="text" id="cfgUserRole" /></div>
+              <div><label>★</label><input type="text" id="cfgMotto" /></div>
+              <div><label>🎓</label><input type="text" id="cfgBrandDev" /></div>
             </div>
             <div class="btn-row">
-              <button type="button" class="emerald-btn" onclick="saveCustomBranding()">💾 حفظ التخصيص</button>
-              <button type="button" class="soft-btn" onclick="resetCustomBranding()">↺ استعادة الافتراضي</button>
+              <button type="button" class="emerald-btn" onclick="saveCustomBranding()">💾</button>
+              <button type="button" class="soft-btn" onclick="resetCustomBranding()">↺</button>
             </div>
             <div id="settingsStatusMsg"></div>
           </div>
@@ -956,13 +1001,12 @@
       <div id="pageHelp" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>🎧 المساعدة والدعم الفني</h2>
+            <h2>🎧</h2>
             <div class="head-actions">
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
             </div>
           </div>
-          <p class="muted">تتحدث أرقام الإحصائيات تلقائياً عند وجود بيانات حقيقية للطلاب والدرجات والتسليمات، ويمكنك تخصيص النصوص من صفحة الإعدادات.</p>
         </section>
       </div>
     </div>
@@ -988,14 +1032,21 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  const CODES = { teacher: "A" };
+  const DEFAULT_PINS = { teacher: "A", admin: "ADMIN" };
   const STORAGE_KEYS = {
-    teacherAuth: "tafawoq_teacher_auth_v4",
-    studentProfile: "tafawoq_student_profile_v4",
-    geminiKey: "tafawoq_gemini_key_v4",
-    darkTheme: "tafawoq_dark_theme_v4",
-    customBranding: "tafawoq_custom_branding_v4"
+    sessionRole: "tafawoq_session_role_v10",
+    studentProfile: "tafawoq_student_profile_v10",
+    geminiKey: "tafawoq_gemini_key_v10",
+    darkTheme: "tafawoq_dark_theme_v10",
+    customBranding: "tafawoq_custom_branding_v10"
   };
+
+  const EXAM_KINDS = {
+    daily: { key: "daily", pageId: "pageDaily", label: "الامتحان اليومي", defaultPin: "101", defaultMax: 20, defaultDur: 10 },
+    practical: { key: "practical", pageId: "pagePractical", label: "الامتحان العملي", defaultPin: "202", defaultMax: 30, defaultDur: 20 },
+    monthly: { key: "monthly", pageId: "pageMonthly", label: "الامتحان الشهري", defaultPin: "303", defaultMax: 40, defaultDur: 30 }
+  };
+
   const GRADES_LIST = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
   const BRANCHES_LIST = ["أ", "ب", "ج"];
   const DEFAULT_SUBJECTS = [
@@ -1004,7 +1055,7 @@
     "التاريخ", "الجغرافية", "الوطنية", "الفنية", "الرياضة", "الاقتصاد", "المنطق", "الفلسفة"
   ];
   const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
-  const PAGES = ["home", "grades", "practical", "daily", "students", "subjects", "sections", "reports", "settings", "help"];
+  const PAGES = ["home", "library", "prep", "grades", "daily", "practical", "monthly", "students", "subjects", "sections", "reports", "settings", "help"];
 
   let state = {
     currentPage: "home",
@@ -1014,10 +1065,15 @@
     grades: {},
     exams: [],
     submissions: [],
-    draftPracticalQuestions: [],
-    dailyBuilderQuestions: [],
-    activeStudentExam: null,
-    examTimerInterval: null
+    roomEntries: [],
+    libraryItems: [],
+    libStagedImages: [],
+    libStagedText: "",
+    drafts: { daily: [], practical: [], monthly: [] },
+    prepDrafts: [],
+    prepImages: [],
+    activePrep: null,
+    activeStudentExam: null
   };
 
   function getTodayKey() {
@@ -1055,15 +1111,307 @@
     return fallback;
   }
 
+  function roundHalfUpFinal(val) {
+    const n = Number(val) || 0;
+    return Math.min(100, Math.max(0, Math.floor(n + 0.5)));
+  }
+
+  function computeGradeRowMetrics(m1Raw, m2Raw, m3Raw, finalExamRaw) {
+    const m1 = Math.min(100, Math.max(0, Number(m1Raw) || 0));
+    const m2 = Math.min(100, Math.max(0, Number(m2Raw) || 0));
+    const m3 = Math.min(100, Math.max(0, Number(m3Raw) || 0));
+    const finalExam = Math.min(100, Math.max(0, Number(finalExamRaw) || 0));
+
+    const sortedMonths = [m1, m2, m3].sort((a, b) => b - a);
+    const topTwoAvg = Math.round(((sortedMonths[0] + sortedMonths[1]) / 2) * 10) / 10;
+    const total = roundHalfUpFinal((topTwoAvg + finalExam) / 2);
+    return { m1, m2, m3, topTwoAvg, finalExam, total };
+  }
+
   function evaluateComponent(score, maxVal) {
     const safeMax = maxVal > 0 ? maxVal : 100;
     const pct = Math.max(0, Math.min(100, (Number(score || 0) / safeMax) * 100));
-    if (pct >= 90) return { levelNum: 1, levelTitle: "المستوى 1", evalText: "متفوق", cls: "b-ok" };
-    if (pct >= 80) return { levelNum: 2, levelTitle: "المستوى 2", evalText: "متقدم", cls: "b-ok" };
-    if (pct >= 70) return { levelNum: 3, levelTitle: "المستوى 3", evalText: "جيد", cls: "b-info" };
-    if (pct >= 60) return { levelNum: 4, levelTitle: "المستوى 4", evalText: "متوسط", cls: "b-info" };
-    if (pct >= 50) return { levelNum: 5, levelTitle: "المستوى 5", evalText: "مقبول", cls: "b-warn" };
-    return { levelNum: 6, levelTitle: "المستوى 6", evalText: "يحتاج دعم", cls: "b-bad" };
+    if (pct >= 90) return { levelNum: 1, levelTitle: "1", evalText: "100%", cls: "b-ok" };
+    if (pct >= 80) return { levelNum: 2, levelTitle: "2", evalText: "85%", cls: "b-ok" };
+    if (pct >= 70) return { levelNum: 3, levelTitle: "3", evalText: "75%", cls: "b-info" };
+    if (pct >= 60) return { levelNum: 4, levelTitle: "4", evalText: "65%", cls: "b-info" };
+    if (pct >= 50) return { levelNum: 5, levelTitle: "5", evalText: "55%", cls: "b-warn" };
+    return { levelNum: 6, levelTitle: "6", evalText: "<50%", cls: "b-bad" };
+  }
+
+  function getBrandingConfig() {
+    const def = { userName: "", userRole: "", motto: "", brandDev: "", teacherPin: DEFAULT_PINS.teacher, adminPin: DEFAULT_PINS.admin };
+    try { return { ...def, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.customBranding) || "null") || {}) }; } catch (_) { return def; }
+  }
+
+  function getSession() {
+    try { return JSON.parse(sessionStorage.getItem(STORAGE_KEYS.sessionRole) || "null"); } catch (_) { return null; }
+  }
+
+  function setSession(sess) {
+    if (sess) sessionStorage.setItem(STORAGE_KEYS.sessionRole, JSON.stringify(sess));
+    else sessionStorage.removeItem(STORAGE_KEYS.sessionRole);
+    syncSessionHeaderUI();
+    syncTeacherAuthUI();
+    renderLibraryView();
+  }
+
+  window.openAuthModal = function () {
+    document.getElementById("authGateMsg").textContent = "";
+    document.getElementById("authGateBox").style.display = "block";
+    document.getElementById("authGateBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.closeAuthModal = function () {
+    document.getElementById("authGateBox").style.display = "none";
+  };
+
+  window.switchAuthRole = function (role) {
+    document.getElementById("tabStudent").classList.toggle("active", role === "student");
+    document.getElementById("tabTeacher").classList.toggle("active", role === "teacher");
+    document.getElementById("tabAdmin").classList.toggle("active", role === "admin");
+    document.getElementById("authStudentPanel").style.display = role === "student" ? "block" : "none";
+    document.getElementById("authTeacherPanel").style.display = role === "teacher" ? "block" : "none";
+    document.getElementById("authAdminPanel").style.display = role === "admin" ? "block" : "none";
+    document.getElementById("authGateMsg").textContent = "";
+  };
+
+  window.studentRegisterAndLogin = async function () {
+    const name = document.getElementById("authStuName").value.trim();
+    const studentCode = document.getElementById("authStuCode").value.trim();
+    const grade = normalizeGradeValue(document.getElementById("authStuGrade").value);
+    const branch = normalizeBranchValue(document.getElementById("authStuBranch").value);
+    if (!name || !studentCode) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+
+    const docId = encodeURIComponent(studentCode);
+    const existing = await getDoc(doc(db, "students_master", docId));
+    if (existing.exists() && existing.data().name && existing.data().name !== name) {
+      document.getElementById("authGateMsg").textContent = "✗";
+      return;
+    }
+
+    const prof = { studentCode, name, grade, branch, updatedAt: new Date().toISOString() };
+    await setDoc(doc(db, "students_master", docId), prof, { merge: true });
+    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
+    applyStudentProfileToInputs(prof);
+    setSession({ role: "student", name, studentCode, grade, branch });
+    closeAuthModal();
+  };
+
+  window.studentLoginOnly = async function () {
+    const code = document.getElementById("authStuCode").value.trim();
+    const nameInp = document.getElementById("authStuName").value.trim();
+    if (!code) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+
+    const snap = await getDoc(doc(db, "students_master", encodeURIComponent(code)));
+    if (!snap.exists()) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    const data = snap.data();
+    const prof = { studentCode: code, name: nameInp || data.name || code, grade: normalizeGradeValue(data.grade), branch: normalizeBranchValue(data.branch) };
+    localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
+    applyStudentProfileToInputs(prof);
+    setSession({ role: "student", ...prof });
+    closeAuthModal();
+  };
+
+  window.loginTeacherRole = function () {
+    const cfg = getBrandingConfig();
+    const pin = document.getElementById("authTeaCode").value.trim();
+    const name = document.getElementById("authTeaName").value.trim() || "👨‍🏫";
+    if (pin !== (cfg.teacherPin || DEFAULT_PINS.teacher)) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    if (document.getElementById("libTeacherName")) document.getElementById("libTeacherName").value = name;
+    if (document.getElementById("prepTeacherName")) document.getElementById("prepTeacherName").value = name;
+    setSession({ role: "teacher", name });
+    closeAuthModal();
+  };
+
+  window.loginAdminRole = function () {
+    const cfg = getBrandingConfig();
+    const pin = document.getElementById("authAdmCode").value.trim();
+    const name = document.getElementById("authAdmName").value.trim() || "🛡️";
+    if (pin !== (cfg.adminPin || DEFAULT_PINS.admin)) { document.getElementById("authGateMsg").textContent = "✗"; return; }
+    setSession({ role: "admin", name });
+    closeAuthModal();
+  };
+
+  function syncSessionHeaderUI() {
+    const cfg = getBrandingConfig();
+    const sess = getSession();
+    if (sess?.role === "admin") {
+      document.getElementById("topUserName").textContent = `${sess.name} ⌄`;
+      document.getElementById("topUserRole").textContent = "🛡️";
+      document.getElementById("topUserAvatar").textContent = "🛡️";
+    } else if (sess?.role === "teacher") {
+      document.getElementById("topUserName").textContent = `${sess.name} ⌄`;
+      document.getElementById("topUserRole").textContent = "👨‍🏫";
+      document.getElementById("topUserAvatar").textContent = "👨‍🏫";
+    } else if (sess?.role === "student") {
+      document.getElementById("topUserName").textContent = `${sess.name} ⌄`;
+      document.getElementById("topUserRole").textContent = `🎓 ${sess.grade}/${sess.branch}`;
+      document.getElementById("topUserAvatar").textContent = "🎓";
+    } else {
+      document.getElementById("topUserName").textContent = cfg.userName ? `${cfg.userName} ⌄` : "⌄";
+      document.getElementById("topUserRole").textContent = cfg.userRole;
+      document.getElementById("topUserAvatar").textContent = (cfg.userName || "👤").trim().charAt(0) || "👤";
+    }
+  }
+
+  function applyStudentProfileToInputs(savedStu) {
+    if (!savedStu) return;
+    Object.keys(EXAM_KINDS).forEach((k) => {
+      if (document.getElementById(`stuName_${k}`)) document.getElementById(`stuName_${k}`).value = savedStu.name || "";
+      if (document.getElementById(`stuCode_${k}`)) document.getElementById(`stuCode_${k}`).value = savedStu.studentCode || "";
+      if (document.getElementById(`stuGrade_${k}`)) document.getElementById(`stuGrade_${k}`).value = savedStu.grade || "السادس";
+      if (document.getElementById(`stuBranch_${k}`)) document.getElementById(`stuBranch_${k}`).value = savedStu.branch || "أ";
+    });
+    if (document.getElementById("prepStuName")) document.getElementById("prepStuName").value = savedStu.name || "";
+    if (document.getElementById("prepStuCode")) document.getElementById("prepStuCode").value = savedStu.studentCode || "";
+  }
+
+  function getScopedKey(kind, customCtx = null) {
+    const { grade, branch, subject, dateKey } = customCtx || getCurrentContext();
+    return `${kind}__${dateKey}__${grade}__${branch}__${subject}`;
+  }
+
+  function getRoomDocId(kind, studentCode, customCtx = null) {
+    return encodeURIComponent(`${getScopedKey(kind, customCtx)}__${studentCode}`);
+  }
+
+  function getStudentExamSelection(kind) {
+    const subjSel = document.getElementById(`stuSubj_${kind}`);
+    const gradeSel = document.getElementById(`stuGrade_${kind}`);
+    const branchSel = document.getElementById(`stuBranch_${kind}`);
+    const fallback = getCurrentContext();
+    return {
+      subject: subjSel?.value || fallback.subject,
+      grade: normalizeGradeValue(gradeSel?.value || fallback.grade),
+      branch: normalizeBranchValue(branchSel?.value || fallback.branch),
+      dateKey: fallback.dateKey
+    };
+  }
+
+  window.onStudentExamChoiceChange = function (kind) {
+    const sel = getStudentExamSelection(kind);
+    if (document.getElementById("ctxSubject")) document.getElementById("ctxSubject").value = sel.subject;
+    if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = sel.grade;
+    if (document.getElementById("ctxBranch")) document.getElementById("ctxBranch").value = sel.branch;
+    loadAvailableExamsForKind(kind);
+    renderRoomTable(kind);
+    renderKindReportTable(kind);
+  };
+
+  function renderExamPagesShells() {
+    Object.values(EXAM_KINDS).forEach((cfg) => {
+      const k = cfg.key;
+      const host = document.getElementById(cfg.pageId);
+      if (!host) return;
+      host.innerHTML = `
+        <section class="card">
+          <div class="sec-head">
+            <h2>${escapeHtml(cfg.label)}</h2>
+            <div class="head-actions no-print">
+              <span id="badge_${k}" class="badge b-ok"></span>
+              <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
+              <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:8px;">
+            <div><label>👨‍🏫</label><input type="text" id="teacher_${k}" placeholder="👨‍🏫" /></div>
+            <div><label>${escapeHtml(cfg.label)}</label><input type="text" id="title_${k}" /></div>
+            <div><label>PIN</label><input type="text" id="pin_${k}" value="${cfg.defaultPin}" /></div>
+            <div><label>⏱️</label><input type="number" id="dur_${k}" value="${cfg.defaultDur}" min="1" max="180" /></div>
+            <div><label>#</label><input type="number" id="max_${k}" value="${cfg.defaultMax}" min="1" max="100" /></div>
+          </div>
+
+          <div class="sub-card">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px;">
+              <div>
+                <label>📄</label>
+                <input type="file" id="file_${k}" accept=".pdf,.docx,.txt" onchange="handleExamFileUploadAndGenerate(event, '${k}')" />
+              </div>
+              <div><label>#</label><input type="number" id="cnt_${k}" value="6" min="1" max="30" /></div>
+              <div>
+                <label>≡</label>
+                <select id="qtype_${k}">
+                  <option value="mixed">≡</option>
+                  <option value="short">✍️</option>
+                  <option value="mcq">◉</option>
+                  <option value="tf">✓/✗</option>
+                </select>
+              </div>
+              <div>
+                <label>▲</label>
+                <select id="diff_${k}">
+                  <option value="متوسط">2</option>
+                  <option value="سهل">1</option>
+                  <option value="متقدم">3</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <textarea id="src_${k}" onchange="generateQuestionsFromLecture('${k}')"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" onclick="generateQuestionsFromLecture('${k}')">⚡</button>
+              <button type="button" class="emerald-btn" onclick="publishExamKind('${k}')">🚀</button>
+            </div>
+            <div id="genMsg_${k}"></div>
+            <div id="pubMsg_${k}"></div>
+            <div id="qList_${k}" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="sub-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <strong>👥 • 📚 • 🎓 • 👥</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="mini-btn emerald-btn" onclick="approveAllRoomStudents('${k}')">✓</button>
+                <button type="button" class="mini-btn soft-btn" onclick="exportKindReportCsv('${k}')">📥 CSV</button>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:8px;">
+              <input type="text" id="stuName_${k}" placeholder="👤" />
+              <input type="text" id="stuCode_${k}" placeholder="#" />
+              <select id="stuSubj_${k}" onchange="onStudentExamChoiceChange('${k}')"></select>
+              <select id="stuGrade_${k}" onchange="onStudentExamChoiceChange('${k}')">
+                <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+              </select>
+              <select id="stuBranch_${k}" onchange="onStudentExamChoiceChange('${k}')">
+                <option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option>
+              </select>
+              <input type="text" id="stuPin_${k}" placeholder="PIN" />
+              <button type="button" class="emerald-btn" onclick="registerOrReenterStudent('${k}')">✓</button>
+            </div>
+            <div id="stuMsg_${k}"></div>
+
+            <div class="table-wrap" style="margin-top:8px;">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>#</th><th>👤</th><th>📚</th><th>🎓</th><th>👥</th><th>•</th><th>•</th></tr>
+                </thead>
+                <tbody id="roomBody_${k}"></tbody>
+              </table>
+            </div>
+
+            <div id="availList_${k}" style="margin-top:10px;"></div>
+            <div id="activeExamBox_${k}" style="display:none;" class="sub-card"></div>
+            <div id="resultBox_${k}"></div>
+          </div>
+
+          <div class="sub-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>#</th><th>👤</th><th>🎓</th><th>👥</th><th>📚</th><th>👨‍🏫</th><th>•</th><th>#</th><th>•</th><th>⏱️</th></tr>
+                </thead>
+                <tbody id="repBody_${k}"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    });
   }
 
   function applyPageView(pageName) {
@@ -1075,8 +1423,18 @@
     document.querySelectorAll(".side-link").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.nav === state.currentPage);
     });
+    if (EXAM_KINDS[state.currentPage]) refreshKindView(state.currentPage);
+    if (state.currentPage === "library") renderLibraryView();
+    if (state.currentPage === "prep") renderPrepResultsTable();
     if (state.currentPage === "sections") renderSectionsOverview();
     if (state.currentPage === "reports") renderReportsSummary();
+  }
+
+  function refreshKindView(kind) {
+    renderDraftQuestions(kind);
+    renderRoomTable(kind);
+    loadAvailableExamsForKind(kind);
+    renderKindReportTable(kind);
   }
 
   window.navigateTo = function (pageName) {
@@ -1090,6 +1448,7 @@
 
   window.goBackScreen = function () {
     if (state.activeStudentExam) { cancelStudentExam(); return; }
+    if (state.activePrep) { state.activePrep = null; document.getElementById("prepAttemptBox").style.display = "none"; return; }
     if (state.navHistory.length > 1) {
       state.navHistory.pop();
       applyPageView(state.navHistory[state.navHistory.length - 1]);
@@ -1100,8 +1459,7 @@
 
   window.exitScreen = function () {
     cancelStudentExam();
-    sessionStorage.removeItem(STORAGE_KEYS.teacherAuth);
-    syncTeacherAuthUI();
+    setSession(null);
     state.navHistory = ["home"];
     applyPageView("home");
   };
@@ -1119,39 +1477,34 @@
   };
 
   window.unlockTeacher = function () {
-    if (document.getElementById("teacherCodeInput").value.trim() === CODES.teacher) {
-      sessionStorage.setItem(STORAGE_KEYS.teacherAuth, "1");
+    const cfg = getBrandingConfig();
+    const val = document.getElementById("teacherCodeInput").value.trim();
+    if (val === (cfg.adminPin || DEFAULT_PINS.admin)) {
+      setSession({ role: "admin", name: "🛡️" });
       document.getElementById("teacherLockErr").textContent = "";
-      syncTeacherAuthUI();
+    } else if (val === (cfg.teacherPin || DEFAULT_PINS.teacher)) {
+      setSession({ role: "teacher", name: "👨‍🏫" });
+      document.getElementById("teacherLockErr").textContent = "";
     } else {
-      document.getElementById("teacherLockErr").textContent = "رمز بوابة المدرس غير صحيح.";
+      document.getElementById("teacherLockErr").textContent = "✗";
     }
   };
 
   function syncTeacherAuthUI() {
-    const ok = sessionStorage.getItem(STORAGE_KEYS.teacherAuth) === "1";
+    const sess = getSession();
+    const ok = sess?.role === "teacher" || sess?.role === "admin";
     document.getElementById("teacherLockBox").style.display = ok ? "none" : "block";
     document.getElementById("teacherWorkspace").style.display = ok ? "block" : "none";
   }
 
   function applyBranding() {
-    const def = {
-      userName: "أ. وليد الشمري",
-      userRole: "مدير المنصة • بوابة المدرس",
-      motto: "معاً .. نحو مستقبل تعليمي أفضل",
-      brandDev: "تطوير الأستاذ وليد الشمري"
-    };
-    let cfg = def;
-    try {
-      cfg = { ...def, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.customBranding) || "null") || {}) };
-    } catch (_) {}
-
-    document.getElementById("topUserName").textContent = `${cfg.userName} ⌄`;
-    document.getElementById("topUserRole").textContent = cfg.userRole;
+    const cfg = getBrandingConfig();
     document.getElementById("topMottoText").textContent = cfg.motto;
     document.getElementById("sideBrandDev").textContent = cfg.brandDev;
-    document.getElementById("topUserAvatar").textContent = (cfg.userName || "و").trim().charAt(0) || "و";
+    syncSessionHeaderUI();
 
+    if (document.getElementById("cfgTeacherPin")) document.getElementById("cfgTeacherPin").value = cfg.teacherPin || DEFAULT_PINS.teacher;
+    if (document.getElementById("cfgAdminPin")) document.getElementById("cfgAdminPin").value = cfg.adminPin || DEFAULT_PINS.admin;
     if (document.getElementById("cfgUserName")) document.getElementById("cfgUserName").value = cfg.userName;
     if (document.getElementById("cfgUserRole")) document.getElementById("cfgUserRole").value = cfg.userRole;
     if (document.getElementById("cfgMotto")) document.getElementById("cfgMotto").value = cfg.motto;
@@ -1160,51 +1513,81 @@
 
   window.saveCustomBranding = function () {
     const cfg = {
-      userName: document.getElementById("cfgUserName").value.trim() || "أ. وليد الشمري",
-      userRole: document.getElementById("cfgUserRole").value.trim() || "مدير المنصة • بوابة المدرس",
-      motto: document.getElementById("cfgMotto").value.trim() || "معاً .. نحو مستقبل تعليمي أفضل",
-      brandDev: document.getElementById("cfgBrandDev").value.trim() || "تطوير الأستاذ وليد الشمري"
+      teacherPin: document.getElementById("cfgTeacherPin").value.trim() || DEFAULT_PINS.teacher,
+      adminPin: document.getElementById("cfgAdminPin").value.trim() || DEFAULT_PINS.admin,
+      userName: document.getElementById("cfgUserName").value.trim(),
+      userRole: document.getElementById("cfgUserRole").value.trim(),
+      motto: document.getElementById("cfgMotto").value.trim(),
+      brandDev: document.getElementById("cfgBrandDev").value.trim()
     };
     localStorage.setItem(STORAGE_KEYS.customBranding, JSON.stringify(cfg));
     applyBranding();
-    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم حفظ التخصيص بنجاح.</span></div>`;
+    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓</span></div>`;
   };
 
   window.resetCustomBranding = function () {
     localStorage.removeItem(STORAGE_KEYS.customBranding);
     applyBranding();
-    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تمت استعادة الإعدادات الافتراضية.</span></div>`;
+    document.getElementById("settingsStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓</span></div>`;
   };
+
+  window.saveGeminiKey = function () {
+    const k = document.getElementById("geminiApiKey").value.trim();
+    if (k) localStorage.setItem(STORAGE_KEYS.geminiKey, k);
+    else localStorage.removeItem(STORAGE_KEYS.geminiKey);
+  };
+
+  function getApiKey() {
+    return (document.getElementById("geminiApiKey")?.value || localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
+  }
+
+  async function callGeminiMultimodal(parts, expectJson = false) {
+    const key = getApiKey();
+    if (!key) return null;
+    for (const model of GEMINI_MODELS) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: expectJson ? { temperature: 0.3, responseMimeType: "application/json" } : { temperature: 0.35 }
+          })
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const txt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        if (txt) return txt;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  async function callGeminiText(prompt, expectJson = false) {
+    return callGeminiMultimodal([{ text: prompt }], expectJson);
+  }
 
   function updateLiveDashboardStats() {
     const stuCount = state.students.length;
-    const subCount = state.subjects.length;
+    document.getElementById("kpiStudentsCount").textContent = stuCount > 0 ? stuCount.toLocaleString("en-US") : "0";
+    document.getElementById("kpiSubjectsCount").textContent = String(state.subjects.length);
+
     const gradeRecs = Object.values(state.grades);
-
-    document.getElementById("kpiStudentsCount").textContent = stuCount > 0 ? stuCount.toLocaleString("en-US") : "2,485";
-    document.getElementById("kpiSubjectsCount").textContent = String(subCount);
-
     if (gradeRecs.length > 0) {
-      const sumTot = gradeRecs.reduce((a, r) => a + (Number(r.total) || 0), 0);
-      const avgPerf = Math.round(sumTot / gradeRecs.length);
-      const passCnt = gradeRecs.filter((r) => (Number(r.total) || 0) >= 50).length;
-      const passRate = Math.round((passCnt / gradeRecs.length) * 100);
-
-      document.getElementById("ringPerf").textContent = `${avgPerf}%`;
-      document.getElementById("ringPass").textContent = `${passRate}%`;
+      const avg = Math.round(gradeRecs.reduce((a, r) => a + (Number(r.total) || 0), 0) / gradeRecs.length);
+      const pass = Math.round((gradeRecs.filter((r) => (Number(r.total) || 0) >= 50).length / gradeRecs.length) * 100);
+      document.getElementById("ringPerf").textContent = `${avg}%`;
+      document.getElementById("ringPass").textContent = `${pass}%`;
     } else {
-      document.getElementById("ringPerf").textContent = "87%";
-      document.getElementById("ringPass").textContent = "92%";
+      document.getElementById("ringPerf").textContent = "0%";
+      document.getElementById("ringPass").textContent = "0%";
     }
-
     if (stuCount > 0 && state.submissions.length > 0) {
-      const uniquePresent = new Set(state.submissions.map((s) => s.studentCode)).size;
-      const attRate = Math.min(100, Math.max(1, Math.round((uniquePresent / stuCount) * 100)));
-      document.getElementById("ringAtt").textContent = `${attRate}%`;
-      document.getElementById("kpiCompletion").textContent = `${Math.min(100, Math.round((attRate + (gradeRecs.length ? 100 : 95)) / 2))}%`;
+      const present = new Set(state.submissions.map((s) => s.studentCode)).size;
+      const att = Math.min(100, Math.max(1, Math.round((present / stuCount) * 100)));
+      document.getElementById("ringAtt").textContent = `${att}%`;
     } else {
-      document.getElementById("ringAtt").textContent = "95%";
-      document.getElementById("kpiCompletion").textContent = "100%";
+      document.getElementById("ringAtt").textContent = "0%";
     }
   }
 
@@ -1215,6 +1598,7 @@
       state.subjects = Array.from(set);
       populateSubjectSelects();
       renderAdminSubjects();
+      renderLibraryView();
       updateLiveDashboardStats();
     });
 
@@ -1227,9 +1611,13 @@
       arr.sort((a, b) => (a.name || "").localeCompare(b.name || "", "ar"));
       state.students = arr;
       renderGradesTable();
-      renderDailyReportTable();
       renderAdminStudentsTable();
       renderSectionsOverview();
+      Object.keys(EXAM_KINDS).forEach((k) => {
+        renderRoomTable(k);
+        renderKindReportTable(k);
+      });
+      renderPrepResultsTable();
       updateLiveDashboardStats();
     });
 
@@ -1249,8 +1637,20 @@
       });
       arr.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
       state.exams = arr;
-      renderPracticalReports();
-      loadAvailableExamsForStudent();
+      Object.keys(EXAM_KINDS).forEach((k) => loadAvailableExamsForKind(k));
+    });
+
+    onSnapshot(collection(db, "exam_room_entries"), (snap) => {
+      const arr = [];
+      snap.forEach((d) => {
+        const raw = d.data() || {};
+        arr.push({ id: d.id, ...raw, grade: normalizeGradeValue(raw.grade), branch: normalizeBranchValue(raw.branch) });
+      });
+      state.roomEntries = arr;
+      Object.keys(EXAM_KINDS).forEach((k) => {
+        renderRoomTable(k);
+        loadAvailableExamsForKind(k);
+      });
     });
 
     onSnapshot(collection(db, "exam_submissions"), (snap) => {
@@ -1260,30 +1660,45 @@
         arr.push({ id: d.id, ...raw, grade: normalizeGradeValue(raw.grade), branch: normalizeBranchValue(raw.branch) });
       });
       state.submissions = arr;
-      renderPracticalReports();
-      renderDailyReportTable();
+      Object.keys(EXAM_KINDS).forEach((k) => renderKindReportTable(k));
+      renderPrepResultsTable();
       updateLiveDashboardStats();
+    });
+
+    onSnapshot(collection(db, "library_items"), (snap) => {
+      const arr = [];
+      snap.forEach((d) => {
+        const raw = d.data() || {};
+        arr.push({ id: d.id, ...raw, grade: normalizeGradeValue(raw.grade) });
+      });
+      arr.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      state.libraryItems = arr;
+      renderLibraryView();
     });
   }
 
   function populateSubjectSelects() {
-    const s1 = document.getElementById("ctxSubject");
-    const s2 = document.getElementById("gSubjectSel");
+    const s1 = document.getElementById("ctxSubject"), s2 = document.getElementById("gSubjectSel"), s3 = document.getElementById("libSubjectSel");
     const prev = s1.value || "اللغة العربية";
     const html = state.subjects.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-    s1.innerHTML = html;
-    s2.innerHTML = html;
-    if (state.subjects.includes(prev)) { s1.value = prev; s2.value = prev; }
-    syncGradeBranchSelects();
-  }
+    s1.innerHTML = html; s2.innerHTML = html; if (s3) s3.innerHTML = html;
+    if (state.subjects.includes(prev)) { s1.value = prev; s2.value = prev; if (s3) s3.value = prev; }
 
-  function syncGradeBranchSelects() {
-    const gSel = document.getElementById("gGradeSel");
-    const bSel = document.getElementById("gBranchSel");
-    gSel.innerHTML = GRADES_LIST.map((g) => `<option value="${g}">الصف ${g}</option>`).join("");
-    bSel.innerHTML = BRANCHES_LIST.map((b) => `<option value="${b}">${b}</option>`).join("");
-    gSel.value = document.getElementById("ctxGrade").value;
-    bSel.value = document.getElementById("ctxBranch").value;
+    Object.keys(EXAM_KINDS).forEach((k) => {
+      const subSel = document.getElementById(`stuSubj_${k}`);
+      if (subSel) {
+        const curSub = subSel.value || prev;
+        subSel.innerHTML = html;
+        if (state.subjects.includes(curSub)) subSel.value = curSub;
+      }
+    });
+
+    document.getElementById("gGradeSel").innerHTML = GRADES_LIST.map((g) => `<option value="${g}">${g}</option>`).join("");
+    if (document.getElementById("libGradeSel")) document.getElementById("libGradeSel").innerHTML = GRADES_LIST.map((g) => `<option value="${g}">${g}</option>`).join("");
+    document.getElementById("gBranchSel").innerHTML = BRANCHES_LIST.map((b) => `<option value="${b}">${b}</option>`).join("");
+    document.getElementById("gGradeSel").value = document.getElementById("ctxGrade").value;
+    if (document.getElementById("libGradeSel")) document.getElementById("libGradeSel").value = document.getElementById("ctxGrade").value;
+    document.getElementById("gBranchSel").value = document.getElementById("ctxBranch").value;
   }
 
   window.syncSelectorsFrom = function (fromId, toId) {
@@ -1296,29 +1711,33 @@
     const b = document.getElementById("ctxBranch").value;
     const s = document.getElementById("ctxSubject").value;
     if (document.getElementById("gGradeSel")) document.getElementById("gGradeSel").value = g;
+    if (document.getElementById("libGradeSel")) document.getElementById("libGradeSel").value = g;
     if (document.getElementById("gBranchSel")) document.getElementById("gBranchSel").value = b;
     if (document.getElementById("gSubjectSel")) document.getElementById("gSubjectSel").value = s;
+    if (document.getElementById("libSubjectSel")) document.getElementById("libSubjectSel").value = s;
 
-    const badgeText = `${g} — شعبة ${b} • ${s}`;
+    const badgeText = `${g} • ${b} • ${s}`;
     if (document.getElementById("gradesContextBadge")) document.getElementById("gradesContextBadge").textContent = badgeText;
-    if (document.getElementById("pracContextBadge")) document.getElementById("pracContextBadge").textContent = badgeText;
-    if (document.getElementById("dailyContextBadge")) document.getElementById("dailyContextBadge").textContent = badgeText;
-    if (document.getElementById("subjectAssessmentSummaryBox")) document.getElementById("subjectAssessmentSummaryBox").innerHTML = "";
-
+    if (document.getElementById("badge_prep")) document.getElementById("badge_prep").textContent = badgeText;
+    if (document.getElementById("badge_library")) document.getElementById("badge_library").textContent = `${g} • ${s}`;
+    Object.keys(EXAM_KINDS).forEach((k) => {
+      const el = document.getElementById(`badge_${k}`);
+      if (el) el.textContent = badgeText;
+      if (document.getElementById(`stuSubj_${k}`)) document.getElementById(`stuSubj_${k}`).value = s;
+      if (document.getElementById(`stuGrade_${k}`)) document.getElementById(`stuGrade_${k}`).value = g;
+      if (document.getElementById(`stuBranch_${k}`)) document.getElementById(`stuBranch_${k}`).value = b;
+      if (state.currentPage === k) refreshKindView(k);
+    });
+    if (state.currentPage === "library") renderLibraryView();
+    if (state.currentPage === "prep") renderPrepResultsTable();
     renderGradesTable();
-    renderPracticalReports();
-    renderDailyReportTable();
   };
 
   window.showFilteredDataAction = function () {
     const { grade, branch, subject } = getCurrentContext();
     const count = getFilteredStudents(grade, branch).length;
     document.getElementById("homeDataPreviewNotice").innerHTML = `
-      <div class="notice">
-        ✓ السياق المحدد: <strong>${escapeHtml(grade)}</strong> — شعبة <strong>${escapeHtml(branch)}</strong> — مادة <strong>${escapeHtml(subject)}</strong>
-        (الطلاب المسجلون في الشعبة: <strong>${count}</strong>) —
-        <a href="javascript:void(0)" onclick="navigateTo('grades')" style="color:#0d3b85; text-decoration:underline;">فتح بوابة المدرس والدرجات</a>
-      </div>
+      <div class="notice">✓ ${escapeHtml(grade)} • ${escapeHtml(branch)} • ${escapeHtml(subject)} (${count})</div>
     `;
   };
 
@@ -1344,27 +1763,32 @@
     const students = getFilteredStudents(grade, branch);
     const tbody = document.getElementById("gradesTableBody");
     if (!tbody) return;
-
     if (!students.length) {
-      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:16px;" class="muted">لا يوجد طلاب مسجلون في (${escapeHtml(grade)} — شعبة ${escapeHtml(branch)}).</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:16px;" class="muted">0</td></tr>`;
       return;
     }
-
     tbody.innerHTML = students.map((st, idx) => {
       const rec = state.grades[buildGradeDocId(st.studentCode, grade, branch, subject)] || {};
-      const daily = Number(rec.daily ?? 0), monthly = Number(rec.monthly ?? 0), midterm = Number(rec.midterm ?? 0), finalExam = Number(rec.finalExam ?? 0);
-      const total = Math.min(100, Math.round(daily + monthly + midterm + finalExam));
-      const evD = evaluateComponent(daily, 20), evM = evaluateComponent(monthly, 20), evMid = evaluateComponent(midterm, 30), evFin = evaluateComponent(finalExam, 30), evTot = evaluateComponent(total, 100);
+      const m1 = Number(rec.m1 ?? rec.daily ?? 0);
+      const m2 = Number(rec.m2 ?? rec.monthly ?? 0);
+      const m3 = Number(rec.m3 ?? rec.midterm ?? 0);
+      const finalExam = Number(rec.finalExam ?? 0);
+      const calc = computeGradeRowMetrics(m1, m2, m3, finalExam);
+      const evTot = evaluateComponent(calc.total, 100);
 
       return `
         <tr data-code="${escapeAttr(st.studentCode)}" data-name="${escapeAttr(st.name)}">
-          <td><strong>${idx + 1}</strong></td><td>${escapeHtml(st.studentCode)}</td><td><strong>${escapeHtml(st.name)}</strong></td>
-          <td><input type="number" class="grade-cell-input g-daily" min="0" max="20" value="${daily}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-daily">${evD.levelTitle}: ${evD.evalText}</span></td>
-          <td><input type="number" class="grade-cell-input g-monthly" min="0" max="20" value="${monthly}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-monthly">${evM.levelTitle}: ${evM.evalText}</span></td>
-          <td><input type="number" class="grade-cell-input g-midterm" min="0" max="30" value="${midterm}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-midterm">${evMid.levelTitle}: ${evMid.evalText}</span></td>
-          <td><input type="number" class="grade-cell-input g-final" min="0" max="30" value="${finalExam}" oninput="recalcGradeRow(this)" /><span class="sub-eval-tag tag-final">${evFin.levelTitle}: ${evFin.evalText}</span></td>
-          <td class="cell-total"><strong>${total}</strong></td>
-          <td class="cell-pct"><strong>${total}%</strong></td>
+          <td><strong>${idx + 1}</strong></td>
+          <td>${escapeHtml(st.studentCode)}</td>
+          <td><strong>${escapeHtml(st.name)}</strong></td>
+          <td><input type="number" class="grade-cell-input g-m1" min="0" max="100" value="${calc.m1}" oninput="recalcGradeRow(this)" /></td>
+          <td><input type="number" class="grade-cell-input g-m2" min="0" max="100" value="${calc.m2}" oninput="recalcGradeRow(this)" /></td>
+          <td><input type="number" class="grade-cell-input g-m3" min="0" max="100" value="${calc.m3}" oninput="recalcGradeRow(this)" /></td>
+          <td class="cell-top2"><span class="badge b-info">${calc.topTwoAvg}</span></td>
+          <td class="cell-avg-months"><strong>${calc.topTwoAvg}</strong></td>
+          <td><input type="number" class="grade-cell-input g-final" min="0" max="100" value="${calc.finalExam}" oninput="recalcGradeRow(this)" /></td>
+          <td class="cell-total"><strong>${calc.total}</strong></td>
+          <td class="cell-pct"><strong>${calc.total}%</strong></td>
           <td class="cell-eval"><span class="badge ${evTot.cls}">${evTot.evalText}</span></td>
           <td class="cell-level"><span class="badge b-lvl">${evTot.levelTitle}</span></td>
         </tr>
@@ -1374,15 +1798,17 @@
 
   window.recalcGradeRow = function (inputEl) {
     const tr = inputEl.closest("tr");
-    const d = Number(tr.querySelector(".g-daily").value) || 0, m = Number(tr.querySelector(".g-monthly").value) || 0, mid = Number(tr.querySelector(".g-midterm").value) || 0, fin = Number(tr.querySelector(".g-final").value) || 0;
-    const total = Math.min(100, Math.max(0, Math.round(d + m + mid + fin)));
-    const evD = evaluateComponent(d, 20), evM = evaluateComponent(m, 20), evMid = evaluateComponent(mid, 30), evFin = evaluateComponent(fin, 30), evTot = evaluateComponent(total, 100);
-    tr.querySelector(".tag-daily").textContent = `${evD.levelTitle}: ${evD.evalText}`;
-    tr.querySelector(".tag-monthly").textContent = `${evM.levelTitle}: ${evM.evalText}`;
-    tr.querySelector(".tag-midterm").textContent = `${evMid.levelTitle}: ${evMid.evalText}`;
-    tr.querySelector(".tag-final").textContent = `${evFin.levelTitle}: ${evFin.evalText}`;
-    tr.querySelector(".cell-total").innerHTML = `<strong>${total}</strong>`;
-    tr.querySelector(".cell-pct").innerHTML = `<strong>${total}%</strong>`;
+    const m1 = tr.querySelector(".g-m1").value;
+    const m2 = tr.querySelector(".g-m2").value;
+    const m3 = tr.querySelector(".g-m3").value;
+    const finalExam = tr.querySelector(".g-final").value;
+    const calc = computeGradeRowMetrics(m1, m2, m3, finalExam);
+    const evTot = evaluateComponent(calc.total, 100);
+
+    tr.querySelector(".cell-top2").innerHTML = `<span class="badge b-info">${calc.topTwoAvg}</span>`;
+    tr.querySelector(".cell-avg-months").innerHTML = `<strong>${calc.topTwoAvg}</strong>`;
+    tr.querySelector(".cell-total").innerHTML = `<strong>${calc.total}</strong>`;
+    tr.querySelector(".cell-pct").innerHTML = `<strong>${calc.total}%</strong>`;
     tr.querySelector(".cell-eval").innerHTML = `<span class="badge ${evTot.cls}">${evTot.evalText}</span>`;
     tr.querySelector(".cell-level").innerHTML = `<span class="badge b-lvl">${evTot.levelTitle}</span>`;
   };
@@ -1391,77 +1817,58 @@
     const { grade, branch, subject } = getCurrentContext();
     const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
     const box = document.getElementById("subjectAssessmentSummaryBox");
-    if (!rows.length) { box.innerHTML = `<div class="notice">لا توجد بيانات طلاب.</div>`; return; }
-
-    let sumD = 0, sumM = 0, sumMid = 0, sumFin = 0, sumTot = 0;
-    const levelCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    if (!rows.length) return;
+    let sumTot = 0;
     rows.forEach((tr) => {
-      const d = Number(tr.querySelector(".g-daily").value) || 0, m = Number(tr.querySelector(".g-monthly").value) || 0, mid = Number(tr.querySelector(".g-midterm").value) || 0, fin = Number(tr.querySelector(".g-final").value) || 0;
-      const tot = Math.min(100, Math.round(d + m + mid + fin));
-      sumD += d; sumM += m; sumMid += mid; sumFin += fin; sumTot += tot;
-      levelCounts[evaluateComponent(tot, 100).levelNum]++;
+      const calc = computeGradeRowMetrics(
+        tr.querySelector(".g-m1").value,
+        tr.querySelector(".g-m2").value,
+        tr.querySelector(".g-m3").value,
+        tr.querySelector(".g-final").value
+      );
+      sumTot += calc.total;
     });
-    const n = rows.length;
-    const evD = evaluateComponent(Math.round(sumD / n), 20), evM = evaluateComponent(Math.round(sumM / n), 20), evMid = evaluateComponent(Math.round(sumMid / n), 30), evFin = evaluateComponent(Math.round(sumFin / n), 30), evTot = evaluateComponent(Math.round(sumTot / n), 100);
-
-    box.innerHTML = `
-      <div class="sub-card" style="margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <strong>📌 التقييمات المستخرجة لمادة (${escapeHtml(subject)}) — ${escapeHtml(grade)} / شعبة ${escapeHtml(branch)}</strong>
-          <span class="badge b-lvl">المستوى العام: ${evTot.levelTitle} (${evTot.evalText})</span>
-        </div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
-          <div class="q-item" style="margin:0;">اليومي: <strong>${evD.evalText}</strong> <span class="badge b-lvl">${evD.levelTitle}</span></div>
-          <div class="q-item" style="margin:0;">الشهري: <strong>${evM.evalText}</strong> <span class="badge b-lvl">${evM.levelTitle}</span></div>
-          <div class="q-item" style="margin:0;">نصف السنة: <strong>${evMid.evalText}</strong> <span class="badge b-lvl">${evMid.levelTitle}</span></div>
-          <div class="q-item" style="margin:0;">النهائي: <strong>${evFin.evalText}</strong> <span class="badge b-lvl">${evFin.levelTitle}</span></div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <span class="badge b-ok">المستوى 1: ${levelCounts[1]}</span><span class="badge b-ok">المستوى 2: ${levelCounts[2]}</span>
-          <span class="badge b-info">المستوى 3: ${levelCounts[3]}</span><span class="badge b-info">المستوى 4: ${levelCounts[4]}</span>
-          <span class="badge b-warn">المستوى 5: ${levelCounts[5]}</span><span class="badge b-bad">المستوى 6: ${levelCounts[6]}</span>
-        </div>
-      </div>
-    `;
+    const avgTot = roundHalfUpFinal(sumTot / rows.length);
+    const evTot = evaluateComponent(avgTot, 100);
+    box.innerHTML = `<div class="sub-card"><strong>${escapeHtml(subject)} (${escapeHtml(grade)}/${escapeHtml(branch)}):</strong> <span class="badge b-lvl">${avgTot} • ${evTot.levelTitle} • ${evTot.evalText}</span></div>`;
   };
 
   window.saveAllGradesTable = async function () {
     const { grade, branch, subject } = getCurrentContext();
-    const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
-    for (const tr of rows) {
+    for (const tr of document.querySelectorAll("#gradesTableBody tr[data-code]")) {
       const studentCode = tr.dataset.code, studentName = tr.dataset.name;
-      const daily = Number(tr.querySelector(".g-daily").value) || 0, monthly = Number(tr.querySelector(".g-monthly").value) || 0, midterm = Number(tr.querySelector(".g-midterm").value) || 0, finalExam = Number(tr.querySelector(".g-final").value) || 0;
-      const total = Math.min(100, Math.round(daily + monthly + midterm + finalExam));
+      const calc = computeGradeRowMetrics(
+        tr.querySelector(".g-m1").value,
+        tr.querySelector(".g-m2").value,
+        tr.querySelector(".g-m3").value,
+        tr.querySelector(".g-final").value
+      );
       await setDoc(doc(db, "grades_ledger", buildGradeDocId(studentCode, grade, branch, subject)), {
-        studentCode, studentName, grade, branch, subject, daily, monthly, midterm, finalExam, total, updatedAt: new Date().toISOString()
+        studentCode, studentName, grade, branch, subject,
+        m1: calc.m1, m2: calc.m2, m3: calc.m3,
+        topTwoAvg: calc.topTwoAvg, finalExam: calc.finalExam, total: calc.total,
+        updatedAt: new Date().toISOString()
       }, { merge: true });
     }
-    document.getElementById("gradesStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم حفظ درجات وتقييمات المادة بنجاح.</span></div>`;
+    document.getElementById("gradesStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓</span></div>`;
   };
 
   window.exportGradesCsv = function () {
     const { grade, branch, subject } = getCurrentContext();
-    const rows = document.querySelectorAll("#gradesTableBody tr[data-code]");
-    if (!rows.length) return;
-    const lines = [["الرمز", "الاسم", "الصف", "الشعبة", "المادة", "اليومي", "تقييم اليومي", "الشهري", "تقييم الشهري", "نصف السنة", "تقييم نصف السنة", "النهائي", "تقييم النهائي", "المجموع", "تقييم المادة", "المستوى المعزز"]];
-    rows.forEach((tr) => {
-      const d = Number(tr.querySelector(".g-daily").value) || 0, m = Number(tr.querySelector(".g-monthly").value) || 0, mid = Number(tr.querySelector(".g-midterm").value) || 0, fin = Number(tr.querySelector(".g-final").value) || 0;
-      const tot = Math.min(100, Math.round(d + m + mid + fin));
-      const evD = evaluateComponent(d, 20), evM = evaluateComponent(m, 20), evMid = evaluateComponent(mid, 30), evFin = evaluateComponent(fin, 30), evTot = evaluateComponent(tot, 100);
-      lines.push([tr.dataset.code, tr.dataset.name, grade, branch, subject, d, `${evD.evalText} (${evD.levelTitle})`, m, `${evM.evalText} (${evM.levelTitle})`, mid, `${evMid.evalText} (${evMid.levelTitle})`, fin, `${evFin.evalText} (${evFin.levelTitle})`, tot, evTot.evalText, evTot.levelTitle]);
+    const lines = [["#", "#", "👤", "🎓", "👥", "📚", "ش1", "ش2", "ش3", "معدل الشهور", "نهائي", "100", "%"]];
+    document.querySelectorAll("#gradesTableBody tr[data-code]").forEach((tr) => {
+      const calc = computeGradeRowMetrics(
+        tr.querySelector(".g-m1").value,
+        tr.querySelector(".g-m2").value,
+        tr.querySelector(".g-m3").value,
+        tr.querySelector(".g-final").value
+      );
+      lines.push([tr.dataset.code, tr.dataset.name, grade, branch, subject, calc.m1, calc.m2, calc.m3, calc.topTwoAvg, calc.finalExam, calc.total, `${calc.total}%`]);
     });
-    downloadCsv(lines, `تقييمات_${grade}_${branch}_${subject}.csv`);
+    downloadCsv(lines, `${grade}_${branch}_${subject}.csv`);
   };
 
-  window.saveGeminiKey = function () {
-    const k = document.getElementById("geminiApiKey").value.trim();
-    if (k) localStorage.setItem(STORAGE_KEYS.geminiKey, k);
-    else localStorage.removeItem(STORAGE_KEYS.geminiKey);
-  };
-
-  window.handleLectureUpload = async function (ev) {
-    const file = ev.target.files?.[0];
-    if (!file) return;
+  async function extractFileContent(file) {
     const ext = file.name.split(".").pop().toLowerCase();
     let txt = "";
     if (ext === "pdf" && window.pdfjsLib) {
@@ -1475,114 +1882,593 @@
     } else if (ext === "docx" && window.mammoth) {
       const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
       txt = r.value || "";
-    } else { txt = await file.text(); }
-    document.getElementById("pracLectureText").value = txt.trim();
+    } else {
+      txt = await file.text();
+    }
+    return txt.trim();
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => resolve("");
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function dataUrlToBase64(dataUrl) {
+    const idx = dataUrl.indexOf(",");
+    return idx >= 0 ? dataUrl.slice(idx + 1) : "";
+  }
+
+  function createCompressedImageDataUrl(dataUrl, maxDim = 900, quality = 0.65) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width || maxDim, h = img.height || maxDim;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+
+  function getActiveTeacherName(inputId) {
+    const inpVal = document.getElementById(inputId)?.value.trim();
+    if (inpVal) return inpVal;
+    const sess = getSession();
+    if ((sess?.role === "teacher" || sess?.role === "admin") && sess.name) return sess.name;
+    return "👨‍🏫";
+  }
+
+  window.handleLibraryFiles = async function (ev) {
+    const files = Array.from(ev.target.files || []);
+    if (!files.length) return;
+    document.getElementById("libStatusMsg").innerHTML = `<div class="notice">⏳</div>`;
+    let textAcc = document.getElementById("libContentText").value.trim();
+
+    for (const f of files) {
+      if (f.type.startsWith("image/")) {
+        const rawUrl = await readFileAsDataUrl(f);
+        const compUrl = await createCompressedImageDataUrl(rawUrl, 850, 0.6);
+        state.libStagedImages.push(compUrl);
+      } else {
+        const extracted = await extractFileContent(f);
+        if (extracted) {
+          textAcc = textAcc ? `${textAcc}\n\n--- ${f.name} ---\n${extracted}` : extracted;
+        }
+      }
+    }
+
+    state.libStagedText = textAcc;
+    document.getElementById("libContentText").value = textAcc;
+    document.getElementById("libUploadThumbs").innerHTML = state.libStagedImages.map((u) => `<img src="${escapeAttr(u)}" />`).join("");
+    document.getElementById("libStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓</span></div>`;
   };
 
-  window.analyzeLectureWithAI = async function () {
+  window.publishLibraryItem = async function () {
+    const { grade, subject } = getCurrentContext();
+    const teacherName = getActiveTeacherName("libTeacherName");
+    const itemType = document.getElementById("libTypeSel").value;
+    const titleInp = document.getElementById("libTitleInp").value.trim();
+    const contentText = document.getElementById("libContentText").value.trim();
+    const externalUrl = document.getElementById("libExternalUrlInp").value.trim();
+    const images = [...state.libStagedImages];
+
+    if (!titleInp && !contentText && !externalUrl && !images.length) return;
+
+    const id = `lib_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const title = titleInp || `${itemType} • ${subject} (${grade})`;
+    await setDoc(doc(db, "library_items", id), {
+      grade, subject, teacherName, itemType, title, contentText, externalUrl, images,
+      createdAt: new Date().toISOString()
+    });
+
+    state.libStagedImages = [];
+    state.libStagedText = "";
+    document.getElementById("libTitleInp").value = "";
+    document.getElementById("libContentText").value = "";
+    document.getElementById("libExternalUrlInp").value = "";
+    document.getElementById("libUploadThumbs").innerHTML = "";
+    document.getElementById("libFilesInp").value = "";
+    document.getElementById("libStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ 📚 • 👨‍🏫 ${escapeHtml(teacherName)}</span></div>`;
+  };
+
+  window.deleteLibraryItem = async function (id) {
+    await deleteDoc(doc(db, "library_items", id));
+    const vBox = document.getElementById("libraryViewerBox");
+    if (vBox && vBox.dataset.activeId === id) {
+      vBox.style.display = "none";
+      vBox.innerHTML = "";
+    }
+  };
+
+  function hasStudentLoggedIn() {
+    const sess = getSession();
+    const prof = getSavedStudentProfile();
+    return Boolean((sess?.role === "student" && sess.studentCode) || (prof && prof.studentCode));
+  }
+
+  function renderLibraryView() {
+    const grid = document.getElementById("libraryItemsGrid");
+    const noticeBox = document.getElementById("libStudentGateNotice");
+    if (!grid || !noticeBox) return;
+
+    const { grade, subject } = getCurrentContext();
+    const loggedIn = hasStudentLoggedIn();
+
+    if (!loggedIn) {
+      noticeBox.innerHTML = `
+        <div class="notice" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="bad">🔒 🎓</span>
+          <button type="button" class="mini-btn emerald-btn" onclick="openAuthModal()">🔑 🎓</button>
+        </div>
+      `;
+    } else {
+      noticeBox.innerHTML = `<div class="notice"><span class="ok">✓ 🎓 • ${escapeHtml(grade)} • ${escapeHtml(subject)}</span></div>`;
+    }
+
+    const items = state.libraryItems.filter((it) => it.grade === grade && it.subject === subject);
+    grid.innerHTML = items.map((it) => `
+      <div class="lib-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
+            <span class="badge b-info">${escapeHtml(it.itemType || "ملف")}</span>
+            <span class="badge b-lvl">👨‍🏫 ${escapeHtml(it.teacherName || "—")}</span>
+          </div>
+          <strong>${escapeHtml(it.title)}</strong>
+          <div class="muted">${escapeHtml(it.grade)} • ${escapeHtml(it.subject)}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${loggedIn
+            ? `<button type="button" class="mini-btn" onclick="openLibraryItem('${escapeAttr(it.id)}')">👁️</button>
+               <button type="button" class="mini-btn emerald-btn" onclick="downloadLibraryItem('${escapeAttr(it.id)}')">💾</button>
+               <button type="button" class="mini-btn soft-btn" onclick="printLibraryItem('${escapeAttr(it.id)}')">🖨️</button>`
+            : `<button type="button" class="mini-btn" onclick="openAuthModal()">🔒 🔑</button>`}
+          <button type="button" class="mini-btn rose-btn" onclick="deleteLibraryItem('${escapeAttr(it.id)}')">✗</button>
+        </div>
+      </div>
+    `).join("") || `<div class="muted">0</div>`;
+  }
+
+  function buildLibraryItemHtml(it) {
+    const imgsHtml = Array.isArray(it.images) && it.images.length
+      ? it.images.map((u) => `<img src="${escapeAttr(u)}" />`).join("")
+      : "";
+    const linkHtml = it.externalUrl
+      ? `<div style="margin-bottom:8px;"><a href="${escapeAttr(it.externalUrl)}" target="_blank" rel="noopener">${escapeHtml(it.externalUrl)}</a></div>`
+      : "";
+    const txtHtml = it.contentText ? `<div>${escapeHtml(it.contentText)}</div>` : "";
+    return `${linkHtml}${txtHtml}${imgsHtml}`;
+  }
+
+  window.openLibraryItem = function (id) {
+    if (!hasStudentLoggedIn()) { openAuthModal(); return; }
+    const it = state.libraryItems.find((x) => x.id === id);
+    if (!it) return;
+    const box = document.getElementById("libraryViewerBox");
+    box.style.display = "block";
+    box.dataset.activeId = id;
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <strong>${escapeHtml(it.title)} • 👨‍🏫 ${escapeHtml(it.teacherName || "—")} (${escapeHtml(it.grade)} • ${escapeHtml(it.subject)})</strong>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-btn emerald-btn" onclick="downloadLibraryItem('${escapeAttr(it.id)}')">💾</button>
+          <button type="button" class="mini-btn soft-btn" onclick="printLibraryItem('${escapeAttr(it.id)}')">🖨️</button>
+          <button type="button" class="mini-btn rose-btn" onclick="document.getElementById('libraryViewerBox').style.display='none'">✕</button>
+        </div>
+      </div>
+      <div class="lib-viewer-body">${buildLibraryItemHtml(it)}</div>
+    `;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.downloadLibraryItem = function (id) {
+    if (!hasStudentLoggedIn()) { openAuthModal(); return; }
+    const it = state.libraryItems.find((x) => x.id === id);
+    if (!it) return;
+    const safeName = (it.title || "material").replace(/[^\w\u0600-\u06FF_-]+/g, "_");
+    const docHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(it.title)}</title><style>body{font-family:Cairo,Tahoma,sans-serif;padding:24px;line-height:1.7;white-space:pre-wrap;}img{max-width:100%;display:block;margin:12px auto;}</style></head><body><h2>${escapeHtml(it.title)}</h2><div>👨‍🏫 ${escapeHtml(it.teacherName || "")} • ${escapeHtml(it.grade)} • ${escapeHtml(it.subject)} • ${escapeHtml(it.itemType || "")}</div><hr/>${buildLibraryItemHtml(it)}</body></html>`;
+    const blob = new Blob(["\uFEFF" + docHtml], { type: "text/html;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `${safeName}.html`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  window.printLibraryItem = function (id) {
+    if (!hasStudentLoggedIn()) { openAuthModal(); return; }
+    const it = state.libraryItems.find((x) => x.id === id);
+    if (!it) return;
+    const win = window.open("", "_blank");
+    if (!win) return;
+    win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(it.title)}</title><style>body{font-family:Cairo,Tahoma,sans-serif;padding:24px;line-height:1.7;white-space:pre-wrap;}img{max-width:100%;display:block;margin:12px auto;}</style></head><body><h2>${escapeHtml(it.title)}</h2><div>👨‍🏫 ${escapeHtml(it.teacherName || "")} • ${escapeHtml(it.grade)} • ${escapeHtml(it.subject)}</div><hr/>${buildLibraryItemHtml(it)}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+    win.document.close();
+  };
+
+  window.handlePrepAttachments = async function (ev) {
+    const files = Array.from(ev.target.files || []);
+    if (!files.length) return;
+    document.getElementById("prepStatusMsg").innerHTML = `<div class="notice">⏳</div>`;
+    let combinedText = document.getElementById("prepSourceText").value.trim();
+    const thumbsBox = document.getElementById("prepImgThumbs");
+
+    for (const f of files) {
+      if (f.type.startsWith("image/")) {
+        const rawUrl = await readFileAsDataUrl(f);
+        const compUrl = await createCompressedImageDataUrl(rawUrl, 850, 0.6);
+        const base64 = dataUrlToBase64(compUrl);
+        if (base64) {
+          state.prepImages.push({ mimeType: "image/jpeg", data: base64, previewUrl: compUrl });
+        }
+      } else {
+        const extracted = await extractFileContent(f);
+        if (extracted) combinedText = combinedText ? `${combinedText}\n\n${extracted}` : extracted;
+      }
+    }
+
+    document.getElementById("prepSourceText").value = combinedText;
+    thumbsBox.innerHTML = state.prepImages.map((im) => `<img src="${escapeAttr(im.previewUrl)}" />`).join("");
+    await generatePrepQuestions();
+  };
+
+  window.generatePrepQuestions = async function () {
     const { grade, branch, subject } = getCurrentContext();
-    const lecture = document.getElementById("pracLectureText").value.trim();
-    const count = Math.min(25, Math.max(1, Number(document.getElementById("pracCount").value) || 5));
-    const qType = document.getElementById("pracType").value;
-    const difficulty = document.getElementById("pracDifficulty").value;
-    const key = (document.getElementById("geminiApiKey").value || localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
-    const msgEl = document.getElementById("pracStatusMsg");
-    if (!lecture || !key) { msgEl.innerHTML = `<div class="notice"><span class="bad">أدخل المفتاح ونص المحاضرة أولاً.</span></div>`; return; }
+    const teacherName = getActiveTeacherName("prepTeacherName");
+    const style = document.getElementById("prepStyle").value;
+    const count = Math.min(30, Math.max(1, Number(document.getElementById("prepCount").value) || 6));
+    const text = document.getElementById("prepSourceText").value.trim();
+    const msgEl = document.getElementById("prepStatusMsg");
 
-    msgEl.innerHTML = `<div class="notice">🤖 جاري تحليل المحاضرة وتوليد الأسئلة...</div>`;
-    const prompt = `أنشئ ${count} أسئلة لمادة (${subject}) للصف (${grade}) شعبة (${branch}) بصعوبة (${difficulty}) ونوع (${qType}) من النص التالي بصيغة JSON Array فقط: [{"type":"mcq","question":"...","options":["..."],"correctAnswer":"...","points":2}]\n${lecture.slice(0, 12000)}`;
+    if (!text && !state.prepImages.length) return;
+    msgEl.innerHTML = `<div class="notice">⏳</div>`;
 
-    for (const model of GEMINI_MODELS) {
+    const styleInstruction = style === "وزاري"
+      ? "بصياغة علمية وزارية دقيقة ومباشرة لتهيئة الطالب للامتحان الوزاري مع تضمين أسئلة وزارية واضحة من المادة المرفقة حصراً."
+      : `بنمط (${style}) واضح ومفهوم حصراً من المادة المرفقة.`;
+
+    const promptText = `صغ ${count} أسئلة لتحضير يومي للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) ${styleInstruction}
+قاعدة صارمة: اعتمد حصراً على الصور أو الملفات أو النص المرفق ولا تخرج عنها إطلاقاً.
+أعد JSON Array فقط بالشكل: [{"question":"...","correctAnswer":"..."}]
+النص المرفق:
+${text.slice(0, 14000)}`;
+
+    const parts = [];
+    state.prepImages.forEach((im) => parts.push({ inlineData: { mimeType: im.mimeType, data: im.data } }));
+    parts.push({ text: promptText });
+
+    const raw = await callGeminiMultimodal(parts, true);
+    if (raw) {
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } })
-        });
-        if (!res.ok) continue;
-        const d = await res.json();
-        const raw = (d?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          state.draftPracticalQuestions = parsed.map((q, i) => ({
-            id: `pq_${Date.now()}_${i}`, type: q.type || "mcq", question: q.question || "",
-            options: Array.isArray(q.options) ? q.options : [], correctAnswer: q.correctAnswer || "", points: Number(q.points) || 2
+        const clean = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const arr = JSON.parse(clean);
+        if (Array.isArray(arr) && arr.length) {
+          state.prepDrafts = arr.map((q, idx) => ({
+            id: `prep_q_${Date.now()}_${idx}`,
+            question: q.question || "",
+            correctAnswer: q.correctAnswer || "",
+            style,
+            teacherName
           }));
-          renderPracticalReviewList();
-          document.getElementById("pracReviewBox").style.display = "block";
-          msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد الأسئلة للمراجعة.</span></div>`;
+          renderPrepDraftQuestions();
+          msgEl.innerHTML = `<div class="notice"><span class="ok">✓ (${state.prepDrafts.length}) • 👨‍🏫 ${escapeHtml(teacherName)} • ${escapeHtml(style)}</span></div>`;
           return;
         }
       } catch (_) {}
     }
-    msgEl.innerHTML = `<div class="notice"><span class="bad">تعذر التحليل.</span></div>`;
+
+    const lines = text.split(/[.!؟\n]+/).map((s) => s.trim()).filter((s) => s.length >= 6);
+    const pool = lines.length ? lines : [text || style];
+    const built = [];
+    for (let i = 0; i < count; i++) {
+      const seg = pool[i % pool.length];
+      built.push({
+        id: `prep_q_${Date.now()}_${i}`,
+        question: style === "وزاري" ? `سؤال وزاري (${subject}): ${seg}؟` : `${seg}؟`,
+        correctAnswer: seg,
+        style,
+        teacherName
+      });
+    }
+    state.prepDrafts = built;
+    renderPrepDraftQuestions();
+    msgEl.innerHTML = `<div class="notice"><span class="ok">✓ (${built.length}) • 👨‍🏫 ${escapeHtml(teacherName)} • ${escapeHtml(style)}</span></div>`;
   };
 
-  function renderPracticalReviewList() {
-    document.getElementById("pracReviewList").innerHTML = state.draftPracticalQuestions.map((q, i) => `
+  function renderPrepDraftQuestions() {
+    const box = document.getElementById("prepDraftQuestionsBox");
+    if (!box) return;
+    box.innerHTML = state.prepDrafts.map((q, i) => `
       <div class="q-item">
-        <input type="text" value="${escapeAttr(q.question)}" onchange="state.draftPracticalQuestions[${i}].question=this.value" />
-        <input type="text" style="margin-top:6px;" value="${escapeAttr(q.correctAnswer)}" onchange="state.draftPracticalQuestions[${i}].correctAnswer=this.value" />
+        <div><strong>#${i + 1} [👨‍🏫 ${escapeHtml(q.teacherName || "—")} • ${escapeHtml(q.style)}]:</strong> ${escapeHtml(q.question)}</div>
+        <div class="muted">${escapeHtml(q.correctAnswer)}</div>
       </div>
     `).join("");
   }
 
-  window.addBlankPracticalQuestion = function () {
-    state.draftPracticalQuestions.push({ id: `pq_${Date.now()}`, type: "short", question: "سؤال جديد", options: [], correctAnswer: "إجابة", points: 2 });
-    renderPracticalReviewList();
-  };
-
-  window.approveAndPublishPracticalExam = async function () {
+  window.publishPrepSession = async function () {
     const { grade, branch, subject, dateKey } = getCurrentContext();
-    const title = document.getElementById("pracTitle").value.trim() || `امتحان عملي — ${subject}`;
-    const pin = document.getElementById("pracPin").value.trim() || "202";
-    const duration = Math.max(2, Number(document.getElementById("pracDuration").value) || 15);
-    const maxScore = state.draftPracticalQuestions.reduce((a, q) => a + (Number(q.points) || 1), 0);
-    await setDoc(doc(db, "exams_hub", encodeURIComponent(`prac__${dateKey}__${grade}__${branch}__${subject}__${pin}`)), {
-      kind: "practical", title, pin, grade, branch, subject, dateKey, duration, maxScore, approved: true, questions: state.draftPracticalQuestions, createdAt: new Date().toISOString()
+    const teacherName = getActiveTeacherName("prepTeacherName");
+    const style = document.getElementById("prepStyle").value;
+    const pin = document.getElementById("prepPin").value.trim() || "404";
+    const text = document.getElementById("prepSourceText").value.trim();
+    if (!state.prepDrafts.length) return;
+
+    const prepId = encodeURIComponent(`prep__${dateKey}__${grade}__${branch}__${subject}`);
+    await setDoc(doc(db, "exams_hub", prepId), {
+      kind: "prep", title: `${subject} • ${style}`, teacherName, pin, grade, branch, subject, dateKey,
+      style, lectureText: text, approved: true, maxScore: state.prepDrafts.length,
+      questions: state.prepDrafts.map((q) => ({ ...q, type: "short", options: [], points: 1 })),
+      createdAt: new Date().toISOString()
     });
-    document.getElementById("pracReviewBox").style.display = "none";
-    document.getElementById("pracStatusMsg").innerHTML = `<div class="notice"><span class="ok">✅ تم نشر الامتحان العملي.</span></div>`;
+    document.getElementById("prepStatusMsg").innerHTML = `<div class="notice"><span class="ok">🚀 ✓ • 👨‍🏫 ${escapeHtml(teacherName)}</span></div>`;
   };
 
-  function renderPracticalReports() {
-    const { grade, branch, subject } = getCurrentContext();
-    const area = document.getElementById("pracReportsArea");
-    if (!area) return;
-    const list = state.exams.filter((e) => e.kind === "practical" && e.grade === grade && e.branch === branch && e.subject === subject);
-    area.innerHTML = list.length ? list.map((ex) => `<div class="q-item"><strong>${escapeHtml(ex.title)}</strong> (PIN: ${escapeHtml(ex.pin)}) — المشاركون: <strong>${state.submissions.filter((s) => s.examId === ex.id).length}</strong></div>`).join("") : `<p class="muted">لا توجد امتحانات عملية منشورة لهذه الشعبة حالياً.</p>`;
-  }
+  window.startPrepAttempt = function () {
+    const { grade, branch, subject, dateKey } = getCurrentContext();
+    const stuName = document.getElementById("prepStuName").value.trim();
+    const stuCode = document.getElementById("prepStuCode").value.trim();
+    const pin = document.getElementById("prepStuPin").value.trim();
+    const prepId = encodeURIComponent(`prep__${dateKey}__${grade}__${branch}__${subject}`);
+    const prepExam = state.exams.find((e) => e.id === prepId);
 
-  window.addDailyQuestionRow = function () {
-    const type = document.getElementById("dailyType").value;
-    state.dailyBuilderQuestions.push({ id: `dq_${Date.now()}`, type, question: "", options: type === "mcq" ? ["خيار 1", "خيار 2", "خيار 3", "خيار 4"] : (type === "tf" ? ["صح", "خطأ"] : []), correctAnswer: type === "tf" ? "صح" : "" });
-    renderDailyBuilder();
-  };
+    if (!stuName || !stuCode || !prepExam) { alert("✗"); return; }
+    if (prepExam.pin && pin !== String(prepExam.pin).trim()) { alert("✗"); return; }
 
-  function renderDailyBuilder() {
-    const c = document.getElementById("dailyQuestionsBuilder");
-    if (!c) return;
-    c.innerHTML = state.dailyBuilderQuestions.map((q, i) => `
-      <div class="q-item">
-        <input type="text" placeholder="نص السؤال..." value="${escapeAttr(q.question)}" onchange="state.dailyBuilderQuestions[${i}].question=this.value" />
-        ${q.type === "mcq" ? `<input type="text" style="margin-top:6px;" value="${escapeAttr(q.options.join(" | "))}" onchange="state.dailyBuilderQuestions[${i}].options=this.value.split('|').map(x=>x.trim()).filter(Boolean)" />` : ""}
-        <input type="text" style="margin-top:6px;" placeholder="الإجابة الصحيحة" value="${escapeAttr(q.correctAnswer)}" onchange="state.dailyBuilderQuestions[${i}].correctAnswer=this.value" />
+    state.activePrep = { exam: prepExam, stuName, stuCode };
+    const box = document.getElementById("prepAttemptBox");
+    box.style.display = "block";
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+        <strong>${escapeHtml(prepExam.title)} • 👨‍🏫 ${escapeHtml(prepExam.teacherName || "—")} • ${escapeHtml(stuName)}</strong>
+        <button type="button" class="mini-btn rose-btn" onclick="goBackScreen()">↩️ رجوع</button>
       </div>
-    `).join("") || `<p class="muted">اضغط "+ إضافة سؤال" لإضافة أسئلة التحضير اليومي.</p>`;
+      ${prepExam.questions.map((q, idx) => `
+        <div class="q-item">
+          <div><strong>#${idx + 1}:</strong> ${escapeHtml(q.question)}</div>
+          <textarea id="prepAns_${idx}" style="margin-top:6px;"></textarea>
+        </div>
+      `).join("")}
+      <button type="button" class="emerald-btn" onclick="submitPrepAttempt()">✓</button>
+    `;
+  };
+
+  async function diagnosePrepAnswer(q, studentAns) {
+    const cleanAns = normalizeText(studentAns);
+    const cleanCorr = normalizeText(q.correctAnswer);
+    if (!cleanAns) {
+      return { isCorrect: false, errorDetail: "✗", correctSolution: q.correctAnswer };
+    }
+
+    if (cleanAns === cleanCorr || (cleanCorr.length > 2 && (cleanCorr.includes(cleanAns) || cleanAns.includes(cleanCorr)))) {
+      return { isCorrect: true, errorDetail: "—", correctSolution: q.correctAnswer };
+    }
+
+    const ansWords = cleanAns.split(/\s+/).filter((w) => w.length >= 2);
+    const corrWords = cleanCorr.split(/\s+/).filter((w) => w.length >= 2);
+    if (ansWords.length && corrWords.length) {
+      let overlap = 0;
+      ansWords.forEach((aw) => {
+        if (corrWords.some((cw) => cw.includes(aw) || aw.includes(cw))) overlap++;
+      });
+      if (overlap >= 1 && overlap / Math.min(ansWords.length, corrWords.length) >= 0.4) {
+        return { isCorrect: true, errorDetail: "—", correctSolution: q.correctAnswer };
+      }
+    }
+
+    const prompt = `قيّم إجابة الطالب بتصحيح مرن (إذا قريبة أو تحمل نفس المعنى أو تعبيراً موحياً فاعتبرها صحيحة isCorrect=true). وإذا كانت خاطئة فحدد الخطأ والحل الصحيح.
+السؤال: ${q.question}
+الحل الصحيح: ${q.correctAnswer}
+حل الطالب: ${studentAns}
+أعد JSON فقط: {"isCorrect":false,"errorDetail":"...","correctSolution":"..."}`;
+
+    const raw = await callGeminiText(prompt, true);
+    if (raw) {
+      try {
+        const p = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+        return {
+          isCorrect: Boolean(p.isCorrect),
+          errorDetail: p.isCorrect ? "—" : (p.errorDetail || "✗"),
+          correctSolution: p.correctSolution || q.correctAnswer
+        };
+      } catch (_) {}
+    }
+
+    return { isCorrect: false, errorDetail: "✗", correctSolution: q.correctAnswer };
   }
 
-  window.publishDailyExam = async function () {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const title = document.getElementById("dailyTitle").value.trim() || `تحضير يومي — ${subject}`;
-    const pin = document.getElementById("dailyPin").value.trim() || "101";
-    const duration = Math.max(1, Number(document.getElementById("dailyDuration").value) || 10);
-    const maxScore = Math.max(1, Number(document.getElementById("dailyMaxScore").value) || 20);
-    const valid = state.dailyBuilderQuestions.filter((q) => q.question.trim() && q.correctAnswer.trim());
-    if (!valid.length) return;
-    const per = Number((maxScore / valid.length).toFixed(2));
-    await setDoc(doc(db, "exams_hub", encodeURIComponent(`daily__${dateKey}__${grade}__${branch}__${subject}__${pin}`)), {
-      kind: "daily", title, pin, grade, branch, subject, dateKey, duration, maxScore, approved: true, questions: valid.map((q) => ({ ...q, points: per })), createdAt: new Date().toISOString()
+  window.submitPrepAttempt = async function () {
+    const act = state.activePrep;
+    if (!act) return;
+    const { exam, stuName, stuCode } = act;
+
+    let correctCount = 0;
+    const breakdown = [];
+
+    for (let i = 0; i < exam.questions.length; i++) {
+      const q = exam.questions[i];
+      const stuSol = document.getElementById(`prepAns_${i}`)?.value.trim() || "";
+      const diag = await diagnosePrepAnswer(q, stuSol);
+      if (diag.isCorrect) correctCount++;
+      breakdown.push({
+        idx: i + 1,
+        question: q.question,
+        isCorrect: diag.isCorrect,
+        studentSolution: stuSol || "—",
+        errorDetail: diag.errorDetail,
+        correctSolution: diag.correctSolution
+      });
+    }
+
+    const score = correctCount;
+    const maxScore = exam.questions.length;
+    const subDocId = encodeURIComponent(`${exam.id}__${stuCode}`);
+    await setDoc(doc(db, "exam_submissions", subDocId), {
+      examId: exam.id, kind: "prep", title: exam.title, teacherName: exam.teacherName || "—",
+      style: exam.style || "وسط", grade: exam.grade, branch: exam.branch, subject: exam.subject,
+      dateKey: exam.dateKey, studentCode: stuCode, studentName: stuName, score, maxScore,
+      breakdown, submittedAt: new Date().toISOString()
     });
-    document.getElementById("dailyStatusMsg").innerHTML = `<div class="notice"><span class="ok">🚀 تم نشر التحضير اليومي.</span></div>`;
+
+    state.activePrep = null;
+    document.getElementById("prepAttemptBox").style.display = "none";
+    renderPrepDiagnosticView(stuName, score, maxScore, breakdown);
+  };
+
+  function renderPrepDiagnosticView(stuName, score, maxScore, breakdown) {
+    const box = document.getElementById("prepDiagnosticBox");
+    box.innerHTML = `
+      <div class="sub-card">
+        <div class="notice"><strong>${escapeHtml(stuName)} • ${score} / ${maxScore}</strong></div>
+        ${breakdown.map((b) => `
+          <div class="diag-card">
+            <div><strong>#${b.idx}:</strong> ${escapeHtml(b.question)} — <span class="${b.isCorrect ? "ok" : "bad"}">${b.isCorrect ? "✓" : "✗"}</span></div>
+            <div class="diag-row">👤: ${escapeHtml(b.studentSolution)}</div>
+            ${!b.isCorrect ? `<div class="diag-row bad">✗: ${escapeHtml(b.errorDetail)}</div>` : ""}
+            <div class="diag-row ok">✓: ${escapeHtml(b.correctSolution)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderPrepResultsTable() {
+    const { grade, branch, subject, dateKey } = getCurrentContext();
+    const tbody = document.getElementById("prepResultsBody");
+    if (!tbody) return;
+    const rows = state.submissions.filter((s) => s.kind === "prep" && s.grade === grade && s.branch === branch && s.subject === subject && s.dateKey === dateKey);
+    tbody.innerHTML = rows.map((r, i) => `
+      <tr onclick="openSavedPrepBreakdown('${escapeAttr(r.id)}')" style="cursor:pointer;">
+        <td>${i + 1}</td><td>${escapeHtml(r.studentCode)}</td><td><strong>${escapeHtml(r.studentName)}</strong></td>
+        <td>${escapeHtml(r.grade)}</td><td>${escapeHtml(r.branch)}</td><td>${escapeHtml(r.subject)}</td>
+        <td><span class="badge b-info">👨‍🏫 ${escapeHtml(r.teacherName || "—")}</span></td>
+        <td><span class="badge b-lvl">${escapeHtml(r.style || "وسط")}</span></td>
+        <td><strong>${r.score}/${r.maxScore}</strong></td>
+        <td><span class="badge b-ok">✓</span></td>
+        <td class="muted">${new Date(r.submittedAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="11" style="text-align:center;" class="muted">0</td></tr>`;
+  }
+
+  window.openSavedPrepBreakdown = function (subId) {
+    const rec = state.submissions.find((s) => s.id === subId);
+    if (!rec || !Array.isArray(rec.breakdown)) return;
+    renderPrepDiagnosticView(rec.studentName, rec.score, rec.maxScore, rec.breakdown);
+  };
+
+  window.handleExamFileUploadAndGenerate = async function (ev, kind) {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const msgEl = document.getElementById(`genMsg_${kind}`);
+    msgEl.innerHTML = `<div class="notice">⏳</div>`;
+    const extracted = await extractFileContent(file);
+    document.getElementById(`src_${kind}`).value = extracted;
+    if (!extracted) { msgEl.innerHTML = `<div class="notice"><span class="bad">✗</span></div>`; return; }
+    await generateQuestionsFromLecture(kind);
+  };
+
+  window.generateQuestionsFromLecture = async function (kind) {
+    const { grade, branch, subject } = getCurrentContext();
+    const teacherName = getActiveTeacherName(`teacher_${kind}`);
+    const lectureText = document.getElementById(`src_${kind}`).value.trim();
+    const count = Math.min(30, Math.max(1, Number(document.getElementById(`cnt_${kind}`).value) || 6));
+    const qType = document.getElementById(`qtype_${kind}`).value;
+    const diff = document.getElementById(`diff_${kind}`).value;
+    const msgEl = document.getElementById(`genMsg_${kind}`);
+
+    if (!lectureText) return;
+    msgEl.innerHTML = `<div class="notice">⏳</div>`;
+
+    const strictPrompt = `صغ ${count} أسئلة واضحة ومفهومة لـ (${EXAM_KINDS[kind].label}) للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بمستوى (${diff}) ونوع (${qType}).
+قاعدة صارمة: اعتمد حصراً على المعلومات المذكورة صراحة في نص المحاضرة أدناه ولا تضف أي معلومات خارجية.
+أعد JSON Array فقط بالشكل: [{"type":"short","question":"...","options":[],"correctAnswer":"..."}]
+
+نص المحاضرة:
+${lectureText.slice(0, 14000)}`;
+
+    const raw = await callGeminiText(strictPrompt, true);
+    if (raw) {
+      try {
+        const clean = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const arr = JSON.parse(clean);
+        if (Array.isArray(arr) && arr.length) {
+          state.drafts[kind] = arr.map((q, i) => ({
+            id: `${kind}_q_${Date.now()}_${i}`,
+            type: q.type || (qType === "mixed" ? "short" : qType),
+            question: q.question || "",
+            options: Array.isArray(q.options) ? q.options : [],
+            correctAnswer: q.correctAnswer || "",
+            teacherName
+          }));
+          renderDraftQuestions(kind);
+          msgEl.innerHTML = `<div class="notice"><span class="ok">✓ (${state.drafts[kind].length}) • 👨‍🏫 ${escapeHtml(teacherName)}</span></div>`;
+          return;
+        }
+      } catch (_) {}
+    }
+
+    const sentences = lectureText.split(/[.!؟\n]+/).map((s) => s.trim()).filter((s) => s.length >= 10);
+    const pool = sentences.length ? sentences : [lectureText];
+    const built = [];
+    for (let i = 0; i < count; i++) {
+      const seg = pool[i % pool.length];
+      built.push({
+        id: `${kind}_q_${Date.now()}_${i}`,
+        type: qType === "tf" ? "tf" : "short",
+        question: qType === "tf" ? `"${seg}"` : `"${seg}"؟`,
+        options: qType === "tf" ? ["✓", "✗"] : [],
+        correctAnswer: qType === "tf" ? "✓" : seg,
+        teacherName
+      });
+    }
+    state.drafts[kind] = built;
+    renderDraftQuestions(kind);
+    msgEl.innerHTML = `<div class="notice"><span class="ok">✓ (${built.length}) • 👨‍🏫 ${escapeHtml(teacherName)}</span></div>`;
+  };
+
+  function renderDraftQuestions(kind) {
+    const box = document.getElementById(`qList_${kind}`);
+    if (!box) return;
+    const list = state.drafts[kind] || [];
+    box.innerHTML = list.map((q, i) => `
+      <div class="q-item">
+        <div><strong>#${i + 1}:</strong> ${escapeHtml(q.question)}</div>
+        <div class="muted">${escapeHtml(q.correctAnswer)}</div>
+      </div>
+    `).join("");
+  }
+
+  window.publishExamKind = async function (kind) {
+    const { grade, branch, subject, dateKey } = getCurrentContext();
+    const cfg = EXAM_KINDS[kind];
+    const teacherName = getActiveTeacherName(`teacher_${kind}`);
+    const title = document.getElementById(`title_${kind}`).value.trim() || `${cfg.label} • ${subject}`;
+    const pin = document.getElementById(`pin_${kind}`).value.trim() || cfg.defaultPin;
+    const duration = Math.max(1, Number(document.getElementById(`dur_${kind}`).value) || cfg.defaultDur);
+    const maxScore = Math.max(1, Number(document.getElementById(`max_${kind}`).value) || cfg.defaultMax);
+    const lectureText = document.getElementById(`src_${kind}`).value.trim();
+    const valid = (state.drafts[kind] || []).filter((q) => q.question.trim() && q.correctAnswer.trim());
+
+    if (!valid.length) return;
+
+    const per = Number((maxScore / valid.length).toFixed(2));
+    const examId = encodeURIComponent(getScopedKey(kind));
+    await setDoc(doc(db, "exams_hub", examId), {
+      kind, title, teacherName, pin, grade, branch, subject, dateKey, duration, maxScore,
+      lectureText, approved: true,
+      questions: valid.map((q) => ({ ...q, points: per })),
+      createdAt: new Date().toISOString()
+    });
+    document.getElementById(`pubMsg_${kind}`).innerHTML = `<div class="notice"><span class="ok">🚀 ✓ • 📚 ${escapeHtml(subject)} • 🎓 ${escapeHtml(grade)}/${escapeHtml(branch)}</span></div>`;
   };
 
   function getSavedStudentProfile() {
@@ -1593,95 +2479,384 @@
     } catch (_) { return null; }
   }
 
-  window.registerUnifiedStudent = async function () {
-    const name = document.getElementById("stuName").value.trim(), studentCode = document.getElementById("stuCode").value.trim();
-    const grade = normalizeGradeValue(document.getElementById("stuGrade").value), branch = normalizeBranchValue(document.getElementById("stuBranch").value);
+  window.registerOrReenterStudent = async function (kind) {
+    const name = document.getElementById(`stuName_${kind}`).value.trim();
+    const studentCode = document.getElementById(`stuCode_${kind}`).value.trim();
+    const sel = getStudentExamSelection(kind);
+    const grade = sel.grade;
+    const branch = sel.branch;
+    const subject = sel.subject;
+    const msgEl = document.getElementById(`stuMsg_${kind}`);
+
     if (!name || !studentCode) return;
-    const docId = encodeURIComponent(studentCode);
-    const ex = await getDoc(doc(db, "students_master", docId));
-    if (ex.exists() && ex.data().name && ex.data().name !== name) return;
-    const prof = { studentCode, name, grade, branch, updatedAt: new Date().toISOString() };
-    await setDoc(doc(db, "students_master", docId), prof, { merge: true });
+
+    const stuDocId = encodeURIComponent(studentCode);
+    const existingStu = await getDoc(doc(db, "students_master", stuDocId));
+    if (existingStu.exists() && existingStu.data().name && existingStu.data().name !== name) {
+      msgEl.innerHTML = `<div class="notice"><span class="bad">✗</span></div>`;
+      return;
+    }
+
+    const prof = { studentCode, name, grade, branch, subject, updatedAt: new Date().toISOString() };
+    await setDoc(doc(db, "students_master", stuDocId), { studentCode, name, grade, branch, updatedAt: new Date().toISOString() }, { merge: true });
     localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(prof));
-    document.getElementById("stuProfileMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم تسجيل الطالب (${escapeHtml(name)}).</span></div>`;
-    loadAvailableExamsForStudent();
+    setSession({ role: "student", name, studentCode, grade, branch });
+
+    const roomId = getRoomDocId(kind, studentCode, sel);
+    const roomSnap = await getDoc(doc(db, "exam_room_entries", roomId));
+    if (roomSnap.exists()) {
+      await setDoc(doc(db, "exam_room_entries", roomId), {
+        studentCode, name, grade, branch, subject,
+        status: roomSnap.data().status === "approved" ? "approved" : "pending",
+        reenteredAt: new Date().toISOString()
+      }, { merge: true });
+    } else {
+      await setDoc(doc(db, "exam_room_entries", roomId), {
+        studentCode, name, grade, branch, subject,
+        status: "pending",
+        joinedAt: new Date().toISOString()
+      });
+    }
+
+    msgEl.innerHTML = `<div class="notice"><span class="ok">✓ 📚 ${escapeHtml(subject)} • 🎓 ${escapeHtml(grade)}/${escapeHtml(branch)}</span></div>`;
+    loadAvailableExamsForKind(kind);
+    renderKindReportTable(kind);
   };
 
-  window.loadAvailableExamsForStudent = function () {
-    const prof = getSavedStudentProfile(), box = document.getElementById("stuAvailableExamsList");
-    if (!box) return;
-    if (!prof) { box.innerHTML = `<p class="muted">سجّل بيانات الطالب لعرض الامتحانات المتاحة.</p>`; return; }
-    const list = state.exams.filter((e) => e.approved && e.grade === prof.grade && e.branch === prof.branch && e.dateKey === getTodayKey());
-    box.innerHTML = list.length ? list.map((ex) => `<div class="q-item" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${escapeHtml(ex.title)}</strong> <span class="muted">(${escapeHtml(ex.subject)} • ${ex.maxScore} درجة)</span></div><button type="button" class="mini-btn" onclick="startStudentExam('${escapeAttr(ex.id)}')">▶ ابدأ</button></div>`).join("") : `<p class="muted">لا توجد امتحانات منشورة لهذه الشعبة اليوم.</p>`;
+  window.approveRoomStudent = async function (kind, studentCode, subject, grade, branch) {
+    const roomId = getRoomDocId(kind, studentCode, { subject, grade, branch, dateKey: getTodayKey() });
+    await setDoc(doc(db, "exam_room_entries", roomId), { status: "approved", approvedAt: new Date().toISOString() }, { merge: true });
   };
 
-  function cancelStudentExam() {
-    if (state.examTimerInterval) clearInterval(state.examTimerInterval);
-    state.activeStudentExam = null;
-    const box = document.getElementById("stuActiveExamContainer");
-    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+  window.approveAllRoomStudents = async function (kind) {
+    const sel = getStudentExamSelection(kind);
+    const list = state.roomEntries.filter((r) => r.kind === kind && r.grade === sel.grade && r.branch === sel.branch && (!r.subject || r.subject === sel.subject));
+    for (const r of list) {
+      await setDoc(doc(db, "exam_room_entries", r.id), { status: "approved", approvedAt: new Date().toISOString() }, { merge: true });
+    }
+  };
+
+  window.kickOrDeleteRoomStudent = async function (kind, studentCode, subject, grade, branch) {
+    const roomId = getRoomDocId(kind, studentCode, { subject, grade, branch, dateKey: getTodayKey() });
+    await deleteDoc(doc(db, "exam_room_entries", roomId));
+    const prof = getSavedStudentProfile();
+    if (prof && prof.studentCode === studentCode && state.activeStudentExam?.kind === kind) {
+      cancelStudentExam();
+    }
+  };
+
+  function renderRoomTable(kind) {
+    const sel = getStudentExamSelection(kind);
+    const tbody = document.getElementById(`roomBody_${kind}`);
+    if (!tbody) return;
+    const list = state.roomEntries.filter((r) => r.kind === kind && r.grade === sel.grade && r.branch === sel.branch && (!r.subject || r.subject === sel.subject));
+    tbody.innerHTML = list.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(r.studentCode)}</td>
+        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td><span class="badge b-lvl">${escapeHtml(r.subject || sel.subject)}</span></td>
+        <td>${escapeHtml(r.grade)}</td>
+        <td>${escapeHtml(r.branch)}</td>
+        <td>${r.status === "approved" ? `<span class="badge b-ok">✓</span>` : `<span class="badge b-warn">⏳</span>`}</td>
+        <td>
+          ${r.status !== "approved" ? `<button type="button" class="mini-btn emerald-btn" onclick="approveRoomStudent('${kind}', '${escapeAttr(r.studentCode)}', '${escapeAttr(r.subject || sel.subject)}', '${escapeAttr(r.grade)}', '${escapeAttr(r.branch)}')">✓</button>` : ""}
+          <button type="button" class="mini-btn rose-btn" onclick="kickOrDeleteRoomStudent('${kind}', '${escapeAttr(r.studentCode)}', '${escapeAttr(r.subject || sel.subject)}', '${escapeAttr(r.grade)}', '${escapeAttr(r.branch)}')">✗</button>
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="8" style="text-align:center;" class="muted">0</td></tr>`;
   }
 
-  window.startStudentExam = function (examId) {
-    const prof = getSavedStudentProfile(), pin = document.getElementById("stuExamPinInput").value.trim(), exam = state.exams.find((e) => e.id === examId);
-    if (!prof || !exam) return;
-    if (exam.pin && pin !== String(exam.pin).trim()) { alert("رمز الدخول PIN غير صحيح."); return; }
-    state.activeStudentExam = exam;
-    const box = document.getElementById("stuActiveExamContainer");
+  function loadAvailableExamsForKind(kind) {
+    const prof = getSavedStudentProfile();
+    const sel = getStudentExamSelection(kind);
+    const box = document.getElementById(`availList_${kind}`);
+    if (!box) return;
+    if (!prof) { box.innerHTML = ""; return; }
+
+    const roomRec = state.roomEntries.find((r) =>
+      r.kind === kind &&
+      r.grade === sel.grade &&
+      r.branch === sel.branch &&
+      r.studentCode === prof.studentCode &&
+      (!r.subject || r.subject === sel.subject)
+    );
+    if (!roomRec || roomRec.status !== "approved") {
+      box.innerHTML = `<div class="notice"><span class="bad">🔒 📚 ${escapeHtml(sel.subject)} • 🎓 ${escapeHtml(sel.grade)}/${escapeHtml(sel.branch)}</span></div>`;
+      return;
+    }
+
+    const list = state.exams.filter((e) =>
+      e.kind === kind &&
+      e.approved &&
+      e.grade === sel.grade &&
+      e.branch === sel.branch &&
+      e.subject === sel.subject &&
+      e.dateKey === getTodayKey()
+    );
+    box.innerHTML = list.map((ex) => `
+      <div class="q-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div><strong>${escapeHtml(ex.title)}</strong> • <span class="badge b-lvl">📚 ${escapeHtml(ex.subject)}</span> • <span class="badge b-info">👨‍🏫 ${escapeHtml(ex.teacherName || "—")}</span> <span class="muted">(${ex.maxScore})</span></div>
+        <button type="button" class="mini-btn" onclick="startExamForKind('${kind}', '${escapeAttr(ex.id)}')">▶</button>
+      </div>
+    `).join("") || `<div class="notice"><span class="muted">0 • 📚 ${escapeHtml(sel.subject)} • 🎓 ${escapeHtml(sel.grade)}/${escapeHtml(sel.branch)}</span></div>`;
+  }
+
+  function getDistributedQuestionsForStudent(exam, studentCode) {
+    const qs = Array.isArray(exam.questions) ? [...exam.questions] : [];
+    if (qs.length <= 1) return qs;
+    let hash = 0;
+    const seedStr = `${studentCode}_${exam.id}`;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      hash |= 0;
+    }
+    const offset = Math.abs(hash) % qs.length;
+    return [...qs.slice(offset), ...qs.slice(0, offset)];
+  }
+
+  function cancelStudentExam() {
+    state.activeStudentExam = null;
+    Object.keys(EXAM_KINDS).forEach((k) => {
+      const b = document.getElementById(`activeExamBox_${k}`);
+      if (b) { b.style.display = "none"; b.innerHTML = ""; }
+    });
+  }
+
+  window.startExamForKind = function (kind, examId) {
+    const prof = getSavedStudentProfile();
+    const sel = getStudentExamSelection(kind);
+    const pin = document.getElementById(`stuPin_${kind}`).value.trim();
+    const exam = state.exams.find((e) => e.id === examId);
+    const roomRec = prof && state.roomEntries.find((r) =>
+      r.kind === kind &&
+      r.grade === sel.grade &&
+      r.branch === sel.branch &&
+      r.studentCode === prof.studentCode &&
+      (!r.subject || r.subject === sel.subject) &&
+      r.status === "approved"
+    );
+
+    if (!prof || !exam || !roomRec) return;
+    if (exam.pin && pin !== String(exam.pin).trim()) { alert("✗"); return; }
+
+    const assignedQuestions = getDistributedQuestionsForStudent(exam, prof.studentCode);
+    state.activeStudentExam = { kind, exam, assignedQuestions, selection: { ...sel, studentName: prof.name, studentCode: prof.studentCode } };
+
+    const box = document.getElementById(`activeExamBox_${kind}`);
     box.style.display = "block";
     box.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>📝 ${escapeHtml(exam.title)}</strong>
-        <button type="button" class="mini-btn rose-btn" onclick="cancelStudentExam()">↩️ رجوع / خروج</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+        <strong>${escapeHtml(exam.title)} • 📚 ${escapeHtml(exam.subject)} • 🎓 ${escapeHtml(exam.grade)}/${escapeHtml(exam.branch)} • 👨‍🏫 ${escapeHtml(exam.teacherName || "—")} • ${escapeHtml(prof.name)}</strong>
+        <button type="button" class="mini-btn rose-btn" onclick="cancelStudentExam()">↩️ رجوع</button>
       </div>
-      ${exam.questions.map((q, idx) => `<div class="q-item"><div><strong>س${idx + 1}:</strong> ${escapeHtml(q.question)}</div>${Array.isArray(q.options) && q.options.length ? q.options.map((o) => `<label class="opt-label"><input type="radio" name="sq_${idx}" value="${escapeAttr(o)}" /><span>${escapeHtml(o)}</span></label>`).join("") : `<textarea id="stxt_${idx}" style="margin-top:6px;"></textarea>`}</div>`).join("")}
-      <button type="button" class="emerald-btn" onclick="submitStudentExam()">✓ تسليم الإجابات</button>
+      ${assignedQuestions.map((q, idx) => `
+        <div class="q-item">
+          <div><strong>#${idx + 1}:</strong> ${escapeHtml(q.question)}</div>
+          ${Array.isArray(q.options) && q.options.length
+            ? q.options.map((o) => `<label class="opt-label"><input type="radio" name="ans_${kind}_${idx}" value="${escapeAttr(o)}" /><span>${escapeHtml(o)}</span></label>`).join("")
+            : `<textarea id="txt_${kind}_${idx}" style="margin-top:6px;"></textarea>`}
+        </div>
+      `).join("")}
+      <button type="button" class="emerald-btn" onclick="submitExamForKind('${kind}')">✓</button>
+
+      <div class="inquiry-box">
+        <strong>💬</strong>
+        <div id="inqLog_${kind}" class="inquiry-log"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="inqInput_${kind}" onkeydown="if(event.key==='Enter') askExamInquiry('${kind}')" />
+          <button type="button" class="mini-btn" onclick="askExamInquiry('${kind}')">➤</button>
+        </div>
+      </div>
     `;
   };
 
-  window.submitStudentExam = async function () {
-    const exam = state.activeStudentExam, prof = getSavedStudentProfile();
-    if (!exam || !prof) return;
-    let earned = 0;
-    exam.questions.forEach((q, i) => {
-      const ans = (Array.isArray(q.options) && q.options.length) ? (document.querySelector(`input[name="sq_${i}"]:checked`)?.value || "") : (document.getElementById(`stxt_${i}`)?.value.trim() || "");
-      const a = normalizeText(ans), b = normalizeText(q.correctAnswer);
-      if (a && b && (a === b || b.includes(a) || a.includes(b))) earned += Number(q.points) || 1;
-    });
-    const score = Math.min(exam.maxScore, Math.round(earned * 10) / 10);
-    await setDoc(doc(db, "exam_submissions", encodeURIComponent(`${exam.id}__${prof.studentCode}`)), {
-      examId: exam.id, kind: exam.kind, title: exam.title, grade: prof.grade, branch: prof.branch, subject: exam.subject, dateKey: exam.dateKey, studentCode: prof.studentCode, studentName: prof.name, score, maxScore: exam.maxScore, submittedAt: new Date().toISOString()
-    });
-    cancelStudentExam();
-    document.getElementById("stuExamResultContainer").innerHTML = `<div class="notice"><span class="ok">✓ تم تسليم الامتحان ودرجتك: ${score} / ${exam.maxScore}</span></div>`;
+  window.askExamInquiry = async function (kind) {
+    const active = state.activeStudentExam;
+    if (!active || active.kind !== kind) return;
+    const inp = document.getElementById(`inqInput_${kind}`);
+    const log = document.getElementById(`inqLog_${kind}`);
+    const qText = inp.value.trim();
+    if (!qText) return;
+
+    log.innerHTML += `<div class="inq-msg-stu">${escapeHtml(qText)}</div>`;
+    inp.value = "";
+
+    const prompt = `أجب على استفسار الطالب بوضوح ومساعدة أثناء امتحان (${active.exam.title}) في مادة (${active.exam.subject}) دون إعطاء الإجابة النهائية المباشرة لأسئلة الامتحان، وبالاعتماد على المحاضرة:
+${(active.exam.lectureText || "").slice(0, 4000)}
+استفسار الطالب: ${qText}`;
+
+    let reply = await callGeminiText(prompt, false);
+    if (!reply) reply = `${active.exam.subject}: ✓`;
+    log.innerHTML += `<div class="inq-msg-ans">${escapeHtml(reply)}</div>`;
+    log.scrollTop = log.scrollHeight;
   };
 
-  function renderDailyReportTable() {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const tbody = document.getElementById("dailyReportTableBody");
+  async function gradeAnswerFlexible(questionObj, studentAnswer) {
+    const cleanAns = normalizeText(studentAnswer);
+    const cleanCorr = normalizeText(questionObj.correctAnswer);
+    if (!cleanAns) {
+      return { isCorrect: false, errorDetail: "✗", correctSolution: questionObj.correctAnswer };
+    }
+
+    if (cleanAns === cleanCorr || (cleanCorr.length > 2 && (cleanCorr.includes(cleanAns) || cleanAns.includes(cleanCorr)))) {
+      return { isCorrect: true, errorDetail: "—", correctSolution: questionObj.correctAnswer };
+    }
+
+    const ansWords = cleanAns.split(/\s+/).filter((w) => w.length >= 2);
+    const corrWords = cleanCorr.split(/\s+/).filter((w) => w.length >= 2);
+    if (ansWords.length && corrWords.length) {
+      let overlap = 0;
+      ansWords.forEach((aw) => {
+        if (corrWords.some((cw) => cw.includes(aw) || aw.includes(cw))) overlap++;
+      });
+      if (overlap >= 1 && overlap / Math.min(ansWords.length, corrWords.length) >= 0.4) {
+        return { isCorrect: true, errorDetail: "—", correctSolution: questionObj.correctAnswer };
+      }
+    }
+
+    const flexPrompt = `قيّم إجابة الطالب بتصحيح مرن جداً: إذا كانت الإجابة قريبة أو مقاربة أو تحمل نفس المعنى أو تعبيراً يوحي بالإجابة الصحيحة فاعتبرها صحيحة (true). وإذا كانت غير صحيحة فحدد الخطأ والحل الصحيح.
+السؤال: ${questionObj.question}
+الحل الصحيح: ${questionObj.correctAnswer}
+حل الطالب: ${studentAnswer}
+أعد JSON فقط: {"accepted":false,"errorDetail":"...","correctSolution":"..."}`;
+
+    const aiRes = await callGeminiText(flexPrompt, true);
+    if (aiRes) {
+      try {
+        const parsed = JSON.parse(aiRes.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+        if (typeof parsed.accepted === "boolean") {
+          return {
+            isCorrect: parsed.accepted,
+            errorDetail: parsed.accepted ? "—" : (parsed.errorDetail || "✗"),
+            correctSolution: parsed.correctSolution || questionObj.correctAnswer
+          };
+        }
+      } catch (_) {}
+    }
+
+    return { isCorrect: false, errorDetail: "✗", correctSolution: questionObj.correctAnswer };
+  }
+
+  window.submitExamForKind = async function (kind) {
+    const active = state.activeStudentExam;
+    const prof = getSavedStudentProfile();
+    if (!active || active.kind !== kind || !prof) return;
+    const { exam, assignedQuestions } = active;
+    const targetGrade = exam.grade;
+    const targetBranch = exam.branch;
+    const targetSubject = exam.subject;
+
+    let earned = 0;
+    const details = [];
+
+    for (let i = 0; i < assignedQuestions.length; i++) {
+      const q = assignedQuestions[i];
+      const studentAns = (Array.isArray(q.options) && q.options.length)
+        ? (document.querySelector(`input[name="ans_${kind}_${i}"]:checked`)?.value || "")
+        : (document.getElementById(`txt_${kind}_${i}`)?.value.trim() || "");
+
+      const verdict = await gradeAnswerFlexible(q, studentAns);
+      const pts = Number(q.points) || 1;
+      if (verdict.isCorrect) earned += pts;
+      details.push({
+        idx: i + 1,
+        question: q.question,
+        studentAns: studentAns || "—",
+        isCorrect: verdict.isCorrect,
+        errorDetail: verdict.errorDetail,
+        correctSolution: verdict.correctSolution
+      });
+    }
+
+    const score = Math.min(exam.maxScore, Math.round(earned * 10) / 10);
+    const subDocId = encodeURIComponent(`${kind}__${exam.dateKey}__${targetGrade}__${targetBranch}__${targetSubject}__${prof.studentCode}`);
+    await setDoc(doc(db, "exam_submissions", subDocId), {
+      examId: exam.id, kind, title: exam.title, teacherName: exam.teacherName || "—",
+      grade: targetGrade, branch: targetBranch, subject: targetSubject, dateKey: exam.dateKey,
+      studentCode: prof.studentCode, studentName: prof.name, score, maxScore: exam.maxScore,
+      breakdown: details, submittedAt: new Date().toISOString()
+    });
+
+    cancelStudentExam();
+    renderKindReportTable(kind);
+    document.getElementById(`resultBox_${kind}`).innerHTML = `
+      <div class="sub-card">
+        <div class="notice"><strong>${escapeHtml(prof.name)} • 📚 ${escapeHtml(targetSubject)} • 🎓 ${escapeHtml(targetGrade)}/${escapeHtml(targetBranch)} • ${score} / ${exam.maxScore}</strong></div>
+        ${details.map((d) => `
+          <div class="diag-card">
+            <div><strong>#${d.idx}:</strong> ${escapeHtml(d.question)} — <span class="${d.isCorrect ? "ok" : "bad"}">${d.isCorrect ? "✓" : "✗"}</span></div>
+            <div class="diag-row">👤: ${escapeHtml(d.studentAns)}</div>
+            ${!d.isCorrect ? `<div class="diag-row bad">✗: ${escapeHtml(d.errorDetail)}</div>` : ""}
+            <div class="diag-row ok">✓: ${escapeHtml(d.correctSolution)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  };
+
+  function renderKindReportTable(kind) {
+    const sel = getStudentExamSelection(kind);
+    const tbody = document.getElementById(`repBody_${kind}`);
     if (!tbody) return;
-    const students = getFilteredStudents(grade, branch);
+    const students = getFilteredStudents(sel.grade, sel.branch);
     const map = new Map();
-    state.submissions.filter((s) => s.kind === "daily" && s.grade === grade && s.branch === branch && s.subject === subject && s.dateKey === dateKey).forEach((s) => map.set(s.studentCode, s));
+    state.submissions
+      .filter((s) => s.kind === kind && s.grade === sel.grade && s.branch === sel.branch && s.subject === sel.subject)
+      .forEach((s) => {
+        const prev = map.get(s.studentCode);
+        if (!prev || String(s.submittedAt || "") > String(prev.submittedAt || "")) {
+          map.set(s.studentCode, s);
+        }
+      });
+
     tbody.innerHTML = students.map((st, i) => {
       const sub = map.get(st.studentCode);
       const ev = sub ? evaluateComponent(sub.score, sub.maxScore || 20) : null;
-      return `<tr><td>${i + 1}</td><td>${escapeHtml(st.studentCode)}</td><td><strong>${escapeHtml(st.name)}</strong></td><td>${escapeHtml(grade)}</td><td>${escapeHtml(branch)}</td><td>${escapeHtml(subject)}</td><td>${sub ? `<span class="badge b-ok">مشارك</span>` : `<span class="badge b-bad">متغيب</span>`}</td><td><strong>${sub ? `${sub.score}/${sub.maxScore}` : "—"}</strong></td><td>${ev ? `<span class="badge ${ev.cls}">${ev.evalText}</span> <span class="badge b-lvl">${ev.levelTitle}</span>` : "—"}</td><td class="muted">${sub ? new Date(sub.submittedAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "—"}</td></tr>`;
-    }).join("") || `<tr><td colspan="10" style="text-align:center;" class="muted">لا يوجد طلاب في هذه الشعبة.</td></tr>`;
+      return `
+        <tr onclick="${sub ? `openExamSubmissionBreakdown('${escapeAttr(sub.id)}', '${kind}')` : ""}" style="${sub ? "cursor:pointer;" : ""}">
+          <td>${i + 1}</td><td>${escapeHtml(st.studentCode)}</td><td><strong>${escapeHtml(st.name)}</strong></td>
+          <td>${escapeHtml(sel.grade)}</td><td>${escapeHtml(sel.branch)}</td><td><span class="badge b-lvl">${escapeHtml(sel.subject)}</span></td>
+          <td>${sub ? `<span class="badge b-info">👨‍🏫 ${escapeHtml(sub.teacherName || "—")}</span>` : "—"}</td>
+          <td>${sub ? `<span class="badge b-ok">✓</span>` : `<span class="badge b-bad">✗</span>`}</td>
+          <td><strong>${sub ? `${sub.score}/${sub.maxScore}` : "—"}</strong></td>
+          <td>${ev ? `<span class="badge ${ev.cls}">${ev.evalText}</span> <span class="badge b-lvl">${ev.levelTitle}</span>` : "—"}</td>
+          <td class="muted">${sub ? new Date(sub.submittedAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "—"}</td>
+        </tr>
+      `;
+    }).join("") || `<tr><td colspan="11" style="text-align:center;" class="muted">0</td></tr>`;
   }
 
-  window.exportDailyReportCsv = function () {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const lines = [["#", "الرمز", "الاسم", "الصف", "الشعبة", "المادة", "الحالة", "الدرجة", "التقييم والمستوى", "الوقت"]];
-    document.querySelectorAll("#dailyReportTableBody tr").forEach((tr) => {
+  window.openExamSubmissionBreakdown = function (subId, kind) {
+    const rec = state.submissions.find((s) => s.id === subId);
+    if (!rec || !Array.isArray(rec.breakdown)) return;
+    document.getElementById(`resultBox_${kind}`).innerHTML = `
+      <div class="sub-card">
+        <div class="notice"><strong>${escapeHtml(rec.studentName)} • 📚 ${escapeHtml(rec.subject)} • 🎓 ${escapeHtml(rec.grade)}/${escapeHtml(rec.branch)} • ${rec.score} / ${rec.maxScore}</strong></div>
+        ${rec.breakdown.map((d) => `
+          <div class="diag-card">
+            <div><strong>#${d.idx}:</strong> ${escapeHtml(d.question)} — <span class="${d.isCorrect ? "ok" : "bad"}">${d.isCorrect ? "✓" : "✗"}</span></div>
+            <div class="diag-row">👤: ${escapeHtml(d.studentAns)}</div>
+            ${!d.isCorrect ? `<div class="diag-row bad">✗: ${escapeHtml(d.errorDetail)}</div>` : ""}
+            <div class="diag-row ok">✓: ${escapeHtml(d.correctSolution)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  };
+
+  window.exportKindReportCsv = function (kind) {
+    const sel = getStudentExamSelection(kind);
+    const lines = [["#", "#", "👤", "🎓", "👥", "📚", "👨‍🏫", "•", "#", "•", "⏱️"]];
+    document.querySelectorAll(`#repBody_${kind} tr`).forEach((tr) => {
       const c = Array.from(tr.querySelectorAll("td")).map((td) => td.innerText.trim());
-      if (c.length === 10) lines.push(c);
+      if (c.length === 11) lines.push(c);
     });
-    downloadCsv(lines, `تحضير_${grade}_${branch}_${subject}_${dateKey}.csv`);
+    downloadCsv(lines, `${kind}_${sel.grade}_${sel.branch}_${sel.subject}_${sel.dateKey}.csv`);
   };
 
   window.downloadSampleStudentsCsv = function () {
-    downloadCsv([["الرمز الخاص", "الاسم الثلاثي", "الصف", "الشعبة"], ["ST-601", "أحمد محمود علي", "السادس", "أ"], ["ST-602", "مصطفى كريم جاسم", "السادس", "ب"]], "نموذج_الطلاب.csv");
+    downloadCsv([["code", "name", "grade", "branch"], ["ST-601", "1", "السادس", "أ"], ["ST-602", "2", "السادس", "ب"]], "sample.csv");
   };
 
   window.handleBulkStudentsFile = async function (ev) {
@@ -1705,15 +2880,7 @@
       count++;
     }
     document.getElementById("bulkStudentsPasteArea").value = "";
-    document.getElementById("bulkImportStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تم استيراد (${count}) طالباً.</span></div>`;
-  };
-
-  window.promoteEntireGrade = async function () {
-    const fromG = normalizeGradeValue(document.getElementById("promoteFromGrade").value), toG = normalizeGradeValue(document.getElementById("promoteToGrade").value);
-    if (fromG === toG) return;
-    const targets = state.students.filter((s) => s.grade === fromG);
-    for (const s of targets) await setDoc(doc(db, "students_master", s.id), { grade: toG, branch: s.branch, updatedAt: new Date().toISOString() }, { merge: true });
-    document.getElementById("adminTransferStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ تمت ترقية (${targets.length}) طالباً إلى ${escapeHtml(toG)}.</span></div>`;
+    document.getElementById("bulkImportStatusMsg").innerHTML = `<div class="notice"><span class="ok">✓ (${count})</span></div>`;
   };
 
   window.adminAddStudent = async function () {
@@ -1739,11 +2906,11 @@
         <td>
           <select id="tr_g_${escapeAttr(st.id)}" class="row-select">${GRADES_LIST.map((g) => `<option value="${g}" ${st.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
           <select id="tr_b_${escapeAttr(st.id)}" class="row-select">${BRANCHES_LIST.map((b) => `<option value="${b}" ${st.branch === b ? "selected" : ""}>${b}</option>`).join("")}</select>
-          <button type="button" class="mini-btn amber-btn" onclick="transferSingleStudent('${escapeAttr(st.id)}', '${escapeAttr(st.studentCode)}', '${escapeAttr(st.name)}')">نقل</button>
+          <button type="button" class="mini-btn amber-btn" onclick="transferSingleStudent('${escapeAttr(st.id)}', '${escapeAttr(st.studentCode)}', '${escapeAttr(st.name)}')">⇄</button>
         </td>
-        <td><button type="button" class="mini-btn rose-btn" onclick="adminDeleteStudent('${escapeAttr(st.id)}')">حذف</button></td>
+        <td><button type="button" class="mini-btn rose-btn" onclick="adminDeleteStudent('${escapeAttr(st.id)}')">✗</button></td>
       </tr>
-    `).join("") || `<tr><td colspan="7" style="text-align:center;" class="muted">لا يوجد طلاب مسجلون بعد.</td></tr>`;
+    `).join("") || `<tr><td colspan="7" style="text-align:center;" class="muted">0</td></tr>`;
   }
 
   window.adminAddSubject = async function () {
@@ -1762,13 +2929,13 @@
     const grid = document.getElementById("sectionsOverviewGrid");
     if (!grid) return;
     const out = [];
-    GRADES_LIST.forEach((g) => BRANCHES_LIST.forEach((b) => out.push(`<div class="q-item" style="margin:0;"><strong>${escapeHtml(g)} — شعبة ${escapeHtml(b)}</strong><div class="muted">عدد الطلاب: <strong>${getFilteredStudents(g, b).length}</strong></div></div>`)));
+    GRADES_LIST.forEach((g) => BRANCHES_LIST.forEach((b) => out.push(`<div class="q-item" style="margin:0;"><strong>${escapeHtml(g)} • ${escapeHtml(b)}</strong><div class="muted"><strong>${getFilteredStudents(g, b).length}</strong></div></div>`)));
     grid.innerHTML = out.join("");
   }
 
   function renderReportsSummary() {
     const box = document.getElementById("reportsSummaryArea");
-    if (box) box.innerHTML = `<div class="q-item"><div>إجمالي الطلاب المسجلين: <strong>${state.students.length}</strong></div><div>إجمالي المواد الدراسية: <strong>${state.subjects.length}</strong></div><div>إجمالي الامتحانات المنشورة: <strong>${state.exams.length}</strong></div><div>إجمالي التسليمات: <strong>${state.submissions.length}</strong></div></div>`;
+    if (box) box.innerHTML = `<div class="q-item"><div>👥 <strong>${state.students.length}</strong></div><div>📘 <strong>${state.subjects.length}</strong></div><div>📝 <strong>${state.exams.length}</strong></div><div>✓ <strong>${state.submissions.length}</strong></div></div>`;
   }
 
   function downloadCsv(rows, filename) {
@@ -1787,22 +2954,29 @@
 
   function bootstrap() {
     if (localStorage.getItem(STORAGE_KEYS.darkTheme) === "1") document.body.classList.add("dark-mode");
+    renderExamPagesShells();
     applyBranding();
     updateClock();
     setInterval(updateClock, 30000);
     document.getElementById("ctxDate").value = getTodayKey();
     document.getElementById("geminiApiKey").value = localStorage.getItem(STORAGE_KEYS.geminiKey) || "";
+
     const savedStu = getSavedStudentProfile();
     if (savedStu) {
-      document.getElementById("stuName").value = savedStu.name || "";
-      document.getElementById("stuCode").value = savedStu.studentCode || "";
-      document.getElementById("stuGrade").value = savedStu.grade || "السادس";
-      document.getElementById("stuBranch").value = savedStu.branch || "أ";
+      applyStudentProfileToInputs(savedStu);
+      if (document.getElementById("authStuName")) document.getElementById("authStuName").value = savedStu.name || "";
+      if (document.getElementById("authStuCode")) document.getElementById("authStuCode").value = savedStu.studentCode || "";
+      if (document.getElementById("authStuGrade")) document.getElementById("authStuGrade").value = savedStu.grade || "السادس";
+      if (document.getElementById("authStuBranch")) document.getElementById("authStuBranch").value = savedStu.branch || "أ";
     }
+
+    syncSessionHeaderUI();
     syncTeacherAuthUI();
     populateSubjectSelects();
     onGlobalContextChange();
-    renderDailyBuilder();
+    Object.keys(EXAM_KINDS).forEach((k) => refreshKindView(k));
+    renderLibraryView();
+    renderPrepResultsTable();
     updateLiveDashboardStats();
     startListeners();
   }
