@@ -506,8 +506,8 @@
         <div id="authStudentPanel">
           <div style="display:grid; gap:7px; text-align:right;">
             <div>
-              <label>رمز الامتحان أو رمز الطالب</label>
-              <input type="text" id="authStuCode" placeholder="مثال: رمز الامتحان أو ST-601" />
+              <label>رمز الطالب أو اسم المستخدم</label>
+              <input type="text" id="authStuCode" placeholder="مثال: ST-601" />
             </div>
             <div>
               <label>اسم الطالب</label>
@@ -624,10 +624,10 @@
             <div class="sys-card green">
               <div>
                 <h3>الامتحان اليومي</h3>
-                <div class="sys-card-sub">اختبار سريع للمادة اليومية</div>
+                <div class="sys-card-sub">توليد وإرسال فوري للطلاب</div>
                 <ul class="sys-features">
-                  <li>✓ استبعاد الزوائد وصياغة الأسئلة</li>
-                  <li>✓ تعديل الدرجة مباشرة وعرض الإجابات</li>
+                  <li>✓ أسئلة مختلفة لكل طالب عبر Gemini</li>
+                  <li>✓ إرسال مباشر بمجرد ضغط توليد الأسئلة</li>
                 </ul>
               </div>
               <button type="button" class="sys-start-btn" onclick="navigateTo('daily')">← ابدأ الآن</button>
@@ -636,9 +636,9 @@
             <div class="sys-card purple">
               <div>
                 <h3>الامتحان العملي</h3>
-                <div class="sys-card-sub">تقييم التطبيق العملي والمختبري</div>
+                <div class="sys-card-sub">تطبيق عملي بأسئلة فردية لكل طالب</div>
                 <ul class="sys-features">
-                  <li>✓ أسئلة حسب النوع والمستوى المختار</li>
+                  <li>✓ صياغة ذكية حسب المستوى المختار</li>
                   <li>✓ حفظ الدرجات والتقارير</li>
                 </ul>
               </div>
@@ -648,7 +648,7 @@
             <div class="sys-card blue">
               <div>
                 <h3>الامتحان الشهري</h3>
-                <div class="sys-card-sub">اختبار شامل لمواضيع الشهر</div>
+                <div class="sys-card-sub">اختبار شامل بأسئلة مخصصة لكل طالب</div>
                 <ul class="sys-features">
                   <li>✓ تحديد المادة والصف والشعبة</li>
                   <li>✓ قياس مستوى الطالب بدقة</li>
@@ -853,7 +853,7 @@
                   </select>
                 </div>
                 <div>
-                  <label>عدد الأسئلة</label>
+                  <label>عدد الأسئلة لكل طالب</label>
                   <input type="number" id="prepCount" value="6" min="1" max="30" />
                 </div>
                 <div>
@@ -865,20 +865,19 @@
               <div id="prepImgThumbs" class="img-thumbs"></div>
 
               <div style="margin-top:7px;">
-                <label>نص التحضير أو المحاضرة (يُستبعد الغلاف والزوائد وتُصحح الحروف تلقائياً)</label>
-                <textarea id="prepSourceText" placeholder="اكتب أو الصق نص التحضير اليومي هنا ليتم توليد الأسئلة منه..." onchange="generatePrepQuestions()"></textarea>
+                <label>نص التحضير أو المحاضرة (عند التوليد يُرسل مباشرة للطلاب وأسئلة مختلفة لكل طالب عبر Gemini)</label>
+                <textarea id="prepSourceText" placeholder="اكتب أو الصق نص التحضير اليومي هنا..."></textarea>
               </div>
 
               <div class="btn-row">
-                <button type="button" onclick="generatePrepQuestions()">⚡ توليد أسئلة التحضير</button>
-                <button type="button" class="emerald-btn" onclick="publishPrepSession()">🚀 نشر التحضير للطلاب</button>
+                <button type="button" class="emerald-btn" onclick="generatePrepQuestions()">⚡ توليد وإرسال أسئلة التحضير للطلاب</button>
               </div>
               <div id="prepStatusMsg"></div>
               <div id="prepDraftQuestionsBox" style="margin-top:6px;"></div>
             </div>
 
             <div class="sub-card">
-              <div style="font-weight:800; font-size:11.5px; margin-bottom:6px;">دخول الطالب لحل التحضير اليومي (أدخل الرمز والاسم أو ابدأ مباشرة):</div>
+              <div style="font-weight:800; font-size:11.5px; margin-bottom:6px;">دخول الطالب لحل التحضير اليومي (تظهر أسئلتك الخاصة المولّدة لك):</div>
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px;">
                 <div>
                   <label>رمز التحضير (PIN)</label>
@@ -902,7 +901,7 @@
 
             <div class="sub-card teacher-only-panel">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-                <span style="font-weight:800; font-size:11.5px;">سجل إجابات وتصحيح الطلاب في التحضير اليومي (اضغط على الدرجة لتعديلها وحفظها، أو على الصف لعرض التفاصيل):</span>
+                <span style="font-weight:800; font-size:11.5px;">سجل إجابات وتصحيح الطلاب في التحضير اليومي:</span>
                 <button type="button" class="mini-btn emerald-btn" onclick="saveAllEditedSubmissionScores('prep')">💾 حفظ جميع الدرجات</button>
               </div>
               <div id="prepScoreSaveMsg"></div>
@@ -1135,7 +1134,7 @@
               </div>
             </div>
             <div class="sub-card" style="margin-top:0;">
-              <label>مفتاح Gemini API (للصياغة والتصحيح بالذكاء الاصطناعي)</label>
+              <label>مفتاح Gemini API (للصياغة وتوليد أسئلة مختلفة لكل طالب والتصحيح)</label>
               <input type="password" id="geminiApiKey" placeholder="أدخل مفتاح API" autocomplete="off" onchange="saveGeminiKey()" />
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:7px; margin-top:8px;">
                 <div><label>تغيير رمز الأستاذ (اتركه فارغاً للإبقاء على الحالي)</label><input type="password" id="cfgTeacherPin" placeholder="••••••••" autocomplete="off" /></div>
@@ -1163,7 +1162,7 @@
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
-            <div class="notice">يصحح النظام الحروف العربية المتقطعة والمقلوبة ويستبعد الزوائد تلقائياً، ويفصل دخول الطالب عن دخول المدرس، ويوفر خيارات لعنوان ونوع الامتحان.</div>
+            <div class="notice">عند الضغط على «توليد الأسئلة» يتم التوليد عبر Gemini API وإرسال الأسئلة مباشرة للطلاب بحيث يحصل كل طالب على أسئلة مختلفة عن الباقين.</div>
           </section>
         </div>
       </div>
@@ -1174,7 +1173,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import {
-    getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot
+    getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
   } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -1192,11 +1191,11 @@
 
   const DEFAULT_PINS = { teacher: "A", admin: "ADMIN" };
   const STORAGE_KEYS = {
-    sessionRole: "tafawoq_session_role_v10",
-    studentProfile: "tafawoq_student_profile_v10",
-    geminiKey: "tafawoq_gemini_key_v10",
-    darkTheme: "tafawoq_dark_theme_v10",
-    customBranding: "tafawoq_custom_branding_v10"
+    sessionRole: "tafawoq_session_role_v11",
+    studentProfile: "tafawoq_student_profile_v11",
+    geminiKey: "tafawoq_gemini_key_v11",
+    darkTheme: "tafawoq_dark_theme_v11",
+    customBranding: "tafawoq_custom_branding_v11"
   };
 
   const EXAM_KINDS = {
@@ -1221,10 +1220,9 @@
     "الفيزياء", "الكيمياء", "الأحياء", "الاجتماعيات", "التربية الإسلامية",
     "التاريخ", "الجغرافية", "الوطنية", "الفنية", "الرياضة", "الاقتصاد", "المنطق", "الفلسفة"
   ];
-  const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
   const PAGES = ["home", "library", "prep", "grades", "daily", "practical", "monthly", "students", "subjects", "sections", "reports", "settings", "help"];
 
-  // خريطة ربط أشكال الحروف العربية المتقطعة/المقلوبة (Presentation Forms + حروف أساسية) إلى الحرف العربي القياسي
   const ARABIC_GLYPH_MAP = {
     "\uFE80": "ء", "\uFE81": "آ", "\uFE82": "آ", "\uFE83": "أ", "\uFE84": "أ",
     "\uFE85": "ؤ", "\uFE86": "ؤ", "\uFE87": "إ", "\uFE88": "إ", "\uFE89": "ئ",
@@ -1261,12 +1259,13 @@
     grades: {},
     exams: [],
     submissions: [],
-    roomEntries: [],
     libraryItems: [],
     libStagedImages: [],
     libStagedText: "",
     drafts: { daily: [], practical: [], monthly: [] },
+    perStudentExams: { daily: {}, practical: {}, monthly: {} },
     prepDrafts: [],
+    prepPerStudent: {},
     prepImages: [],
     activePrep: null,
     activeStudentExam: null
@@ -1314,7 +1313,6 @@
 
   function joinSpacedArabicLetters(str) {
     let s = String(str || "");
-    // ربط الحروف العربية المنفصلة بمسافات مثل: (ة ي ب ر ت ل ا) أو (ي ل ا و)
     for (let pass = 0; pass < 4; pass++) {
       s = s.replace(/(^|[^\u0600-\u06FF])([\u0600-\u06FF])(?:\s+([\u0600-\u06FF]))+/g, (match) => {
         const prefixMatch = match.match(/^[^\u0600-\u06FF]/);
@@ -1334,13 +1332,11 @@
     const fixedLines = lines.map((line) => {
       let s = line.trim();
       if (!s) return "";
-
       s = joinSpacedArabicLetters(s);
 
       const arabicCharsCount = (s.match(/[\u0600-\u06FF]/g) || []).length;
       if (arabicCharsCount >= 5) {
         const tokens = s.split(/\s+/);
-        // تجربة عكس الكلمات وحروف الكلمات العربية المقلوبة
         const reversedCharsPerWord = tokens.map((tok) => {
           if (/^[\u0600-\u06FF]+$/.test(tok) && tok.length >= 2) {
             return tok.split("").reverse().join("");
@@ -1360,12 +1356,9 @@
           { txt: candC, sc: scoreArabicReadability(candC) }
         ].sort((a, b) => b.sc - a.sc)[0];
 
-        if (bestPair.sc > baseScore) {
-          s = bestPair.txt;
-        }
+        if (bestPair.sc > baseScore) s = bestPair.txt;
       }
 
-      // إصلاح أخطاء شائعة ناتجة عن عكس الكلمات مثل (لا ← ال) إذا ظهرت في بداية كلمة ملتصقة
       s = s.replace(/\bلا([بتثجحخدذرزسشصضطظعغفقكلمنهوي])\b/g, "ال$1");
       return s;
     });
@@ -1688,7 +1681,7 @@
           </div>
 
           <div class="sub-card">
-            <div style="font-weight:900; font-size:12px; margin-bottom:5px;">دخول الطالب للامتحان (أدخل رمز الامتحان وابدأ مباشرة):</div>
+            <div style="font-weight:900; font-size:12px; margin-bottom:5px;">دخول الطالب للامتحان (تظهر لك أسئلتك الخاصة المولّدة لك عبر Gemini):</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px; margin-bottom:7px;">
               <div>
                 <label>رمز الامتحان (PIN)</label>
@@ -1730,7 +1723,7 @@
           </div>
 
           <div class="sub-card teacher-only-panel">
-            <div style="font-weight:800; font-size:11.5px; margin-bottom:5px;">لوحة المدرس: اختيار نوع الامتحان وعنوانه وتوليد الأسئلة من الملف أو النص</div>
+            <div style="font-weight:800; font-size:11.5px; margin-bottom:5px;">لوحة المدرس: عند الضغط على «توليد الأسئلة» يتم توليد أسئلة مختلفة لكل طالب وإرسالها مباشرة للطلاب عبر Gemini API</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:7px;">
               <div>
                 <label>نوع الامتحان</label>
@@ -1789,7 +1782,7 @@
                 <input type="file" id="file_${k}" accept=".pdf,.docx,.txt" onchange="handleExamFileUploadAndGenerate(event, '${k}')" />
               </div>
               <div>
-                <label>عدد الأسئلة</label>
+                <label>عدد الأسئلة لكل طالب</label>
                 <input type="number" id="cnt_${k}" value="6" min="1" max="30" />
               </div>
               <div>
@@ -1813,12 +1806,11 @@
               </div>
             </div>
             <div style="margin-top:7px;">
-              <label>نص المحاضرة أو المادة المطلوبة للامتحان (يُستبعد الغلاف والزوائد وتُربط الحروف تلقائياً)</label>
-              <textarea id="src_${k}" placeholder="اكتب أو الصق نص المحاضرة هنا..." onchange="generateQuestionsFromLecture('${k}')"></textarea>
+              <label>نص المحاضرة أو المادة المطلوبة للامتحان</label>
+              <textarea id="src_${k}" placeholder="اكتب أو الصق نص المحاضرة هنا..."></textarea>
             </div>
             <div class="btn-row">
-              <button type="button" onclick="generateQuestionsFromLecture('${k}')">⚡ توليد الأسئلة</button>
-              <button type="button" class="emerald-btn" onclick="publishExamKind('${k}')">🚀 نشر الامتحان</button>
+              <button type="button" class="emerald-btn" onclick="generateQuestionsFromLecture('${k}')">⚡ توليد وإرسال الأسئلة للطلاب</button>
             </div>
             <div id="genMsg_${k}"></div>
             <div id="pubMsg_${k}"></div>
@@ -1827,7 +1819,7 @@
 
           <div class="sub-card teacher-only-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-              <strong style="font-size:12px;">نتائج وإجابات الطلاب في ${escapeHtml(cfg.label)} (اضغط على الدرجة لتعديلها وحفظها، أو على الصف لعرض التفاصيل):</strong>
+              <strong style="font-size:12px;">نتائج وإجابات الطلاب في ${escapeHtml(cfg.label)}:</strong>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
                 <button type="button" class="mini-btn emerald-btn" onclick="saveAllEditedSubmissionScores('${k}')">💾 حفظ التعديلات</button>
                 <button type="button" class="mini-btn soft-btn" onclick="exportKindReportCsv('${k}')">📥 تصدير CSV</button>
@@ -1989,9 +1981,13 @@
     return (document.getElementById("geminiApiKey")?.value || localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
   }
 
-  async function callGeminiMultimodal(parts, expectJson = false) {
+  async function callGeminiMultimodal(parts, expectJson = false, customErrObj = null) {
     const key = getApiKey();
-    if (!key) return null;
+    if (!key) {
+      if (customErrObj) customErrObj.reason = "لم يتم إدخال مفتاح Gemini API في الإعدادات";
+      return null;
+    }
+    let lastErr = "";
     for (const model of GEMINI_MODELS) {
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
@@ -1999,20 +1995,26 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts }],
-            generationConfig: expectJson ? { temperature: 0.3, responseMimeType: "application/json" } : { temperature: 0.35 }
+            generationConfig: expectJson ? { temperature: 0.55, responseMimeType: "application/json" } : { temperature: 0.45 }
           })
         });
-        if (!res.ok) continue;
+        if (!res.ok) {
+          lastErr = `خطأ ${res.status} في النموذج ${model}`;
+          continue;
+        }
         const data = await res.json();
         const txt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
         if (txt) return txt;
-      } catch (_) {}
+      } catch (e) {
+        lastErr = e?.message || "تعذر الاتصال بـ Gemini API";
+      }
     }
+    if (customErrObj) customErrObj.reason = lastErr || "تعذر الحصول على رد من Gemini API";
     return null;
   }
 
-  async function callGeminiText(prompt, expectJson = false) {
-    return callGeminiMultimodal([{ text: prompt }], expectJson);
+  async function callGeminiText(prompt, expectJson = false, customErrObj = null) {
+    return callGeminiMultimodal([{ text: prompt }], expectJson, customErrObj);
   }
 
   function updateLiveDashboardStats() {
@@ -2420,66 +2422,108 @@
     return "short";
   }
 
-  function synthesizeSmartQuestionsFromText(text, count, subject, grade, branch, labelTag, qType = "short") {
-    const cleaned = filterEducationalCoreContent(text).replace(/\s+/g, " ").trim();
-    const sentences = cleaned
-      .split(/[.!؟\n؛]+/)
-      .map((s) => shapeAndFixArabicText(s).trim())
-      .filter((s) => s.length >= 12 && !isNoiseOrCoverLine(s));
-
-    const pool = sentences.length ? sentences : [cleaned || `موضوع ${subject}`];
-    const mode = resolveQuestionFormatFromSelection(qType, labelTag);
-
-    const out = [];
-    for (let i = 0; i < count; i++) {
-      const seg = pool[i % pool.length];
-      const currentKind = mode === "mixed"
-        ? (i % 3 === 0 ? "mcq" : (i % 3 === 1 ? "tf" : "short"))
-        : mode;
-
-      if (currentKind === "tf") {
-        const isTrue = i % 2 === 0;
-        const stmt = isTrue
-          ? `يرتبط مفهوم (${subject}) بما ورد في: "${seg.slice(0, 95)}"`
-          : `لا يرتبط هذا المفهوم مطلقاً بمادة (${subject}): "${seg.slice(0, 95)}"`;
-        out.push({
-          type: "tf",
-          question: `[${labelTag}] هل العبارة التالية صحيحة بحسب الموضوع: ${stmt}؟`,
-          options: ["صح", "خطأ"],
-          correctAnswer: isTrue ? "صح" : "خطأ",
-          style: labelTag
-        });
-      } else if (currentKind === "mcq") {
-        const ansShort = seg.slice(0, 75);
-        const alt1 = pool[(i + 1) % pool.length].slice(0, 65) || "خيار غير مطابق للموضوع";
-        const alt2 = pool[(i + 2) % pool.length].slice(0, 65) || "معلومة أخرى غير واردة";
-        const alt3 = "لا شيء مما ذكر";
-        const options = [ansShort, alt1, alt2, alt3];
-        out.push({
-          type: "mcq",
-          question: `[${labelTag}] اختر الإجابة الصحيحة المطابقة للموضوع في (${subject}):`,
-          options,
-          correctAnswer: ansShort,
-          style: labelTag
-        });
-      } else {
-        const promptPrefix = labelTag === "سهل"
-          ? `اذكر باختصار ووضوح حسب (${subject}): `
-          : labelTag === "مرن"
-            ? `وضّح بأسلوبك وبمعنى واضح حسب الموضوع: `
-            : labelTag === "وزاري"
-              ? `سؤال وزاري: وضّح بدقة علمية في (${subject}): `
-              : `وضّح الفكرة الأساسية الواردة في الموضوع حول: `;
-        out.push({
-          type: "short",
-          question: `${promptPrefix}"${seg.slice(0, 95)}"؟`,
-          options: [],
-          correctAnswer: seg,
-          style: labelTag
-        });
-      }
+  function rotateArrayBySeed(arr, seedStr) {
+    if (!Array.isArray(arr) || arr.length <= 1) return [...(arr || [])];
+    let h = 0;
+    const s = String(seedStr || "");
+    for (let i = 0; i < s.length; i++) {
+      h = ((h << 5) - h) + s.charCodeAt(i);
+      h |= 0;
     }
-    return out;
+    const shift = Math.abs(h) % arr.length;
+    return [...arr.slice(shift), ...arr.slice(0, shift)];
+  }
+
+  // توليد أسئلة مختلفة لكل طالب عبر Gemini API (مع إرسال قائمة الطلاب وتوليد أسئلة مميزة لكل طالب)
+  async function generateUniqueQuestionsPerStudentViaGemini({
+    lectureText, images = [], count, subject, grade, branch, qType, diff, title, teacherName, studentsList
+  }) {
+    const targetStudents = studentsList.length
+      ? studentsList.map((st) => ({ studentCode: st.studentCode, name: st.name }))
+      : [
+          { studentCode: "SET_1", name: "نموذج 1" },
+          { studentCode: "SET_2", name: "نموذج 2" },
+          { studentCode: "SET_3", name: "نموذج 3" }
+        ];
+
+    const studentListText = targetStudents
+      .map((st, idx) => `${idx + 1}. الطالب: ${st.name} (الرمز: ${st.studentCode})`)
+      .join("\n");
+
+    const prompt = `أنت مساعد تعليمي ذكي. صغ أسئلة لـ (${title}) للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنوع (${qType}) ومستوى/نمط (${diff}).
+المطلوب: توليد (${count}) أسئلة مختلفة ومميزة لكل طالب في القائمة أدناه بحيث لا تتطابق أسئلة طالب مع زميله، وتعتمد جميع الأسئلة على صلب المادة العلمية المرفقة فقط:
+${studentListText}
+
+تعليمات صارمة:
+1. استبعد تماماً أي غلاف أو فهرس أو أرقام صفحات أو أسماء كتب أو روابط أو مقدمات زائدة.
+2. اكتب كل الكلمات العربية متصلة ومربوطة بوضوح وباتجاه صحيح، ولا تفصل الحروف أبداً.
+3. التزم بنوع السؤال (${qType}) ومستوى/نمط (${diff}):
+   - إذا كان qType = "mcq" فأعطِ 4 خيارات واضحة في options والإجابة الصحيحة في correctAnswer.
+   - إذا كان qType = "tf" فأعطِ options = ["صح","خطأ"] والإجابة الصحيحة في correctAnswer.
+   - إذا كان qType = "short" فأعطِ options = [] مع إجابة نموذجية واضحة في correctAnswer.
+   - إذا كان qType = "mixed" فنوع بين mcq و tf و short.
+
+أعد JSON Object فقط بالشكل التالي بدون أي نص إضافي:
+{
+  "students": {
+    "${targetStudents[0].studentCode}": [
+      {"type":"short","question":"...","options":[],"correctAnswer":"..."}
+    ]
+  }
+}
+
+المادة العلمية المنقاة:
+${lectureText.slice(0, 14000)}`;
+
+    const parts = [];
+    images.forEach((im) => parts.push({ inlineData: { mimeType: im.mimeType, data: im.data } }));
+    parts.push({ text: prompt });
+
+    const errBox = { reason: "" };
+    const raw = await callGeminiMultimodal(parts, true, errBox);
+    if (!raw) {
+      return { ok: false, reason: errBox.reason || "لم يتم استلام رد من Gemini API" };
+    }
+
+    try {
+      const clean = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const parsed = JSON.parse(clean);
+      const mapRaw = parsed?.students || parsed;
+      if (!mapRaw || typeof mapRaw !== "object") {
+        return { ok: false, reason: "صيغة رد Gemini API غير مطابقة" };
+      }
+
+      const byStudent = {};
+      targetStudents.forEach((st, idx) => {
+        const rawList = Array.isArray(mapRaw[st.studentCode])
+          ? mapRaw[st.studentCode]
+          : (Array.isArray(Object.values(mapRaw)[idx]) ? Object.values(mapRaw)[idx] : []);
+
+        const normalizedQs = rawList.slice(0, count).map((q, qIdx) => ({
+          id: `q_${st.studentCode}_${Date.now()}_${qIdx}`,
+          type: q.type || (qType === "mixed" ? "short" : qType),
+          question: shapeAndFixArabicText(q.question || ""),
+          options: Array.isArray(q.options) ? q.options.map((o) => shapeAndFixArabicText(o)) : [],
+          correctAnswer: shapeAndFixArabicText(q.correctAnswer || ""),
+          style: diff,
+          teacherName,
+          studentCode: st.studentCode,
+          studentName: st.name
+        })).filter((q) => q.question && q.correctAnswer);
+
+        if (normalizedQs.length) {
+          byStudent[st.studentCode] = normalizedQs;
+        }
+      });
+
+      if (!Object.keys(byStudent).length) {
+        return { ok: false, reason: "لم يولّد Gemini أسئلة صالحة" };
+      }
+
+      return { ok: true, byStudent, targetStudents };
+    } catch (e) {
+      return { ok: false, reason: "تعذر تحليل JSON القادم من Gemini API" };
+    }
   }
 
   window.handleLibraryFiles = async function (ev) {
@@ -2495,9 +2539,7 @@
         state.libStagedImages.push(compUrl);
       } else {
         const extracted = await extractFileContent(f);
-        if (extracted) {
-          textAcc = textAcc ? `${textAcc}\n\n${extracted}` : extracted;
-        }
+        if (extracted) textAcc = textAcc ? `${textAcc}\n\n${extracted}` : extracted;
       }
     }
 
@@ -2676,10 +2718,11 @@
   };
 
   window.generatePrepQuestions = async function () {
-    const { grade, branch, subject } = getCurrentContext();
+    const { grade, branch, subject, dateKey } = getCurrentContext();
     const teacherName = getActiveTeacherName("prepTeacherName");
     const style = document.getElementById("prepStyle").value;
     const count = Math.min(30, Math.max(1, Number(document.getElementById("prepCount").value) || 6));
+    const pin = document.getElementById("prepPin").value.trim();
     const text = filterEducationalCoreContent(document.getElementById("prepSourceText").value.trim());
     document.getElementById("prepSourceText").value = text;
     const msgEl = document.getElementById("prepStatusMsg");
@@ -2688,90 +2731,89 @@
       msgEl.innerHTML = `<div class="notice"><span class="bad">يرجى إدخال نص التحضير أو إرفاق ملف/صورة أولاً</span></div>`;
       return;
     }
-    msgEl.innerHTML = `<div class="notice">⏳ جاري صياغة وتوليد الأسئلة حسب الاختيار (${escapeHtml(style)})...</div>`;
 
-    const promptText = `صغ ${count} أسئلة واضحة ومرتبة بلغة عربية فصيحة سليمة لتحضير يومي للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنمط/نوع (${style}).
-تعليمات صارمة:
-1. تجاهل تماماً أي غلاف أو فهرس أو رقم صفحة أو اسم كتاب أو روابط أو مقدمات زائدة؛ ركّز على صلب الموضوع العلمي/الدراسي فقط.
-2. اكتب جميع الكلمات متصلة ومربوطة بشكل صحيح غير مقلوبة الحروف.
-3. التزم بنوع ونمط الأسئلة المطلوب (${style}): إذا كان "اختيارات" ضع خيارات، وإذا كان "صح وخطأ" ضع خيارين ["صح","خطأ"]، وإذا كان "سهل" فاجعل الصياغة مباشرة ومبسطة، وإذا كان "مرن" فاجعل الأسئلة تفهم المعنى بمرونة، وإذا كان "وزاري" فاجعلها بصياغة وزارية واضحة.
-أعد JSON Array فقط بالشكل: [{"type":"short","question":"...","options":[],"correctAnswer":"..."}]
+    msgEl.innerHTML = `<div class="notice">⏳ جاري التوليد عبر Gemini API وإرسال أسئلة مختلفة لكل طالب مباشرة...</div>`;
 
-النص المرفق بعد التنقية:
-${text.slice(0, 14000)}`;
+    const classStudents = getFilteredStudents(grade, branch);
+    const qType = resolveQuestionFormatFromSelection("short", style);
 
-    const parts = [];
-    state.prepImages.forEach((im) => parts.push({ inlineData: { mimeType: im.mimeType, data: im.data } }));
-    parts.push({ text: promptText });
+    const aiResult = await generateUniqueQuestionsPerStudentViaGemini({
+      lectureText: text,
+      images: state.prepImages,
+      count,
+      subject,
+      grade,
+      branch,
+      qType,
+      diff: style,
+      title: `${subject} • ${style}`,
+      teacherName,
+      studentsList: classStudents
+    });
 
-    const raw = await callGeminiMultimodal(parts, true);
-    if (raw) {
-      try {
-        const clean = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        const arr = JSON.parse(clean);
-        if (Array.isArray(arr) && arr.length) {
-          state.prepDrafts = arr.map((q, idx) => ({
-            id: `prep_q_${Date.now()}_${idx}`,
-            type: q.type || resolveQuestionFormatFromSelection("short", style),
-            question: shapeAndFixArabicText(q.question || ""),
-            options: Array.isArray(q.options) ? q.options.map((o) => shapeAndFixArabicText(o)) : [],
-            correctAnswer: shapeAndFixArabicText(q.correctAnswer || ""),
-            style,
-            teacherName
-          }));
-          renderPrepDraftQuestions();
-          msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد (${state.prepDrafts.length}) أسئلة • نمط: ${escapeHtml(style)} • ${escapeHtml(subject)} (${escapeHtml(grade)}/${escapeHtml(branch)})</span></div>`;
-          return;
-        }
-      } catch (_) {}
+    if (!aiResult.ok) {
+      msgEl.innerHTML = `<div class="notice"><span class="bad">⚠️ ${escapeHtml(aiResult.reason)} — تأكد من إدخال مفتاح Gemini API في الإعدادات</span></div>`;
+      return;
     }
 
-    const built = synthesizeSmartQuestionsFromText(text, count, subject, grade, branch, style, "short").map((q, idx) => ({
-      id: `prep_q_${Date.now()}_${idx}`,
-      type: q.type,
-      question: q.question,
-      options: q.options,
-      correctAnswer: q.correctAnswer,
-      style,
-      teacherName
-    }));
-    state.prepDrafts = built;
+    state.prepPerStudent = aiResult.byStudent;
+    const firstKey = Object.keys(aiResult.byStudent)[0];
+    state.prepDrafts = firstKey ? aiResult.byStudent[firstKey] : [];
     renderPrepDraftQuestions();
-    msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد (${built.length}) أسئلة • نمط: ${escapeHtml(style)} • ${escapeHtml(subject)} (${escapeHtml(grade)}/${escapeHtml(branch)})</span></div>`;
+
+    const prepId = encodeURIComponent(`prep__${dateKey}__${grade}__${branch}__${subject}`);
+    await setDoc(doc(db, "exams_hub", prepId), {
+      kind: "prep",
+      title: `${subject} • ${style}`,
+      teacherName,
+      pin,
+      grade,
+      branch,
+      subject,
+      dateKey,
+      style,
+      lectureText: text,
+      approved: true,
+      maxScore: count,
+      questions: state.prepDrafts.map((q) => ({ ...q, points: 1 })),
+      questionsByStudent: aiResult.byStudent,
+      createdAt: new Date().toISOString()
+    });
+
+    msgEl.innerHTML = `<div class="notice"><span class="ok">🚀 تم توليد الأسئلة عبر Gemini وإرسالها مباشرة للطلاب (أسئلة مختلفة لكل طالب • ${Object.keys(aiResult.byStudent).length} مجموعات)</span></div>`;
   };
 
   function renderPrepDraftQuestions() {
     const box = document.getElementById("prepDraftQuestionsBox");
     if (!box) return;
+    const studentKeys = Object.keys(state.prepPerStudent || {});
+    if (studentKeys.length > 0) {
+      box.innerHTML = studentKeys.map((code) => {
+        const list = state.prepPerStudent[code] || [];
+        const sName = list[0]?.studentName || code;
+        return `
+          <div class="sub-card">
+            <div style="margin-bottom:4px;"><strong>الطالب: ${escapeHtml(sName)} (${escapeHtml(code)})</strong></div>
+            ${list.map((q, i) => `
+              <div class="q-item">
+                <div><strong>#${i + 1}:</strong> ${escapeHtml(q.question)}</div>
+                ${Array.isArray(q.options) && q.options.length ? `<div class="muted">الخيارات: ${q.options.map((o) => escapeHtml(o)).join(" | ")}</div>` : ""}
+                <div class="muted">الإجابة النموذجية: ${escapeHtml(q.correctAnswer)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+      return;
+    }
+
     box.innerHTML = state.prepDrafts.map((q, i) => `
       <div class="q-item">
-        <div><strong>#${i + 1} [${escapeHtml(q.style)}]:</strong> ${escapeHtml(q.question)}</div>
-        ${Array.isArray(q.options) && q.options.length ? `<div class="muted">الخيارات: ${q.options.map((o) => escapeHtml(o)).join(" | ")}</div>` : ""}
+        <div><strong>#${i + 1}:</strong> ${escapeHtml(q.question)}</div>
         <div class="muted">الإجابة النموذجية: ${escapeHtml(q.correctAnswer)}</div>
       </div>
     `).join("");
   }
-
-  window.publishPrepSession = async function () {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const teacherName = getActiveTeacherName("prepTeacherName");
-    const style = document.getElementById("prepStyle").value;
-    const pin = document.getElementById("prepPin").value.trim();
-    const text = filterEducationalCoreContent(document.getElementById("prepSourceText").value.trim());
-    if (!state.prepDrafts.length) {
-      document.getElementById("prepStatusMsg").innerHTML = `<div class="notice"><span class="bad">قم بتوليد الأسئلة أولاً قبل النشر</span></div>`;
-      return;
-    }
-
-    const prepId = encodeURIComponent(`prep__${dateKey}__${grade}__${branch}__${subject}`);
-    await setDoc(doc(db, "exams_hub", prepId), {
-      kind: "prep", title: `${subject} • ${style}`, teacherName, pin, grade, branch, subject, dateKey,
-      style, lectureText: text, approved: true, maxScore: state.prepDrafts.length,
-      questions: state.prepDrafts.map((q) => ({ ...q, points: 1 })),
-      createdAt: new Date().toISOString()
-    });
-    document.getElementById("prepStatusMsg").innerHTML = `<div class="notice"><span class="ok">🚀 تم نشر التحضير لـ ${escapeHtml(subject)} (${escapeHtml(grade)}/${escapeHtml(branch)})</span></div>`;
-  };
 
   window.startPrepAttempt = function () {
     const { grade, branch, subject, dateKey } = getCurrentContext();
@@ -2787,21 +2829,8 @@ ${text.slice(0, 14000)}`;
     if (!prepExam) {
       prepExam = state.exams.find((e) => e.kind === "prep" && e.grade === grade && e.branch === branch && e.subject === subject);
     }
-    if (!prepExam && state.prepDrafts.length) {
-      prepExam = {
-        id: prepId,
-        kind: "prep",
-        title: `${subject} • تحضير يومي`,
-        teacherName: getActiveTeacherName("prepTeacherName"),
-        pin: document.getElementById("prepPin").value.trim(),
-        grade, branch, subject, dateKey,
-        style: document.getElementById("prepStyle").value,
-        maxScore: state.prepDrafts.length,
-        questions: state.prepDrafts.map((q) => ({ ...q, points: 1 }))
-      };
-    }
 
-    if (!prepExam || !Array.isArray(prepExam.questions) || !prepExam.questions.length) {
+    if (!prepExam) {
       alert("لا يوجد تحضير منشور لهذه المادة والصف حالياً");
       return;
     }
@@ -2810,7 +2839,13 @@ ${text.slice(0, 14000)}`;
       return;
     }
 
-    state.activePrep = { exam: prepExam, stuName, stuCode };
+    const assignedQs = getStudentSpecificQuestions(prepExam, stuCode);
+    if (!assignedQs.length) {
+      alert("لا توجد أسئلة متاحة حالياً");
+      return;
+    }
+
+    state.activePrep = { exam: prepExam, assignedQuestions: assignedQs, stuName, stuCode };
     const box = document.getElementById("prepAttemptBox");
     box.style.display = "block";
     box.innerHTML = `
@@ -2818,7 +2853,7 @@ ${text.slice(0, 14000)}`;
         <strong>${escapeHtml(prepExam.title)} • الطالب: ${escapeHtml(stuName)}</strong>
         <button type="button" class="mini-btn rose-btn" onclick="goBackScreen()">↩️ رجوع</button>
       </div>
-      ${prepExam.questions.map((q, idx) => `
+      ${assignedQs.map((q, idx) => `
         <div class="q-item">
           <div><strong>#${idx + 1}:</strong> ${escapeHtml(q.question)}</div>
           ${Array.isArray(q.options) && q.options.length
@@ -2877,13 +2912,13 @@ ${text.slice(0, 14000)}`;
   window.submitPrepAttempt = async function () {
     const act = state.activePrep;
     if (!act) return;
-    const { exam, stuName, stuCode } = act;
+    const { exam, assignedQuestions, stuName, stuCode } = act;
 
     let correctCount = 0;
     const breakdown = [];
 
-    for (let i = 0; i < exam.questions.length; i++) {
-      const q = exam.questions[i];
+    for (let i = 0; i < assignedQuestions.length; i++) {
+      const q = assignedQuestions[i];
       const stuSol = (Array.isArray(q.options) && q.options.length)
         ? (document.querySelector(`input[name="prep_ans_${i}"]:checked`)?.value || "")
         : (document.getElementById(`prepAns_${i}`)?.value.trim() || "");
@@ -2900,7 +2935,7 @@ ${text.slice(0, 14000)}`;
     }
 
     const score = correctCount;
-    const maxScore = exam.questions.length;
+    const maxScore = assignedQuestions.length;
     const subDocId = encodeURIComponent(`${exam.id}__${stuCode}`);
     await setDoc(doc(db, "exam_submissions", subDocId), {
       examId: exam.id, kind: "prep", title: exam.title, teacherName: exam.teacherName || "—",
@@ -3006,7 +3041,7 @@ ${text.slice(0, 14000)}`;
     const file = ev.target.files?.[0];
     if (!file) return;
     const msgEl = document.getElementById(`genMsg_${kind}`);
-    msgEl.innerHTML = `<div class="notice">⏳ جاري استخراج النص وتصحيح الحروف واستبعاد الغلاف والزوائد وصياغة الأسئلة...</div>`;
+    msgEl.innerHTML = `<div class="notice">⏳ جاري استخراج النص وتصحيح الحروف واستبعاد الغلاف والزوائد...</div>`;
     const extracted = await extractFileContent(file);
     document.getElementById(`src_${kind}`).value = extracted;
     if (!extracted) { msgEl.innerHTML = `<div class="notice"><span class="bad">تعذر استخراج نص من الملف</span></div>`; return; }
@@ -3014,74 +3049,110 @@ ${text.slice(0, 14000)}`;
   };
 
   window.generateQuestionsFromLecture = async function (kind) {
-    const { grade, branch, subject } = getCurrentContext();
+    const { grade, branch, subject, dateKey } = getCurrentContext();
+    const cfg = EXAM_KINDS[kind];
     const teacherName = getActiveTeacherName(`teacher_${kind}`);
-    const title = document.getElementById(`title_${kind}`)?.value.trim() || EXAM_KINDS[kind].label;
+    const title = document.getElementById(`title_${kind}`)?.value.trim() || `${cfg.label} • ${subject}`;
+    const pin = document.getElementById(`pin_${kind}`).value.trim();
+    const duration = Math.max(1, Number(document.getElementById(`dur_${kind}`).value) || cfg.defaultDur);
+    const maxScore = Math.max(1, Number(document.getElementById(`max_${kind}`).value) || cfg.defaultMax);
     const lectureText = filterEducationalCoreContent(document.getElementById(`src_${kind}`).value.trim());
     document.getElementById(`src_${kind}`).value = lectureText;
     const count = Math.min(30, Math.max(1, Number(document.getElementById(`cnt_${kind}`).value) || 6));
     const qType = document.getElementById(`qtype_${kind}`).value;
     const diff = document.getElementById(`diff_${kind}`).value;
     const msgEl = document.getElementById(`genMsg_${kind}`);
+    const pubEl = document.getElementById(`pubMsg_${kind}`);
 
     if (!lectureText) {
       msgEl.innerHTML = `<div class="notice"><span class="bad">يرجى إدخال نص المحاضرة أولاً</span></div>`;
       return;
     }
-    msgEl.innerHTML = `<div class="notice">⏳ جاري صياغة الأسئلة (${escapeHtml(qType)} • ${escapeHtml(diff)}) من صلب الموضوع...</div>`;
 
-    const strictPrompt = `صغ ${count} أسئلة واضحة ومفهومة بلغة عربية سليمة متصلة الحروف لـ (${title} - ${EXAM_KINDS[kind].label}) للأستاذ (${teacherName}) في مادة (${subject}) للصف (${grade}) شعبة (${branch}) بنوع (${qType}) ومستوى/نمط (${diff}).
-تعليمات صارمة:
-1. استبعد تماماً أي غلاف أو فهرس أو أرقام صفحات أو أسماء كتب أو روابط أو مقدمات زائدة؛ ركّز على صلب الموضوع العلمي فقط.
-2. اكتب كل الكلمات بشكل طبيعي ومرتبط الحروف وباتجاه صحيح، ولا تفصل الحروف أبداً.
-3. التزم بدقة بنوع السؤال (${qType}) ومستوى/نمط (${diff}) الذي اختاره الأستاذ:
-   - إذا كان qType = "mcq" اجعل type = "mcq" وأعطِ 4 خيارات واضحة في options والإجابة الصحيحة في correctAnswer.
-   - إذا كان qType = "tf" اجعل type = "tf" وأعطِ options = ["صح","خطأ"] والإجابة الصحيحة في correctAnswer.
-   - إذا كان qType = "short" اجعل type = "short" و options = [] مع إجابة نموذجية واضحة في correctAnswer.
-   - إذا كان qType = "mixed" نوّع بين mcq و tf و short.
-   - اجعل الصياغة متناسبة مع المستوى/النمط (${diff}: سهل، متوسط، مرن، متقدم، وزاري).
-أعد JSON Array فقط بالشكل: [{"type":"short","question":"...","options":[],"correctAnswer":"..."}]
+    msgEl.innerHTML = `<div class="notice">⏳ جاري التوليد عبر Gemini API وإرسال أسئلة مختلفة لكل طالب مباشرة...</div>`;
+    pubEl.innerHTML = "";
 
-المادة العلمية المنقاة:
-${lectureText.slice(0, 14000)}`;
+    const classStudents = getFilteredStudents(grade, branch);
+    const aiResult = await generateUniqueQuestionsPerStudentViaGemini({
+      lectureText,
+      images: [],
+      count,
+      subject,
+      grade,
+      branch,
+      qType,
+      diff,
+      title,
+      teacherName,
+      studentsList: classStudents
+    });
 
-    const raw = await callGeminiText(strictPrompt, true);
-    if (raw) {
-      try {
-        const clean = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        const arr = JSON.parse(clean);
-        if (Array.isArray(arr) && arr.length) {
-          state.drafts[kind] = arr.map((q, i) => ({
-            id: `${kind}_q_${Date.now()}_${i}`,
-            type: q.type || (qType === "mixed" ? "short" : qType),
-            question: shapeAndFixArabicText(q.question || ""),
-            options: Array.isArray(q.options) ? q.options.map((o) => shapeAndFixArabicText(o)) : [],
-            correctAnswer: shapeAndFixArabicText(q.correctAnswer || ""),
-            teacherName
-          }));
-          renderDraftQuestions(kind);
-          msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد (${state.drafts[kind].length}) أسئلة (${escapeHtml(diff)}) • ${escapeHtml(subject)} (${escapeHtml(grade)}/${escapeHtml(branch)})</span></div>`;
-          return;
-        }
-      } catch (_) {}
+    if (!aiResult.ok) {
+      msgEl.innerHTML = `<div class="notice"><span class="bad">⚠️ ${escapeHtml(aiResult.reason)} — تأكد من إدخال مفتاح Gemini API في الإعدادات</span></div>`;
+      return;
     }
 
-    const built = synthesizeSmartQuestionsFromText(lectureText, count, subject, grade, branch, diff, qType).map((q, i) => ({
-      id: `${kind}_q_${Date.now()}_${i}`,
-      type: q.type,
-      question: q.question,
-      options: q.options,
-      correctAnswer: q.correctAnswer,
-      teacherName
-    }));
-    state.drafts[kind] = built;
+    const per = Number((maxScore / count).toFixed(2));
+    const questionsByStudent = {};
+    Object.entries(aiResult.byStudent).forEach(([code, qList]) => {
+      questionsByStudent[code] = qList.map((q) => ({ ...q, points: per }));
+    });
+
+    state.perStudentExams[kind] = questionsByStudent;
+    const firstKey = Object.keys(questionsByStudent)[0];
+    state.drafts[kind] = firstKey ? questionsByStudent[firstKey] : [];
     renderDraftQuestions(kind);
-    msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد (${built.length}) أسئلة (${escapeHtml(diff)}) • ${escapeHtml(subject)} (${escapeHtml(grade)}/${escapeHtml(branch)})</span></div>`;
+
+    const examId = encodeURIComponent(getScopedKey(kind));
+    await setDoc(doc(db, "exams_hub", examId), {
+      kind,
+      title,
+      teacherName,
+      pin,
+      grade,
+      branch,
+      subject,
+      dateKey,
+      duration,
+      maxScore,
+      lectureText,
+      approved: true,
+      questions: state.drafts[kind],
+      questionsByStudent,
+      createdAt: new Date().toISOString()
+    });
+
+    msgEl.innerHTML = `<div class="notice"><span class="ok">✓ تم توليد (${count}) أسئلة لكل طالب عبر Gemini API</span></div>`;
+    pubEl.innerHTML = `<div class="notice"><span class="ok">🚀 تم إرسال ونشر الامتحان (${escapeHtml(title)}) مباشرة للطلاب بأسئلة مختلفة لكل طالب</span></div>`;
+    loadAvailableExamsForKind(kind);
   };
 
   function renderDraftQuestions(kind) {
     const box = document.getElementById(`qList_${kind}`);
     if (!box) return;
+    const studentMap = state.perStudentExams[kind] || {};
+    const codes = Object.keys(studentMap);
+
+    if (codes.length > 0) {
+      box.innerHTML = codes.map((code) => {
+        const list = studentMap[code] || [];
+        const sName = list[0]?.studentName || code;
+        return `
+          <div class="sub-card">
+            <div style="margin-bottom:4px;"><strong>الطالب: ${escapeHtml(sName)} (${escapeHtml(code)})</strong></div>
+            ${list.map((q, i) => `
+              <div class="q-item">
+                <div><strong>#${i + 1}:</strong> ${escapeHtml(q.question)}</div>
+                ${Array.isArray(q.options) && q.options.length ? `<div class="muted">الخيارات: ${q.options.map((o) => escapeHtml(o)).join(" | ")}</div>` : ""}
+                <div class="muted">الإجابة النموذجية: ${escapeHtml(q.correctAnswer)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+      return;
+    }
+
     const list = state.drafts[kind] || [];
     box.innerHTML = list.map((q, i) => `
       <div class="q-item">
@@ -3091,34 +3162,6 @@ ${lectureText.slice(0, 14000)}`;
       </div>
     `).join("");
   }
-
-  window.publishExamKind = async function (kind) {
-    const { grade, branch, subject, dateKey } = getCurrentContext();
-    const cfg = EXAM_KINDS[kind];
-    const teacherName = getActiveTeacherName(`teacher_${kind}`);
-    const title = document.getElementById(`title_${kind}`).value.trim() || `${cfg.label} • ${subject}`;
-    const pin = document.getElementById(`pin_${kind}`).value.trim();
-    const duration = Math.max(1, Number(document.getElementById(`dur_${kind}`).value) || cfg.defaultDur);
-    const maxScore = Math.max(1, Number(document.getElementById(`max_${kind}`).value) || cfg.defaultMax);
-    const lectureText = filterEducationalCoreContent(document.getElementById(`src_${kind}`).value.trim());
-    const valid = (state.drafts[kind] || []).filter((q) => q.question.trim() && q.correctAnswer.trim());
-
-    if (!valid.length) {
-      document.getElementById(`pubMsg_${kind}`).innerHTML = `<div class="notice"><span class="bad">قم بتوليد الأسئلة أولاً قبل النشر</span></div>`;
-      return;
-    }
-
-    const per = Number((maxScore / valid.length).toFixed(2));
-    const examId = encodeURIComponent(getScopedKey(kind));
-    await setDoc(doc(db, "exams_hub", examId), {
-      kind, title, teacherName, pin, grade, branch, subject, dateKey, duration, maxScore,
-      lectureText, approved: true,
-      questions: valid.map((q) => ({ ...q, points: per })),
-      createdAt: new Date().toISOString()
-    });
-    document.getElementById(`pubMsg_${kind}`).innerHTML = `<div class="notice"><span class="ok">🚀 تم نشر الامتحان (${escapeHtml(title)}) لمادة ${escapeHtml(subject)} • ${escapeHtml(grade)}/${escapeHtml(branch)}</span></div>`;
-    loadAvailableExamsForKind(kind);
-  };
 
   function getSavedStudentProfile() {
     try {
@@ -3193,17 +3236,22 @@ ${lectureText.slice(0, 14000)}`;
     startExamForKind(kind, ex.id);
   };
 
-  function getDistributedQuestionsForStudent(exam, studentCode) {
-    const qs = Array.isArray(exam.questions) ? [...exam.questions] : [];
-    if (qs.length <= 1) return qs;
-    let hash = 0;
-    const seedStr = `${studentCode}_${exam.id}`;
-    for (let i = 0; i < seedStr.length; i++) {
-      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
-      hash |= 0;
+  function getStudentSpecificQuestions(exam, studentCode) {
+    const map = exam?.questionsByStudent;
+    if (map && typeof map === "object") {
+      if (Array.isArray(map[studentCode]) && map[studentCode].length) {
+        return map[studentCode];
+      }
+      const sets = Object.values(map).filter((arr) => Array.isArray(arr) && arr.length);
+      if (sets.length) {
+        let h = 0;
+        const s = `${studentCode}__${exam.id}`;
+        for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+        return sets[Math.abs(h) % sets.length];
+      }
     }
-    const offset = Math.abs(hash) % qs.length;
-    return [...qs.slice(offset), ...qs.slice(0, offset)];
+    const baseQs = Array.isArray(exam?.questions) ? [...exam.questions] : [];
+    return rotateArrayBySeed(baseQs, `${studentCode}__${exam?.id || ""}`);
   }
 
   function cancelStudentExam() {
@@ -3225,7 +3273,7 @@ ${lectureText.slice(0, 14000)}`;
     const exam = state.exams.find((e) => e.id === examId);
     if (!exam) return;
 
-    const assignedQuestions = getDistributedQuestionsForStudent(exam, prof.studentCode);
+    const assignedQuestions = getStudentSpecificQuestions(exam, prof.studentCode);
     state.activeStudentExam = { kind, exam, assignedQuestions, selection: { ...sel, studentName: prof.name, studentCode: prof.studentCode } };
 
     const box = document.getElementById(`activeExamBox_${kind}`);
