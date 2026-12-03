@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -305,7 +306,7 @@
     .role-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
     .table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--card-bg); }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1160px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1020px; }
     th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     th { background: var(--navy); color: #fff; font-weight: 800; white-space: nowrap; }
 
@@ -958,14 +959,45 @@
       <div id="pageReports" style="display:none;">
         <section class="card">
           <div class="sec-head">
-            <h2>📊</h2>
-            <div class="head-actions">
+            <h2>📊 التقارير الشاملة ومستوى الطلاب</h2>
+            <div class="head-actions no-print">
+              <button type="button" class="mini-btn emerald-btn" onclick="exportComprehensiveReportCsv()">📥 CSV</button>
               <button type="button" class="mini-btn soft-btn" onclick="window.print()">🖨️</button>
               <button type="button" class="mini-btn soft-btn" onclick="goBackScreen()">↩️ رجوع</button>
               <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
             </div>
           </div>
+
+          <div class="sub-card no-print" style="margin-top:0; margin-bottom:10px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+              <div>
+                <label>🎓</label>
+                <select id="repGradeFilter" onchange="renderReportsSummary()">
+                  <option value="ALL">الكل</option>
+                  <option value="الأول">الأول</option><option value="الثاني">الثاني</option><option value="الثالث">الثالث</option>
+                  <option value="الرابع">الرابع</option><option value="الخامس">الخامس</option><option value="السادس" selected>السادس</option>
+                </select>
+              </div>
+              <div>
+                <label>👥</label>
+                <select id="repBranchFilter" onchange="renderReportsSummary()">
+                  <option value="ALL">الكل</option>
+                  <option value="أ" selected>أ</option><option value="ب">ب</option><option value="ج">ج</option>
+                </select>
+              </div>
+              <div>
+                <label>📚</label>
+                <select id="repSubjectFilter" onchange="renderReportsSummary()"></select>
+              </div>
+              <div>
+                <label>🔍</label>
+                <input type="text" id="repSearchInput" oninput="renderReportsSummary()" placeholder="👤 / #" />
+              </div>
+            </div>
+          </div>
+
           <div id="reportsSummaryArea"></div>
+          <div id="studentDetailedReportBox"></div>
         </section>
       </div>
 
@@ -1131,12 +1163,12 @@
   function evaluateComponent(score, maxVal) {
     const safeMax = maxVal > 0 ? maxVal : 100;
     const pct = Math.max(0, Math.min(100, (Number(score || 0) / safeMax) * 100));
-    if (pct >= 90) return { levelNum: 1, levelTitle: "1", evalText: "100%", cls: "b-ok" };
-    if (pct >= 80) return { levelNum: 2, levelTitle: "2", evalText: "85%", cls: "b-ok" };
-    if (pct >= 70) return { levelNum: 3, levelTitle: "3", evalText: "75%", cls: "b-info" };
-    if (pct >= 60) return { levelNum: 4, levelTitle: "4", evalText: "65%", cls: "b-info" };
-    if (pct >= 50) return { levelNum: 5, levelTitle: "5", evalText: "55%", cls: "b-warn" };
-    return { levelNum: 6, levelTitle: "6", evalText: "<50%", cls: "b-bad" };
+    if (pct >= 90) return { levelNum: 1, levelTitle: "امتياز", evalText: `${Math.round(pct)}%`, cls: "b-ok" };
+    if (pct >= 80) return { levelNum: 2, levelTitle: "جيد جداً", evalText: `${Math.round(pct)}%`, cls: "b-ok" };
+    if (pct >= 70) return { levelNum: 3, levelTitle: "جيد", evalText: `${Math.round(pct)}%`, cls: "b-info" };
+    if (pct >= 60) return { levelNum: 4, levelTitle: "متوسط", evalText: `${Math.round(pct)}%`, cls: "b-info" };
+    if (pct >= 50) return { levelNum: 5, levelTitle: "مقبول", evalText: `${Math.round(pct)}%`, cls: "b-warn" };
+    return { levelNum: 6, levelTitle: "ضعيف", evalText: `${Math.round(pct)}%`, cls: "b-bad" };
   }
 
   function getBrandingConfig() {
@@ -1599,6 +1631,7 @@
       populateSubjectSelects();
       renderAdminSubjects();
       renderLibraryView();
+      if (state.currentPage === "reports") renderReportsSummary();
       updateLiveDashboardStats();
     });
 
@@ -1618,6 +1651,7 @@
         renderKindReportTable(k);
       });
       renderPrepResultsTable();
+      if (state.currentPage === "reports") renderReportsSummary();
       updateLiveDashboardStats();
     });
 
@@ -1638,6 +1672,7 @@
       arr.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
       state.exams = arr;
       Object.keys(EXAM_KINDS).forEach((k) => loadAvailableExamsForKind(k));
+      if (state.currentPage === "reports") renderReportsSummary();
     });
 
     onSnapshot(collection(db, "exam_room_entries"), (snap) => {
@@ -1662,6 +1697,7 @@
       state.submissions = arr;
       Object.keys(EXAM_KINDS).forEach((k) => renderKindReportTable(k));
       renderPrepResultsTable();
+      if (state.currentPage === "reports") renderReportsSummary();
       updateLiveDashboardStats();
     });
 
@@ -1678,10 +1714,15 @@
   }
 
   function populateSubjectSelects() {
-    const s1 = document.getElementById("ctxSubject"), s2 = document.getElementById("gSubjectSel"), s3 = document.getElementById("libSubjectSel");
+    const s1 = document.getElementById("ctxSubject"), s2 = document.getElementById("gSubjectSel"), s3 = document.getElementById("libSubjectSel"), s4 = document.getElementById("repSubjectFilter");
     const prev = s1.value || "اللغة العربية";
     const html = state.subjects.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
     s1.innerHTML = html; s2.innerHTML = html; if (s3) s3.innerHTML = html;
+    if (s4) {
+      const curRep = s4.value || "ALL";
+      s4.innerHTML = `<option value="ALL">الكل</option>` + html;
+      s4.value = curRep;
+    }
     if (state.subjects.includes(prev)) { s1.value = prev; s2.value = prev; if (s3) s3.value = prev; }
 
     Object.keys(EXAM_KINDS).forEach((k) => {
@@ -1730,6 +1771,7 @@
     });
     if (state.currentPage === "library") renderLibraryView();
     if (state.currentPage === "prep") renderPrepResultsTable();
+    if (state.currentPage === "reports") renderReportsSummary();
     renderGradesTable();
   };
 
@@ -2780,6 +2822,7 @@ ${(active.exam.lectureText || "").slice(0, 4000)}
 
     cancelStudentExam();
     renderKindReportTable(kind);
+    if (state.currentPage === "reports") renderReportsSummary();
     document.getElementById(`resultBox_${kind}`).innerHTML = `
       <div class="sub-card">
         <div class="notice"><strong>${escapeHtml(prof.name)} • 📚 ${escapeHtml(targetSubject)} • 🎓 ${escapeHtml(targetGrade)}/${escapeHtml(targetBranch)} • ${score} / ${exam.maxScore}</strong></div>
@@ -2933,10 +2976,197 @@ ${(active.exam.lectureText || "").slice(0, 4000)}
     grid.innerHTML = out.join("");
   }
 
+  function buildStudentComprehensiveRows() {
+    const gFilter = document.getElementById("repGradeFilter")?.value || "ALL";
+    const bFilter = document.getElementById("repBranchFilter")?.value || "ALL";
+    const sFilter = document.getElementById("repSubjectFilter")?.value || "ALL";
+    const qFilter = normalizeText(document.getElementById("repSearchInput")?.value || "");
+
+    const studentMap = new Map();
+    state.students.forEach((st) => {
+      studentMap.set(st.studentCode, {
+        studentCode: st.studentCode,
+        studentName: st.name,
+        grade: st.grade,
+        branch: st.branch
+      });
+    });
+
+    state.submissions.forEach((sub) => {
+      if (!sub.studentCode) return;
+      if (!studentMap.has(sub.studentCode)) {
+        studentMap.set(sub.studentCode, {
+          studentCode: sub.studentCode,
+          studentName: sub.studentName || sub.studentCode,
+          grade: normalizeGradeValue(sub.grade),
+          branch: normalizeBranchValue(sub.branch)
+        });
+      }
+    });
+
+    const rows = [];
+    studentMap.forEach((st) => {
+      if (gFilter !== "ALL" && st.grade !== gFilter) return;
+      if (bFilter !== "ALL" && st.branch !== bFilter) return;
+
+      const subs = state.submissions.filter((s) =>
+        s.studentCode === st.studentCode &&
+        (gFilter === "ALL" || s.grade === gFilter) &&
+        (bFilter === "ALL" || s.branch === bFilter) &&
+        (sFilter === "ALL" || s.subject === sFilter)
+      );
+
+      if (sFilter !== "ALL" && subs.length === 0) return;
+
+      const hay = `${st.studentName} ${st.studentCode}`.toLowerCase();
+      if (qFilter && !normalizeText(hay).includes(qFilter)) return;
+
+      const earnedSum = subs.reduce((a, x) => a + (Number(x.score) || 0), 0);
+      const maxSum = subs.reduce((a, x) => a + (Number(x.maxScore) || 0), 0);
+      const pct = maxSum > 0 ? Math.min(100, Math.round((earnedSum / maxSum) * 100)) : 0;
+      const ev = subs.length > 0 ? evaluateComponent(earnedSum, maxSum) : { levelTitle: "لا يوجد", evalText: "0%", cls: "b-bad" };
+
+      rows.push({
+        ...st,
+        examsCount: subs.length,
+        earnedSum: Math.round(earnedSum * 10) / 10,
+        maxSum: Math.round(maxSum * 10) / 10,
+        pct,
+        levelTitle: ev.levelTitle,
+        cls: ev.cls,
+        subs
+      });
+    });
+
+    return rows;
+  }
+
   function renderReportsSummary() {
     const box = document.getElementById("reportsSummaryArea");
-    if (box) box.innerHTML = `<div class="q-item"><div>👥 <strong>${state.students.length}</strong></div><div>📘 <strong>${state.subjects.length}</strong></div><div>📝 <strong>${state.exams.length}</strong></div><div>✓ <strong>${state.submissions.length}</strong></div></div>`;
+    if (!box) return;
+
+    const rows = buildStudentComprehensiveRows();
+    const totalExamsSaved = state.exams.length;
+    const totalSubsSaved = state.submissions.length;
+
+    box.innerHTML = `
+      <div class="notice" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span>📝 الامتحانات المحفوظة: <strong>${totalExamsSaved}</strong></span>
+        <span>📄 النتائج المحفوظة: <strong>${totalSubsSaved}</strong></span>
+        <span>👥 الطلاب في التقرير: <strong>${rows.length}</strong></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الرمز</th>
+              <th>اسم الطالب</th>
+              <th>الصف</th>
+              <th>الشعبة</th>
+              <th>عدد الامتحانات</th>
+              <th>المجموع</th>
+              <th>النسبة</th>
+              <th>المستوى</th>
+              <th>التفاصيل</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, idx) => `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${escapeHtml(r.studentCode)}</td>
+                <td><strong>${escapeHtml(r.studentName)}</strong></td>
+                <td>${escapeHtml(r.grade)}</td>
+                <td>${escapeHtml(r.branch)}</td>
+                <td><span class="badge b-info">${r.examsCount}</span></td>
+                <td><strong>${r.earnedSum} / ${r.maxSum}</strong></td>
+                <td><strong>${r.evalText}</strong></td>
+                <td><span class="badge ${r.cls}">${escapeHtml(r.levelTitle)}</span></td>
+                <td>
+                  <button type="button" class="mini-btn" onclick="inspectStudentFullReport('${escapeAttr(r.studentCode)}')">👁️ عرض</button>
+                </td>
+              </tr>
+            `).join("") || `<tr><td colspan="10" style="text-align:center;" class="muted">لا توجد بيانات مطابقة</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
   }
+
+  window.inspectStudentFullReport = function (studentCode) {
+    const detailBox = document.getElementById("studentDetailedReportBox");
+    if (!detailBox) return;
+
+    const st = state.students.find((x) => x.studentCode === studentCode) || { studentCode, studentName: studentCode, grade: "—", branch: "—" };
+    const subs = state.submissions
+      .filter((s) => s.studentCode === studentCode)
+      .sort((a, b) => String(b.submittedAt || "").localeCompare(String(a.submittedAt || "")));
+
+    const earnedSum = subs.reduce((a, x) => a + (Number(x.score) || 0), 0);
+    const maxSum = subs.reduce((a, x) => a + (Number(x.maxScore) || 0), 0);
+    const ev = subs.length > 0 ? evaluateComponent(earnedSum, maxSum) : { levelTitle: "لا يوجد", evalText: "0%", cls: "b-bad" };
+
+    detailBox.innerHTML = `
+      <div class="sub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <strong>👤 ${escapeHtml(st.name || st.studentName || studentCode)}</strong>
+            <span class="badge b-info">${escapeHtml(st.grade)} / ${escapeHtml(st.branch)}</span>
+            <span class="badge ${ev.cls}">المستوى: ${escapeHtml(ev.levelTitle)} (${ev.evalText})</span>
+            <span class="badge b-lvl">المجموع: ${Math.round(earnedSum * 10) / 10} / ${Math.round(maxSum * 10) / 10}</span>
+          </div>
+          <button type="button" class="mini-btn rose-btn" onclick="document.getElementById('studentDetailedReportBox').innerHTML=''">✕</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>النوع</th>
+                <th>العنوان</th>
+                <th>المادة</th>
+                <th>الأستاذ</th>
+                <th>الدرجة</th>
+                <th>المستوى</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${subs.map((s, i) => {
+                const kindLabel = EXAM_KINDS[s.kind]?.label || (s.kind === "prep" ? "التحضير اليومي" : s.kind);
+                const sev = evaluateComponent(s.score, s.maxScore || 20);
+                return `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td>${escapeHtml(kindLabel)}</td>
+                    <td><strong>${escapeHtml(s.title || "—")}</strong></td>
+                    <td><span class="badge b-lvl">${escapeHtml(s.subject || "—")}</span></td>
+                    <td>${escapeHtml(s.teacherName || "—")}</td>
+                    <td><strong>${s.score} / ${s.maxScore}</strong></td>
+                    <td><span class="badge ${sev.cls}">${escapeHtml(sev.levelTitle)} (${sev.evalText})</span></td>
+                    <td class="muted">${s.dateKey || ""}</td>
+                  </tr>
+                `;
+              }).join("") || `<tr><td colspan="8" style="text-align:center;" class="muted">لا توجد امتحانات مسجلة لهذا الطالب</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    detailBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.exportComprehensiveReportCsv = function () {
+    const rows = buildStudentComprehensiveRows();
+    const lines = [["#", "الرمز", "اسم الطالب", "الصف", "الشعبة", "عدد الامتحانات", "المجموع", "المجموع الكلي", "النسبة", "المستوى"]];
+    rows.forEach((r, i) => {
+      lines.push([i + 1, r.studentCode, r.studentName, r.grade, r.branch, r.examsCount, r.earnedSum, r.maxSum, r.evalText, r.levelTitle]);
+    });
+    downloadCsv(lines, `comprehensive_students_report_${getTodayKey()}.csv`);
+  };
 
   function downloadCsv(rows, filename) {
     const csv = rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
@@ -2977,6 +3207,7 @@ ${(active.exam.lectureText || "").slice(0, 4000)}
     Object.keys(EXAM_KINDS).forEach((k) => refreshKindView(k));
     renderLibraryView();
     renderPrepResultsTable();
+    renderReportsSummary();
     updateLiveDashboardStats();
     startListeners();
   }
