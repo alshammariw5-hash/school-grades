@@ -514,12 +514,12 @@
 
           <div id="stuLoginForm" style="display:grid; gap:7px; text-align:right;">
             <div>
-              <label>رمز الطالب / اسم الحساب</label>
-              <input type="text" id="loginStuCode" placeholder="مثال: ST-601" autocomplete="off" onkeydown="if(event.key==='Enter') studentPlatformLogin()" />
+              <label>اسم الطالب الكامل</label>
+              <input type="text" id="loginStuName" placeholder="أدخل اسم الطالب الكامل" autocomplete="off" onkeydown="if(event.key==='Enter') studentPlatformLogin()" />
             </div>
             <div>
-              <label>كلمة مرور حساب المنصة</label>
-              <input type="password" id="loginStuPass" placeholder="أدخل كلمة مرور حسابك" autocomplete="off" onkeydown="if(event.key==='Enter') studentPlatformLogin()" />
+              <label>كلمة السر</label>
+              <input type="password" id="loginStuPass" placeholder="أدخل كلمة السر" autocomplete="off" onkeydown="if(event.key==='Enter') studentPlatformLogin()" />
             </div>
             <div class="btn-row">
               <button type="button" class="emerald-btn" onclick="studentPlatformLogin()">▶ دخول إلى المنصة</button>
@@ -528,16 +528,12 @@
 
           <div id="stuRegisterForm" style="display:none; gap:7px; text-align:right;">
             <div>
-              <label>رمز الطالب الخاص بالحساب</label>
-              <input type="text" id="regStuCode" placeholder="مثال: ST-601" autocomplete="off" />
+              <label>اسم الطالب الكامل</label>
+              <input type="text" id="regStuName" placeholder="اكتب اسمك الكامل" autocomplete="off" />
             </div>
             <div>
-              <label>الاسم الكامل للطالب</label>
-              <input type="text" id="regStuName" placeholder="اكتب اسمك الكامل" />
-            </div>
-            <div>
-              <label>تعيين كلمة مرور لحساب المنصة</label>
-              <input type="password" id="regStuPass" placeholder="اختر كلمة مرور لحسابك" autocomplete="off" />
+              <label>كلمة السر</label>
+              <input type="password" id="regStuPass" placeholder="اختر كلمة سر لحسابك" autocomplete="off" />
             </div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:7px;">
               <div>
@@ -1041,7 +1037,7 @@
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:7px; margin-bottom:8px;">
                 <div><label>اسم الطالب</label><input type="text" id="admStuName" placeholder="اسم الطالب" /></div>
                 <div><label>الرمز الخاص</label><input type="text" id="admStuCode" placeholder="الرمز الخاص" /></div>
-                <div><label>كلمة مرور الحساب (اختياري)</label><input type="password" id="admStuPass" placeholder="كلمة مرور" autocomplete="off" /></div>
+                <div><label>كلمة السر (اختياري)</label><input type="password" id="admStuPass" placeholder="كلمة السر" autocomplete="off" /></div>
                 <div>
                   <label>الصف الدراسي</label>
                   <select id="admStuGrade">
@@ -1182,7 +1178,7 @@
                 <button type="button" class="mini-btn rose-btn" onclick="exitScreen()">↪️ خروج</button>
               </div>
             </div>
-            <div class="notice">يسجّل الطالب حسابه ثم يسجّل دخول إلى المنصة، وعند فتح أي امتحان يُدخل رمز الامتحان الخاص المتفق عليه بين المدرس والطالب، ويتم توليد الأسئلة وتصحيح الإجابات عبر Gemini AI وتظهر النتائج للأستاذ فقط.</div>
+            <div class="notice">يسجّل الطالب حسابه باسمه الكامل وكلمة السر ثم يدخل إلى المنصة، وعند فتح أي امتحان يُدخل رمز الامتحان الخاص المتفق عليه بين المدرس والطالب، ويتم توليد الأسئلة وتصحيح الإجابات عبر Gemini AI وتظهر النتائج للأستاذ فقط.</div>
           </section>
         </div>
       </div>
@@ -1474,6 +1470,16 @@
     localStorage.setItem(STORAGE_KEYS.studentAccounts, JSON.stringify(map));
   }
 
+  function generateStudentCodeFromName(name) {
+    const norm = normalizeText(name);
+    let h = 0;
+    for (let i = 0; i < norm.length; i++) {
+      h = ((h << 5) - h) + norm.charCodeAt(i);
+      h |= 0;
+    }
+    return `ST-${Math.abs(h % 90000) + 10000}`;
+  }
+
   function getSession() {
     try { return JSON.parse(sessionStorage.getItem(STORAGE_KEYS.sessionRole) || "null"); } catch (_) { return null; }
   }
@@ -1536,23 +1542,25 @@
   };
 
   window.studentPlatformRegister = async function () {
-    const code = document.getElementById("regStuCode").value.trim();
     const name = document.getElementById("regStuName").value.trim();
     const pass = document.getElementById("regStuPass").value.trim();
     const grade = normalizeGradeValue(document.getElementById("regStuGrade").value);
     const branch = normalizeBranchValue(document.getElementById("regStuBranch").value);
 
-    if (!code || !name || !pass) {
-      document.getElementById("authGateMsg").textContent = "يرجى إدخال رمز الطالب والاسم الكامل وكلمة مرور الحساب";
+    if (!name || !pass) {
+      document.getElementById("authGateMsg").textContent = "يرجى إدخال اسم الطالب الكامل وكلمة السر";
       return;
     }
+
+    const existingStu = state.students.find((s) => normalizeText(s.name) === normalizeText(name));
+    const code = existingStu?.studentCode || generateStudentCodeFromName(name);
 
     const acc = { studentCode: code, name, password: pass, grade, branch, updatedAt: new Date().toISOString() };
     saveStudentAccountRecord(acc);
     localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: code, name, grade, branch }));
 
     try {
-      await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, updatedAt: acc.updatedAt }, { merge: true });
+      await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, password: pass, updatedAt: acc.updatedAt }, { merge: true });
     } catch (_) {}
 
     if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = grade;
@@ -1564,37 +1572,47 @@
   };
 
   window.studentPlatformLogin = async function () {
-    const code = document.getElementById("loginStuCode").value.trim();
+    const nameInput = document.getElementById("loginStuName").value.trim();
     const pass = document.getElementById("loginStuPass").value.trim();
-    if (!code || !pass) {
-      document.getElementById("authGateMsg").textContent = "يرجى إدخال رمز الحساب وكلمة المرور لدخول المنصة";
+    if (!nameInput || !pass) {
+      document.getElementById("authGateMsg").textContent = "يرجى إدخال اسم الطالب الكامل وكلمة السر لدخول المنصة";
       return;
     }
 
+    const normInput = normalizeText(nameInput);
     const accounts = getStudentAccountsMap();
-    const localAcc = accounts[code];
-    const firestoreStu = state.students.find((s) => String(s.studentCode || "").trim() === code);
+    const localAcc = Object.values(accounts).find(
+      (a) => normalizeText(a.name) === normInput || normalizeText(a.studentCode) === normInput
+    );
+    const firestoreStu = state.students.find(
+      (s) => normalizeText(s.name) === normInput || normalizeText(s.studentCode) === normInput
+    );
 
     if (localAcc) {
       if (localAcc.password !== pass) {
-        document.getElementById("authGateMsg").textContent = "كلمة مرور حساب الطالب غير صحيحة";
+        document.getElementById("authGateMsg").textContent = "كلمة السر غير صحيحة";
         return;
       }
       const grade = normalizeGradeValue(localAcc.grade);
       const branch = normalizeBranchValue(localAcc.branch);
-      localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: code, name: localAcc.name, grade, branch }));
+      localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: localAcc.studentCode, name: localAcc.name, grade, branch }));
       if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = grade;
       if (document.getElementById("ctxBranch")) document.getElementById("ctxBranch").value = branch;
       document.getElementById("loginStuPass").value = "";
-      setSession({ role: "student", studentCode: code, name: localAcc.name, grade, branch });
+      setSession({ role: "student", studentCode: localAcc.studentCode, name: localAcc.name, grade, branch });
       applyPageView("daily");
       return;
     }
 
     if (firestoreStu) {
+      if (firestoreStu.password && firestoreStu.password !== pass) {
+        document.getElementById("authGateMsg").textContent = "كلمة السر غير صحيحة";
+        return;
+      }
       const grade = normalizeGradeValue(firestoreStu.grade);
       const branch = normalizeBranchValue(firestoreStu.branch);
-      const acc = { studentCode: code, name: firestoreStu.name || code, password: pass, grade, branch };
+      const code = firestoreStu.studentCode || generateStudentCodeFromName(firestoreStu.name || nameInput);
+      const acc = { studentCode: code, name: firestoreStu.name || nameInput, password: pass, grade, branch };
       saveStudentAccountRecord(acc);
       localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify({ studentCode: code, name: acc.name, grade, branch }));
       if (document.getElementById("ctxGrade")) document.getElementById("ctxGrade").value = grade;
@@ -1605,7 +1623,7 @@
       return;
     }
 
-    document.getElementById("authGateMsg").textContent = "الحساب غير موجود؛ انتقل إلى (إنشاء حساب طالب جديد) لتسجيل حسابك أولاً";
+    document.getElementById("authGateMsg").textContent = "اسم الطالب غير مسجّل؛ اضغط على (إنشاء حساب طالب جديد) لتسجيل اسمك وكلمة السر أولاً";
   };
 
   window.loginTeacherRole = function () {
@@ -1654,7 +1672,7 @@
       document.getElementById("topUserAvatar").textContent = "👨‍🏫";
     } else if (sess?.role === "student") {
       document.getElementById("topUserName").textContent = `${sess.name} ⌄`;
-      document.getElementById("topUserRole").textContent = `طالب • حساب: ${sess.studentCode} • ${sess.grade}/${sess.branch}`;
+      document.getElementById("topUserRole").textContent = `طالب • ${sess.grade}/${sess.branch}`;
       document.getElementById("topUserAvatar").textContent = "🎓";
     } else {
       document.getElementById("topUserName").textContent = cfg.userName ? `${cfg.userName} ⌄` : "⌄";
@@ -2886,7 +2904,7 @@ ${lectureText.slice(0, 14000)}`;
     box.style.display = "block";
     box.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-        <strong>${escapeHtml(prepExam.title)} • الطالب: ${escapeHtml(stuName)} (${escapeHtml(stuCode)})</strong>
+        <strong>${escapeHtml(prepExam.title)} • الطالب: ${escapeHtml(stuName)}</strong>
         <button type="button" class="mini-btn rose-btn" onclick="goBackScreen()">↩️ رجوع</button>
       </div>
       ${assignedQs.map((q, idx) => `
@@ -3287,7 +3305,7 @@ ${lectureText.slice(0, 14000)}`;
     box.style.display = "block";
     box.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-        <strong>${escapeHtml(exam.title)} • ${escapeHtml(exam.subject)} • ${escapeHtml(exam.grade)}/${escapeHtml(exam.branch)} • الطالب: ${escapeHtml(prof.name)} (${escapeHtml(prof.studentCode)})</strong>
+        <strong>${escapeHtml(exam.title)} • ${escapeHtml(exam.subject)} • ${escapeHtml(exam.grade)}/${escapeHtml(exam.branch)} • الطالب: ${escapeHtml(prof.name)}</strong>
         <button type="button" class="mini-btn rose-btn" onclick="cancelStudentExam()">↩️ رجوع</button>
       </div>
       ${assignedQuestions.map((q, idx) => `
@@ -3551,10 +3569,10 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
   };
 
   window.adminAddStudent = async function () {
-    const name = document.getElementById("admStuName").value.trim(), code = document.getElementById("admStuCode").value.trim(), pass = document.getElementById("admStuPass")?.value.trim() || "", grade = normalizeGradeValue(document.getElementById("admStuGrade").value), branch = normalizeBranchValue(document.getElementById("admStuBranch").value);
-    if (!name || !code) return;
+    const name = document.getElementById("admStuName").value.trim(), code = document.getElementById("admStuCode").value.trim() || generateStudentCodeFromName(name), pass = document.getElementById("admStuPass")?.value.trim() || "", grade = normalizeGradeValue(document.getElementById("admStuGrade").value), branch = normalizeBranchValue(document.getElementById("admStuBranch").value);
+    if (!name) return;
     if (pass) saveStudentAccountRecord({ studentCode: code, name, password: pass, grade, branch });
-    await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, updatedAt: new Date().toISOString() }, { merge: true });
+    await setDoc(doc(db, "students_master", encodeURIComponent(code)), { studentCode: code, name, grade, branch, password: pass, updatedAt: new Date().toISOString() }, { merge: true });
     document.getElementById("admStuName").value = ""; document.getElementById("admStuCode").value = "";
     if (document.getElementById("admStuPass")) document.getElementById("admStuPass").value = "";
   };
@@ -3779,7 +3797,7 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
     const savedStu = getSavedStudentProfile();
     if (savedStu) {
       applyStudentProfileToInputs(savedStu);
-      if (document.getElementById("loginStuCode")) document.getElementById("loginStuCode").value = savedStu.studentCode || "";
+      if (document.getElementById("loginStuName")) document.getElementById("loginStuName").value = savedStu.name || "";
       if (document.getElementById("regStuGrade")) document.getElementById("regStuGrade").value = savedStu.grade || "السادس";
       if (document.getElementById("regStuBranch")) document.getElementById("regStuBranch").value = savedStu.branch || "أ";
     }
@@ -3801,3 +3819,4 @@ ${filterEducationalCoreContent(active.exam.lectureText || "").slice(0, 4000)}
 </script>
 </body>
 </html>
+
